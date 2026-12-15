@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  namespace: shop
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: worker
+  template:
+    metadata:
+      labels:
+        app: worker
+    spec:
+      serviceAccountName: api
+      containers:
+        - name: worker
+          image: registry.example.com/shop/api:1.9.0
+          args: ["work", "--queue", "orders"]
+          envFrom:
+            - configMapRef:
+                name: api-config

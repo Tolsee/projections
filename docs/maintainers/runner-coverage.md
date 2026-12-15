@@ -207,6 +207,11 @@ but missing tools or broken native tests fail explicitly when enabled.
   locals, `dynamic` and `for` scopes, `depends_on`, `moved` renames, redaction
   of literal secrets and sensitive defaults, include and exclude globs, and
   parse errors; explore's choice between it and `terraform-infrastructure`.
+- `kubernetes-resources`: Golden extractions of a shop's manifests at two
+  revisions, covering Ingress, Service, workload, autoscaler and RBAC
+  references, namespaces, redaction of Secrets and literal secrets, lists,
+  repeated objects, retired API groups, chart templates, rendered manifests and
+  absence; explore's detection of manifests.
 - `terraform-infrastructure`: Real Terraform 1.14 and OpenTofu 1.12 plan and
   state JSON plus a production-like AWS change covering sensitive and unknown
   redaction (including unmarked copies of sensitive values), count and for_each

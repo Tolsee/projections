@@ -36,6 +36,8 @@ exclude = [
   "packages/extractors/tetragon-policies/tests/fixtures/**/*.yaml",
   "docs/design/ebpf-samples/**/*.yaml",
   "docs/images/sources/credentials-policy/**/*.yaml",
+  # Kubernetes manifests as the kubernetes-resources extractor reads them, for the same reason.
+  "packages/extractors/kubernetes-resources/tests/fixtures/**/*.yaml",
   # Compiled gh-aw workflow stubs: only the `gh-aw-metadata` and `gh-aw-manifest` comment header the
   # github-agentic-workflows extractor reads, with no workflow body to validate.
   "packages/extractors/github-agentic-workflows/tests/fixtures/**/*.lock.yml",

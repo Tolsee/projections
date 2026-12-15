@@ -1,10 +1,12 @@
 # One model for infrastructure
 
-Status: **adopted**. Three built-in extractors produce this model —
+Status: **adopted**. Four built-in extractors produce this model —
 [`terraform-infrastructure`](../../packages/extractors/terraform-infrastructure/README.md)
 for Terraform and OpenTofu plans,
 [`terraform-modules`](../../packages/extractors/terraform-modules/README.md) for
-what Terraform modules declare, without a plan, and
+what Terraform modules declare, without a plan,
+[`kubernetes-resources`](../../packages/extractors/kubernetes-resources/README.md)
+for the objects Kubernetes manifests declare, and
 [`azure-what-if`](../../packages/extractors/azure-what-if/README.md) for Azure
 Resource Manager templates and Bicep. The `infrastructure` presentation of the
 [graph renderer](../../packages/renderers/graph/README.md) renders any of them.
@@ -33,7 +35,8 @@ represented honestly.
 ## Ground rules
 
 The plan extractors read **the deployment tool's own prediction**, never raw
-configuration source text (`terraform-modules` is the exception, below):
+configuration source text (`terraform-modules` and `kubernetes-resources` are
+the exceptions, below):
 
 - `terraform-infrastructure` reads `terraform show -json` from a saved plan:
   `planned_values` for the resulting resources, `resource_changes` for the
@@ -285,6 +288,20 @@ code declares** in the same vocabulary:
   `metadata.planned: false`. The renderer then words changes as edits to the
   code (Added, Removed, Modified), never as plan actions (Create, Destroy,
   Replace), since nothing about what Terraform would do is known.
+
+### Kubernetes manifests
+
+[`kubernetes-resources`](../../packages/extractors/kubernetes-resources/README.md)
+also describes what is declared, without a plan (`metadata.planned: false`):
+
+- Each object is a `resource`. Its `type` is its API group and kind
+  (`apps/Deployment`), its `provider` the group, and its `values` its fields by
+  path. Its ID leaves out the API version, so a newer version of the same object
+  modifies it.
+- Each namespace is a `resource-group` around its objects.
+- `references` are the fields that name another object, and the workloads a
+  Service's selector matches. Those to objects no manifest declares are counted
+  in `metadata.unresolvedReferences`.
 
 ## What doesn't fit
 

@@ -30,6 +30,7 @@ mod go_orm;
 mod hints;
 mod ids;
 mod jpa;
+mod kubernetes;
 mod lockfiles;
 mod named;
 mod needs;

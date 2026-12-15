@@ -26,6 +26,7 @@ projections-extractor-go-dependencies = { path = "../go-dependencies" }
 projections-extractor-go-public-api = { path = "../go-public-api" }
 projections-extractor-go-request-flows = { path = "../go-request-flows" }
 projections-extractor-jpa-schema = { path = "../jpa-schema" }
+projections-extractor-kubernetes-resources = { path = "../kubernetes-resources" }
 projections-extractor-scip-file-references = { path = "../scip-file-references" }
 projections-extractor-spring-di = { path = "../spring-di" }
 projections-extractor-mix-dependencies = { path = "../mix-dependencies" }

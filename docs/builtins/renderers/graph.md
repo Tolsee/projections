@@ -53,6 +53,7 @@ Built-in extractors that use it by default:
 | [`terraform-infrastructure`](../extractors/terraform-infrastructure.md)     | `infrastructure`       |
 | [`terraform-modules`](../extractors/terraform-modules.md)                   | `infrastructure`       |
 | [`azure-what-if`](../extractors/azure-what-if.md)                           | `infrastructure`       |
+| [`kubernetes-resources`](../extractors/kubernetes-resources.md)             | `infrastructure`       |
 | [`aspire-app-model`](../extractors/aspire-app-model.md)                     | `architecture`         |
 | [`openrewrite-data-tables`](../extractors/openrewrite-data-tables.md)       | `architecture`         |
 | [`scip-file-references`](../extractors/scip-file-references.md)             | `graph`                |
@@ -169,7 +170,8 @@ component** to expand all boundaries at once.
 Draws cloud resources following the
 [infrastructure model](../../models/infrastructure-model.md) used by
 [`terraform-infrastructure`](../extractors/terraform-infrastructure.md),
-[`terraform-modules`](../extractors/terraform-modules.md) and
+[`terraform-modules`](../extractors/terraform-modules.md),
+[`kubernetes-resources`](../extractors/kubernetes-resources.md) and
 [`azure-what-if`](../extractors/azure-what-if.md). Each card's kind line shows
 its resource type (`aws_db_instance`, `virtualNetworks/subnets`, or
 `data.<type>` for data sources), and its label shows the resource name. Modules,

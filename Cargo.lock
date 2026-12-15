@@ -1621,6 +1621,7 @@ dependencies = [
  "projections-extractor-go-public-api",
  "projections-extractor-go-request-flows",
  "projections-extractor-jpa-schema",
+ "projections-extractor-kubernetes-resources",
  "projections-extractor-mix-dependencies",
  "projections-extractor-nestjs-di",
  "projections-extractor-nuget-dependencies",
@@ -1915,6 +1916,29 @@ version = "0.7.0-rc.4"
 dependencies = [
  "anyhow",
  "projections-extractor-jpa",
+ "projections-extractor-sdk",
+ "serde_json",
+ "tempfile",
+]
+
+[[package]]
+name = "projections-extractor-kubernetes"
+version = "0.7.0-rc.4"
+dependencies = [
+ "anyhow",
+ "projections-extractor-sdk",
+ "regex",
+ "serde_json",
+]
+
+[[package]]
+name = "projections-extractor-kubernetes-resources"
+version = "0.7.0-rc.4"
+dependencies = [
+ "anyhow",
+ "projections-comparator-default",
+ "projections-engine",
+ "projections-extractor-kubernetes",
  "projections-extractor-sdk",
  "serde_json",
  "tempfile",

@@ -732,6 +732,18 @@ fn every_built_in_extracts_a_missing_declared_input_as_empty_and_names_it() {
             false,
             vec!["api/openapi.yaml"],
         ),
+        (
+            "kubernetes-resources",
+            json!({"paths":["deploy/*.yaml"]}),
+            false,
+            vec!["deploy/*.yaml"],
+        ),
+        (
+            "kubernetes-resources",
+            json!({"renderedManifestsPath":"rendered/prod.yaml"}),
+            false,
+            vec!["rendered/prod.yaml"],
+        ),
         ("django-schema", snapshot.clone(), false, vec!["exports/state.json"]),
         ("dotnet-public-api", snapshot.clone(), false, vec!["exports/state.json"]),
         ("dotnet-di", snapshot.clone(), false, vec!["exports/state.json"]),

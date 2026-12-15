@@ -130,6 +130,7 @@ registry!(
     projections_extractor_terraform_infrastructure => 300_000,
     projections_extractor_terraform_modules => STATIC_TIMEOUT_MS,
     projections_extractor_azure_what_if => 180_000,
+    projections_extractor_kubernetes_resources => STATIC_TIMEOUT_MS,
     projections_extractor_aspire_app_model => STATIC_TIMEOUT_MS,
     projections_extractor_github_actions_jobs => STATIC_TIMEOUT_MS,
     projections_extractor_github_agentic_workflows => STATIC_TIMEOUT_MS,
@@ -568,6 +569,13 @@ pub fn serves_go_http(source: &str) -> bool {
 /// `aspire-app-model` reads it: explore proposes that extractor only for a repository with one.
 pub fn declares_aspire_app_host(source: &str) -> bool {
     projections_extractor_aspire_app_model::declares_app_host(source)
+}
+
+/// Whether the YAML file `path`, one of `files`, declares a Kubernetes object, read as `kubernetes-resources`
+/// reads it (a Helm chart's templates declare none): explore proposes that extractor only for a repository with one.
+pub fn declares_kubernetes_object(path: &str, files: &[String], source: &str) -> bool {
+    use projections_extractor_kubernetes_resources::{declares_object, in_chart_templates};
+    !in_chart_templates(path, files) && source.contains("apiVersion") && declares_object(source)
 }
 
 /// What a projection of the Aspire AppHosts `app_hosts` reads, as `aspire-app-model` reads them, for the

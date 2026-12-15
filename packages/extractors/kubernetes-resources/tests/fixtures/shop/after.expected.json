@@ -1,0 +1,494 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "apiVersion": "v1",
+        "namespace": "shop",
+        "type": "ConfigMap",
+        "values": {
+          "data.CACHE_URL": "redis://cache:(sensitive value)@cache.shop:6379",
+          "data.LOG_LEVEL": "info"
+        }
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "location": {
+            "line": 6
+          },
+          "source": "deploy/config.yaml"
+        }
+      ],
+      "id": "ConfigMap:shop/api-config",
+      "kind": "resource",
+      "label": "api-config"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "apiVersion": "v1",
+        "type": "Namespace"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "location": {
+            "line": 1
+          },
+          "source": "deploy/config.yaml"
+        }
+      ],
+      "id": "Namespace:shop",
+      "kind": "resource-group",
+      "label": "shop"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "apiVersion": "v1",
+        "namespace": "shop",
+        "type": "Secret",
+        "values": {
+          "stringData.password": "(sensitive value)",
+          "type": "Opaque"
+        }
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "location": {
+            "line": 15
+          },
+          "source": "deploy/config.yaml"
+        }
+      ],
+      "id": "Secret:shop/api-db",
+      "kind": "resource",
+      "label": "api-db"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "apiVersion": "v1",
+        "namespace": "shop",
+        "type": "Service",
+        "values": {
+          "spec.ports[http].name": "http",
+          "spec.ports[http].port": 80,
+          "spec.ports[http].targetPort": "http",
+          "spec.selector.app": "api"
+        }
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "location": {
+            "line": 40
+          },
+          "source": "deploy/api.yaml"
+        }
+      ],
+      "id": "Service:shop/api",
+      "kind": "resource",
+      "label": "api"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "apiVersion": "v1",
+        "namespace": "shop",
+        "type": "ServiceAccount"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "location": {
+            "line": 1
+          },
+          "source": "deploy/access.yaml"
+        }
+      ],
+      "id": "ServiceAccount:shop/api",
+      "kind": "resource",
+      "label": "api"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "apiVersion": "apps/v1",
+        "namespace": "shop",
+        "provider": "apps",
+        "type": "apps/Deployment",
+        "values": {
+          "metadata.labels[app.kubernetes.io/name]": "api",
+          "spec.replicas": 2,
+          "spec.selector.matchLabels.app": "shop-api",
+          "spec.template.metadata.labels.app": "shop-api",
+          "spec.template.spec.containers[api].args": "[\"--port\",\"8080\"]",
+          "spec.template.spec.containers[api].envFrom[0].configMapRef.name": "api-config",
+          "spec.template.spec.containers[api].env[DB_PASSWORD].name": "DB_PASSWORD",
+          "spec.template.spec.containers[api].env[DB_PASSWORD].valueFrom.secretKeyRef.key": "password",
+          "spec.template.spec.containers[api].env[DB_PASSWORD].valueFrom.secretKeyRef.name": "api-db",
+          "spec.template.spec.containers[api].image": "registry.example.com/shop/api:1.9.0",
+          "spec.template.spec.containers[api].name": "api",
+          "spec.template.spec.containers[api].ports[http].containerPort": 8080,
+          "spec.template.spec.containers[api].ports[http].name": "http",
+          "spec.template.spec.containers[api].resources.limits.memory": "512Mi",
+          "spec.template.spec.serviceAccountName": "api"
+        }
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "location": {
+            "line": 2
+          },
+          "source": "deploy/api.yaml"
+        }
+      ],
+      "id": "apps/Deployment:shop/api",
+      "kind": "resource",
+      "label": "api"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "apiVersion": "apps/v1",
+        "namespace": "shop",
+        "provider": "apps",
+        "type": "apps/Deployment",
+        "values": {
+          "spec.replicas": 1,
+          "spec.selector.matchLabels.app": "worker",
+          "spec.template.metadata.labels.app": "worker",
+          "spec.template.spec.containers[worker].args": "[\"work\",\"--queue\",\"orders\"]",
+          "spec.template.spec.containers[worker].envFrom[0].configMapRef.name": "api-config",
+          "spec.template.spec.containers[worker].image": "registry.example.com/shop/api:1.9.0",
+          "spec.template.spec.containers[worker].name": "worker",
+          "spec.template.spec.serviceAccountName": "api"
+        }
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "location": {
+            "line": 1
+          },
+          "source": "deploy/worker.yaml"
+        }
+      ],
+      "id": "apps/Deployment:shop/worker",
+      "kind": "resource",
+      "label": "worker"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "apiVersion": "autoscaling/v2",
+        "namespace": "shop",
+        "provider": "autoscaling",
+        "type": "autoscaling/HorizontalPodAutoscaler",
+        "values": {
+          "spec.maxReplicas": 6,
+          "spec.minReplicas": 2,
+          "spec.scaleTargetRef.apiVersion": "apps/v1",
+          "spec.scaleTargetRef.kind": "Deployment",
+          "spec.scaleTargetRef.name": "api"
+        }
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "location": {
+            "line": 53
+          },
+          "source": "deploy/api.yaml"
+        }
+      ],
+      "id": "autoscaling/HorizontalPodAutoscaler:shop/api",
+      "kind": "resource",
+      "label": "api"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "apiVersion": "networking.k8s.io/v1",
+        "namespace": "shop",
+        "provider": "networking.k8s.io",
+        "type": "networking.k8s.io/Ingress",
+        "values": {
+          "spec.rules[shop.example.com].host": "shop.example.com",
+          "spec.rules[shop.example.com].http.paths[/api].backend.service.name": "api",
+          "spec.rules[shop.example.com].http.paths[/api].backend.service.port.name": "http",
+          "spec.rules[shop.example.com].http.paths[/api].path": "/api",
+          "spec.rules[shop.example.com].http.paths[/api].pathType": "Prefix"
+        }
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "location": {
+            "line": 1
+          },
+          "source": "deploy/ingress.yaml"
+        }
+      ],
+      "id": "networking.k8s.io/Ingress:shop/shop",
+      "kind": "resource",
+      "label": "shop"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "namespace": "shop",
+        "provider": "rbac.authorization.k8s.io",
+        "type": "rbac.authorization.k8s.io/Role",
+        "values": {
+          "rules[0].apiGroups": "[\"\"]",
+          "rules[0].resources": "[\"configmaps\",\"secrets\"]",
+          "rules[0].verbs": "[\"get\",\"list\",\"watch\"]"
+        }
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "location": {
+            "line": 7
+          },
+          "source": "deploy/access.yaml"
+        }
+      ],
+      "id": "rbac.authorization.k8s.io/Role:shop/api",
+      "kind": "resource",
+      "label": "api"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "namespace": "shop",
+        "provider": "rbac.authorization.k8s.io",
+        "type": "rbac.authorization.k8s.io/RoleBinding",
+        "values": {
+          "roleRef.apiGroup": "rbac.authorization.k8s.io",
+          "roleRef.kind": "Role",
+          "roleRef.name": "api",
+          "subjects[api].kind": "ServiceAccount",
+          "subjects[api].name": "api"
+        }
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "location": {
+            "line": 17
+          },
+          "source": "deploy/access.yaml"
+        }
+      ],
+      "id": "rbac.authorization.k8s.io/RoleBinding:shop/api",
+      "kind": "resource",
+      "label": "api"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "This is what the manifests declare, not what a cluster runs: defaults the API server fills in, admission changes, controllers' own objects and drift aren't shown.",
+      "Helm templates and Kustomize overlays aren't rendered: commit the rendered manifests and set inputs.renderedManifestsPath to read them.",
+      "A Secret's values are never shown, so a change to one alone doesn't show; literals under secret-sounding names are replaced too.",
+      "A text of several lines, or a very long one, reads as its size and digest."
+    ],
+    "objects": 11,
+    "planned": false,
+    "source": "Kubernetes manifests",
+    "unresolvedReferences": 0
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "Namespace:shop",
+      "id": "contains:Namespace%3Ashop:ConfigMap%3Ashop%2Fapi-config",
+      "kind": "contains",
+      "to": "ConfigMap:shop/api-config"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "Namespace:shop",
+      "id": "contains:Namespace%3Ashop:Secret%3Ashop%2Fapi-db",
+      "kind": "contains",
+      "to": "Secret:shop/api-db"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "Namespace:shop",
+      "id": "contains:Namespace%3Ashop:Service%3Ashop%2Fapi",
+      "kind": "contains",
+      "to": "Service:shop/api"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "Namespace:shop",
+      "id": "contains:Namespace%3Ashop:ServiceAccount%3Ashop%2Fapi",
+      "kind": "contains",
+      "to": "ServiceAccount:shop/api"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "Namespace:shop",
+      "id": "contains:Namespace%3Ashop:apps%2FDeployment%3Ashop%2Fapi",
+      "kind": "contains",
+      "to": "apps/Deployment:shop/api"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "Namespace:shop",
+      "id": "contains:Namespace%3Ashop:apps%2FDeployment%3Ashop%2Fworker",
+      "kind": "contains",
+      "to": "apps/Deployment:shop/worker"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "Namespace:shop",
+      "id": "contains:Namespace%3Ashop:autoscaling%2FHorizontalPodAutoscaler%3Ashop%2Fapi",
+      "kind": "contains",
+      "to": "autoscaling/HorizontalPodAutoscaler:shop/api"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "Namespace:shop",
+      "id": "contains:Namespace%3Ashop:networking.k8s.io%2FIngress%3Ashop%2Fshop",
+      "kind": "contains",
+      "to": "networking.k8s.io/Ingress:shop/shop"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "Namespace:shop",
+      "id": "contains:Namespace%3Ashop:rbac.authorization.k8s.io%2FRole%3Ashop%2Fapi",
+      "kind": "contains",
+      "to": "rbac.authorization.k8s.io/Role:shop/api"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "Namespace:shop",
+      "id": "contains:Namespace%3Ashop:rbac.authorization.k8s.io%2FRoleBinding%3Ashop%2Fapi",
+      "kind": "contains",
+      "to": "rbac.authorization.k8s.io/RoleBinding:shop/api"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "attributes": [
+          "containers[api].envFrom"
+        ]
+      },
+      "from": "apps/Deployment:shop/api",
+      "id": "references:apps%2FDeployment%3Ashop%2Fapi:ConfigMap%3Ashop%2Fapi-config",
+      "kind": "references",
+      "to": "ConfigMap:shop/api-config"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "attributes": [
+          "containers[api].env[DB_PASSWORD]"
+        ]
+      },
+      "from": "apps/Deployment:shop/api",
+      "id": "references:apps%2FDeployment%3Ashop%2Fapi:Secret%3Ashop%2Fapi-db",
+      "kind": "references",
+      "to": "Secret:shop/api-db"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "attributes": [
+          "serviceAccountName"
+        ]
+      },
+      "from": "apps/Deployment:shop/api",
+      "id": "references:apps%2FDeployment%3Ashop%2Fapi:ServiceAccount%3Ashop%2Fapi",
+      "kind": "references",
+      "to": "ServiceAccount:shop/api"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "attributes": [
+          "containers[worker].envFrom"
+        ]
+      },
+      "from": "apps/Deployment:shop/worker",
+      "id": "references:apps%2FDeployment%3Ashop%2Fworker:ConfigMap%3Ashop%2Fapi-config",
+      "kind": "references",
+      "to": "ConfigMap:shop/api-config"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "attributes": [
+          "serviceAccountName"
+        ]
+      },
+      "from": "apps/Deployment:shop/worker",
+      "id": "references:apps%2FDeployment%3Ashop%2Fworker:ServiceAccount%3Ashop%2Fapi",
+      "kind": "references",
+      "to": "ServiceAccount:shop/api"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "attributes": [
+          "spec.scaleTargetRef"
+        ]
+      },
+      "from": "autoscaling/HorizontalPodAutoscaler:shop/api",
+      "id": "references:autoscaling%2FHorizontalPodAutoscaler%3Ashop%2Fapi:apps%2FDeployment%3Ashop%2Fapi",
+      "kind": "references",
+      "to": "apps/Deployment:shop/api"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "attributes": [
+          "shop.example.com/api"
+        ]
+      },
+      "from": "networking.k8s.io/Ingress:shop/shop",
+      "id": "references:networking.k8s.io%2FIngress%3Ashop%2Fshop:Service%3Ashop%2Fapi",
+      "kind": "references",
+      "to": "Service:shop/api"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "attributes": [
+          "subjects"
+        ]
+      },
+      "from": "rbac.authorization.k8s.io/RoleBinding:shop/api",
+      "id": "references:rbac.authorization.k8s.io%2FRoleBinding%3Ashop%2Fapi:ServiceAccount%3Ashop%2Fapi",
+      "kind": "references",
+      "to": "ServiceAccount:shop/api"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "attributes": [
+          "roleRef"
+        ]
+      },
+      "from": "rbac.authorization.k8s.io/RoleBinding:shop/api",
+      "id": "references:rbac.authorization.k8s.io%2FRoleBinding%3Ashop%2Fapi:rbac.authorization.k8s.io%2FRole%3Ashop%2Fapi",
+      "kind": "references",
+      "to": "rbac.authorization.k8s.io/Role:shop/api"
+    }
+  ],
+  "schema": "architecture/v0",
+  "vocabularies": [
+    "infrastructure/v0"
+  ]
+}

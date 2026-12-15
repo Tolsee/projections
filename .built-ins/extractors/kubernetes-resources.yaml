@@ -1,0 +1,7 @@
+decomposed:
+  extractors/kubernetes-resources:
+    library: [packages/extractors/kubernetes]
+    entry: [packages/extractors/kubernetes-resources/src/lib.rs]
+    composition: defaults
+    conformance: packages/extractors/kubernetes/tests/extend.rs
+pending: []

@@ -89,8 +89,9 @@ for domain vocabularies:
 - Infrastructure uses the `resource`, `data-source`, `module`, and
   `resource-group` vocabulary along with the planned `action` field described in
   [one model for infrastructure](../models/infrastructure-model.md), produced by
-  the `terraform-infrastructure`, `terraform-modules` and `azure-what-if`
-  extractors and read by the graph renderer's `infrastructure` presentation.
+  the `terraform-infrastructure`, `terraform-modules`, `kubernetes-resources`
+  and `azure-what-if` extractors and read by the graph renderer's
+  `infrastructure` presentation.
 - Runtime security policies use the `policy`, `probe`, `hook`, `selector`, and
   `subject` vocabulary described in
   [one model for runtime security policies](../models/runtime-policy-model.md),

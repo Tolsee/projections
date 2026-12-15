@@ -87,11 +87,11 @@ presentations of this bundle, and their scenarios live in `scenarios.json` here.
   first among its changes instead (`src/architecture/conditions.ts`).
 - `infrastructure` presents
   [the infrastructure model](../../../docs/models/infrastructure-model.md)
-  (`terraform-infrastructure`, `terraform-modules`, `azure-what-if`) as a
-  resource graph. A card's kind line is its resource type, as code
-  (`aws_db_instance`, `virtualNetworks/subnets`), and its label the resource
-  name. Modules, resource groups and containment-only parent resources (a
-  virtual network around its subnets) are boundaries. The kinds of the model
+  (`terraform-infrastructure`, `terraform-modules`, `kubernetes-resources`,
+  `azure-what-if`) as a resource graph. A card's kind line is its resource type,
+  as code (`aws_db_instance`, `virtualNetworks/subnets`), and its label the
+  resource name. Modules, resource groups and containment-only parent resources
+  (a virtual network around its subnets) are boundaries. The kinds of the model
   that say what something is draw their subject icon: `module`, `namespace` for
   a resource group and `setting` for a module's input variable (resources, whose
   kind line is their type, data sources, outputs and local values none). A

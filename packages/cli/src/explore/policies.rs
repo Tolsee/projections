@@ -180,6 +180,7 @@ const FAMILIES: &[&[Policy]] = &[
     super::go::POLICIES,
     super::go_orm::POLICIES,
     super::jpa::POLICIES,
+    super::kubernetes::POLICIES,
     super::lockfiles::POLICIES,
     super::nestjs::POLICIES,
     super::nuget::POLICIES,
