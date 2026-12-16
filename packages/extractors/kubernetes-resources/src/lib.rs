@@ -11,7 +11,7 @@ use projections_extractor_kubernetes::{DEFAULT_PATHS, collect as compose, defaul
 use projections_extractor_sdk::{Access, Context, Descriptor, Determinism, Trust};
 use serde_json::{Value, json};
 
-pub use projections_extractor_kubernetes::{declares_object, in_chart_templates};
+pub use projections_extractor_kubernetes::declares_object;
 
 pub const ID: &str = "kubernetes-resources";
 

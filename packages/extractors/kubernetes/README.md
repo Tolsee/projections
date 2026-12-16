@@ -27,7 +27,8 @@ projections-extractor-sdk = { git = "https://github.com/githubnext/projections",
 
 - `Object` is one Kubernetes object as its manifest writes it (`value`), the
   `namespace` it is in and where it was read. `is(kind)` asks whether it is
-  Kubernetes' own kind, in whichever API version.
+  Kubernetes' own kind, in whichever API version; a custom resource in a
+  `.k8s.io` group isn't.
 - `object_id` gives the ID of an object's resource.
 - `values` gives an object's fields by path, with its secrets replaced.
 - `extract(manifests, namespace, passes)` runs a composition over manifests'

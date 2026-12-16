@@ -37,6 +37,44 @@ fn only_a_clusters_objects_are_read() {
 }
 
 #[test]
+fn a_list_of_one_kind_says_what_its_items_are() {
+    let (extraction, skipped) = read(
+        "apiVersion: apps/v1\nkind: DeploymentList\nmetadata: {resourceVersion: '1'}\nitems:\n\
+         - {metadata: {name: a, namespace: shop}}\n\
+         - {kind: Deployment, metadata: {name: b, namespace: shop}}\n---\n\
+         apiVersion: v1\nkind: List\nitems:\n- {apiVersion: v1, kind: PodList, items: [{metadata: {name: c}}]}\n---\n\
+         apiVersion: example.com/v1\nkind: AllowList\nmetadata: {name: office}\nitems: [{cidr: 10.0.0.0/8}]\n",
+        None,
+    );
+    assert_eq!(
+        ids(&extraction),
+        [
+            "Namespace:shop",
+            "Pod:c",
+            "apps/Deployment:shop/a",
+            "apps/Deployment:shop/b",
+            "example.com/AllowList:office"
+        ]
+    );
+    assert!(skipped.is_empty(), "{skipped:?}");
+}
+
+#[test]
+fn objects_with_generated_names_are_each_their_own() {
+    let job = |image: &str| {
+        format!(
+            "apiVersion: batch/v1\nkind: Job\nmetadata: {{generateName: run-}}\nspec: {{template: {{spec: {{containers: [{{name: run, image: {image}}}]}}}}}}\n---\n"
+        )
+    };
+    let (extraction, skipped) = read(&(job("first") + &job("second")), None);
+    assert_eq!(ids(&extraction), ["batch/Job:run-*", "batch/Job:run-*#2"]);
+    assert_eq!(extraction["entities"][1]["label"], "run-*#2");
+    let image = |index: usize| &extraction["entities"][index]["data"]["values"]["spec.template.spec.containers[run].image"];
+    assert_eq!((image(0), image(1)), (&json!("first"), &json!("second")));
+    assert!(skipped.is_empty(), "{skipped:?}");
+}
+
+#[test]
 fn a_lists_items_are_objects_and_a_repeated_one_is_kept_once() {
     let (extraction, skipped) = read(
         "apiVersion: v1\nkind: List\nitems:\n\
@@ -54,6 +92,10 @@ fn the_given_namespace_is_for_kubernetes_own_namespaced_kinds() {
     let (extraction, _) = read(
         "apiVersion: v1\nkind: ConfigMap\nmetadata: {name: app}\n---\n\
          apiVersion: rbac.authorization.k8s.io/v1\nkind: ClusterRole\nmetadata: {name: app}\n---\n\
+         apiVersion: admissionregistration.k8s.io/v1\nkind: ValidatingAdmissionPolicy\nmetadata: {name: app}\n---\n\
+         apiVersion: admissionregistration.k8s.io/v1\nkind: ValidatingAdmissionPolicyBinding\nmetadata: {name: app}\n---\n\
+         apiVersion: storage.k8s.io/v1\nkind: VolumeAttachment\nmetadata: {name: app}\n---\n\
+         apiVersion: snapshot.storage.k8s.io/v1\nkind: VolumeSnapshotClass\nmetadata: {name: app}\n---\n\
          apiVersion: example.com/v1\nkind: Widget\nmetadata: {name: app}\n",
         Some("shop"),
     );
@@ -62,8 +104,12 @@ fn the_given_namespace_is_for_kubernetes_own_namespaced_kinds() {
         [
             "ConfigMap:shop/app",
             "Namespace:shop",
+            "admissionregistration.k8s.io/ValidatingAdmissionPolicy:app",
+            "admissionregistration.k8s.io/ValidatingAdmissionPolicyBinding:app",
             "example.com/Widget:app",
-            "rbac.authorization.k8s.io/ClusterRole:app"
+            "rbac.authorization.k8s.io/ClusterRole:app",
+            "snapshot.storage.k8s.io/VolumeSnapshotClass:app",
+            "storage.k8s.io/VolumeAttachment:app"
         ]
     );
 }
@@ -86,6 +132,22 @@ fn a_newer_api_version_is_the_same_object() {
 }
 
 #[test]
+fn a_retired_group_reads_as_the_one_each_kind_moved_to() {
+    for (kind, group) in [
+        ("Deployment", "apps"),
+        ("HorizontalPodAutoscaler", "autoscaling"),
+        ("NetworkPolicy", "networking.k8s.io"),
+        ("Other", "extensions"),
+    ] {
+        let (extraction, _) = read(
+            &format!("apiVersion: extensions/v1beta1\nkind: {kind}\nmetadata: {{name: a}}\n"),
+            None,
+        );
+        assert_eq!(ids(&extraction), [format!("{group}/{kind}:a")]);
+    }
+}
+
+#[test]
 fn a_service_selects_only_workloads_with_all_its_labels_in_its_namespace() {
     let pod = |namespace: &str, name: &str, labels: Value| json!({"apiVersion": "v1", "kind": "Pod", "metadata": {"name": name, "namespace": namespace, "labels": labels}});
     let service = |name: &str, selector: Value| json!({"apiVersion": "v1", "kind": "Service", "metadata": {"name": name, "namespace": "a"}, "spec": {"selector": selector}});
@@ -96,6 +158,8 @@ fn a_service_selects_only_workloads_with_all_its_labels_in_its_namespace() {
         service("web", json!({"app": "x", "tier": "web"})),
         // Without a selector, its endpoints are managed elsewhere.
         service("external", json!({})),
+        json!({"apiVersion": "v1", "kind": "Service", "metadata": {"name": "alias", "namespace": "a"},
+            "spec": {"type": "ExternalName", "externalName": "shop.example.com", "selector": {"app": "x"}}}),
     ];
     let (extraction, _) = read(&json!({"apiVersion": "v1", "kind": "List", "items": objects}).to_string(), None);
     assert_eq!(references(&extraction), ["Service:a/web -> Pod:a/both"]);
@@ -137,6 +201,15 @@ fn a_selected_file_that_isnt_yaml_is_skipped_and_rendered_manifests_must_be() {
     assert!(limitations.contains("Skipped `a.yaml`"), "{limitations}");
     let error = extract(&[Manifest::rendered("prod.yaml", template.to_owned())], None, defaults()).unwrap_err();
     assert!(error.to_string().contains("render it first"), "{error:#}");
+}
+
+#[test]
+fn a_failure_to_parse_says_where_and_never_quotes_the_manifest() {
+    let secret = "apiVersion: v1\nkind: Secret\nmetadata: {name: db}\nstringData: {password: !!bool hunter2}\n";
+    let error = extract(&[Manifest::rendered("prod.yaml", secret.to_owned())], None, defaults()).unwrap_err();
+    let error = format!("{error:#} {error:?}");
+    assert!(error.contains("prod.yaml isn't valid YAML at line 4 column "), "{error}");
+    assert!(!error.contains("hunter2"), "{error}");
 }
 
 #[test]

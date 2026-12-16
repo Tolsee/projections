@@ -45,7 +45,7 @@ impl Resource {
             entity: json!({
                 "id": object.id(),
                 "kind": if namespace { "resource-group" } else { "resource" },
-                "label": object.name(),
+                "label": object.label(),
                 "data": data,
                 "confidence": "authoritative",
                 "evidence": [evidence],

@@ -14,29 +14,109 @@ const OTHER_GROUPS: [&str; 5] = [
     "kubeadm.k8s.io",
 ];
 
-/// Kubernetes' own kinds that live in no namespace.
-const CLUSTER_KINDS: [&str; 20] = [
-    "APIService",
-    "CSIDriver",
-    "CSINode",
-    "CertificateSigningRequest",
-    "ClusterRole",
-    "ClusterRoleBinding",
-    "ComponentStatus",
-    "CustomResourceDefinition",
-    "FlowSchema",
-    "GatewayClass",
-    "IngressClass",
-    "MutatingWebhookConfiguration",
-    "Namespace",
-    "Node",
-    "PersistentVolume",
-    "PriorityClass",
-    "PriorityLevelConfiguration",
-    "RuntimeClass",
-    "StorageClass",
-    "ValidatingWebhookConfiguration",
+/// Kubernetes' own kinds by group: those in a namespace, then those that are cluster-wide. A group's name alone doesn't
+/// tell: custom resources have `.k8s.io` groups too (`gateway.networking.k8s.io`, `snapshot.storage.k8s.io`).
+const BUILT_IN_KINDS: &[(&str, &[&str], &[&str])] = &[
+    (
+        "",
+        &[
+            "Binding",
+            "ConfigMap",
+            "Endpoints",
+            "Event",
+            "LimitRange",
+            "PersistentVolumeClaim",
+            "Pod",
+            "PodTemplate",
+            "ReplicationController",
+            "ResourceQuota",
+            "Secret",
+            "Service",
+            "ServiceAccount",
+        ],
+        &["ComponentStatus", "Namespace", "Node", "PersistentVolume"],
+    ),
+    (
+        "admissionregistration.k8s.io",
+        &[],
+        &[
+            "MutatingAdmissionPolicy",
+            "MutatingAdmissionPolicyBinding",
+            "MutatingWebhookConfiguration",
+            "ValidatingAdmissionPolicy",
+            "ValidatingAdmissionPolicyBinding",
+            "ValidatingWebhookConfiguration",
+        ],
+    ),
+    ("apiextensions.k8s.io", &[], &["CustomResourceDefinition"]),
+    ("apiregistration.k8s.io", &[], &["APIService"]),
+    (
+        "apps",
+        &["ControllerRevision", "DaemonSet", "Deployment", "ReplicaSet", "StatefulSet"],
+        &[],
+    ),
+    ("autoscaling", &["HorizontalPodAutoscaler"], &[]),
+    ("batch", &["CronJob", "Job"], &[]),
+    ("certificates.k8s.io", &[], &["CertificateSigningRequest", "ClusterTrustBundle"]),
+    ("coordination.k8s.io", &["Lease", "LeaseCandidate"], &[]),
+    ("discovery.k8s.io", &["EndpointSlice"], &[]),
+    ("events.k8s.io", &["Event"], &[]),
+    ("flowcontrol.apiserver.k8s.io", &[], &["FlowSchema", "PriorityLevelConfiguration"]),
+    ("internal.apiserver.k8s.io", &[], &["StorageVersion"]),
+    (
+        "networking.k8s.io",
+        &["Ingress", "NetworkPolicy"],
+        &["IPAddress", "IngressClass", "ServiceCIDR"],
+    ),
+    ("node.k8s.io", &[], &["RuntimeClass"]),
+    ("policy", &["PodDisruptionBudget"], &["PodSecurityPolicy"]),
+    (
+        "rbac.authorization.k8s.io",
+        &["Role", "RoleBinding"],
+        &["ClusterRole", "ClusterRoleBinding"],
+    ),
+    (
+        "resource.k8s.io",
+        &["ResourceClaim", "ResourceClaimTemplate"],
+        &["DeviceClass", "DeviceTaintRule", "ResourceSlice"],
+    ),
+    ("scheduling.k8s.io", &[], &["PriorityClass"]),
+    (
+        "storage.k8s.io",
+        &["CSIStorageCapacity"],
+        &["CSIDriver", "CSINode", "StorageClass", "VolumeAttachment", "VolumeAttributesClass"],
+    ),
+    ("storagemigration.k8s.io", &[], &["StorageVersionMigration"]),
 ];
+
+/// The kinds of the retired `extensions` group, and the group each moved to.
+const MOVED_KINDS: [(&str, &str); 8] = [
+    ("DaemonSet", "apps"),
+    ("Deployment", "apps"),
+    ("HorizontalPodAutoscaler", "autoscaling"),
+    ("Ingress", "networking.k8s.io"),
+    ("Job", "batch"),
+    ("NetworkPolicy", "networking.k8s.io"),
+    ("PodSecurityPolicy", "policy"),
+    ("ReplicaSet", "apps"),
+];
+
+/// The group `kind` is in now: the one it moved to from `extensions`, else `group`.
+fn current_group<'a>(group: &'a str, kind: &str) -> &'a str {
+    let moved = MOVED_KINDS.iter().find(|(moved, _)| group == "extensions" && *moved == kind);
+    moved.map_or(group, |(_, group)| group)
+}
+
+/// Whether Kubernetes' own `kind` in `group` is in a namespace, or `None` for a custom resource's.
+fn namespaced(group: &str, kind: &str) -> Option<bool> {
+    let group = current_group(group, kind);
+    let (_, namespaced, cluster) = BUILT_IN_KINDS.iter().find(|(built_in, ..)| *built_in == group)?;
+    if namespaced.contains(&kind) {
+        Some(true)
+    } else {
+        cluster.contains(&kind).then_some(false)
+    }
+}
 
 /// A Kubernetes object, and where it was read.
 #[derive(Clone, Debug)]
@@ -50,6 +130,9 @@ pub struct Object {
     pub source: String,
     /// The line its document starts at, when that is known.
     pub line: Option<usize>,
+    /// Which object it is of those Kubernetes generates a name for from the same prefix, from 1: each is an object of
+    /// its own, told apart only by its position.
+    pub occurrence: usize,
 }
 
 impl Object {
@@ -61,6 +144,7 @@ impl Object {
             namespace: None,
             source: source.to_owned(),
             line,
+            occurrence: 1,
         };
         value["apiVersion"].as_str()?;
         let group = object.group();
@@ -68,11 +152,12 @@ impl Object {
         if !known || object.kind().is_empty() || object.name().is_empty() {
             return None;
         }
-        let own = object.builtin();
-        let cluster_wide = own && CLUSTER_KINDS.contains(&object.kind());
+        let namespaced = namespaced(group, object.kind());
         let declared = value["metadata"]["namespace"].as_str().filter(|name| !name.is_empty());
         // Whether a custom resource is namespaced is its definition's to say, so it isn't given a namespace.
-        let namespace = declared.or(namespace.filter(|_| own)).filter(|_| !cluster_wide);
+        let namespace = declared
+            .or(namespace.filter(|_| namespaced == Some(true)))
+            .filter(|_| namespaced != Some(false));
         Some(Object {
             namespace: namespace.map(str::to_owned),
             ..object
@@ -109,10 +194,23 @@ impl Object {
         self.value["metadata"]["annotations"][name].as_str()
     }
 
-    /// Whether its group is one of Kubernetes' own, rather than a custom resource's.
+    /// Whether Kubernetes generates its name, from the prefix [`Object::name`] gives.
+    pub fn generated(&self) -> bool {
+        self.value["metadata"]["name"].as_str().is_none_or(str::is_empty)
+    }
+
+    /// Its name as it is shown: one Kubernetes generates is its prefix and `*` (`migrate-*`), which no name can hold.
+    pub fn label(&self) -> String {
+        match (self.generated(), self.occurrence) {
+            (false, _) => self.name().to_owned(),
+            (true, 1) => format!("{}*", self.name()),
+            (true, occurrence) => format!("{}*#{occurrence}", self.name()),
+        }
+    }
+
+    /// Whether it is one of Kubernetes' own kinds, rather than a custom resource.
     pub fn builtin(&self) -> bool {
-        let group = self.group();
-        UNQUALIFIED_GROUPS.contains(&group) || group.ends_with(".k8s.io")
+        namespaced(self.group(), self.kind()).is_some()
     }
 
     /// Whether it is Kubernetes' own `kind`, in whichever group and version it is written.
@@ -122,7 +220,7 @@ impl Object {
 
     /// Its resource's ID.
     pub fn id(&self) -> String {
-        object_id(self.group(), self.kind(), self.namespace.as_deref(), self.name())
+        object_id(self.group(), self.kind(), self.namespace.as_deref(), &self.label())
     }
 }
 
@@ -135,12 +233,7 @@ pub(crate) fn group(api_version: &str) -> &str {
 /// `Namespace:shop` without a namespace. The API version isn't part of it, so moving to a newer one modifies the
 /// object rather than replacing it; nor is the retired `extensions` group, whose kinds read as in the group they moved to.
 pub fn object_id(group: &str, kind: &str, namespace: Option<&str>, name: &str) -> String {
-    let group = match (group, kind) {
-        ("extensions", "Ingress" | "NetworkPolicy") => "networking.k8s.io",
-        ("extensions", "PodSecurityPolicy") => "policy",
-        ("extensions", _) => "apps",
-        (group, _) => group,
-    };
+    let group = current_group(group, kind);
     let group = if group.is_empty() { String::new() } else { format!("{group}/") };
     let namespace = namespace.map(|name| format!("{name}/")).unwrap_or_default();
     format!("{group}{kind}:{namespace}{name}")

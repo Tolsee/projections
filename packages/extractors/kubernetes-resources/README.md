@@ -44,14 +44,17 @@ the `infrastructure` presentation of the
   without the group for the core group or the namespace where there is none. The
   API version isn't part of them, so moving from `v1beta1` to `v1` modifies an
   object. Kinds in the retired `extensions` group have the ID they have in the
-  group they moved to.
+  group they moved to. Two objects whose names Kubernetes generates from one
+  prefix (`generateName: run-`) are `run-*` and `run-*#2`, by position.
 - **Namespaces** are `resource-group` boundaries around their objects
   (`Namespace:shop`), whether or not a manifest declares them.
 - **Values** are an object's fields by path. An item of a list is keyed by its
   name, key, path or port where that tells all of them apart
   (`spec.template.spec.containers[api].image`), else by position. A list of
-  plain values is one value. `status` and the metadata a cluster writes are left
-  out.
+  plain values is one value. The order of named items is a value of its own
+  where it matters: init containers, variables that refer to one another, and
+  every list of a custom resource. `status` and the metadata a cluster writes
+  are left out.
 - **References** name the fields that make them in `data.attributes`. Those to
   objects no manifest declares are counted in `metadata.unresolvedReferences`.
   The [library README](../kubernetes/README.md#passes) lists them.
@@ -62,10 +65,11 @@ A Secret's keys are shown and its values never are, the
 `kubectl.kubernetes.io/last-applied-configuration` annotation included. In every
 other object, these read `(sensitive value)`:
 
-- a literal under a secret-sounding name, such as an environment variable
+- a text or number under a secret-sounding name, such as an environment variable
   `DB_PASSWORD`
 - a password in a URL
-- a secret-sounding setting or flag (`--token=…`, `--token …`, `PASSWORD=…`)
+- a secret-sounding setting or flag (`--token=…`, `--token …`, `PASSWORD="…"`),
+  in a list of arguments or inside a command
 
 References to variables (`$(DB_PASSWORD)`) are kept. A text of several lines, or
 over 240 characters, reads as its size and digest. A secret under an innocent
@@ -76,7 +80,8 @@ name, on one line, isn't recognized.
 Files under a Helm chart's `templates` directory aren't read. A selected file
 that isn't valid YAML, and an object declared again (the first by path is kept),
 are skipped. The extraction's limitations list the first few and count the rest.
-Invalid YAML in `renderedManifestsPath` fails the extraction.
+Invalid YAML in `renderedManifestsPath` fails the extraction, saying where but
+not quoting the file.
 
 ## Extending
 

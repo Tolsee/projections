@@ -167,22 +167,19 @@ component** to expand all boundaries at once.
 
 ### `infrastructure`
 
-Draws cloud resources following the
-[infrastructure model](../../models/infrastructure-model.md) used by
-[`terraform-infrastructure`](../extractors/terraform-infrastructure.md),
-[`terraform-modules`](../extractors/terraform-modules.md),
-[`kubernetes-resources`](../extractors/kubernetes-resources.md) and
-[`azure-what-if`](../extractors/azure-what-if.md). Each card's kind line shows
-its resource type (`aws_db_instance`, `virtualNetworks/subnets`, or
-`data.<type>` for data sources), and its label shows the resource name. Modules,
-resource groups, and parent resources with containment-only relationships (such
-as a virtual network around its subnets) render as boundaries. A module (its
-boundary label or card), a resource group and a module's input variable lead
-with a small muted icon for what they are: a puzzle piece, a stack of layers and
-a gear. A resource's kind line is its type, an open set, so it draws none. An
-extraction of what configuration declares rather than a plan
-(`metadata.planned: false`, as `terraform-modules` writes) keeps the plain
-change words (Added, Removed, Modified) and states no plan in the summary bar.
+Draws infrastructure resources, such as cloud resources and Kubernetes objects,
+following the [infrastructure model](../../models/infrastructure-model.md). Each
+card's kind line shows its resource type (`aws_db_instance`,
+`virtualNetworks/subnets`, or `data.<type>` for data sources), and its label
+shows the resource name. Modules, resource groups, and parent resources with
+containment-only relationships (such as a virtual network around its subnets)
+render as boundaries. A module (its boundary label or card), a resource group
+and a module's input variable lead with a small muted icon for what they are: a
+puzzle piece, a stack of layers and a gear. A resource's kind line is its type,
+an open set, so it draws none. An extraction of what configuration declares
+rather than a plan (`metadata.planned: false`, as `terraform-modules` writes)
+keeps the plain change words (Added, Removed, Modified) and states no plan in
+the summary bar.
 
 Changes use planned-action icons and labels directly on each card—**Create**,
 **Destroy**, **Replace** (**Replace, create first** when the replacement is

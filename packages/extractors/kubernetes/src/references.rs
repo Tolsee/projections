@@ -92,6 +92,8 @@ pub(crate) fn networking(cluster: &mut Cluster) {
         if object.is("Ingress") {
             ingress(&mut from, spec);
         } else if object.is("Service")
+            // It is another name for a host outside the cluster, whatever its selector says.
+            && spec["type"] != "ExternalName"
             && let Some(selector) = spec["selector"].as_object().filter(|selector| !selector.is_empty())
         {
             for (workload, labels) in &workloads {

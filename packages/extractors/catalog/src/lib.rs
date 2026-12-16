@@ -13,6 +13,8 @@ pub use phrases::{FIELD_PHRASES, FieldPhrase, field_phrases};
 /// that propose definitions without running it (`projections explore`). They are the extractor's own rules, exposed by
 /// its crate, so a caller calls them rather than restating them and can't drift from the extractor.
 pub mod candidacy {
+    /// Whether a YAML file declares a Kubernetes object, which `kubernetes-resources` needs one to.
+    pub use projections_extractor_kubernetes_resources::declares_object as declares_kubernetes_object;
     /// Which interpreter `python-public-api` runs, never one inside the repository, so a caller asks the same one.
     pub use projections_extractor_python_public_api::interpreter as python_interpreter;
     /// How `python-public-api` finds the packages a project publishes from its `pyproject.toml`.
@@ -569,13 +571,6 @@ pub fn serves_go_http(source: &str) -> bool {
 /// `aspire-app-model` reads it: explore proposes that extractor only for a repository with one.
 pub fn declares_aspire_app_host(source: &str) -> bool {
     projections_extractor_aspire_app_model::declares_app_host(source)
-}
-
-/// Whether the YAML file `path`, one of `files`, declares a Kubernetes object, read as `kubernetes-resources`
-/// reads it (a Helm chart's templates declare none): explore proposes that extractor only for a repository with one.
-pub fn declares_kubernetes_object(path: &str, files: &[String], source: &str) -> bool {
-    use projections_extractor_kubernetes_resources::{declares_object, in_chart_templates};
-    !in_chart_templates(path, files) && source.contains("apiVersion") && declares_object(source)
 }
 
 /// What a projection of the Aspire AppHosts `app_hosts` reads, as `aspire-app-model` reads them, for the

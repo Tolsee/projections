@@ -6,6 +6,9 @@ use std::path::Path;
 
 const EXTRACTOR: &str = "kubernetes-resources";
 
+/// The largest manifest read, as the extractor's own limit: one is parsed whole, so its start isn't enough.
+const MAX_MANIFEST: u64 = 32 * 1024 * 1024;
+
 /// Proposed only for the YAML files that declare a Kubernetes object.
 pub(super) const POLICIES: &[Policy] =
     &[Policy::template(EXTRACTOR).detect(|scan, matched| manifests(scan.root, scan.listing.files, matched))];
@@ -16,8 +19,8 @@ fn manifests<'a>(root: &Path, files: &[String], matched: Vec<(&'a str, &'a Strin
     matched
         .into_iter()
         .filter(|(_, file)| {
-            super::files::read(&project.join(file))
-                .is_some_and(|text| projections_extractor_catalog::declares_kubernetes_object(file, files, &text))
+            super::files::whole(&project, file, MAX_MANIFEST)
+                .is_some_and(|text| projections_extractor_catalog::candidacy::declares_kubernetes_object(file, files, &text))
         })
         .collect()
 }
@@ -31,6 +34,8 @@ mod tests {
     fn only_files_that_declare_an_object_are_manifests() {
         let root = tempfile::tempdir().unwrap();
         let object = "apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: app\n";
+        // Longer than the start discovery reads of other files.
+        let long = format!("{object}data:\n  text: \"{}\"\n", "x".repeat(300 * 1024));
         let mut files = vec![];
         for (file, text) in [
             (
@@ -41,6 +46,7 @@ mod tests {
             ("chart/templates/config.yaml", object),
             ("chart/values.yaml", "replicas: 1\n"),
             ("deploy/config.yaml", object),
+            ("deploy/long.yaml", &long),
         ] {
             let path = root.path().join(file);
             fs::create_dir_all(path.parent().unwrap()).unwrap();
@@ -48,6 +54,9 @@ mod tests {
             files.push(file.to_owned());
         }
         let matched = files.iter().map(|file| ("**/*.yaml", file)).collect();
-        assert_eq!(manifests(root.path(), &files, matched), [("**/*.yaml", &files[4])]);
+        assert_eq!(
+            manifests(root.path(), &files, matched),
+            [("**/*.yaml", &files[4]), ("**/*.yaml", &files[5])]
+        );
     }
 }

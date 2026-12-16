@@ -124,7 +124,11 @@ planned. Select a resource to bring forward everything that refers to it.
 - Generated values, such as random passwords and certificates in a chart, change
   on every render and show as changes.
 - References to objects the manifests don't declare are counted, not drawn.
-- Reordering a list whose items have names doesn't show.
+- Reordering a list whose items have names shows only where the order matters:
+  init containers, environment variables that refer to one another, and custom
+  resources' lists.
+- Objects with the same `generateName` prefix are told apart by position, so
+  adding one before another shows as a change to both.
 
 ## Related
 
