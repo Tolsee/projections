@@ -1149,6 +1149,16 @@ test("a pane's section is titled by its own revision's declarations", async () =
   assert.equal(title(render(props(model, {diff: true}))), 'Declarations')
 })
 
+test("a Laravel application's middleware is listed with its routes", () => {
+  const sections = declarationSections(
+    api([
+      declaration('route:/tickets GET|HEAD', 'App\\Http\\Controllers\\TicketController@index middleware [web]', 'route'),
+      declaration('middleware:group:web', 'append App\\Http\\Middleware\\HandleInertiaRequests', 'middleware'),
+    ]),
+  )
+  assert.equal(sections.get('middleware:group:web'), 'routes')
+})
+
 test("a row's section is its shown revision's, looked up by its entity's ID", () => {
   const contains = (from, to) => ({id: `contains:${from}:${to}`, kind: 'contains', from, to})
   const operation = declaration('operation:get', 'get()', 'operation')

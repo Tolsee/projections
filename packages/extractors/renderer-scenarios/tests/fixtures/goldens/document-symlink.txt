@@ -1,0 +1,1 @@
+Extractor input may not traverse symlinks: a/scenarios.json

@@ -84,6 +84,9 @@ export interface DefinitionInput {
   definition?: string | undefined
   parts: readonly SourcePart[]
   comparatorTests?: string | undefined
+  /** The projection's structural rules file, and its tests, when they exist. */
+  rules?: string | undefined
+  ruleTests?: string | undefined
   rendererSource?: string | undefined
   scenarios?: readonly (string | ScenariosFile)[] | undefined
   environment?: string | undefined
@@ -95,8 +98,8 @@ export interface DefinitionInput {
  * files by their name.
  */
 export interface DefinitionNode {
-  kind: 'definition' | 'extractor' | 'comparator' | 'renderer' | 'environment' | 'tests' | 'source' | 'scenarios'
-  group: 'Definition' | 'Extractor' | 'Comparator' | 'Renderer' | 'Environment'
+  kind: 'definition' | 'extractor' | 'comparator' | 'renderer' | 'rules' | 'environment' | 'tests' | 'source' | 'scenarios'
+  group: 'Definition' | 'Extractor' | 'Comparator' | 'Renderer' | 'Rules' | 'Environment'
   label: string
   /** A part's value as the definition says it, or a scenarios file's directory. */
   value?: string
@@ -133,7 +136,8 @@ function definitionLabel(path: string): string {
 
 /**
  * The definition as one tree, in order: its file; Extractor; Comparator (its tests file under it, or Configure… the
- * built-in); Renderer (a custom renderer's source entry and its `scenarios.json` files under it); Environment. The
+ * built-in); Renderer (a custom renderer's source entry and its `scenarios.json` files under it); Rules (its
+ * `rules.yaml`, with `rules.test.yaml` under it); Environment. The
  * Definition view shows it as it is, and Go to Source… flattens it (`sourceItems`); the extension says which optional
  * files exist.
  */
@@ -181,6 +185,18 @@ export function definitionModel(input: DefinitionInput): DefinitionNode[] {
       ...(!part.file && part.docs ? {docs: part.docs} : {}),
       ...(part.part === 'comparator' && !part.file ? {command: 'projections.configureComparator'} : {}),
       children,
+    })
+  }
+  if (input.rules) {
+    nodes.push({
+      kind: 'rules',
+      group: 'Rules',
+      label: 'Rules',
+      value: baseName(input.rules),
+      file: input.rules,
+      children: input.ruleTests
+        ? [{kind: 'tests', group: 'Rules', label: baseName(input.ruleTests), file: input.ruleTests, children: []}]
+        : [],
     })
   }
   if (input.environment) {

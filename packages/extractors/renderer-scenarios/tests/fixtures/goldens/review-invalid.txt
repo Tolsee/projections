@@ -1,0 +1,1 @@
+a/scenarios.json: scenario a: Invalid comparison: invalid-type at /comparison/changes/0/status: Expected added, removed, modified or unchanged

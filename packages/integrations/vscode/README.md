@@ -47,6 +47,11 @@ for why and how.
   projection and lists, under the Viewing view's **Recent changes**, the ones
   that change any (each with what it changes and a thumbnail in its tooltip).
   Inline on Recent changes; expanding it the first time runs it too.
+- **Projections: Enforce Structural Rules**: Extracts the working tree for each
+  projection with a rules file and enforces its rules, as `projections enforce`
+  does; what they find goes in Problems (see
+  [Structural rules](#structural-rules)), and a notification says how each
+  projection's rules stand, or why they couldn't be enforced.
 - **Projections: Show Extraction Output**: The Definition view's Extractor
   action: the extractions the tab shows, in the **Projections** output channel.
 - **Projections: Configure…**: The Definition view's Comparator action: its
@@ -196,11 +201,11 @@ validation, hovers and completions (below) work around them.
 ## Testing
 
 The **Testing** view has one controller, **Projections**: an item per projection
-(by its title, its id beside it), whose children are its checks and its
-comparator tests. A comparator file's tests (`comparator.test.yaml` beside
-`comparator.yaml`, `X.comparator.test.yaml` beside `X.comparator.yaml`; see
-[Comparator tests](../../../docs/runner/stdio-backend.md#comparator-tests)) used
-by no projection are an item of their own. The extension activates on
+(by its title, its id beside it), whose children are its checks, its comparator
+tests and its rule tests. A comparator file's tests (`comparator.test.yaml`
+beside `comparator.yaml`, `X.comparator.test.yaml` beside `X.comparator.yaml`;
+see [Comparator tests](../../../docs/runner/stdio-backend.md#comparator-tests))
+used by no projection are an item of their own. The extension activates on
 `workspaceContains:**/*.comparator.test.yaml` (and `.yml`) and starts the
 folder's backend without opening a panel.
 
@@ -208,9 +213,12 @@ folder's backend without opening a panel.
   tool: **Definition valid**, **Extraction**, **Determinism**, **Scope** and
   **Renderer checks** (the renderer's bundle, diff mode, drawing and image), and
   any other step a run reports (Comparison with HEAD, say), which becomes an
-  item from then on. A failing step fails its test with its message; a warning
-  passes, with its message in the run's output; a step the run skipped (or
-  didn't report) is skipped.
+  item from then on. A projection with a rules file also has **Rules** (the
+  Structural rules step: its rules enforced on the working tree's extraction),
+  which opens the rules file; its findings go in Problems (see
+  [Structural rules](#structural-rules)). A failing step fails its test with its
+  message; a warning passes, with its message in the run's output; a step the
+  run skipped (or didn't report) is skipped.
 - **Comparator tests** are one item per case, at its line in the test file, so
   the editor's gutter runs a case. Listing is `GET /api/comparator-tests`, which
   parses and runs nothing. A file that doesn't parse, or has an invalid case,
@@ -227,10 +235,23 @@ folder's backend without opening a panel.
   (revision cases whose extractor is repository code, in an untrusted workspace)
   say why in the run's output. A file's own problems mark it errored. Cancelling
   a run cancels its requests (`$/cancelRequest`). There is no debug profile.
+- **Rule tests** are one item per case of a projection's `rules.test.yaml` (or
+  `X.rules.test.yaml`), at its line, so the gutter runs a case, and one more,
+  **Every rule fires and has a conforming witness**, which fails with each rule
+  no case shows firing, or with no conforming witness, at the rule's line in the
+  rules file. Listing is `GET /api/rule-tests`; running is
+  `POST /api/rule-tests/run` per file (see
+  [Structural rules](../../../docs/runner/structural-rules.md)). A failed case
+  gets one message per rule it expects something of, at that expectation, with
+  what it expected and what the rule found as a diff. Rule tests run in the
+  sandboxed interpreter, so they need no trust, and a rules or tests file that
+  doesn't load marks its cases errored, with where. Their step (Rule tests) is
+  left to the cases, as the comparator tests' is.
 - **Update snapshots**, a second run profile, sends `update: true` for the
-  comparator tests, which writes snapshot files, so it exists only in a trusted
-  workspace (the backend's `--trust`; it answers 403 without it). Snapshots
-  written are listed in the run's output.
+  comparator tests (rule tests have no snapshots, so it skips them), which
+  writes snapshot files, so it exists only in a trusted workspace (the backend's
+  `--trust`; it answers 403 without it). Snapshots written are listed in the
+  run's output.
 
 Results are in the Testing view and Test Results; definition problems stay in
 Problems.
@@ -243,6 +264,47 @@ The panels, the Testing view and the Adopt command share one backend per folder:
 whichever needs it first starts it, it restarts with `--trust` when the
 workspace is trusted (the view lists again and an open panel reloads), and it
 stops when nothing holds it.
+
+## Structural rules
+
+A projection's [structural rules](../../../docs/contracts/structural-rules.md)
+(`rules.yaml` in its folder) judge one extraction. The extension enforces them
+on the working tree and shows what they find the way the Inspector does:
+
+- **Problems**: a Rules check in the Testing view, or **Projections: Enforce
+  Structural Rules**, puts the projection's findings in Problems, under the
+  source `projections enforce` with the rule (`<projection>/<rule>`) as the
+  code. An unexcepted violation is at the code its evidence cites, else at its
+  rule in the rules file; a required rule's is an error and an advisory rule's a
+  warning. A rule that errs is an error and an inconclusive one information, at
+  the rule; a stale or loose exception is an error at the exception. Excepted
+  violations are accepted, so they aren't problems. Rules that don't load are
+  errors at their places in the rules file. A projection's next run replaces its
+  findings. The problems are those of a `POST /api/enforce` job, the SARIF log's
+  results for the same verification.
+- **The panel and projection tabs**: showing one revision alone, the view draws
+  the Inspector's verification in VS Code's controls: a marker on each item that
+  breaks a rule, **N rule violations** at the summary bar's end (a toggle that
+  shows only those items) beside a button that opens the whole verification
+  (each violation's rule, standing and message, the rules that couldn't judge
+  the extraction, and the exceptions to update), and **Structural rules it
+  breaks** in an item's details. A violation's standing is in words and as
+  Problems' icon: Required (error), Advisory (warning) or Excepted (muted, with
+  its reason). When the rules couldn't be enforced (rules that don't load, say),
+  the view's notice says why.
+- **The Definition view**: a projection with rules has a **Rules** row (the
+  `projections-rules` icon, three arcs ringing the extraction's dot), which
+  opens `rules.yaml`, with `rules.test.yaml` under it.
+
+![The Testing view with a projection's Rules check and rule tests after a run, Dark Modern](../../../docs/design/images/desktop-surfaces/rules-testing-dark.png)
+
+![Problems with a required rule's violation and an advisory rule's, Dark Modern](../../../docs/design/images/desktop-surfaces/rules-problems-dark.png)
+
+![A projection tab's structural rules: the summary bar's figure and the verification's panel, Dark Modern](../../../docs/design/images/desktop-surfaces/rules-panel-dark.png)
+
+![A projection tab whose rules file doesn't load: its notice says why the rules couldn't be enforced, Dark Modern](../../../docs/design/images/desktop-surfaces/rules-notice-dark.png)
+
+![The Definition view's Rules row, with its icon beside the parts', Dark Modern](../../../docs/design/images/desktop-surfaces/rules-definition-dark.png)
 
 ## Agent tools
 

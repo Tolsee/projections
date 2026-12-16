@@ -447,9 +447,9 @@ export const DocumentResponseSchema = Type.Object({
 })
 
 /**
- * `POST /api/jobs`, `GET /api/jobs/:id` and `POST /api/jobs/:id/cancel`: an extraction or comparison job. While
- * `running` it has no document yet; once `completed` it has the `extraction` or `comparison` it collected, and a
- * `failed` one says why in `diagnostics`.
+ * `POST /api/jobs`, `POST /api/enforce`, `GET /api/jobs/:id` and `POST /api/jobs/:id/cancel`: an extraction,
+ * comparison or enforcement job. While `running` it has no document yet; once `completed` it has the `extraction`,
+ * `comparison` or `enforcement` it collected, and a `failed` one says why in `diagnostics`.
  */
 export const JobResponseSchema = Type.Object({
   id: Type.String(),
@@ -486,6 +486,12 @@ export const JobResponseSchema = Type.Object({
         {message: Type.String()},
         "Why the projection's structural rules couldn't be enforced: an invalid rules file, say.",
       ),
+    ),
+  ),
+  enforcement: Type.Optional(
+    Opaque<{enforcement: string; projections: unknown[]}>(
+      {enforcement: Type.String(), projections: Type.Array(Type.Unknown())},
+      "What an enforcement job (`POST /api/enforce`) found: how the rules stand overall, and each projection's verification with its problems at their places, or why its rules couldn't be enforced.",
     ),
   ),
 })

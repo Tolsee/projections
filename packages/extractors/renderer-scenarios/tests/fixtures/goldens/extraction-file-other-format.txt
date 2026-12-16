@@ -1,0 +1,1 @@
+a/scenarios.json: scenario a: extraction a/comparison.json is a projections.comparison document, not an extraction

@@ -1,0 +1,1 @@
+inputs.commands[0].presentation must be prose or formatted

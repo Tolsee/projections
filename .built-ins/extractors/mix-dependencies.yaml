@@ -1,2 +1,7 @@
-decomposed: {}
-pending: [extractors/mix-dependencies]
+decomposed:
+  extractors/mix-dependencies:
+    library: [packages/extractors/mix]
+    entry: [packages/extractors/mix-dependencies/src/lib.rs]
+    composition: defaults
+    conformance: packages/extractors/mix/tests/extend.rs
+pending: []

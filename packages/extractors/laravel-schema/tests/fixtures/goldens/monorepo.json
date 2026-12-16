@@ -1,0 +1,5297 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "application": "apps/helpdesk",
+        "database": null
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 11
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "id": "table:apps%2Fhelpdesk/users",
+      "kind": "table",
+      "label": "users"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": true,
+        "blueprintType": "bigInteger",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": true,
+        "table": "table:apps%2Fhelpdesk/users",
+        "type": "unsignedBigInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 12
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/users/id",
+      "kind": "column",
+      "label": "id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "string",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/users",
+        "type": "string(255)",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/users/name",
+      "kind": "column",
+      "label": "name"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "string",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/users",
+        "type": "string(255)",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/users/email",
+      "kind": "column",
+      "label": "email"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "string",
+        "default": "en",
+        "hasDefault": true,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/users",
+        "type": "string(5)",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_03_15_080000_add_locale_to_users_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/users/locale",
+      "kind": "column",
+      "label": "locale"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/users",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/users/email_verified_at",
+      "kind": "column",
+      "label": "email_verified_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "string",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/users",
+        "type": "string(255)",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 16
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/users/password",
+      "kind": "column",
+      "label": "password"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "string",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/users",
+        "type": "string(100)",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 17
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/users/remember_token",
+      "kind": "column",
+      "label": "remember_token"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/users",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 18
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/users/created_at",
+      "kind": "column",
+      "label": "created_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/users",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 18
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/users/updated_at",
+      "kind": "column",
+      "label": "updated_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/users",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 17
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_06_160000_update_attachments_and_users.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/users/last_seen_at",
+      "kind": "column",
+      "label": "last_seen_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "email"
+        ],
+        "databaseName": "users_email_unique",
+        "table": "table:apps%2Fhelpdesk/users",
+        "type": "unique"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "id": "constraint:apps%2Fhelpdesk/users/unique/users_email_unique",
+      "kind": "constraint",
+      "label": "users_email_unique"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "last_seen_at"
+        ],
+        "databaseName": "users_last_seen_at_index",
+        "table": "table:apps%2Fhelpdesk/users",
+        "type": "index"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 17
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_06_160000_update_attachments_and_users.php"
+        }
+      ],
+      "id": "constraint:apps%2Fhelpdesk/users/index/users_last_seen_at_index",
+      "kind": "constraint",
+      "label": "users_last_seen_at_index"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "application": "apps/helpdesk",
+        "database": null
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 21
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "id": "table:apps%2Fhelpdesk/password_reset_tokens",
+      "kind": "table",
+      "label": "password_reset_tokens"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "string",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": true,
+        "table": "table:apps%2Fhelpdesk/password_reset_tokens",
+        "type": "string(255)",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 22
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/password_reset_tokens/email",
+      "kind": "column",
+      "label": "email"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "string",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/password_reset_tokens",
+        "type": "string(255)",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 23
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/password_reset_tokens/token",
+      "kind": "column",
+      "label": "token"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/password_reset_tokens",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 24
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/password_reset_tokens/created_at",
+      "kind": "column",
+      "label": "created_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "application": "apps/helpdesk",
+        "database": null
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 11
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100000_create_teams_table.php"
+        }
+      ],
+      "id": "table:apps%2Fhelpdesk/teams",
+      "kind": "table",
+      "label": "teams"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": true,
+        "blueprintType": "bigInteger",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": true,
+        "table": "table:apps%2Fhelpdesk/teams",
+        "type": "unsignedBigInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 12
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100000_create_teams_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/teams/id",
+      "kind": "column",
+      "label": "id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "string",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/teams",
+        "type": "string(120)",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100000_create_teams_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/teams/name",
+      "kind": "column",
+      "label": "name"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "string",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/teams",
+        "type": "string(255)",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100000_create_teams_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/teams/slug",
+      "kind": "column",
+      "label": "slug"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "bigInteger",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/teams",
+        "type": "unsignedBigInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100000_create_teams_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/teams/owner_id",
+      "kind": "column",
+      "label": "owner_id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/teams",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 16
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100000_create_teams_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/teams/created_at",
+      "kind": "column",
+      "label": "created_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/teams",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 16
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100000_create_teams_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/teams/updated_at",
+      "kind": "column",
+      "label": "updated_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/teams",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 21
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_06_160000_update_attachments_and_users.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/teams/deleted_at",
+      "kind": "column",
+      "label": "deleted_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "slug"
+        ],
+        "databaseName": "teams_slug_unique",
+        "table": "table:apps%2Fhelpdesk/teams",
+        "type": "unique"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100000_create_teams_table.php"
+        }
+      ],
+      "id": "constraint:apps%2Fhelpdesk/teams/unique/teams_slug_unique",
+      "kind": "constraint",
+      "label": "teams_slug_unique"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "owner_id"
+        ],
+        "databaseName": "teams_owner_id_foreign",
+        "onDelete": null,
+        "onUpdate": null,
+        "references": [
+          "id"
+        ],
+        "table": "table:apps%2Fhelpdesk/teams",
+        "target": "table:apps%2Fhelpdesk/users",
+        "type": "foreign-key"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100000_create_teams_table.php"
+        }
+      ],
+      "id": "constraint:apps%2Fhelpdesk/teams/foreign-key/teams_owner_id_foreign",
+      "kind": "constraint",
+      "label": "teams_owner_id_foreign"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "application": "apps/helpdesk",
+        "database": null
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 11
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "id": "table:apps%2Fhelpdesk/tickets",
+      "kind": "table",
+      "label": "tickets"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": true,
+        "blueprintType": "bigInteger",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": true,
+        "table": "table:apps%2Fhelpdesk/tickets",
+        "type": "unsignedBigInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 12
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/tickets/id",
+      "kind": "column",
+      "label": "id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "bigInteger",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/tickets",
+        "type": "unsignedBigInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/tickets/team_id",
+      "kind": "column",
+      "label": "team_id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "bigInteger",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/tickets",
+        "type": "unsignedBigInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 19
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_02_093000_create_categories_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/tickets/category_id",
+      "kind": "column",
+      "label": "category_id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "bigInteger",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/tickets",
+        "type": "unsignedBigInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/tickets/assignee_id",
+      "kind": "column",
+      "label": "assignee_id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "string",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/tickets",
+        "type": "string(255)",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/tickets/title",
+      "kind": "column",
+      "label": "title"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "text",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/tickets",
+        "type": "text",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 16
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/tickets/body",
+      "kind": "column",
+      "label": "body"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "enum",
+        "default": "open",
+        "hasDefault": true,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/tickets",
+        "type": "enum('open', 'pending', 'on_hold', 'closed')",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 12
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_10_140000_add_on_hold_status_to_tickets_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/tickets/status",
+      "kind": "column",
+      "label": "status"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "tinyInteger",
+        "default": 3,
+        "hasDefault": true,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/tickets",
+        "type": "unsignedTinyInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 18
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/tickets/priority",
+      "kind": "column",
+      "label": "priority"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/tickets",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_10_140000_add_on_hold_status_to_tickets_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/tickets/first_response_at",
+      "kind": "column",
+      "label": "first_response_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/tickets",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 19
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/tickets/created_at",
+      "kind": "column",
+      "label": "created_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/tickets",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 19
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/tickets/updated_at",
+      "kind": "column",
+      "label": "updated_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/tickets",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 20
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/tickets/deleted_at",
+      "kind": "column",
+      "label": "deleted_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "team_id",
+          "status"
+        ],
+        "databaseName": "tickets_team_id_status_index",
+        "table": "table:apps%2Fhelpdesk/tickets",
+        "type": "index"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 22
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "id": "constraint:apps%2Fhelpdesk/tickets/index/tickets_team_id_status_index",
+      "kind": "constraint",
+      "label": "tickets_team_id_status_index"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "title",
+          "body"
+        ],
+        "databaseName": "tickets_title_body_fulltext",
+        "table": "table:apps%2Fhelpdesk/tickets",
+        "type": "fulltext"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_03_20_000000_add_search_to_tickets_table.php"
+        }
+      ],
+      "id": "constraint:apps%2Fhelpdesk/tickets/fulltext/tickets_title_body_fulltext",
+      "kind": "constraint",
+      "label": "tickets_title_body_fulltext"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "team_id"
+        ],
+        "databaseName": "tickets_team_id_foreign",
+        "onDelete": "cascade",
+        "onUpdate": null,
+        "references": [
+          "id"
+        ],
+        "table": "table:apps%2Fhelpdesk/tickets",
+        "target": "table:apps%2Fhelpdesk/teams",
+        "type": "foreign-key"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "id": "constraint:apps%2Fhelpdesk/tickets/foreign-key/tickets_team_id_foreign",
+      "kind": "constraint",
+      "label": "tickets_team_id_foreign"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "assignee_id"
+        ],
+        "databaseName": "tickets_assignee_id_foreign",
+        "onDelete": "set null",
+        "onUpdate": null,
+        "references": [
+          "id"
+        ],
+        "table": "table:apps%2Fhelpdesk/tickets",
+        "target": "table:apps%2Fhelpdesk/users",
+        "type": "foreign-key"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "id": "constraint:apps%2Fhelpdesk/tickets/foreign-key/tickets_assignee_id_foreign",
+      "kind": "constraint",
+      "label": "tickets_assignee_id_foreign"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "category_id"
+        ],
+        "databaseName": "tickets_category_id_foreign",
+        "onDelete": "set null",
+        "onUpdate": null,
+        "references": [
+          "id"
+        ],
+        "table": "table:apps%2Fhelpdesk/tickets",
+        "target": "table:apps%2Fhelpdesk/categories",
+        "type": "foreign-key"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 19
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_02_093000_create_categories_table.php"
+        }
+      ],
+      "id": "constraint:apps%2Fhelpdesk/tickets/foreign-key/tickets_category_id_foreign",
+      "kind": "constraint",
+      "label": "tickets_category_id_foreign"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "application": "apps/helpdesk",
+        "database": null
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 12
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+        }
+      ],
+      "id": "table:apps%2Fhelpdesk/comments",
+      "kind": "table",
+      "label": "comments"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": true,
+        "blueprintType": "bigInteger",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": true,
+        "table": "table:apps%2Fhelpdesk/comments",
+        "type": "unsignedBigInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/comments/id",
+      "kind": "column",
+      "label": "id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "bigInteger",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/comments",
+        "type": "unsignedBigInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/comments/ticket_id",
+      "kind": "column",
+      "label": "ticket_id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "bigInteger",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/comments",
+        "type": "unsignedBigInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/comments/user_id",
+      "kind": "column",
+      "label": "user_id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "text",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/comments",
+        "type": "text",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 16
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/comments/body",
+      "kind": "column",
+      "label": "body"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "boolean",
+        "default": false,
+        "hasDefault": true,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/comments",
+        "type": "boolean",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 17
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/comments/is_internal",
+      "kind": "column",
+      "label": "is_internal"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/comments",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 18
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/comments/created_at",
+      "kind": "column",
+      "label": "created_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/comments",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 18
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/comments/updated_at",
+      "kind": "column",
+      "label": "updated_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "ticket_id"
+        ],
+        "databaseName": "comments_ticket_id_foreign",
+        "onDelete": "cascade",
+        "onUpdate": null,
+        "references": [
+          "id"
+        ],
+        "table": "table:apps%2Fhelpdesk/comments",
+        "target": "table:apps%2Fhelpdesk/tickets",
+        "type": "foreign-key"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+        }
+      ],
+      "id": "constraint:apps%2Fhelpdesk/comments/foreign-key/comments_ticket_id_foreign",
+      "kind": "constraint",
+      "label": "comments_ticket_id_foreign"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "user_id"
+        ],
+        "databaseName": "comments_user_id_foreign",
+        "onDelete": null,
+        "onUpdate": null,
+        "references": [
+          "id"
+        ],
+        "table": "table:apps%2Fhelpdesk/comments",
+        "target": "table:apps%2Fhelpdesk/users",
+        "type": "foreign-key"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+        }
+      ],
+      "id": "constraint:apps%2Fhelpdesk/comments/foreign-key/comments_user_id_foreign",
+      "kind": "constraint",
+      "label": "comments_user_id_foreign"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "application": "apps/helpdesk",
+        "database": null
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 11
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "id": "table:apps%2Fhelpdesk/labels",
+      "kind": "table",
+      "label": "labels"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": true,
+        "blueprintType": "bigInteger",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": true,
+        "table": "table:apps%2Fhelpdesk/labels",
+        "type": "unsignedBigInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 12
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/labels/id",
+      "kind": "column",
+      "label": "id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "string",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/labels",
+        "type": "string(50)",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/labels/name",
+      "kind": "column",
+      "label": "name"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "char",
+        "default": "#6e7781",
+        "hasDefault": true,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/labels",
+        "type": "char(7)",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/labels/color",
+      "kind": "column",
+      "label": "color"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "name"
+        ],
+        "databaseName": "tags_name_unique",
+        "table": "table:apps%2Fhelpdesk/labels",
+        "type": "unique"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "id": "constraint:apps%2Fhelpdesk/labels/unique/tags_name_unique",
+      "kind": "constraint",
+      "label": "tags_name_unique"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "application": "apps/helpdesk",
+        "database": null
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 17
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "id": "table:apps%2Fhelpdesk/tag_ticket",
+      "kind": "table",
+      "label": "tag_ticket"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "bigInteger",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": true,
+        "table": "table:apps%2Fhelpdesk/tag_ticket",
+        "type": "unsignedBigInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 18
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/tag_ticket/tag_id",
+      "kind": "column",
+      "label": "tag_id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "bigInteger",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": true,
+        "table": "table:apps%2Fhelpdesk/tag_ticket",
+        "type": "unsignedBigInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 19
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/tag_ticket/ticket_id",
+      "kind": "column",
+      "label": "ticket_id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "tag_id",
+          "ticket_id"
+        ],
+        "databaseName": "tag_ticket_tag_id_ticket_id_primary",
+        "table": "table:apps%2Fhelpdesk/tag_ticket",
+        "type": "primary-key"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 20
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "id": "constraint:apps%2Fhelpdesk/tag_ticket/primary-key/primary",
+      "kind": "constraint",
+      "label": "tag_ticket_tag_id_ticket_id_primary"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "tag_id"
+        ],
+        "databaseName": "tag_ticket_tag_id_foreign",
+        "onDelete": "cascade",
+        "onUpdate": null,
+        "references": [
+          "id"
+        ],
+        "table": "table:apps%2Fhelpdesk/tag_ticket",
+        "target": "table:apps%2Fhelpdesk/labels",
+        "type": "foreign-key"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 21
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "id": "constraint:apps%2Fhelpdesk/tag_ticket/foreign-key/tag_ticket_tag_id_foreign",
+      "kind": "constraint",
+      "label": "tag_ticket_tag_id_foreign"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "ticket_id"
+        ],
+        "databaseName": "tag_ticket_ticket_id_foreign",
+        "onDelete": "cascade",
+        "onUpdate": null,
+        "references": [
+          "id"
+        ],
+        "table": "table:apps%2Fhelpdesk/tag_ticket",
+        "target": "table:apps%2Fhelpdesk/tickets",
+        "type": "foreign-key"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 22
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "id": "constraint:apps%2Fhelpdesk/tag_ticket/foreign-key/tag_ticket_ticket_id_foreign",
+      "kind": "constraint",
+      "label": "tag_ticket_ticket_id_foreign"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "application": "apps/helpdesk",
+        "database": null
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 11
+          },
+          "source": "apps/helpdesk/database/migrations/2024_03_01_120000_create_attachments_table.php"
+        }
+      ],
+      "id": "table:apps%2Fhelpdesk/attachments",
+      "kind": "table",
+      "label": "attachments"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "uuid",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": true,
+        "table": "table:apps%2Fhelpdesk/attachments",
+        "type": "uuid",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 12
+          },
+          "source": "apps/helpdesk/database/migrations/2024_03_01_120000_create_attachments_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/attachments/id",
+      "kind": "column",
+      "label": "id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "string",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/attachments",
+        "type": "string(255)",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_03_01_120000_create_attachments_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/attachments/attachable_type",
+      "kind": "column",
+      "label": "attachable_type"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "bigInteger",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/attachments",
+        "type": "unsignedBigInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_03_01_120000_create_attachments_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/attachments/attachable_id",
+      "kind": "column",
+      "label": "attachable_id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "string",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/attachments",
+        "type": "string(255)",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_03_01_120000_create_attachments_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/attachments/path",
+      "kind": "column",
+      "label": "path"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "string",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/attachments",
+        "type": "string(127)",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_06_160000_update_attachments_and_users.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/attachments/content_type",
+      "kind": "column",
+      "label": "content_type"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "bigInteger",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/attachments",
+        "type": "unsignedBigInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 16
+          },
+          "source": "apps/helpdesk/database/migrations/2024_03_01_120000_create_attachments_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/attachments/size",
+      "kind": "column",
+      "label": "size"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/attachments",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 17
+          },
+          "source": "apps/helpdesk/database/migrations/2024_03_01_120000_create_attachments_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/attachments/created_at",
+      "kind": "column",
+      "label": "created_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/attachments",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 17
+          },
+          "source": "apps/helpdesk/database/migrations/2024_03_01_120000_create_attachments_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/attachments/updated_at",
+      "kind": "column",
+      "label": "updated_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "attachable_type",
+          "attachable_id"
+        ],
+        "databaseName": "attachments_attachable_type_attachable_id_index",
+        "table": "table:apps%2Fhelpdesk/attachments",
+        "type": "index"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_03_01_120000_create_attachments_table.php"
+        }
+      ],
+      "id": "constraint:apps%2Fhelpdesk/attachments/index/attachments_attachable_type_attachable_id_index",
+      "kind": "constraint",
+      "label": "attachments_attachable_type_attachable_id_index"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "application": "apps/helpdesk",
+        "database": null
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 11
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_02_093000_create_categories_table.php"
+        }
+      ],
+      "id": "table:apps%2Fhelpdesk/categories",
+      "kind": "table",
+      "label": "categories"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": true,
+        "blueprintType": "bigInteger",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": true,
+        "table": "table:apps%2Fhelpdesk/categories",
+        "type": "unsignedBigInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 12
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_02_093000_create_categories_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/categories/id",
+      "kind": "column",
+      "label": "id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "bigInteger",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/categories",
+        "type": "unsignedBigInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_02_093000_create_categories_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/categories/team_id",
+      "kind": "column",
+      "label": "team_id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "string",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/categories",
+        "type": "string(80)",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_02_093000_create_categories_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/categories/name",
+      "kind": "column",
+      "label": "name"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "team_id",
+          "name"
+        ],
+        "databaseName": "categories_team_id_name_unique",
+        "table": "table:apps%2Fhelpdesk/categories",
+        "type": "unique"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_02_093000_create_categories_table.php"
+        }
+      ],
+      "id": "constraint:apps%2Fhelpdesk/categories/unique/categories_team_id_name_unique",
+      "kind": "constraint",
+      "label": "categories_team_id_name_unique"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "team_id"
+        ],
+        "databaseName": "categories_team_id_foreign",
+        "onDelete": "cascade",
+        "onUpdate": null,
+        "references": [
+          "id"
+        ],
+        "table": "table:apps%2Fhelpdesk/categories",
+        "target": "table:apps%2Fhelpdesk/teams",
+        "type": "foreign-key"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_02_093000_create_categories_table.php"
+        }
+      ],
+      "id": "constraint:apps%2Fhelpdesk/categories/foreign-key/categories_team_id_foreign",
+      "kind": "constraint",
+      "label": "categories_team_id_foreign"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "application": "apps/helpdesk",
+        "database": null
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 12
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "id": "table:apps%2Fhelpdesk/ticket_events",
+      "kind": "table",
+      "label": "ticket_events"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "char",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": true,
+        "table": "table:apps%2Fhelpdesk/ticket_events",
+        "type": "char(26)",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/ticket_events/id",
+      "kind": "column",
+      "label": "id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "bigInteger",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/ticket_events",
+        "type": "unsignedBigInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/ticket_events/ticket_id",
+      "kind": "column",
+      "label": "ticket_id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "string",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/ticket_events",
+        "type": "string(255)",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/ticket_events/actor_type",
+      "kind": "column",
+      "label": "actor_type"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "bigInteger",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/ticket_events",
+        "type": "unsignedBigInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/ticket_events/actor_id",
+      "kind": "column",
+      "label": "actor_id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "string",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/ticket_events",
+        "type": "string(40)",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 16
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/ticket_events/type",
+      "kind": "column",
+      "label": "type"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "json",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/ticket_events",
+        "type": "json",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 17
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/ticket_events/payload",
+      "kind": "column",
+      "label": "payload"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": "CURRENT_TIMESTAMP",
+        "defaultExpression": true,
+        "hasDefault": true,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fhelpdesk/ticket_events",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 18
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "id": "column:apps%2Fhelpdesk/ticket_events/occurred_at",
+      "kind": "column",
+      "label": "occurred_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "actor_type",
+          "actor_id"
+        ],
+        "databaseName": "ticket_events_actor_type_actor_id_index",
+        "table": "table:apps%2Fhelpdesk/ticket_events",
+        "type": "index"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "id": "constraint:apps%2Fhelpdesk/ticket_events/index/ticket_events_actor_type_actor_id_index",
+      "kind": "constraint",
+      "label": "ticket_events_actor_type_actor_id_index"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "type"
+        ],
+        "databaseName": "ticket_events_type_index",
+        "table": "table:apps%2Fhelpdesk/ticket_events",
+        "type": "index"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 16
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "id": "constraint:apps%2Fhelpdesk/ticket_events/index/ticket_events_type_index",
+      "kind": "constraint",
+      "label": "ticket_events_type_index"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "ticket_id"
+        ],
+        "databaseName": "ticket_events_ticket_id_foreign",
+        "onDelete": "cascade",
+        "onUpdate": null,
+        "references": [
+          "id"
+        ],
+        "table": "table:apps%2Fhelpdesk/ticket_events",
+        "target": "table:apps%2Fhelpdesk/tickets",
+        "type": "foreign-key"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "id": "constraint:apps%2Fhelpdesk/ticket_events/foreign-key/ticket_events_ticket_id_foreign",
+      "kind": "constraint",
+      "label": "ticket_events_ticket_id_foreign"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "application": "apps/squashed",
+        "database": null
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 11
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "table:apps%2Fsquashed/teams",
+      "kind": "table",
+      "label": "teams"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": true,
+        "blueprintType": "bigInteger",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": true,
+        "table": "table:apps%2Fsquashed/teams",
+        "type": "unsignedBigInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 12
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/teams/id",
+      "kind": "column",
+      "label": "id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "string",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fsquashed/teams",
+        "type": "string(120)",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/teams/name",
+      "kind": "column",
+      "label": "name"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "string",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fsquashed/teams",
+        "type": "string(255)",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/teams/slug",
+      "kind": "column",
+      "label": "slug"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fsquashed/teams",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/teams/created_at",
+      "kind": "column",
+      "label": "created_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fsquashed/teams",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 16
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/teams/updated_at",
+      "kind": "column",
+      "label": "updated_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "slug"
+        ],
+        "databaseName": "teams_slug_unique",
+        "table": "table:apps%2Fsquashed/teams",
+        "type": "unique"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 18
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "constraint:apps%2Fsquashed/teams/unique/teams_slug_unique",
+      "kind": "constraint",
+      "label": "teams_slug_unique"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "application": "apps/squashed",
+        "database": null
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 21
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "table:apps%2Fsquashed/tickets",
+      "kind": "table",
+      "label": "tickets"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": true,
+        "blueprintType": "bigInteger",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": true,
+        "table": "table:apps%2Fsquashed/tickets",
+        "type": "unsignedBigInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 22
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/tickets/id",
+      "kind": "column",
+      "label": "id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "bigInteger",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fsquashed/tickets",
+        "type": "unsignedBigInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 23
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/tickets/team_id",
+      "kind": "column",
+      "label": "team_id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "string",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fsquashed/tickets",
+        "type": "string(255)",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 24
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/tickets/title",
+      "kind": "column",
+      "label": "title"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "enum",
+        "default": "open",
+        "hasDefault": true,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fsquashed/tickets",
+        "type": "enum('open', 'pending', 'closed')",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 25
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/tickets/status",
+      "kind": "column",
+      "label": "status"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fsquashed/tickets",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 12
+          },
+          "source": "apps/squashed/database/migrations/2024_06_01_000000_add_closed_at_to_tickets_table.php"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/tickets/closed_at",
+      "kind": "column",
+      "label": "closed_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "tinyInteger",
+        "default": 3,
+        "hasDefault": true,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fsquashed/tickets",
+        "type": "unsignedTinyInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 26
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/tickets/priority",
+      "kind": "column",
+      "label": "priority"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fsquashed/tickets",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 27
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/tickets/created_at",
+      "kind": "column",
+      "label": "created_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fsquashed/tickets",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 28
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/tickets/updated_at",
+      "kind": "column",
+      "label": "updated_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "team_id"
+        ],
+        "databaseName": "tickets_team_id_foreign",
+        "onDelete": "cascade",
+        "onUpdate": null,
+        "references": [
+          "id"
+        ],
+        "table": "table:apps%2Fsquashed/tickets",
+        "target": "table:apps%2Fsquashed/teams",
+        "type": "foreign-key"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 32
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "constraint:apps%2Fsquashed/tickets/foreign-key/tickets_team_id_foreign",
+      "kind": "constraint",
+      "label": "tickets_team_id_foreign"
+    }
+  ],
+  "metadata": {
+    "applications": [
+      {
+        "dump": null,
+        "migrations": [
+          {
+            "applied": true,
+            "migration": "0001_01_01_000000_create_users_table",
+            "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+          },
+          {
+            "applied": true,
+            "migration": "2024_02_01_100000_create_teams_table",
+            "source": "apps/helpdesk/database/migrations/2024_02_01_100000_create_teams_table.php"
+          },
+          {
+            "applied": true,
+            "migration": "2024_02_01_100100_create_tickets_table",
+            "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+          },
+          {
+            "applied": true,
+            "migration": "2024_02_01_100200_create_comments_table",
+            "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+          },
+          {
+            "applied": true,
+            "migration": "2024_02_10_090000_create_tags_table",
+            "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+          },
+          {
+            "applied": true,
+            "migration": "2024_03_01_120000_create_attachments_table",
+            "source": "apps/helpdesk/database/migrations/2024_03_01_120000_create_attachments_table.php"
+          },
+          {
+            "applied": true,
+            "migration": "2024_03_15_080000_add_locale_to_users_table",
+            "source": "apps/helpdesk/database/migrations/2024_03_15_080000_add_locale_to_users_table.php"
+          },
+          {
+            "applied": true,
+            "migration": "2024_03_20_000000_add_search_to_tickets_table",
+            "source": "apps/helpdesk/database/migrations/2024_03_20_000000_add_search_to_tickets_table.php"
+          },
+          {
+            "applied": true,
+            "migration": "2024_04_02_093000_create_categories_table",
+            "source": "apps/helpdesk/database/migrations/2024_04_02_093000_create_categories_table.php"
+          },
+          {
+            "applied": true,
+            "migration": "2024_04_10_140000_add_on_hold_status_to_tickets_table",
+            "source": "apps/helpdesk/database/migrations/2024_04_10_140000_add_on_hold_status_to_tickets_table.php"
+          },
+          {
+            "applied": true,
+            "migration": "2024_04_18_110000_rename_tags_to_labels",
+            "source": "apps/helpdesk/database/migrations/2024_04_18_110000_rename_tags_to_labels.php"
+          },
+          {
+            "applied": true,
+            "migration": "2024_05_06_160000_update_attachments_and_users",
+            "source": "apps/helpdesk/database/migrations/2024_05_06_160000_update_attachments_and_users.php"
+          },
+          {
+            "applied": true,
+            "migration": "2024_05_20_100000_create_ticket_events_table",
+            "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+          }
+        ],
+        "path": "apps/helpdesk"
+      },
+      {
+        "dump": "apps/squashed/database/schema/mysql-schema.sql",
+        "migrations": [
+          {
+            "applied": false,
+            "migration": "2024_02_01_100100_create_tickets_table",
+            "source": "apps/squashed/database/migrations/2024_02_01_100100_create_tickets_table.php"
+          },
+          {
+            "applied": true,
+            "migration": "2024_06_01_000000_add_closed_at_to_tickets_table",
+            "source": "apps/squashed/database/migrations/2024_06_01_000000_add_closed_at_to_tickets_table.php"
+          }
+        ],
+        "path": "apps/squashed"
+      }
+    ],
+    "authority": "Laravel schema dump and migrations, applied by Projections",
+    "framework": "laravel",
+    "limitations": [
+      "The schema a new database has after the migrations in database/migrations (and inputs.paths), applied in file-name order without PHP or a database; migrations a package or a service provider's loadMigrationsFrom adds are read only when inputs.paths names their directory.",
+      "Types are Laravel's Blueprint types with the arguments Laravel gives them (string(255), decimal(8, 2)), not a database's SQL types; Schema::defaultStringLength set in a service provider isn't read, and a schema dump's SQL types are mapped back to Blueprint types.",
+      "Conditions on what the schema has (Schema::hasTable, hasColumn, hasColumns, hasIndex) are evaluated; any other condition, a loop, raw SQL (DB::statement), a computed name and a method Projections doesn't know are listed in metadata.unresolved, and statements that change rows rather than the schema in metadata.skipped.",
+      "foreignId()->constrained() references the table its column names, pluralized with English rules; foreignIdFor() a model's default table and key, not a $table or $primaryKey the model overrides.",
+      "A table no migration read creates (a package's) is shown with only the changes the migrations read make to it, marked external.",
+      "Migrations run against another connection (Schema::connection, $connection) are shown with that connection in their tables' IDs.",
+      "2 statements were not applied; metadata.unresolved lists each."
+    ],
+    "skipped": [
+      {
+        "line": 21,
+        "reason": "changes rows, not the schema",
+        "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php",
+        "text": "DB::table('ticket_events')->insert(['id' => '01HX0000000000000000000000', 'type' => 'migrated'])"
+      }
+    ],
+    "unresolved": [
+      {
+        "line": 16,
+        "reason": "runs SQL, which Projections doesn't interpret",
+        "source": "apps/helpdesk/database/migrations/2024_03_20_000000_add_search_to_tickets_table.php",
+        "text": "DB::statement('ALTER TABLE tickets ADD CONSTRAINT tickets_priority_check CHECK (priority BETWEEN 1 AND 5)')"
+      },
+      {
+        "line": 35,
+        "reason": "a statement of the schema dump Projections doesn't read",
+        "source": "apps/squashed/database/schema/mysql-schema.sql",
+        "text": "CREATE TRIGGER tickets_touch BEFORE UPDATE ON tickets FOR EACH ROW SET NEW"
+      }
+    ]
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 12
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/users",
+      "id": "contains:table:apps%2Fhelpdesk/users->column:apps%2Fhelpdesk/users/id",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/users/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/users",
+      "id": "contains:table:apps%2Fhelpdesk/users->column:apps%2Fhelpdesk/users/name",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/users/name"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/users",
+      "id": "contains:table:apps%2Fhelpdesk/users->column:apps%2Fhelpdesk/users/email",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/users/email"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_03_15_080000_add_locale_to_users_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/users",
+      "id": "contains:table:apps%2Fhelpdesk/users->column:apps%2Fhelpdesk/users/locale",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/users/locale"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/users",
+      "id": "contains:table:apps%2Fhelpdesk/users->column:apps%2Fhelpdesk/users/email_verified_at",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/users/email_verified_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 16
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/users",
+      "id": "contains:table:apps%2Fhelpdesk/users->column:apps%2Fhelpdesk/users/password",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/users/password"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 17
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/users",
+      "id": "contains:table:apps%2Fhelpdesk/users->column:apps%2Fhelpdesk/users/remember_token",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/users/remember_token"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 18
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/users",
+      "id": "contains:table:apps%2Fhelpdesk/users->column:apps%2Fhelpdesk/users/created_at",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/users/created_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 18
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/users",
+      "id": "contains:table:apps%2Fhelpdesk/users->column:apps%2Fhelpdesk/users/updated_at",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/users/updated_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 17
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_06_160000_update_attachments_and_users.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/users",
+      "id": "contains:table:apps%2Fhelpdesk/users->column:apps%2Fhelpdesk/users/last_seen_at",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/users/last_seen_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/users",
+      "id": "contains:table:apps%2Fhelpdesk/users->constraint:apps%2Fhelpdesk/users/unique/users_email_unique",
+      "kind": "contains",
+      "to": "constraint:apps%2Fhelpdesk/users/unique/users_email_unique"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/users/unique/users_email_unique",
+      "id": "constrains:constraint:apps%2Fhelpdesk/users/unique/users_email_unique->column:apps%2Fhelpdesk/users/email",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/users/email"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 17
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_06_160000_update_attachments_and_users.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/users",
+      "id": "contains:table:apps%2Fhelpdesk/users->constraint:apps%2Fhelpdesk/users/index/users_last_seen_at_index",
+      "kind": "contains",
+      "to": "constraint:apps%2Fhelpdesk/users/index/users_last_seen_at_index"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 17
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_06_160000_update_attachments_and_users.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/users/index/users_last_seen_at_index",
+      "id": "constrains:constraint:apps%2Fhelpdesk/users/index/users_last_seen_at_index->column:apps%2Fhelpdesk/users/last_seen_at",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/users/last_seen_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 22
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/password_reset_tokens",
+      "id": "contains:table:apps%2Fhelpdesk/password_reset_tokens->column:apps%2Fhelpdesk/password_reset_tokens/email",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/password_reset_tokens/email"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 23
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/password_reset_tokens",
+      "id": "contains:table:apps%2Fhelpdesk/password_reset_tokens->column:apps%2Fhelpdesk/password_reset_tokens/token",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/password_reset_tokens/token"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 24
+          },
+          "source": "apps/helpdesk/database/migrations/0001_01_01_000000_create_users_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/password_reset_tokens",
+      "id": "contains:table:apps%2Fhelpdesk/password_reset_tokens->column:apps%2Fhelpdesk/password_reset_tokens/created_at",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/password_reset_tokens/created_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 12
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100000_create_teams_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/teams",
+      "id": "contains:table:apps%2Fhelpdesk/teams->column:apps%2Fhelpdesk/teams/id",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/teams/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100000_create_teams_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/teams",
+      "id": "contains:table:apps%2Fhelpdesk/teams->column:apps%2Fhelpdesk/teams/name",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/teams/name"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100000_create_teams_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/teams",
+      "id": "contains:table:apps%2Fhelpdesk/teams->column:apps%2Fhelpdesk/teams/slug",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/teams/slug"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100000_create_teams_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/teams",
+      "id": "contains:table:apps%2Fhelpdesk/teams->column:apps%2Fhelpdesk/teams/owner_id",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/teams/owner_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 16
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100000_create_teams_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/teams",
+      "id": "contains:table:apps%2Fhelpdesk/teams->column:apps%2Fhelpdesk/teams/created_at",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/teams/created_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 16
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100000_create_teams_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/teams",
+      "id": "contains:table:apps%2Fhelpdesk/teams->column:apps%2Fhelpdesk/teams/updated_at",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/teams/updated_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 21
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_06_160000_update_attachments_and_users.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/teams",
+      "id": "contains:table:apps%2Fhelpdesk/teams->column:apps%2Fhelpdesk/teams/deleted_at",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/teams/deleted_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100000_create_teams_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/teams",
+      "id": "contains:table:apps%2Fhelpdesk/teams->constraint:apps%2Fhelpdesk/teams/unique/teams_slug_unique",
+      "kind": "contains",
+      "to": "constraint:apps%2Fhelpdesk/teams/unique/teams_slug_unique"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100000_create_teams_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/teams/unique/teams_slug_unique",
+      "id": "constrains:constraint:apps%2Fhelpdesk/teams/unique/teams_slug_unique->column:apps%2Fhelpdesk/teams/slug",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/teams/slug"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100000_create_teams_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/teams",
+      "id": "contains:table:apps%2Fhelpdesk/teams->constraint:apps%2Fhelpdesk/teams/foreign-key/teams_owner_id_foreign",
+      "kind": "contains",
+      "to": "constraint:apps%2Fhelpdesk/teams/foreign-key/teams_owner_id_foreign"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100000_create_teams_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/teams/foreign-key/teams_owner_id_foreign",
+      "id": "references:constraint:apps%2Fhelpdesk/teams/foreign-key/teams_owner_id_foreign->table:apps%2Fhelpdesk/users",
+      "kind": "references",
+      "to": "table:apps%2Fhelpdesk/users"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100000_create_teams_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/teams/foreign-key/teams_owner_id_foreign",
+      "id": "constrains:constraint:apps%2Fhelpdesk/teams/foreign-key/teams_owner_id_foreign->column:apps%2Fhelpdesk/teams/owner_id",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/teams/owner_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100000_create_teams_table.php"
+        }
+      ],
+      "from": "column:apps%2Fhelpdesk/teams/owner_id",
+      "id": "foreign-key:column:apps%2Fhelpdesk/teams/owner_id->column:apps%2Fhelpdesk/users/id",
+      "kind": "foreign-key",
+      "to": "column:apps%2Fhelpdesk/users/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 12
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/tickets",
+      "id": "contains:table:apps%2Fhelpdesk/tickets->column:apps%2Fhelpdesk/tickets/id",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/tickets/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/tickets",
+      "id": "contains:table:apps%2Fhelpdesk/tickets->column:apps%2Fhelpdesk/tickets/team_id",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/tickets/team_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 19
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_02_093000_create_categories_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/tickets",
+      "id": "contains:table:apps%2Fhelpdesk/tickets->column:apps%2Fhelpdesk/tickets/category_id",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/tickets/category_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/tickets",
+      "id": "contains:table:apps%2Fhelpdesk/tickets->column:apps%2Fhelpdesk/tickets/assignee_id",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/tickets/assignee_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/tickets",
+      "id": "contains:table:apps%2Fhelpdesk/tickets->column:apps%2Fhelpdesk/tickets/title",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/tickets/title"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 16
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/tickets",
+      "id": "contains:table:apps%2Fhelpdesk/tickets->column:apps%2Fhelpdesk/tickets/body",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/tickets/body"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 12
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_10_140000_add_on_hold_status_to_tickets_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/tickets",
+      "id": "contains:table:apps%2Fhelpdesk/tickets->column:apps%2Fhelpdesk/tickets/status",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/tickets/status"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 18
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/tickets",
+      "id": "contains:table:apps%2Fhelpdesk/tickets->column:apps%2Fhelpdesk/tickets/priority",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/tickets/priority"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_10_140000_add_on_hold_status_to_tickets_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/tickets",
+      "id": "contains:table:apps%2Fhelpdesk/tickets->column:apps%2Fhelpdesk/tickets/first_response_at",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/tickets/first_response_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 19
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/tickets",
+      "id": "contains:table:apps%2Fhelpdesk/tickets->column:apps%2Fhelpdesk/tickets/created_at",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/tickets/created_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 19
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/tickets",
+      "id": "contains:table:apps%2Fhelpdesk/tickets->column:apps%2Fhelpdesk/tickets/updated_at",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/tickets/updated_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 20
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/tickets",
+      "id": "contains:table:apps%2Fhelpdesk/tickets->column:apps%2Fhelpdesk/tickets/deleted_at",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/tickets/deleted_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 22
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/tickets",
+      "id": "contains:table:apps%2Fhelpdesk/tickets->constraint:apps%2Fhelpdesk/tickets/index/tickets_team_id_status_index",
+      "kind": "contains",
+      "to": "constraint:apps%2Fhelpdesk/tickets/index/tickets_team_id_status_index"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 22
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/tickets/index/tickets_team_id_status_index",
+      "id": "constrains:constraint:apps%2Fhelpdesk/tickets/index/tickets_team_id_status_index->column:apps%2Fhelpdesk/tickets/team_id",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/tickets/team_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 22
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/tickets/index/tickets_team_id_status_index",
+      "id": "constrains:constraint:apps%2Fhelpdesk/tickets/index/tickets_team_id_status_index->column:apps%2Fhelpdesk/tickets/status",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/tickets/status"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_03_20_000000_add_search_to_tickets_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/tickets",
+      "id": "contains:table:apps%2Fhelpdesk/tickets->constraint:apps%2Fhelpdesk/tickets/fulltext/tickets_title_body_fulltext",
+      "kind": "contains",
+      "to": "constraint:apps%2Fhelpdesk/tickets/fulltext/tickets_title_body_fulltext"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_03_20_000000_add_search_to_tickets_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/tickets/fulltext/tickets_title_body_fulltext",
+      "id": "constrains:constraint:apps%2Fhelpdesk/tickets/fulltext/tickets_title_body_fulltext->column:apps%2Fhelpdesk/tickets/title",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/tickets/title"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_03_20_000000_add_search_to_tickets_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/tickets/fulltext/tickets_title_body_fulltext",
+      "id": "constrains:constraint:apps%2Fhelpdesk/tickets/fulltext/tickets_title_body_fulltext->column:apps%2Fhelpdesk/tickets/body",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/tickets/body"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/tickets",
+      "id": "contains:table:apps%2Fhelpdesk/tickets->constraint:apps%2Fhelpdesk/tickets/foreign-key/tickets_team_id_foreign",
+      "kind": "contains",
+      "to": "constraint:apps%2Fhelpdesk/tickets/foreign-key/tickets_team_id_foreign"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/tickets/foreign-key/tickets_team_id_foreign",
+      "id": "references:constraint:apps%2Fhelpdesk/tickets/foreign-key/tickets_team_id_foreign->table:apps%2Fhelpdesk/teams",
+      "kind": "references",
+      "to": "table:apps%2Fhelpdesk/teams"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/tickets/foreign-key/tickets_team_id_foreign",
+      "id": "constrains:constraint:apps%2Fhelpdesk/tickets/foreign-key/tickets_team_id_foreign->column:apps%2Fhelpdesk/tickets/team_id",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/tickets/team_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "from": "column:apps%2Fhelpdesk/tickets/team_id",
+      "id": "foreign-key:column:apps%2Fhelpdesk/tickets/team_id->column:apps%2Fhelpdesk/teams/id",
+      "kind": "foreign-key",
+      "to": "column:apps%2Fhelpdesk/teams/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/tickets",
+      "id": "contains:table:apps%2Fhelpdesk/tickets->constraint:apps%2Fhelpdesk/tickets/foreign-key/tickets_assignee_id_foreign",
+      "kind": "contains",
+      "to": "constraint:apps%2Fhelpdesk/tickets/foreign-key/tickets_assignee_id_foreign"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/tickets/foreign-key/tickets_assignee_id_foreign",
+      "id": "references:constraint:apps%2Fhelpdesk/tickets/foreign-key/tickets_assignee_id_foreign->table:apps%2Fhelpdesk/users",
+      "kind": "references",
+      "to": "table:apps%2Fhelpdesk/users"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/tickets/foreign-key/tickets_assignee_id_foreign",
+      "id": "constrains:constraint:apps%2Fhelpdesk/tickets/foreign-key/tickets_assignee_id_foreign->column:apps%2Fhelpdesk/tickets/assignee_id",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/tickets/assignee_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100100_create_tickets_table.php"
+        }
+      ],
+      "from": "column:apps%2Fhelpdesk/tickets/assignee_id",
+      "id": "foreign-key:column:apps%2Fhelpdesk/tickets/assignee_id->column:apps%2Fhelpdesk/users/id",
+      "kind": "foreign-key",
+      "to": "column:apps%2Fhelpdesk/users/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 19
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_02_093000_create_categories_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/tickets",
+      "id": "contains:table:apps%2Fhelpdesk/tickets->constraint:apps%2Fhelpdesk/tickets/foreign-key/tickets_category_id_foreign",
+      "kind": "contains",
+      "to": "constraint:apps%2Fhelpdesk/tickets/foreign-key/tickets_category_id_foreign"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 19
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_02_093000_create_categories_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/tickets/foreign-key/tickets_category_id_foreign",
+      "id": "references:constraint:apps%2Fhelpdesk/tickets/foreign-key/tickets_category_id_foreign->table:apps%2Fhelpdesk/categories",
+      "kind": "references",
+      "to": "table:apps%2Fhelpdesk/categories"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 19
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_02_093000_create_categories_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/tickets/foreign-key/tickets_category_id_foreign",
+      "id": "constrains:constraint:apps%2Fhelpdesk/tickets/foreign-key/tickets_category_id_foreign->column:apps%2Fhelpdesk/tickets/category_id",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/tickets/category_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 19
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_02_093000_create_categories_table.php"
+        }
+      ],
+      "from": "column:apps%2Fhelpdesk/tickets/category_id",
+      "id": "foreign-key:column:apps%2Fhelpdesk/tickets/category_id->column:apps%2Fhelpdesk/categories/id",
+      "kind": "foreign-key",
+      "to": "column:apps%2Fhelpdesk/categories/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/comments",
+      "id": "contains:table:apps%2Fhelpdesk/comments->column:apps%2Fhelpdesk/comments/id",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/comments/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/comments",
+      "id": "contains:table:apps%2Fhelpdesk/comments->column:apps%2Fhelpdesk/comments/ticket_id",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/comments/ticket_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/comments",
+      "id": "contains:table:apps%2Fhelpdesk/comments->column:apps%2Fhelpdesk/comments/user_id",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/comments/user_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 16
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/comments",
+      "id": "contains:table:apps%2Fhelpdesk/comments->column:apps%2Fhelpdesk/comments/body",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/comments/body"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 17
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/comments",
+      "id": "contains:table:apps%2Fhelpdesk/comments->column:apps%2Fhelpdesk/comments/is_internal",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/comments/is_internal"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 18
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/comments",
+      "id": "contains:table:apps%2Fhelpdesk/comments->column:apps%2Fhelpdesk/comments/created_at",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/comments/created_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 18
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/comments",
+      "id": "contains:table:apps%2Fhelpdesk/comments->column:apps%2Fhelpdesk/comments/updated_at",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/comments/updated_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/comments",
+      "id": "contains:table:apps%2Fhelpdesk/comments->constraint:apps%2Fhelpdesk/comments/foreign-key/comments_ticket_id_foreign",
+      "kind": "contains",
+      "to": "constraint:apps%2Fhelpdesk/comments/foreign-key/comments_ticket_id_foreign"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/comments/foreign-key/comments_ticket_id_foreign",
+      "id": "references:constraint:apps%2Fhelpdesk/comments/foreign-key/comments_ticket_id_foreign->table:apps%2Fhelpdesk/tickets",
+      "kind": "references",
+      "to": "table:apps%2Fhelpdesk/tickets"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/comments/foreign-key/comments_ticket_id_foreign",
+      "id": "constrains:constraint:apps%2Fhelpdesk/comments/foreign-key/comments_ticket_id_foreign->column:apps%2Fhelpdesk/comments/ticket_id",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/comments/ticket_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+        }
+      ],
+      "from": "column:apps%2Fhelpdesk/comments/ticket_id",
+      "id": "foreign-key:column:apps%2Fhelpdesk/comments/ticket_id->column:apps%2Fhelpdesk/tickets/id",
+      "kind": "foreign-key",
+      "to": "column:apps%2Fhelpdesk/tickets/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/comments",
+      "id": "contains:table:apps%2Fhelpdesk/comments->constraint:apps%2Fhelpdesk/comments/foreign-key/comments_user_id_foreign",
+      "kind": "contains",
+      "to": "constraint:apps%2Fhelpdesk/comments/foreign-key/comments_user_id_foreign"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/comments/foreign-key/comments_user_id_foreign",
+      "id": "references:constraint:apps%2Fhelpdesk/comments/foreign-key/comments_user_id_foreign->table:apps%2Fhelpdesk/users",
+      "kind": "references",
+      "to": "table:apps%2Fhelpdesk/users"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/comments/foreign-key/comments_user_id_foreign",
+      "id": "constrains:constraint:apps%2Fhelpdesk/comments/foreign-key/comments_user_id_foreign->column:apps%2Fhelpdesk/comments/user_id",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/comments/user_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_01_100200_create_comments_table.php"
+        }
+      ],
+      "from": "column:apps%2Fhelpdesk/comments/user_id",
+      "id": "foreign-key:column:apps%2Fhelpdesk/comments/user_id->column:apps%2Fhelpdesk/users/id",
+      "kind": "foreign-key",
+      "to": "column:apps%2Fhelpdesk/users/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 12
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/labels",
+      "id": "contains:table:apps%2Fhelpdesk/labels->column:apps%2Fhelpdesk/labels/id",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/labels/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/labels",
+      "id": "contains:table:apps%2Fhelpdesk/labels->column:apps%2Fhelpdesk/labels/name",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/labels/name"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/labels",
+      "id": "contains:table:apps%2Fhelpdesk/labels->column:apps%2Fhelpdesk/labels/color",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/labels/color"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/labels",
+      "id": "contains:table:apps%2Fhelpdesk/labels->constraint:apps%2Fhelpdesk/labels/unique/tags_name_unique",
+      "kind": "contains",
+      "to": "constraint:apps%2Fhelpdesk/labels/unique/tags_name_unique"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/labels/unique/tags_name_unique",
+      "id": "constrains:constraint:apps%2Fhelpdesk/labels/unique/tags_name_unique->column:apps%2Fhelpdesk/labels/name",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/labels/name"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 18
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/tag_ticket",
+      "id": "contains:table:apps%2Fhelpdesk/tag_ticket->column:apps%2Fhelpdesk/tag_ticket/tag_id",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/tag_ticket/tag_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 19
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/tag_ticket",
+      "id": "contains:table:apps%2Fhelpdesk/tag_ticket->column:apps%2Fhelpdesk/tag_ticket/ticket_id",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/tag_ticket/ticket_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 20
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/tag_ticket",
+      "id": "contains:table:apps%2Fhelpdesk/tag_ticket->constraint:apps%2Fhelpdesk/tag_ticket/primary-key/primary",
+      "kind": "contains",
+      "to": "constraint:apps%2Fhelpdesk/tag_ticket/primary-key/primary"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 20
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/tag_ticket/primary-key/primary",
+      "id": "constrains:constraint:apps%2Fhelpdesk/tag_ticket/primary-key/primary->column:apps%2Fhelpdesk/tag_ticket/tag_id",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/tag_ticket/tag_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 20
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/tag_ticket/primary-key/primary",
+      "id": "constrains:constraint:apps%2Fhelpdesk/tag_ticket/primary-key/primary->column:apps%2Fhelpdesk/tag_ticket/ticket_id",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/tag_ticket/ticket_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 21
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/tag_ticket",
+      "id": "contains:table:apps%2Fhelpdesk/tag_ticket->constraint:apps%2Fhelpdesk/tag_ticket/foreign-key/tag_ticket_tag_id_foreign",
+      "kind": "contains",
+      "to": "constraint:apps%2Fhelpdesk/tag_ticket/foreign-key/tag_ticket_tag_id_foreign"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 21
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/tag_ticket/foreign-key/tag_ticket_tag_id_foreign",
+      "id": "references:constraint:apps%2Fhelpdesk/tag_ticket/foreign-key/tag_ticket_tag_id_foreign->table:apps%2Fhelpdesk/labels",
+      "kind": "references",
+      "to": "table:apps%2Fhelpdesk/labels"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 21
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/tag_ticket/foreign-key/tag_ticket_tag_id_foreign",
+      "id": "constrains:constraint:apps%2Fhelpdesk/tag_ticket/foreign-key/tag_ticket_tag_id_foreign->column:apps%2Fhelpdesk/tag_ticket/tag_id",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/tag_ticket/tag_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 21
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "from": "column:apps%2Fhelpdesk/tag_ticket/tag_id",
+      "id": "foreign-key:column:apps%2Fhelpdesk/tag_ticket/tag_id->column:apps%2Fhelpdesk/labels/id",
+      "kind": "foreign-key",
+      "to": "column:apps%2Fhelpdesk/labels/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 22
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/tag_ticket",
+      "id": "contains:table:apps%2Fhelpdesk/tag_ticket->constraint:apps%2Fhelpdesk/tag_ticket/foreign-key/tag_ticket_ticket_id_foreign",
+      "kind": "contains",
+      "to": "constraint:apps%2Fhelpdesk/tag_ticket/foreign-key/tag_ticket_ticket_id_foreign"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 22
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/tag_ticket/foreign-key/tag_ticket_ticket_id_foreign",
+      "id": "references:constraint:apps%2Fhelpdesk/tag_ticket/foreign-key/tag_ticket_ticket_id_foreign->table:apps%2Fhelpdesk/tickets",
+      "kind": "references",
+      "to": "table:apps%2Fhelpdesk/tickets"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 22
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/tag_ticket/foreign-key/tag_ticket_ticket_id_foreign",
+      "id": "constrains:constraint:apps%2Fhelpdesk/tag_ticket/foreign-key/tag_ticket_ticket_id_foreign->column:apps%2Fhelpdesk/tag_ticket/ticket_id",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/tag_ticket/ticket_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 22
+          },
+          "source": "apps/helpdesk/database/migrations/2024_02_10_090000_create_tags_table.php"
+        }
+      ],
+      "from": "column:apps%2Fhelpdesk/tag_ticket/ticket_id",
+      "id": "foreign-key:column:apps%2Fhelpdesk/tag_ticket/ticket_id->column:apps%2Fhelpdesk/tickets/id",
+      "kind": "foreign-key",
+      "to": "column:apps%2Fhelpdesk/tickets/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 12
+          },
+          "source": "apps/helpdesk/database/migrations/2024_03_01_120000_create_attachments_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/attachments",
+      "id": "contains:table:apps%2Fhelpdesk/attachments->column:apps%2Fhelpdesk/attachments/id",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/attachments/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_03_01_120000_create_attachments_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/attachments",
+      "id": "contains:table:apps%2Fhelpdesk/attachments->column:apps%2Fhelpdesk/attachments/attachable_type",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/attachments/attachable_type"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_03_01_120000_create_attachments_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/attachments",
+      "id": "contains:table:apps%2Fhelpdesk/attachments->column:apps%2Fhelpdesk/attachments/attachable_id",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/attachments/attachable_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_03_01_120000_create_attachments_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/attachments",
+      "id": "contains:table:apps%2Fhelpdesk/attachments->column:apps%2Fhelpdesk/attachments/path",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/attachments/path"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_06_160000_update_attachments_and_users.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/attachments",
+      "id": "contains:table:apps%2Fhelpdesk/attachments->column:apps%2Fhelpdesk/attachments/content_type",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/attachments/content_type"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 16
+          },
+          "source": "apps/helpdesk/database/migrations/2024_03_01_120000_create_attachments_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/attachments",
+      "id": "contains:table:apps%2Fhelpdesk/attachments->column:apps%2Fhelpdesk/attachments/size",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/attachments/size"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 17
+          },
+          "source": "apps/helpdesk/database/migrations/2024_03_01_120000_create_attachments_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/attachments",
+      "id": "contains:table:apps%2Fhelpdesk/attachments->column:apps%2Fhelpdesk/attachments/created_at",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/attachments/created_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 17
+          },
+          "source": "apps/helpdesk/database/migrations/2024_03_01_120000_create_attachments_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/attachments",
+      "id": "contains:table:apps%2Fhelpdesk/attachments->column:apps%2Fhelpdesk/attachments/updated_at",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/attachments/updated_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_03_01_120000_create_attachments_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/attachments",
+      "id": "contains:table:apps%2Fhelpdesk/attachments->constraint:apps%2Fhelpdesk/attachments/index/attachments_attachable_type_attachable_id_index",
+      "kind": "contains",
+      "to": "constraint:apps%2Fhelpdesk/attachments/index/attachments_attachable_type_attachable_id_index"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_03_01_120000_create_attachments_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/attachments/index/attachments_attachable_type_attachable_id_index",
+      "id": "constrains:constraint:apps%2Fhelpdesk/attachments/index/attachments_attachable_type_attachable_id_index->column:apps%2Fhelpdesk/attachments/attachable_type",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/attachments/attachable_type"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_03_01_120000_create_attachments_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/attachments/index/attachments_attachable_type_attachable_id_index",
+      "id": "constrains:constraint:apps%2Fhelpdesk/attachments/index/attachments_attachable_type_attachable_id_index->column:apps%2Fhelpdesk/attachments/attachable_id",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/attachments/attachable_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 12
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_02_093000_create_categories_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/categories",
+      "id": "contains:table:apps%2Fhelpdesk/categories->column:apps%2Fhelpdesk/categories/id",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/categories/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_02_093000_create_categories_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/categories",
+      "id": "contains:table:apps%2Fhelpdesk/categories->column:apps%2Fhelpdesk/categories/team_id",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/categories/team_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_02_093000_create_categories_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/categories",
+      "id": "contains:table:apps%2Fhelpdesk/categories->column:apps%2Fhelpdesk/categories/name",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/categories/name"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_02_093000_create_categories_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/categories",
+      "id": "contains:table:apps%2Fhelpdesk/categories->constraint:apps%2Fhelpdesk/categories/unique/categories_team_id_name_unique",
+      "kind": "contains",
+      "to": "constraint:apps%2Fhelpdesk/categories/unique/categories_team_id_name_unique"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_02_093000_create_categories_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/categories/unique/categories_team_id_name_unique",
+      "id": "constrains:constraint:apps%2Fhelpdesk/categories/unique/categories_team_id_name_unique->column:apps%2Fhelpdesk/categories/team_id",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/categories/team_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_02_093000_create_categories_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/categories/unique/categories_team_id_name_unique",
+      "id": "constrains:constraint:apps%2Fhelpdesk/categories/unique/categories_team_id_name_unique->column:apps%2Fhelpdesk/categories/name",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/categories/name"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_02_093000_create_categories_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/categories",
+      "id": "contains:table:apps%2Fhelpdesk/categories->constraint:apps%2Fhelpdesk/categories/foreign-key/categories_team_id_foreign",
+      "kind": "contains",
+      "to": "constraint:apps%2Fhelpdesk/categories/foreign-key/categories_team_id_foreign"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_02_093000_create_categories_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/categories/foreign-key/categories_team_id_foreign",
+      "id": "references:constraint:apps%2Fhelpdesk/categories/foreign-key/categories_team_id_foreign->table:apps%2Fhelpdesk/teams",
+      "kind": "references",
+      "to": "table:apps%2Fhelpdesk/teams"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_02_093000_create_categories_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/categories/foreign-key/categories_team_id_foreign",
+      "id": "constrains:constraint:apps%2Fhelpdesk/categories/foreign-key/categories_team_id_foreign->column:apps%2Fhelpdesk/categories/team_id",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/categories/team_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_04_02_093000_create_categories_table.php"
+        }
+      ],
+      "from": "column:apps%2Fhelpdesk/categories/team_id",
+      "id": "foreign-key:column:apps%2Fhelpdesk/categories/team_id->column:apps%2Fhelpdesk/teams/id",
+      "kind": "foreign-key",
+      "to": "column:apps%2Fhelpdesk/teams/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/ticket_events",
+      "id": "contains:table:apps%2Fhelpdesk/ticket_events->column:apps%2Fhelpdesk/ticket_events/id",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/ticket_events/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/ticket_events",
+      "id": "contains:table:apps%2Fhelpdesk/ticket_events->column:apps%2Fhelpdesk/ticket_events/ticket_id",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/ticket_events/ticket_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/ticket_events",
+      "id": "contains:table:apps%2Fhelpdesk/ticket_events->column:apps%2Fhelpdesk/ticket_events/actor_type",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/ticket_events/actor_type"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/ticket_events",
+      "id": "contains:table:apps%2Fhelpdesk/ticket_events->column:apps%2Fhelpdesk/ticket_events/actor_id",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/ticket_events/actor_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 16
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/ticket_events",
+      "id": "contains:table:apps%2Fhelpdesk/ticket_events->column:apps%2Fhelpdesk/ticket_events/type",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/ticket_events/type"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 17
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/ticket_events",
+      "id": "contains:table:apps%2Fhelpdesk/ticket_events->column:apps%2Fhelpdesk/ticket_events/payload",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/ticket_events/payload"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 18
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/ticket_events",
+      "id": "contains:table:apps%2Fhelpdesk/ticket_events->column:apps%2Fhelpdesk/ticket_events/occurred_at",
+      "kind": "contains",
+      "to": "column:apps%2Fhelpdesk/ticket_events/occurred_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/ticket_events",
+      "id": "contains:table:apps%2Fhelpdesk/ticket_events->constraint:apps%2Fhelpdesk/ticket_events/index/ticket_events_actor_type_actor_id_index",
+      "kind": "contains",
+      "to": "constraint:apps%2Fhelpdesk/ticket_events/index/ticket_events_actor_type_actor_id_index"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/ticket_events/index/ticket_events_actor_type_actor_id_index",
+      "id": "constrains:constraint:apps%2Fhelpdesk/ticket_events/index/ticket_events_actor_type_actor_id_index->column:apps%2Fhelpdesk/ticket_events/actor_type",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/ticket_events/actor_type"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/ticket_events/index/ticket_events_actor_type_actor_id_index",
+      "id": "constrains:constraint:apps%2Fhelpdesk/ticket_events/index/ticket_events_actor_type_actor_id_index->column:apps%2Fhelpdesk/ticket_events/actor_id",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/ticket_events/actor_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 16
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/ticket_events",
+      "id": "contains:table:apps%2Fhelpdesk/ticket_events->constraint:apps%2Fhelpdesk/ticket_events/index/ticket_events_type_index",
+      "kind": "contains",
+      "to": "constraint:apps%2Fhelpdesk/ticket_events/index/ticket_events_type_index"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 16
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/ticket_events/index/ticket_events_type_index",
+      "id": "constrains:constraint:apps%2Fhelpdesk/ticket_events/index/ticket_events_type_index->column:apps%2Fhelpdesk/ticket_events/type",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/ticket_events/type"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "from": "table:apps%2Fhelpdesk/ticket_events",
+      "id": "contains:table:apps%2Fhelpdesk/ticket_events->constraint:apps%2Fhelpdesk/ticket_events/foreign-key/ticket_events_ticket_id_foreign",
+      "kind": "contains",
+      "to": "constraint:apps%2Fhelpdesk/ticket_events/foreign-key/ticket_events_ticket_id_foreign"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/ticket_events/foreign-key/ticket_events_ticket_id_foreign",
+      "id": "references:constraint:apps%2Fhelpdesk/ticket_events/foreign-key/ticket_events_ticket_id_foreign->table:apps%2Fhelpdesk/tickets",
+      "kind": "references",
+      "to": "table:apps%2Fhelpdesk/tickets"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "from": "constraint:apps%2Fhelpdesk/ticket_events/foreign-key/ticket_events_ticket_id_foreign",
+      "id": "constrains:constraint:apps%2Fhelpdesk/ticket_events/foreign-key/ticket_events_ticket_id_foreign->column:apps%2Fhelpdesk/ticket_events/ticket_id",
+      "kind": "constrains",
+      "to": "column:apps%2Fhelpdesk/ticket_events/ticket_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/helpdesk/database/migrations/2024_05_20_100000_create_ticket_events_table.php"
+        }
+      ],
+      "from": "column:apps%2Fhelpdesk/ticket_events/ticket_id",
+      "id": "foreign-key:column:apps%2Fhelpdesk/ticket_events/ticket_id->column:apps%2Fhelpdesk/tickets/id",
+      "kind": "foreign-key",
+      "to": "column:apps%2Fhelpdesk/tickets/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 12
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/teams",
+      "id": "contains:table:apps%2Fsquashed/teams->column:apps%2Fsquashed/teams/id",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/teams/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/teams",
+      "id": "contains:table:apps%2Fsquashed/teams->column:apps%2Fsquashed/teams/name",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/teams/name"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/teams",
+      "id": "contains:table:apps%2Fsquashed/teams->column:apps%2Fsquashed/teams/slug",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/teams/slug"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/teams",
+      "id": "contains:table:apps%2Fsquashed/teams->column:apps%2Fsquashed/teams/created_at",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/teams/created_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 16
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/teams",
+      "id": "contains:table:apps%2Fsquashed/teams->column:apps%2Fsquashed/teams/updated_at",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/teams/updated_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 18
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/teams",
+      "id": "contains:table:apps%2Fsquashed/teams->constraint:apps%2Fsquashed/teams/unique/teams_slug_unique",
+      "kind": "contains",
+      "to": "constraint:apps%2Fsquashed/teams/unique/teams_slug_unique"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 18
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "constraint:apps%2Fsquashed/teams/unique/teams_slug_unique",
+      "id": "constrains:constraint:apps%2Fsquashed/teams/unique/teams_slug_unique->column:apps%2Fsquashed/teams/slug",
+      "kind": "constrains",
+      "to": "column:apps%2Fsquashed/teams/slug"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 22
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/tickets",
+      "id": "contains:table:apps%2Fsquashed/tickets->column:apps%2Fsquashed/tickets/id",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/tickets/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 23
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/tickets",
+      "id": "contains:table:apps%2Fsquashed/tickets->column:apps%2Fsquashed/tickets/team_id",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/tickets/team_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 24
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/tickets",
+      "id": "contains:table:apps%2Fsquashed/tickets->column:apps%2Fsquashed/tickets/title",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/tickets/title"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 25
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/tickets",
+      "id": "contains:table:apps%2Fsquashed/tickets->column:apps%2Fsquashed/tickets/status",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/tickets/status"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 12
+          },
+          "source": "apps/squashed/database/migrations/2024_06_01_000000_add_closed_at_to_tickets_table.php"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/tickets",
+      "id": "contains:table:apps%2Fsquashed/tickets->column:apps%2Fsquashed/tickets/closed_at",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/tickets/closed_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 26
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/tickets",
+      "id": "contains:table:apps%2Fsquashed/tickets->column:apps%2Fsquashed/tickets/priority",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/tickets/priority"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 27
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/tickets",
+      "id": "contains:table:apps%2Fsquashed/tickets->column:apps%2Fsquashed/tickets/created_at",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/tickets/created_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 28
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/tickets",
+      "id": "contains:table:apps%2Fsquashed/tickets->column:apps%2Fsquashed/tickets/updated_at",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/tickets/updated_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 32
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/tickets",
+      "id": "contains:table:apps%2Fsquashed/tickets->constraint:apps%2Fsquashed/tickets/foreign-key/tickets_team_id_foreign",
+      "kind": "contains",
+      "to": "constraint:apps%2Fsquashed/tickets/foreign-key/tickets_team_id_foreign"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 32
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "constraint:apps%2Fsquashed/tickets/foreign-key/tickets_team_id_foreign",
+      "id": "references:constraint:apps%2Fsquashed/tickets/foreign-key/tickets_team_id_foreign->table:apps%2Fsquashed/teams",
+      "kind": "references",
+      "to": "table:apps%2Fsquashed/teams"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 32
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "constraint:apps%2Fsquashed/tickets/foreign-key/tickets_team_id_foreign",
+      "id": "constrains:constraint:apps%2Fsquashed/tickets/foreign-key/tickets_team_id_foreign->column:apps%2Fsquashed/tickets/team_id",
+      "kind": "constrains",
+      "to": "column:apps%2Fsquashed/tickets/team_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 32
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "column:apps%2Fsquashed/tickets/team_id",
+      "id": "foreign-key:column:apps%2Fsquashed/tickets/team_id->column:apps%2Fsquashed/teams/id",
+      "kind": "foreign-key",
+      "to": "column:apps%2Fsquashed/teams/id"
+    }
+  ],
+  "schema": "database/v0"
+}

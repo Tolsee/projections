@@ -1,0 +1,21 @@
+{
+  "entities": [],
+  "metadata": {
+    "excludedDocuments": 0,
+    "externalReferences": 0,
+    "index": "missing.scip",
+    "limitations": [
+      "Only cross-file references to definitions in indexed repository files are modeled; source positions are evidence, not identity.",
+      "Symbols are SCIP symbol strings without their package version; each relationship lists at most 50, in sorted order, and counts all of them in symbolCount."
+    ],
+    "source": "SCIP definition and reference occurrences",
+    "tool": null
+  },
+  "missingInputs": [
+    "missing.scip"
+  ],
+  "presence": "absent",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "graph/v0"
+}

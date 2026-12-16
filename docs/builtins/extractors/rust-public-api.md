@@ -173,6 +173,18 @@ entities.
 
 <!-- end generated: inputs -->
 
+## Extending it with your conventions
+
+The built-in is composable: it is composed from the public
+[`rust-api`](../../../packages/extractors/rust-api/README.md) library. When your
+team marks API that isn't covered by its compatibility promise in ways rustdoc
+doesn't model (a doc comment that starts with `**Unstable:**`, a `__private`
+module, an experimental type), add the convention as a pass that reads each
+declaration's rustdoc item and keeps, drops or annotates it. You write this in a
+small typed program, run as a custom extractor, without forking the built-in;
+every other declaration is the built-in's, under the same ID. See
+[Extending](../../../packages/extractors/rust-public-api/README.md#extending).
+
 ## What a comparison shows
 
 The [`api`](../renderers/api.md) renderer displays every item and its signature
@@ -268,6 +280,9 @@ for the complete rule list.
 
 - Each projection covers one crate, one feature set, and the host machine's
   target platform; items behind other features or `cfg` flags aren't included.
+- Markers your team gives its API (an unstable doc comment, a `__private`
+  module) don't change what is public, unless you add them as a convention (see
+  [Extending](#extending-it-with-your-conventions)).
 - Compatibility checks reproduce the Cargo SemVer reference rules over rustdoc's
   output rather than running cargo-semver-checks directly, so generic bound
   changes and layout details beyond `repr` come back as `unknown`, and Cargo

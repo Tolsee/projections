@@ -1,0 +1,1 @@
+a/scenarios.json: scenario a: before is not a valid extraction: Invalid extraction: unsupported-version at /protocolVersion: Expected protocolVersion 0

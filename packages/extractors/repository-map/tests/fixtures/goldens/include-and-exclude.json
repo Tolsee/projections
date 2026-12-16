@@ -1,0 +1,98 @@
+{
+  "entities": [
+    {
+      "id": "directory:.",
+      "kind": "directory",
+      "label": "."
+    },
+    {
+      "data": {
+        "path": "docs"
+      },
+      "id": "directory:docs",
+      "kind": "directory",
+      "label": "docs"
+    },
+    {
+      "data": {
+        "path": "docs/guide"
+      },
+      "id": "directory:docs/guide",
+      "kind": "directory",
+      "label": "guide"
+    },
+    {
+      "data": {
+        "path": "docs/guide/intro.md",
+        "size": 16
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "docs/guide/intro.md"
+        }
+      ],
+      "id": "file:docs/guide/intro.md",
+      "kind": "file",
+      "label": "intro.md"
+    },
+    {
+      "data": {
+        "path": "src"
+      },
+      "id": "directory:src",
+      "kind": "directory",
+      "label": "src"
+    },
+    {
+      "data": {
+        "path": "src/main.rs",
+        "size": 13
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "src/main.rs"
+        }
+      ],
+      "id": "file:src/main.rs",
+      "kind": "file",
+      "label": "main.rs"
+    }
+  ],
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "from": "directory:.",
+      "id": "contains:directory:docs",
+      "kind": "contains",
+      "to": "directory:docs"
+    },
+    {
+      "from": "directory:docs",
+      "id": "contains:directory:docs/guide",
+      "kind": "contains",
+      "to": "directory:docs/guide"
+    },
+    {
+      "from": "directory:docs/guide",
+      "id": "contains:file:docs/guide/intro.md",
+      "kind": "contains",
+      "to": "file:docs/guide/intro.md"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:directory:src",
+      "kind": "contains",
+      "to": "directory:src"
+    },
+    {
+      "from": "directory:src",
+      "id": "contains:file:src/main.rs",
+      "kind": "contains",
+      "to": "file:src/main.rs"
+    }
+  ],
+  "schema": "graph/v0"
+}

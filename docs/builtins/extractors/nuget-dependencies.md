@@ -96,6 +96,18 @@ moving a project file shows its packages as removed and added.
 
 <!-- end generated: inputs -->
 
+## Extending it with your conventions
+
+The built-in is composable: it is composed from the public
+[`nuget`](../../../packages/extractors/nuget/README.md) library. When your
+repository has conventions NuGet knows nothing about (test or sample projects
+that aren't part of what you ship, or packages from your own feed that each
+belong to a team), leave projects out before the graph is drawn, or draw what
+your conventions mean beside it. You write this in a small typed program, run as
+a custom extractor, without forking the built-in; it keeps every other project,
+package and dependency the built-in reads, under the same IDs. See
+[Extending](../../../packages/extractors/nuget-dependencies/README.md#extending).
+
 ## What a comparison shows
 
 - **Added or removed packages** highlight new references and everything they
@@ -188,9 +200,11 @@ need:
 - **Another source of truth**, such as reading central package management
   (`Directory.Packages.props`) or `packages.lock.json` directly without running
   restore, or supporting legacy `packages.config` projects.
-- **Facts restore does not track**, like project ownership by team, which
-  deployables ship each package, or vulnerability and license data from your own
-  inventory.
+- **Facts restore does not track**, like which deployables ship each package, or
+  vulnerability and license data from your own inventory. Facts you can derive
+  from what restore resolves, such as package ownership by team, are a pass on
+  top of this extractor instead (see
+  [Extending it with your conventions](#extending-it-with-your-conventions)).
 - **A different level of detail**, such as project-to-project references alone
   without NuGet packages.
 

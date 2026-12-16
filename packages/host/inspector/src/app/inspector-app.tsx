@@ -53,6 +53,7 @@ export function InspectorApp({
   chrome = 'workbench',
   banner,
   aside,
+  detailsPanel = false,
   toolbarStart,
   utilityArea = false,
   refresh = 'auto',
@@ -425,6 +426,7 @@ export function InspectorApp({
   )
 
   const bare = chrome !== 'workbench'
+  const details = {store: controllers, onOpen, beforeLabel: pair.subjectLabels.before ?? 'A', afterLabel: pair.subjectLabels.after ?? 'B'}
   const rendererNotice = viewer && pair.resolution.notice && mentionsPath(pair.resolution.notice) ? undefined : pair.resolution.notice
   const body = (
     <InspectorBody
@@ -432,6 +434,7 @@ export function InspectorApp({
       onDismissError={() => setError(null)}
       viewer={viewer}
       bare={bare}
+      docked={detailsPanel}
       invalid={definitions?.invalid ?? []}
       failures={{
         sides,
@@ -482,11 +485,7 @@ export function InspectorApp({
     />
   )
   if (bare) {
-    return (
-      <BareFrame colorMode={theme.colorMode} viewer={viewer} mode={mode} banner={banner} aside={aside}>
-        {body}
-      </BareFrame>
-    )
+    return <BareFrame {...{colorMode: theme.colorMode, viewer, mode, banner, aside, details, dock: detailsPanel}}>{body}</BareFrame>
   }
   return (
     <InspectorWorkbench
@@ -504,12 +503,7 @@ export function InspectorApp({
         commands,
         'data-mode': mode,
       }}
-      details={{
-        store: controllers,
-        onOpen,
-        beforeLabel: pair.subjectLabels.before ?? 'A',
-        afterLabel: pair.subjectLabels.after ?? 'B',
-      }}
+      details={details}
       notes={{
         definitions: api ? definitions : undefined,
         opened: Boolean(initialDocument),

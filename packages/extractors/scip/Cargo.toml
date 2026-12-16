@@ -1,0 +1,18 @@
+[package]
+name = "projections-extractor-scip"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+anyhow = "1"
+projections-extractor-sdk = { path = "../sdk" }
+protobuf = "=3.7.2"
+scip = "0.10"
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[dev-dependencies]
+projections-extractor-sdk = { path = "../sdk", features = ["testing"] }
+tempfile = "3"

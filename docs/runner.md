@@ -46,5 +46,8 @@ Each page below covers one part of the runner:
 - [Stdio backend](runner/stdio-backend.md) details `serve --stdio`, the
   Inspector's backend for editor extensions, along with its requests, fixtures
   mode, and comparator tests.
+- [Structural rules for editors](runner/structural-rules.md) covers the
+  backend's rule tests and enforcement routes, each finding located for an
+  editor's test view and problems.
 - [Agent tools](runner/agent-tools.md) covers `mcp`, the tools coding agents
   call, and the local viewer.

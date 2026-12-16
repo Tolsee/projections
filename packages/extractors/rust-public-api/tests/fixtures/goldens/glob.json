@@ -1,0 +1,925 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "package",
+          "term": "crate",
+          "visibility": "public"
+        },
+        "signature": "crate facade"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 1
+          },
+          "source": "facade/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade",
+      "kind": "crate",
+      "label": "facade"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "re-export",
+          "source": "facade::builder::Arg",
+          "term": "re-export",
+          "visibility": "public"
+        },
+        "signature": "pub use facade::builder::Arg;"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 1
+          },
+          "source": "inner/src/builder.rs"
+        }
+      ],
+      "id": "rust:facade::Arg",
+      "kind": "re-export",
+      "label": "Arg"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "attributes": [
+          {
+            "name": "reexportedFrom",
+            "value": "facade_inner::Command"
+          }
+        ],
+        "contract": {
+          "declaration": "struct",
+          "hiddenMembers": true,
+          "native": {
+            "shape": "plain"
+          },
+          "term": "struct",
+          "visibility": "public"
+        },
+        "signature": "pub struct Command { .. }"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 8
+          },
+          "source": "inner/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade::Command",
+      "kind": "struct",
+      "label": "Command"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "RefUnwindSafe"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Command"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl RefUnwindSafe for Command"
+      },
+      "id": "rust:facade::Command: RefUnwindSafe",
+      "kind": "impl",
+      "label": "impl RefUnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Send"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Command"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Send for Command"
+      },
+      "id": "rust:facade::Command: Send",
+      "kind": "impl",
+      "label": "impl Send"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Sync"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Command"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Sync for Command"
+      },
+      "id": "rust:facade::Command: Sync",
+      "kind": "impl",
+      "label": "impl Sync"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Unpin"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Command"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Unpin for Command"
+      },
+      "id": "rust:facade::Command: Unpin",
+      "kind": "impl",
+      "label": "impl Unpin"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "UnwindSafe"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Command"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl UnwindSafe for Command"
+      },
+      "id": "rust:facade::Command: UnwindSafe",
+      "kind": "impl",
+      "label": "impl UnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "self",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "&Self"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "&str"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "pub fn name(&self) -> &str"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 17
+          },
+          "source": "inner/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade::Command::name",
+      "kind": "method",
+      "label": "name"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "name",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "&str"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "Self"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "pub fn new(name: &str) -> Self"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 13
+          },
+          "source": "inner/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade::Command::new",
+      "kind": "method",
+      "label": "new"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "attributes": [
+          {
+            "name": "reexportedFrom",
+            "value": "facade_inner::FromArgs"
+          }
+        ],
+        "contract": {
+          "declaration": "interface",
+          "term": "trait",
+          "visibility": "public"
+        },
+        "signature": "pub trait FromArgs"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 23
+          },
+          "source": "inner/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade::FromArgs",
+      "kind": "trait",
+      "label": "FromArgs"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "abstract": true,
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "command",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "&Command"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "Self"
+              }
+            }
+          ],
+          "term": "trait-method",
+          "visibility": "public"
+        },
+        "signature": "fn from_args(command: &Command) -> Self;"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 24
+          },
+          "source": "inner/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade::FromArgs::from_args",
+      "kind": "method",
+      "label": "from_args"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "attributes": [
+          {
+            "name": "reexportedFrom",
+            "value": "facade_inner::builder"
+          }
+        ],
+        "contract": {
+          "declaration": "module",
+          "term": "module",
+          "visibility": "public"
+        },
+        "signature": "pub mod builder"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 1
+          },
+          "source": "inner/src/builder.rs"
+        }
+      ],
+      "id": "rust:facade::builder",
+      "kind": "module",
+      "label": "builder"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "struct",
+          "native": {
+            "shape": "unit"
+          },
+          "term": "struct",
+          "visibility": "public"
+        },
+        "signature": "pub struct Arg"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 1
+          },
+          "source": "inner/src/builder.rs"
+        }
+      ],
+      "id": "rust:facade::builder::Arg",
+      "kind": "struct",
+      "label": "Arg"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "RefUnwindSafe"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Arg"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl RefUnwindSafe for Arg"
+      },
+      "id": "rust:facade::builder::Arg: RefUnwindSafe",
+      "kind": "impl",
+      "label": "impl RefUnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Send"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Arg"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Send for Arg"
+      },
+      "id": "rust:facade::builder::Arg: Send",
+      "kind": "impl",
+      "label": "impl Send"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Sync"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Arg"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Sync for Arg"
+      },
+      "id": "rust:facade::builder::Arg: Sync",
+      "kind": "impl",
+      "label": "impl Sync"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Unpin"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Arg"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Unpin for Arg"
+      },
+      "id": "rust:facade::builder::Arg: Unpin",
+      "kind": "impl",
+      "label": "impl Unpin"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "UnwindSafe"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Arg"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl UnwindSafe for Arg"
+      },
+      "id": "rust:facade::builder::Arg: UnwindSafe",
+      "kind": "impl",
+      "label": "impl UnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "struct",
+          "native": {
+            "shape": "unit"
+          },
+          "term": "struct",
+          "visibility": "public"
+        },
+        "signature": "pub struct ArgGroup"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 3
+          },
+          "source": "inner/src/builder.rs"
+        }
+      ],
+      "id": "rust:facade::builder::ArgGroup",
+      "kind": "struct",
+      "label": "ArgGroup"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "RefUnwindSafe"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "ArgGroup"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl RefUnwindSafe for ArgGroup"
+      },
+      "id": "rust:facade::builder::ArgGroup: RefUnwindSafe",
+      "kind": "impl",
+      "label": "impl RefUnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Send"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "ArgGroup"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Send for ArgGroup"
+      },
+      "id": "rust:facade::builder::ArgGroup: Send",
+      "kind": "impl",
+      "label": "impl Send"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Sync"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "ArgGroup"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Sync for ArgGroup"
+      },
+      "id": "rust:facade::builder::ArgGroup: Sync",
+      "kind": "impl",
+      "label": "impl Sync"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Unpin"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "ArgGroup"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Unpin for ArgGroup"
+      },
+      "id": "rust:facade::builder::ArgGroup: Unpin",
+      "kind": "impl",
+      "label": "impl Unpin"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "UnwindSafe"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "ArgGroup"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl UnwindSafe for ArgGroup"
+      },
+      "id": "rust:facade::builder::ArgGroup: UnwindSafe",
+      "kind": "impl",
+      "label": "impl UnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "function",
+          "signatures": [
+            {
+              "parameters": [],
+              "returns": {
+                "text": "Command"
+              }
+            }
+          ],
+          "term": "function",
+          "visibility": "public"
+        },
+        "signature": "pub fn parse() -> Command"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 8
+          },
+          "source": "facade/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade::parse",
+      "kind": "function",
+      "label": "parse"
+    }
+  ],
+  "metadata": {
+    "crate": "facade",
+    "crateVersion": "0.1.0",
+    "ecosystem": "rust",
+    "rustdocFormat": 61
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::Command",
+      "id": "contains:rust%3Afacade%3A%3ACommand:rust%3Afacade%3A%3ACommand%3A%20RefUnwindSafe",
+      "kind": "contains",
+      "to": "rust:facade::Command: RefUnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::Command",
+      "id": "contains:rust%3Afacade%3A%3ACommand:rust%3Afacade%3A%3ACommand%3A%20Send",
+      "kind": "contains",
+      "to": "rust:facade::Command: Send"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::Command",
+      "id": "contains:rust%3Afacade%3A%3ACommand:rust%3Afacade%3A%3ACommand%3A%20Sync",
+      "kind": "contains",
+      "to": "rust:facade::Command: Sync"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::Command",
+      "id": "contains:rust%3Afacade%3A%3ACommand:rust%3Afacade%3A%3ACommand%3A%20Unpin",
+      "kind": "contains",
+      "to": "rust:facade::Command: Unpin"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::Command",
+      "id": "contains:rust%3Afacade%3A%3ACommand:rust%3Afacade%3A%3ACommand%3A%20UnwindSafe",
+      "kind": "contains",
+      "to": "rust:facade::Command: UnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::Command",
+      "id": "contains:rust%3Afacade%3A%3ACommand:rust%3Afacade%3A%3ACommand%3A%3Aname",
+      "kind": "contains",
+      "to": "rust:facade::Command::name"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::Command",
+      "id": "contains:rust%3Afacade%3A%3ACommand:rust%3Afacade%3A%3ACommand%3A%3Anew",
+      "kind": "contains",
+      "to": "rust:facade::Command::new"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::FromArgs",
+      "id": "contains:rust%3Afacade%3A%3AFromArgs:rust%3Afacade%3A%3AFromArgs%3A%3Afrom_args",
+      "kind": "contains",
+      "to": "rust:facade::FromArgs::from_args"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::builder::Arg",
+      "id": "contains:rust%3Afacade%3A%3Abuilder%3A%3AArg:rust%3Afacade%3A%3Abuilder%3A%3AArg%3A%20RefUnwindSafe",
+      "kind": "contains",
+      "to": "rust:facade::builder::Arg: RefUnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::builder::Arg",
+      "id": "contains:rust%3Afacade%3A%3Abuilder%3A%3AArg:rust%3Afacade%3A%3Abuilder%3A%3AArg%3A%20Send",
+      "kind": "contains",
+      "to": "rust:facade::builder::Arg: Send"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::builder::Arg",
+      "id": "contains:rust%3Afacade%3A%3Abuilder%3A%3AArg:rust%3Afacade%3A%3Abuilder%3A%3AArg%3A%20Sync",
+      "kind": "contains",
+      "to": "rust:facade::builder::Arg: Sync"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::builder::Arg",
+      "id": "contains:rust%3Afacade%3A%3Abuilder%3A%3AArg:rust%3Afacade%3A%3Abuilder%3A%3AArg%3A%20Unpin",
+      "kind": "contains",
+      "to": "rust:facade::builder::Arg: Unpin"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::builder::Arg",
+      "id": "contains:rust%3Afacade%3A%3Abuilder%3A%3AArg:rust%3Afacade%3A%3Abuilder%3A%3AArg%3A%20UnwindSafe",
+      "kind": "contains",
+      "to": "rust:facade::builder::Arg: UnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::builder::ArgGroup",
+      "id": "contains:rust%3Afacade%3A%3Abuilder%3A%3AArgGroup:rust%3Afacade%3A%3Abuilder%3A%3AArgGroup%3A%20RefUnwindSafe",
+      "kind": "contains",
+      "to": "rust:facade::builder::ArgGroup: RefUnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::builder::ArgGroup",
+      "id": "contains:rust%3Afacade%3A%3Abuilder%3A%3AArgGroup:rust%3Afacade%3A%3Abuilder%3A%3AArgGroup%3A%20Send",
+      "kind": "contains",
+      "to": "rust:facade::builder::ArgGroup: Send"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::builder::ArgGroup",
+      "id": "contains:rust%3Afacade%3A%3Abuilder%3A%3AArgGroup:rust%3Afacade%3A%3Abuilder%3A%3AArgGroup%3A%20Sync",
+      "kind": "contains",
+      "to": "rust:facade::builder::ArgGroup: Sync"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::builder::ArgGroup",
+      "id": "contains:rust%3Afacade%3A%3Abuilder%3A%3AArgGroup:rust%3Afacade%3A%3Abuilder%3A%3AArgGroup%3A%20Unpin",
+      "kind": "contains",
+      "to": "rust:facade::builder::ArgGroup: Unpin"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::builder::ArgGroup",
+      "id": "contains:rust%3Afacade%3A%3Abuilder%3A%3AArgGroup:rust%3Afacade%3A%3Abuilder%3A%3AArgGroup%3A%20UnwindSafe",
+      "kind": "contains",
+      "to": "rust:facade::builder::ArgGroup: UnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::builder",
+      "id": "contains:rust%3Afacade%3A%3Abuilder:rust%3Afacade%3A%3Abuilder%3A%3AArg",
+      "kind": "contains",
+      "to": "rust:facade::builder::Arg"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::builder",
+      "id": "contains:rust%3Afacade%3A%3Abuilder:rust%3Afacade%3A%3Abuilder%3A%3AArgGroup",
+      "kind": "contains",
+      "to": "rust:facade::builder::ArgGroup"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade",
+      "id": "contains:rust%3Afacade:rust%3Afacade%3A%3AArg",
+      "kind": "contains",
+      "to": "rust:facade::Arg"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade",
+      "id": "contains:rust%3Afacade:rust%3Afacade%3A%3ACommand",
+      "kind": "contains",
+      "to": "rust:facade::Command"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade",
+      "id": "contains:rust%3Afacade:rust%3Afacade%3A%3AFromArgs",
+      "kind": "contains",
+      "to": "rust:facade::FromArgs"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade",
+      "id": "contains:rust%3Afacade:rust%3Afacade%3A%3Abuilder",
+      "kind": "contains",
+      "to": "rust:facade::builder"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade",
+      "id": "contains:rust%3Afacade:rust%3Afacade%3A%3Aparse",
+      "kind": "contains",
+      "to": "rust:facade::parse"
+    }
+  ],
+  "schema": "api/v0"
+}

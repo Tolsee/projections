@@ -1,0 +1,186 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "3.1.8"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 10
+          },
+          "source": "gems.locked"
+        }
+      ],
+      "id": "package:bigdecimal",
+      "kind": "package",
+      "label": "bigdecimal"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": ".",
+        "version": "2.0.0",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 4
+          },
+          "source": "gems.locked"
+        }
+      ],
+      "id": "package:ledger",
+      "kind": "package",
+      "label": "ledger"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "5.24.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 11
+          },
+          "source": "gems.locked"
+        }
+      ],
+      "id": "package:minitest",
+      "kind": "package",
+      "label": "minitest"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "1.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 12
+          },
+          "source": "gems.locked"
+        }
+      ],
+      "id": "package:stray",
+      "kind": "package",
+      "label": "stray"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "bundler": "2.5.18",
+        "path": ".",
+        "platforms": [
+          "ruby"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "gems.locked"
+        }
+      ],
+      "id": "project-root",
+      "kind": "project",
+      "label": "gems.rb"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "Gemfile.lock records neither Gemfile groups (development, test) nor platform conditions, so every declared gem is drawn as a dependency of the project; the Gemfile itself, Ruby code, isn't read.",
+      "A gem locked for several platforms (nokogiri for x86_64-linux and arm64-darwin) is one package, with the dependencies of every platform."
+    ],
+    "lockfile": "gems.locked",
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 3.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 5
+          },
+          "source": "gems.locked"
+        }
+      ],
+      "from": "package:ledger",
+      "id": "depends-on:package%3Aledger:package%3Abigdecimal",
+      "kind": "depends-on",
+      "label": "~> 3.1",
+      "to": "package:bigdecimal"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 18
+          },
+          "source": "gems.locked"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Aledger",
+      "kind": "depends-on",
+      "to": "package:ledger"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 5.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 19
+          },
+          "source": "gems.locked"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Aminitest",
+      "kind": "depends-on",
+      "label": "~> 5.0",
+      "to": "package:minitest"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "gems.locked"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Astray",
+      "kind": "depends-on",
+      "to": "package:stray"
+    }
+  ],
+  "schema": "graph/v0"
+}

@@ -1,9 +1,10 @@
-//! Tracked and untracked nonignored file hierarchy, with each file's size.
+//! The `repository-map` built-in: [`projections_extractor_repository_layout`]'s default composition of passes, which a
+//! team composes its own conventions on top of (see that library).
 
-use anyhow::{Result, ensure};
-use projections_extractor_sdk::{Context, Descriptor, Trust, basename, extraction, globs, parent, relative_path};
+use anyhow::Result;
+use projections_extractor_repository_layout::{defaults, extract};
+use projections_extractor_sdk::{Context, Descriptor, Trust};
 use serde_json::{Value, json};
-use std::collections::BTreeSet;
 
 pub const ID: &str = "repository-map";
 
@@ -38,86 +39,5 @@ pub fn relevance(inputs: &Value) -> Vec<String> {
 }
 
 pub fn collect(cx: &Context) -> Result<Value> {
-    let (files, definition) = (cx.files()?, cx.definition());
-    let include = globs(definition["inputs"].get("include"), "inputs.include")?;
-    let exclude = globs(definition["inputs"].get("exclude"), "inputs.exclude")?;
-    let lines = match definition["inputs"].get("lines") {
-        None | Some(Value::Null) => false,
-        Some(Value::Bool(value)) => *value,
-        Some(_) => anyhow::bail!("inputs.lines must be a boolean"),
-    };
-    // The definition's entity limit: 50,000 unless execution.maxEntities says otherwise.
-    let limit = definition["execution"]["maxEntities"].as_u64().unwrap_or(50_000) as usize;
-    let mut nodes = vec![json!({"id":"directory:.","kind":"directory","label":"."})];
-    let mut edges = vec![];
-    let mut directories = BTreeSet::from([".".to_owned()]);
-    fn add_directory(directory: &str, directories: &mut BTreeSet<String>, nodes: &mut Vec<Value>, edges: &mut Vec<Value>) {
-        if directories.contains(directory) {
-            return;
-        }
-        let p = parent(directory);
-        add_directory(p, directories, nodes, edges);
-        directories.insert(directory.to_owned());
-        nodes.push(json!({"id":format!("directory:{directory}"),"kind":"directory","label":basename(directory),"data":{"path":directory}}));
-        edges.push(json!({"id":format!("contains:directory:{directory}"),"from":format!("directory:{p}"),"to":format!("directory:{directory}"),"kind":"contains"}));
-    }
-    for file in files {
-        if file.split('/').any(|s| s == ".git")
-            || (!include.is_empty() && !include.iter().any(|g| g.is_match(file)))
-            || exclude.iter().any(|g| g.is_match(file))
-        {
-            continue;
-        }
-        relative_path(file)?;
-        let Ok(entry) = cx.entry(file) else {
-            continue;
-        };
-        let symlink = entry.symlink;
-        // The size of the revision's blob (a symlink's is its target path).
-        let mut data = json!({"path":file,"size":entry.size});
-        if lines && !symlink {
-            if let Some(count) = line_count(&cx.read_bytes(file, 256 * 1024 * 1024)?) {
-                data["lines"] = json!(count);
-            }
-        }
-        let p = parent(file);
-        add_directory(p, &mut directories, &mut nodes, &mut edges);
-        nodes.push(json!({"id":format!("file:{file}"),"kind":if symlink {"symlink"} else {"file"},
-            "label":basename(file),"data":data,"evidence":[{"kind":"file","source":file}]}));
-        edges.push(
-            json!({"id":format!("contains:file:{file}"),"from":format!("directory:{p}"),"to":format!("file:{file}"),"kind":"contains"}),
-        );
-        ensure!(
-            nodes.len() <= limit,
-            "repository-map found more than {limit} files and folders, the projection's entity limit: narrow it with inputs.include or inputs.exclude globs, or raise execution.maxEntities (up to 250000)"
-        );
-    }
-    let mut extraction = extraction("graph/v0", nodes, edges, None);
-    // The repository is what it describes, so it is always present.
-    extraction["presence"] = json!("present");
-    Ok(extraction)
-}
-
-/// Lines in a text file: newline-terminated lines plus a final unterminated one.
-/// `None` for binary content (a NUL byte in its first 8,000 bytes, as Git decides).
-fn line_count(bytes: &[u8]) -> Option<u64> {
-    if bytes[..bytes.len().min(8000)].contains(&0) {
-        return None;
-    }
-    let newlines = bytes.iter().filter(|byte| **byte == b'\n').count() as u64;
-    Some(newlines + u64::from(bytes.last().is_some_and(|byte| *byte != b'\n')))
-}
-
-#[cfg(test)]
-mod tests {
-    use super::line_count;
-
-    #[test]
-    fn counts_terminated_and_unterminated_lines_and_skips_binary() {
-        assert_eq!(line_count(b""), Some(0));
-        assert_eq!(line_count(b"one\ntwo\n"), Some(2));
-        assert_eq!(line_count(b"one\ntwo"), Some(2));
-        assert_eq!(line_count(b"\n\n"), Some(2));
-        assert_eq!(line_count(b"a\0b\n"), None);
-    }
+    extract(cx, defaults())
 }

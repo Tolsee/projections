@@ -127,6 +127,18 @@ each crate.
 
 <!-- end generated: definition -->
 
+## Extending it with your conventions
+
+The built-in is composable: it is composed from the public
+[`cargo-packages`](../../../packages/extractors/cargo-packages/README.md)
+library. When your workspace follows conventions Cargo doesn't know about (an
+`xtask` crate that isn't part of what you ship, a registry of your own, which
+team owns a crate), leave packages out before the graph is drawn, or draw what
+your conventions mean beside it. You write this in a small typed program, run as
+a custom extractor, without forking the built-in; it keeps every other package
+and dependency the built-in reads, under the same IDs. See
+[Extending](../../../packages/extractors/cargo-dependencies/README.md#extending).
+
 ## Limitations
 
 - The graph reflects everything Cargo resolved across all targets and features,

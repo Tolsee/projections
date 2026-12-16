@@ -1,0 +1,1 @@
+Cannot read go.mod: line 2: malformed require directive

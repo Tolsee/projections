@@ -1,0 +1,1 @@
+Cannot read composer.json: composer.json is not a JSON object

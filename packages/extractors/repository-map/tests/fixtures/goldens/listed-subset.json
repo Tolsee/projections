@@ -1,0 +1,50 @@
+{
+  "entities": [
+    {
+      "id": "directory:.",
+      "kind": "directory",
+      "label": "."
+    },
+    {
+      "data": {
+        "path": "src"
+      },
+      "id": "directory:src",
+      "kind": "directory",
+      "label": "src"
+    },
+    {
+      "data": {
+        "lines": 1,
+        "path": "src/also.txt",
+        "size": 5
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "src/also.txt"
+        }
+      ],
+      "id": "file:src/also.txt",
+      "kind": "file",
+      "label": "also.txt"
+    }
+  ],
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "from": "directory:.",
+      "id": "contains:directory:src",
+      "kind": "contains",
+      "to": "directory:src"
+    },
+    {
+      "from": "directory:src",
+      "id": "contains:file:src/also.txt",
+      "kind": "contains",
+      "to": "file:src/also.txt"
+    }
+  ],
+  "schema": "graph/v0"
+}

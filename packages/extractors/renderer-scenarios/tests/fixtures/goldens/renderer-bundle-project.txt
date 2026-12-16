@@ -1,0 +1,1 @@
+a/scenarios.json: scenario a: renderer.bundle .. names the project itself

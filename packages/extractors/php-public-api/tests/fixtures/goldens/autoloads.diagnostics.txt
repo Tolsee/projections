@@ -1,0 +1,1 @@
+warning: extra/Response.php:3: php:Acme\Kit\Response is declared again; the first declaration, by path, is shown

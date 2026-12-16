@@ -1,0 +1,54 @@
+{
+  "entities": [
+    {
+      "confidence": "derived",
+      "data": {
+        "blank": 0,
+        "bytes": 5,
+        "code": 2,
+        "comment": 0,
+        "files": 2,
+        "language": "JavaScript",
+        "lines": 2,
+        "testBlank": 0,
+        "testCode": 1,
+        "testComment": 0,
+        "testFiles": 1,
+        "testLines": 1,
+        "unit": "lines of code",
+        "value": 2
+      },
+      "evidence": [
+        {
+          "kind": "counted-file",
+          "source": "distribution/kept.js"
+        },
+        {
+          "kind": "counted-file",
+          "source": "web/__tests__/c.js"
+        }
+      ],
+      "id": "language:JavaScript",
+      "kind": "language",
+      "label": "JavaScript"
+    }
+  ],
+  "metadata": {
+    "counter": "tokei 15.0.0",
+    "counting": "Physical lines per file, classified by tokei. A line holding both code and a comment counts as code; documentation strings count as comments; code embedded in another language counts as its host file's language.",
+    "limitations": [
+      "Only files tokei recognizes by filename or extension are counted; every other file, including an extensionless script recognizable only by its shebang, is ignored rather than guessed at.",
+      "Test files are classified by path globs, not by their contents."
+    ],
+    "skipped": {
+      "binary": 0,
+      "oversize": 0,
+      "unreadable": 0,
+      "unrecognized": 0
+    }
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "metrics/v0"
+}

@@ -156,10 +156,11 @@ export function ComparisonFailure({error, onRetry}: {error: ComparisonError | Er
  * Where the presented view details its selection (`ProjectionViewProps.details`). In a bare view (`chrome` `none` or
  * `viewer`: an editor tab, an HTML export, the viewer's page), which has no panel, the view's own detail card, anchored
  * to the selected item: what changed, the structural rules it breaks with their messages and its connections. In the
- * workbench `none`: its docked Details panel (`DetailsDock`) presents it.
+ * workbench `none`: its docked Details panel (`DetailsDock`) presents it, as a bare view's docked panel
+ * (`docked`, `DockedDetails`) does.
  */
-export function selectionDetails(bare: boolean): 'card' | 'none' {
-  return bare ? 'card' : 'none'
+export function selectionDetails(bare: boolean, docked = false): 'card' | 'none' {
+  return bare && !docked ? 'card' : 'none'
 }
 
 /**

@@ -298,3 +298,198 @@ async fn comparator_tests_are_listed_and_run_sandboxed() {
     assert!(repo.join("tools/snapshots/order.json").is_file());
     trusted.close().await;
 }
+
+const RULES: &str = "format: projections.rules
+version: 0
+rules:
+  - id: relabelled
+    description: No item keeps the fixture's label.
+    enforcement: required
+    must:
+      select: {kind: item}
+      expression: item.label != 'Native fixture'
+      message: prose.code(item.id) + ' keeps the fixture label'
+  - id: not-a
+    description: No item is called a.
+    enforcement: advisory
+    must:
+      select: {kind: item}
+      expression: item.id != 'a'
+      message: prose.code(item.id) + ' is called a'
+";
+
+const RULE_TESTS: &str = "format: projections.rule-tests
+version: 0
+cases:
+  - name: the fixture is reported
+    extraction: {protocolVersion: 0, schema: graph/v0, entities: [{id: a, kind: item, label: Native fixture}], relationships: []}
+    expect:
+      relabelled: {outcome: violation, violations: [{entity: a}]}
+      not-a: {outcome: violation, violations: [{entity: a}]}
+  - name: another item conforms
+    extraction: {protocolVersion: 0, schema: graph/v0, entities: [{id: b, kind: item, label: B}], relationships: []}
+    expect:
+      relabelled: {outcome: violation, violations: [{entity: b}]}
+      not-a: {outcome: pass}
+";
+
+fn rules_repository(repo: &Path) {
+    fs::write(repo.join(".projections/example.rules.yaml"), RULES).unwrap();
+    fs::write(repo.join(".projections/example.rules.test.yaml"), RULE_TESTS).unwrap();
+}
+
+#[tokio::test]
+async fn rule_tests_are_listed_and_run_without_trust_each_failure_at_its_expectation() {
+    let fixture = Fixture::new(false, false, false).await;
+    let repo = fixture.root.join("repo");
+    rules_repository(&repo);
+    let tests = ".projections/example.rules.test.yaml";
+    let listed = fixture.get("/api/rule-tests").await;
+    assert_eq!(listed.status, 200, "{}", listed.text());
+    assert_eq!(
+        listed.json(),
+        json!({"files": [{
+            "path": tests, "rules": ".projections/example.rules.yaml", "projections": ["example"], "diagnostics": [],
+            "cases": [
+                {"id": "the fixture is reported", "name": "the fixture is reported", "index": 0, "location": {"path": tests, "line": 4, "column": 11}},
+                {"id": "another item conforms", "name": "another item conforms", "index": 1, "location": {"path": tests, "line": 9, "column": 11}},
+            ],
+        }], "rules": [{"projection": "example", "path": ".projections/example.rules.yaml"}]})
+    );
+
+    let run = |body: Value| {
+        let fixture = &fixture;
+        async move {
+            let response = fixture
+                .request("POST", "/api/rule-tests/run", fixture.auth(), &serde_json::to_vec(&body).unwrap())
+                .await;
+            assert_eq!(response.status, 200, "{}", response.text());
+            response.json()["results"][0].clone()
+        }
+    };
+    let result = run(json!({})).await;
+    assert_eq!(result["projection"], "example");
+    assert_eq!(result["diagnostics"], json!([]));
+    assert_eq!(result["coverage"], json!([]));
+    assert_eq!(result["cases"][0]["status"], "pass");
+    let failed = &result["cases"][1];
+    assert_eq!(failed["status"], "fail");
+    // The failure is at the rule's expectation, with what it expected and what the rule found.
+    assert_eq!(failed["failures"][0]["rule"], "relabelled");
+    assert_eq!(failed["failures"][0]["location"], json!({"path": tests, "line": 12, "column": 29}));
+    let parse = |key: &str| serde_json::from_str::<Value>(failed["failures"][0][key].as_str().unwrap()).unwrap();
+    assert_eq!(parse("expected"), json!({"outcome": "violation", "violations": [{"entity": "b"}]}));
+    assert_eq!(parse("actual"), json!({"outcome": "pass", "violations": []}));
+
+    let one = run(json!({"path": tests, "cases": ["the fixture is reported"]})).await;
+    assert_eq!(one["cases"].as_array().unwrap().len(), 1);
+    // Rule tests have no snapshots, so nothing to update.
+    let refused = fixture
+        .request("POST", "/api/rule-tests/run", fixture.auth(), br#"{"update": true}"#)
+        .await;
+    assert_eq!(refused.status, 400, "{}", refused.text());
+
+    // A rule no case shows firing is reported at its line in the rules file.
+    fs::write(
+        repo.join(".projections/example.rules.test.yaml"),
+        RULE_TESTS
+            .replace(
+                "relabelled: {outcome: violation, violations: [{entity: a}]}",
+                "relabelled: {outcome: pass}",
+            )
+            .replace(
+                "entities: [{id: a, kind: item, label: Native fixture}]",
+                "entities: [{id: a, kind: item, label: A}]",
+            ),
+    )
+    .unwrap();
+    let result = run(json!({})).await;
+    assert_eq!(result["coverage"][0]["rule"], "relabelled");
+    assert_eq!(
+        result["coverage"][0]["location"],
+        json!({"path": ".projections/example.rules.yaml", "line": 4, "column": 9})
+    );
+    // One case runs alone, and says nothing of coverage, which takes every case.
+    let one = run(json!({"path": tests, "cases": ["another item conforms"]})).await;
+    assert_eq!(one["coverage"], json!([]));
+    assert_eq!(one["cases"].as_array().unwrap().len(), 1);
+    assert_eq!(one["cases"][0]["id"], "another item conforms");
+
+    // A rules file that doesn't load is the run's diagnostics, at their place in it.
+    fs::write(
+        repo.join(".projections/example.rules.yaml"),
+        "format: projections.rules\nversion: 0\nrules: nope\n",
+    )
+    .unwrap();
+    let result = run(json!({})).await;
+    assert_eq!(result["cases"], json!([]));
+    assert_eq!(result["diagnostics"][0]["location"]["path"], ".projections/example.rules.yaml");
+    assert_eq!(result["diagnostics"][0]["location"]["line"], 3, "{result:#}");
+    fixture.close().await;
+}
+
+#[tokio::test]
+async fn enforcing_locates_each_finding_and_keeps_required_and_advisory_apart() {
+    let untrusted = Fixture::new(false, false, false).await;
+    rules_repository(&untrusted.root.join("repo"));
+    let response = untrusted.request("POST", "/api/enforce", untrusted.auth(), b"{}").await;
+    // Enforcing is a job: it takes as long as the extractions do, past a request's deadline, and can be cancelled.
+    assert_eq!(response.status, 202, "{}", response.text());
+    let job = untrusted.finished(response.json()["id"].as_str().unwrap()).await;
+    assert_eq!(job["status"], "completed", "{job:#}");
+    // The extractor is repository code, which runs only with trust: nothing to judge, and no problem in the rules.
+    let projection = &job["enforcement"]["projections"][0];
+    assert_eq!(projection["enforcement"], "fail");
+    assert!(projection["error"]["message"].is_string(), "{projection:#}");
+    assert_eq!(projection["problems"], json!([]));
+    untrusted.close().await;
+
+    let fixture = Fixture::new(true, false, false).await;
+    let repo = fixture.root.join("repo");
+    rules_repository(&repo);
+    let enforce = |body: &'static [u8]| {
+        let fixture = &fixture;
+        async move {
+            let response = fixture.request("POST", "/api/enforce", fixture.auth(), body).await;
+            assert_eq!(response.status, 202, "{}", response.text());
+            let job = fixture.finished(response.json()["id"].as_str().unwrap()).await;
+            assert_eq!(job["status"], "completed", "{job:#}");
+            job["enforcement"].clone()
+        }
+    };
+    let report = enforce(br#"{"projection": "example"}"#).await;
+    assert_eq!(report["enforcement"], "fail");
+    let projection = &report["projections"][0];
+    assert_eq!(projection["rules"], ".projections/example.rules.yaml");
+    assert_eq!(projection["verification"]["format"], "projections.verification");
+    let rules = ".projections/example.rules.yaml";
+    assert_eq!(
+        projection["problems"],
+        json!([
+            {"rule": "example/relabelled", "level": "error", "message": "`a` keeps the fixture label", "location": {"path": rules, "line": 4}},
+            {"rule": "example/not-a", "level": "warning", "message": "`a` is called a", "location": {"path": rules, "line": 11}},
+        ])
+    );
+
+    // An excepted violation is accepted: no problem, and only the advisory rule warns.
+    let excepted = RULES.replace(
+        "      message: prose.code(item.id) + ' keeps the fixture label'\n",
+        "      message: prose.code(item.id) + ' keeps the fixture label'\n    exceptions:\n      - {entity: a, reason: The fixture keeps its label.}\n",
+    );
+    fs::write(repo.join(rules), excepted).unwrap();
+    let report = enforce(b"{}").await;
+    assert_eq!(report["enforcement"], "warn");
+    let problems = report["projections"][0]["problems"].as_array().unwrap().clone();
+    assert_eq!(problems.len(), 1, "{problems:#?}");
+    assert_eq!(problems[0]["level"], "warning");
+
+    // Rules that don't load are problems at their place.
+    fs::write(repo.join(rules), "format: projections.rules\nversion: 0\nrules: nope\n").unwrap();
+    let report = enforce(b"{}").await;
+    let projection = &report["projections"][0];
+    assert_eq!(projection["enforcement"], "fail");
+    assert_eq!(projection["problems"][0]["rule"], "unenforceable-rules");
+    assert_eq!(projection["problems"][0]["location"]["path"], rules);
+    assert_eq!(projection["problems"][0]["location"]["line"], 3, "{projection:#}");
+    fixture.close().await;
+}

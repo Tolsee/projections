@@ -1,0 +1,1 @@
+Set inputs.indexer to the project's SCIP indexer (for example ["scip-typescript","index","--output","{output}"]) or inputs.index to an existing index

@@ -55,7 +55,7 @@ fn check(name: &str, root: &Path, inputs: Value) {
 }
 
 /// Mappings beside the clinic's, each its own application, that exercise what it doesn't.
-const SCENARIOS: [(&str, &[(&str, &str)]); 11] = [
+const SCENARIOS: [(&str, &[(&str, &str)]); 12] = [
     (
         "names",
         &[(
@@ -211,6 +211,24 @@ import java.util.*;
     @ElementCollection Set<Address> homes;
     @ElementCollection Set<Note> notes;
 }
+"#,
+        )],
+    ),
+    (
+        "quoted-joins",
+        &[(
+            "Order.java",
+            r#"import jakarta.persistence.*;
+import java.util.*;
+@Entity @Table(name = "\"OrderHeader\"") class Order {
+    @Id Long id;
+    @ManyToMany Set<Product> products;
+    @OneToMany List<Coupon> appliedCoupons;
+    @ManyToMany @JoinTable(name = "\"OrderTags\"") Set<Tag> tags;
+}
+@Entity @Table(name = "`ProductItem`") class Product { @Id Long id; @ManyToMany(mappedBy = "products") Set<Order> orders; }
+@Entity class Coupon { @Id String code; }
+@Entity @Table(name = "tag_values") class Tag { @Id Long id; }
 "#,
         )],
     ),

@@ -1,0 +1,1 @@
+Cannot read unversioned/Gemfile.lock: line 4: the locked gem rack has no version

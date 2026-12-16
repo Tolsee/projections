@@ -15,11 +15,12 @@ export interface CaseOutcome {
   messages: OutcomeMessage[]
 }
 
-/** A file's outcome: its cases, problems with the file itself, and the snapshots written. */
+/** A file's outcome: its cases, problems with the file itself, the snapshots written, and rule tests' rule coverage problems. */
 export interface FileOutcome {
   cases: Map<string, CaseOutcome>
   errors: OutcomeMessage[]
   written: string[]
+  coverage: OutcomeMessage[]
 }
 
 /** A value shown as expected or actual: strings as they are, anything else as indented JSON. */
@@ -65,11 +66,12 @@ export function outcomes(results: readonly FileResult[]): Map<string, FileOutcom
   for (const result of results) runs.set(result.path, (runs.get(result.path) ?? 0) + 1)
   const files = new Map<string, FileOutcome>()
   for (const result of results) {
-    const file = files.get(result.path) ?? {cases: new Map<string, CaseOutcome>(), errors: [], written: []}
+    const file = files.get(result.path) ?? {cases: new Map<string, CaseOutcome>(), errors: [], written: [], coverage: []}
     files.set(result.path, file)
     // With several projections, each message says which run it is from.
     const prefix = (runs.get(result.path) ?? 0) > 1 && result.projection ? `[${result.projection}] ` : ''
     file.errors.push(...diagnosticMessages(result.diagnostics, prefix))
+    file.coverage.push(...diagnosticMessages(result.coverage, prefix))
     file.written.push(...result.written.filter(path => !file.written.includes(path)))
     for (const item of result.cases) {
       const previous = file.cases.get(item.id)

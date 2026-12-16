@@ -1,0 +1,229 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "app",
+        "source": "local",
+        "version": "0.1.0",
+        "workspaceMember": true
+      },
+      "id": "cargo:app:local",
+      "kind": "package",
+      "label": "app"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "util",
+        "source": "local",
+        "version": "0.1.0",
+        "workspaceMember": true
+      },
+      "id": "cargo:util:local@crates%2Fa%2Futil",
+      "kind": "package",
+      "label": "util"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "util",
+        "source": "local",
+        "version": "0.2.0",
+        "workspaceMember": true
+      },
+      "id": "cargo:util:local@crates%2Fb%2Futil",
+      "kind": "package",
+      "label": "util"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "syn",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.109",
+        "workspaceMember": false
+      },
+      "id": "cargo:syn:registry%2Bhttps%3A%2F%2Fgithub.com%2Frust-lang%2Fcrates.io-index@1",
+      "kind": "package",
+      "label": "syn"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "syn",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "2.0.60",
+        "workspaceMember": false
+      },
+      "id": "cargo:syn:registry%2Bhttps%3A%2F%2Fgithub.com%2Frust-lang%2Fcrates.io-index@2",
+      "kind": "package",
+      "label": "syn"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "rope",
+        "source": "git+https://example.com/acme/rope?rev=aaaa#aaaa0000",
+        "version": "1.0.0",
+        "workspaceMember": false
+      },
+      "id": "cargo:rope:git%2Bhttps%3A%2F%2Fexample.com%2Facme%2Frope@1.0.0",
+      "kind": "package",
+      "label": "rope"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "rope",
+        "source": "git+https://example.com/acme/rope?rev=bbbb#bbbb0000",
+        "version": "1.2.0",
+        "workspaceMember": false
+      },
+      "id": "cargo:rope:git%2Bhttps%3A%2F%2Fexample.com%2Facme%2Frope@1.2.0",
+      "kind": "package",
+      "label": "rope"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "winapi",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.3.9",
+        "workspaceMember": false
+      },
+      "id": "cargo:winapi:registry%2Bhttps%3A%2F%2Fgithub.com%2Frust-lang%2Fcrates.io-index@0.3",
+      "kind": "package",
+      "label": "winapi"
+    }
+  ],
+  "metadata": {
+    "effective": true,
+    "limitations": [
+      "Cargo resolve includes target-specific dependency conditions; it is not a single-target build graph.",
+      "Cargo.lock doesn't match its manifests at this revision, so Cargo updated a copy, choosing the versions it had to from the registry as it was at extraction time."
+    ],
+    "source": "cargo metadata"
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "kinds": [
+          {
+            "kind": "normal",
+            "target": null
+          }
+        ],
+        "name": "util"
+      },
+      "from": "cargo:app:local",
+      "id": "depends-on:cargo%3Aapp%3Alocal:cargo%3Autil%3Alocal%40crates%252Fa%252Futil:util",
+      "kind": "depends-on",
+      "to": "cargo:util:local@crates%2Fa%2Futil"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "kinds": [
+          {
+            "kind": "dev",
+            "target": null
+          },
+          {
+            "kind": "normal",
+            "target": null
+          }
+        ],
+        "name": "util2"
+      },
+      "from": "cargo:app:local",
+      "id": "depends-on:cargo%3Aapp%3Alocal:cargo%3Autil%3Alocal%40crates%252Fb%252Futil:util2",
+      "kind": "depends-on",
+      "to": "cargo:util:local@crates%2Fb%2Futil"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "kinds": [
+          {
+            "kind": "build",
+            "target": null
+          }
+        ],
+        "name": "syn"
+      },
+      "from": "cargo:app:local",
+      "id": "depends-on:cargo%3Aapp%3Alocal:cargo%3Asyn%3Aregistry%252Bhttps%253A%252F%252Fgithub.com%252Frust-lang%252Fcrates.io-index%402:syn",
+      "kind": "depends-on",
+      "to": "cargo:syn:registry%2Bhttps%3A%2F%2Fgithub.com%2Frust-lang%2Fcrates.io-index@2"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "kinds": [
+          {
+            "kind": "normal",
+            "target": "cfg(windows)"
+          }
+        ],
+        "name": "winapi"
+      },
+      "from": "cargo:app:local",
+      "id": "depends-on:cargo%3Aapp%3Alocal:cargo%3Awinapi%3Aregistry%252Bhttps%253A%252F%252Fgithub.com%252Frust-lang%252Fcrates.io-index%400.3:winapi",
+      "kind": "depends-on",
+      "to": "cargo:winapi:registry%2Bhttps%3A%2F%2Fgithub.com%2Frust-lang%2Fcrates.io-index@0.3"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "kinds": [
+          {
+            "kind": "normal",
+            "target": null
+          }
+        ],
+        "name": "rope"
+      },
+      "from": "cargo:app:local",
+      "id": "depends-on:cargo%3Aapp%3Alocal:cargo%3Arope%3Agit%252Bhttps%253A%252F%252Fexample.com%252Facme%252Frope%401.0.0:rope",
+      "kind": "depends-on",
+      "to": "cargo:rope:git%2Bhttps%3A%2F%2Fexample.com%2Facme%2Frope@1.0.0"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "kinds": [
+          {
+            "kind": "normal",
+            "target": null
+          }
+        ],
+        "name": "syn"
+      },
+      "from": "cargo:util:local@crates%2Fa%2Futil",
+      "id": "depends-on:cargo%3Autil%3Alocal%40crates%252Fa%252Futil:cargo%3Asyn%3Aregistry%252Bhttps%253A%252F%252Fgithub.com%252Frust-lang%252Fcrates.io-index%401:syn",
+      "kind": "depends-on",
+      "to": "cargo:syn:registry%2Bhttps%3A%2F%2Fgithub.com%2Frust-lang%2Fcrates.io-index@1"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "kinds": [
+          {
+            "kind": "normal",
+            "target": null
+          }
+        ],
+        "name": "rope"
+      },
+      "from": "cargo:util:local@crates%2Fb%2Futil",
+      "id": "depends-on:cargo%3Autil%3Alocal%40crates%252Fb%252Futil:cargo%3Arope%3Agit%252Bhttps%253A%252F%252Fexample.com%252Facme%252Frope%401.2.0:rope",
+      "kind": "depends-on",
+      "to": "cargo:rope:git%2Bhttps%3A%2F%2Fexample.com%2Facme%2Frope@1.2.0"
+    }
+  ],
+  "schema": "graph/v0"
+}

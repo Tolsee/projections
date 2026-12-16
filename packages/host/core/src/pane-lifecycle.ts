@@ -1,6 +1,7 @@
-// A renderer pane's lifecycle as an explicit machine: loading until its frame is revealed, then ready; failed for good
-// when the host stops its renderer, until a new bundle loads. Each state keeps what the renderer has reported so far.
-import {defineMachine, ignore} from '@githubnext/projections-machine'
+// A renderer pane's lifecycle as an explicit machine: loading until its frame is revealed, presenting while the browser
+// draws it under the pane's status, then ready; failed for good when the host stops its renderer, until a new bundle
+// loads. Each state keeps what the renderer has reported so far.
+import {after, defineMachine, ignore} from '@githubnext/projections-machine'
 import type {
   DrawnSize,
   RendererDetails,
@@ -13,7 +14,7 @@ import type {
 } from '@githubnext/projections-renderer-sdk/protocol'
 import type {PaneState} from './pane.js'
 import {paintsUndrawn} from './drawn-contract.js'
-import {keptRendererErrors} from './constants.js'
+import {keptRendererErrors, revealPresentFallbackMs, revealPresentFrames} from './constants.js'
 
 /** What a pane knows of its renderer, in every state. */
 export type PaneReports = Omit<PaneState, 'status' | 'message'>
@@ -21,6 +22,11 @@ export type PaneReports = Omit<PaneState, 'status' | 'message'>
 /** The pane's state: its frame's stage, and what its renderer reported. */
 export type PaneLifecycleState =
   | {readonly kind: 'loading'; readonly reports: PaneReports}
+  /**
+   * The frame is revealed, under the pane's loading status: a browser doesn't render a frame while it's transparent, so
+   * the frame is drawn only in the frames after it's shown, and the status covers it until then (`presented`).
+   */
+  | {readonly kind: 'presenting'; readonly reports: PaneReports}
   | {readonly kind: 'ready'; readonly reports: PaneReports}
   /** The host stopped the renderer (it timed out, navigated or flooded the host): final until a new bundle loads. */
   | {readonly kind: 'failed'; readonly reports: PaneReports; readonly message: string}
@@ -29,6 +35,11 @@ export type PaneLifecycleState =
 export type PaneLifecycleEvent =
   | {readonly type: 'ready'; readonly capabilities: RendererCapabilities}
   | {readonly type: 'revealed'}
+  /**
+   * The revealed frame has been shown for `revealPresentFrames` of the host's frames, the page is hidden, or
+   * `revealPresentFallbackMs` has passed.
+   */
+  | {readonly type: 'presented'}
   | {readonly type: 'failed'; readonly message: string}
   /** The renderer acknowledged painting `progress` of the document `init`, at its frame's `size` when it says. */
   | {readonly type: 'rendered'; readonly progress: number; readonly init: InitPayload; readonly size?: FrameSize | undefined}
@@ -50,6 +61,13 @@ export type PaneLifecycleEvent =
   | {readonly type: 'reinit'}
   /** The pane loads another bundle, starting over. */
   | {readonly type: 'reloaded'}
+
+/** What a presenting pane keeps running: counting `count` of the host's frames, then sending `presented`. */
+export interface PaneLifecycleActivity {
+  readonly type: 'frames'
+  readonly key: string
+  readonly count: number
+}
 
 export const noReports: PaneReports = {steps: [], rendererErrors: [], rejected: 0, controls: []}
 
@@ -174,21 +192,38 @@ const failed = (state: Reporting, event: {message: string}): PaneLifecycleState 
   message: event.message,
 })
 
-export const paneLifecycle = defineMachine<PaneLifecycleState, PaneLifecycleEvent>()({
+export const paneLifecycle = defineMachine<PaneLifecycleState, PaneLifecycleEvent, never, PaneLifecycleActivity>()({
   states: {
     loading: {
       on: {
         ...reports,
-        revealed: state => ({kind: 'ready', reports: state.reports}),
+        revealed: state => ({kind: 'presenting', reports: state.reports}),
+        presented: ignore,
         failed,
         reinit,
         reloaded: () => loadingLifecycle,
       },
     },
+    presenting: {
+      on: {
+        ...reports,
+        revealed: ignore,
+        presented: state => ({kind: 'ready', reports: state.reports}),
+        failed,
+        reinit,
+        reloaded: () => loadingLifecycle,
+      },
+      // The fallback ends the wait on a page that runs no frames, which presents nothing either.
+      activities: () => [
+        {type: 'frames', key: 'present', count: revealPresentFrames},
+        after('present-fallback', revealPresentFallbackMs, {type: 'presented'}),
+      ],
+    },
     ready: {
       on: {
         ...reports,
         revealed: ignore,
+        presented: ignore,
         failed,
         reinit,
         reloaded: () => loadingLifecycle,
@@ -199,6 +234,7 @@ export const paneLifecycle = defineMachine<PaneLifecycleState, PaneLifecycleEven
       on: {
         ready: ignore,
         revealed: ignore,
+        presented: ignore,
         failed: ignore,
         rendered: ignore,
         resized: ignore,
@@ -222,5 +258,8 @@ export const paneLifecycle = defineMachine<PaneLifecycleState, PaneLifecycleEven
 })
 
 /** The pane's state as `RendererPane` reports it (`PaneState`): its status, its failure's message and its reports. */
-export const paneStateOf = (state: PaneLifecycleState): PaneState =>
-  state.kind === 'failed' ? {status: 'failed', message: state.message, ...state.reports} : {status: state.kind, ...state.reports}
+export function paneStateOf(state: PaneLifecycleState): PaneState {
+  if (state.kind === 'failed') return {status: 'failed', message: state.message, ...state.reports}
+  // Presenting, the pane still shows its loading status, over the frame the browser is drawing.
+  return {status: state.kind === 'presenting' ? 'loading' : state.kind, ...state.reports}
+}

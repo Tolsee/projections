@@ -1,0 +1,1 @@
+inputs.groups: inputs.groups.locks must be a nonempty string

@@ -1,0 +1,33 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "path": ".",
+        "requiresPython": ">=3.11,,"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "python/pyproject.toml"
+        }
+      ],
+      "id": "project:app",
+      "kind": "project",
+      "label": "app"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "No lockfile was read, so dependencies show their declared ranges without resolved versions or the packages they pull in.",
+      "Environment markers are recorded on relationships as `marker` but not evaluated: the graph covers every platform and Python version at once."
+    ],
+    "lockfile": null,
+    "manager": null,
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "graph/v0"
+}

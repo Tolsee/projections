@@ -46,6 +46,12 @@ dependencies must be in the repository (`charts/`). Grant tool settings such as
 `HELM_CACHE_HOME` through `execution.environment`. Helm post-renderers and
 Kustomize plugins execute code, which is why both need `--trust`.
 
+The built-in is composable: it is the default composition of the public
+[`tetragon`](../tetragon/README.md) library's passes, and this crate only
+describes it. What a team's annotations say about its policies, and the workload
+resources its platform runs services as, are passes it adds in a small custom
+extractor; see [Extending](#extending).
+
 ## What it reads
 
 - Multi-document YAML streams and `kind: List` items.
@@ -157,11 +163,70 @@ node's kernel has a probed symbol or supports `Override` and BPF LSM, and
 whether a selector ever matches. See the
 [model](../../../docs/models/runtime-policy-model.md#not-modelled).
 
+## Extending
+
+A team's policies say more than Tetragon reads: an annotation naming the team
+that owns a policy, say. Its platform may also run services as resources of its
+own, which `workloadPaths` skips because they aren't Kubernetes workloads. A
+pass after `policies` reads each policy's resource as it is declared; a pass
+before `workloads` teaches the built-in a workload kind and where its pod
+template is. The extension is a custom extractor: a small Rust program that runs
+the library's `main` with the default composition and your passes. It draws
+every policy, hook and workload the built-in draws, under the same IDs, plus
+what your passes add:
+
+```rust
+use projections_extractor_tetragon::{PASS_POLICIES, PASS_WORKLOADS, Pass, WorkloadKind, defaults};
+
+fn main() -> std::process::ExitCode {
+    // A policy's `security.example.com/owner` annotation names the team that owns it.
+    let owners = Pass::new("owners", |database| {
+        let model = &mut database.model;
+        for entity in model.entities.iter_mut().filter(|entity| entity["kind"] == "policy") {
+            let id = entity["id"].as_str().unwrap_or_default();
+            let annotations = &model.resources[id]["metadata"]["annotations"];
+            if let Some(owner) = annotations["security.example.com/owner"].as_str() {
+                entity["data"]["owner"] = owner.into();
+            }
+        }
+        Ok(())
+    });
+    // The platform's `Microservice` resources run pods from `spec.pod`.
+    let microservices = Pass::new("microservices", |database| {
+        database.workload_kinds.push(WorkloadKind::new("Microservice", &["spec", "pod"]));
+        Ok(())
+    });
+    let passes = defaults().after(PASS_POLICIES, [owners]).before(PASS_WORKLOADS, [microservices]);
+    projections_extractor_tetragon::main(passes)
+}
+```
+
+```json
+{
+  "id": "runtime-policies",
+  "extractor": {
+    "command": ["cargo", "run", "--quiet", "--manifest-path", "tools/runtime-policies/Cargo.toml"],
+    "sources": ["tools/runtime-policies"]
+  },
+  "inputs": { "paths": ["deploy/tetragon/**/*.yaml"], "workloadPaths": ["deploy/apps/*.yaml"] },
+  "renderer": "runtime-policy"
+}
+```
+
+The [`tetragon` README](../tetragon/README.md) describes the core (the policy
+model, CRDs, deployment facts and selectors), the passes and what each leaves in
+the `Database`, and the example its extension conformance test runs.
+
 ## Tests
 
 ```sh
 cargo test -p projections-extractor-tetragon-policies
 ```
+
+`tests/output.rs` pins the extraction (or failure) and the diagnostics the
+built-in writes for each fixture and input in `tests/fixtures/goldens`, byte for
+byte: every fixture, missing inputs, each kind of malformed policy or deployment
+file, skipped policies, and Helm and Kustomize with a stand-in tool.
 
 Golden extractions live beside their fixtures in `tests/fixtures`; regenerate
 them with `PROJECTIONS_UPDATE_GOLDEN=1`. Helm and Kustomize are tested through a

@@ -1,0 +1,1606 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "namespace": null,
+        "origin": "entity"
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 3
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "table:/OrderHeader",
+      "kind": "table",
+      "label": "OrderHeader"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "databaseType": null,
+        "default": null,
+        "discriminator": false,
+        "enumerated": null,
+        "generated": null,
+        "length": null,
+        "lob": false,
+        "nullable": false,
+        "precision": null,
+        "primaryKey": true,
+        "scale": null,
+        "table": "table:/OrderHeader",
+        "type": "Long",
+        "version": false
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 4
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "column:table%3A%2FOrderHeader/id",
+      "kind": "column",
+      "label": "id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "namespace": null,
+        "origin": "entity"
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 9
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "table:/ProductItem",
+      "kind": "table",
+      "label": "ProductItem"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "databaseType": null,
+        "default": null,
+        "discriminator": false,
+        "enumerated": null,
+        "generated": null,
+        "length": null,
+        "lob": false,
+        "nullable": false,
+        "precision": null,
+        "primaryKey": true,
+        "scale": null,
+        "table": "table:/ProductItem",
+        "type": "Long",
+        "version": false
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 9
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "column:table%3A%2FProductItem/id",
+      "kind": "column",
+      "label": "id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "namespace": null,
+        "origin": "entity"
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 10
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "table:/Coupon",
+      "kind": "table",
+      "label": "Coupon"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "databaseType": null,
+        "default": null,
+        "discriminator": false,
+        "enumerated": null,
+        "generated": null,
+        "length": 255,
+        "lob": false,
+        "nullable": false,
+        "precision": null,
+        "primaryKey": true,
+        "scale": null,
+        "table": "table:/Coupon",
+        "type": "String",
+        "version": false
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 10
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "column:table%3A%2FCoupon/code",
+      "kind": "column",
+      "label": "code"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "namespace": null,
+        "origin": "entity"
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 11
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "table:/tag_values",
+      "kind": "table",
+      "label": "tag_values"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "databaseType": null,
+        "default": null,
+        "discriminator": false,
+        "enumerated": null,
+        "generated": null,
+        "length": null,
+        "lob": false,
+        "nullable": false,
+        "precision": null,
+        "primaryKey": true,
+        "scale": null,
+        "table": "table:/tag_values",
+        "type": "Long",
+        "version": false
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 11
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "column:table%3A%2Ftag_values/id",
+      "kind": "column",
+      "label": "id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "namespace": null,
+        "origin": "join-table"
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 5
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "table:/OrderHeader_ProductItem",
+      "kind": "table",
+      "label": "OrderHeader_ProductItem"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "databaseType": null,
+        "default": null,
+        "discriminator": false,
+        "enumerated": null,
+        "generated": null,
+        "length": null,
+        "lob": false,
+        "nullable": false,
+        "precision": null,
+        "primaryKey": true,
+        "scale": null,
+        "table": "table:/OrderHeader_ProductItem",
+        "type": "Long",
+        "version": false
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 5
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "column:table%3A%2FOrderHeader_ProductItem/orders_id",
+      "kind": "column",
+      "label": "orders_id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "databaseType": null,
+        "default": null,
+        "discriminator": false,
+        "enumerated": null,
+        "generated": null,
+        "length": null,
+        "lob": false,
+        "nullable": false,
+        "precision": null,
+        "primaryKey": true,
+        "scale": null,
+        "table": "table:/OrderHeader_ProductItem",
+        "type": "Long",
+        "version": false
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 5
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "column:table%3A%2FOrderHeader_ProductItem/products_id",
+      "kind": "column",
+      "label": "products_id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "namespace": null,
+        "origin": "join-table"
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 6
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "table:/OrderHeader_Coupon",
+      "kind": "table",
+      "label": "OrderHeader_Coupon"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "databaseType": null,
+        "default": null,
+        "discriminator": false,
+        "enumerated": null,
+        "generated": null,
+        "length": null,
+        "lob": false,
+        "nullable": false,
+        "precision": null,
+        "primaryKey": false,
+        "scale": null,
+        "table": "table:/OrderHeader_Coupon",
+        "type": "Long",
+        "version": false
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 6
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "column:table%3A%2FOrderHeader_Coupon/Order_id",
+      "kind": "column",
+      "label": "Order_id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "databaseType": null,
+        "default": null,
+        "discriminator": false,
+        "enumerated": null,
+        "generated": null,
+        "length": null,
+        "lob": false,
+        "nullable": false,
+        "precision": null,
+        "primaryKey": false,
+        "scale": null,
+        "table": "table:/OrderHeader_Coupon",
+        "type": "String",
+        "version": false
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 6
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "column:table%3A%2FOrderHeader_Coupon/appliedCoupons_code",
+      "kind": "column",
+      "label": "appliedCoupons_code"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "namespace": null,
+        "origin": "join-table"
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 7
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "table:/OrderTags",
+      "kind": "table",
+      "label": "OrderTags"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "databaseType": null,
+        "default": null,
+        "discriminator": false,
+        "enumerated": null,
+        "generated": null,
+        "length": null,
+        "lob": false,
+        "nullable": false,
+        "precision": null,
+        "primaryKey": true,
+        "scale": null,
+        "table": "table:/OrderTags",
+        "type": "Long",
+        "version": false
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 7
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "column:table%3A%2FOrderTags/Order_id",
+      "kind": "column",
+      "label": "Order_id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "databaseType": null,
+        "default": null,
+        "discriminator": false,
+        "enumerated": null,
+        "generated": null,
+        "length": null,
+        "lob": false,
+        "nullable": false,
+        "precision": null,
+        "primaryKey": true,
+        "scale": null,
+        "table": "table:/OrderTags",
+        "type": "Long",
+        "version": false
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 7
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "column:table%3A%2FOrderTags/tags_id",
+      "kind": "column",
+      "label": "tags_id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "id"
+        ],
+        "databaseName": null,
+        "table": "table:/OrderHeader",
+        "type": "primary-key"
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 3
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "constraint:table%3A%2FOrderHeader/primary-key/%5B%22id%22%5D",
+      "kind": "constraint",
+      "label": "primary-key (id)"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "id"
+        ],
+        "databaseName": null,
+        "table": "table:/ProductItem",
+        "type": "primary-key"
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 9
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "constraint:table%3A%2FProductItem/primary-key/%5B%22id%22%5D",
+      "kind": "constraint",
+      "label": "primary-key (id)"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "code"
+        ],
+        "databaseName": null,
+        "table": "table:/Coupon",
+        "type": "primary-key"
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 10
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "constraint:table%3A%2FCoupon/primary-key/%5B%22code%22%5D",
+      "kind": "constraint",
+      "label": "primary-key (code)"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "id"
+        ],
+        "databaseName": null,
+        "table": "table:/tag_values",
+        "type": "primary-key"
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 11
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "constraint:table%3A%2Ftag_values/primary-key/%5B%22id%22%5D",
+      "kind": "constraint",
+      "label": "primary-key (id)"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "orders_id",
+          "products_id"
+        ],
+        "databaseName": null,
+        "table": "table:/OrderHeader_ProductItem",
+        "type": "primary-key"
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 5
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "constraint:table%3A%2FOrderHeader_ProductItem/primary-key/%5B%22orders_id%22%2C%22products_id%22%5D",
+      "kind": "constraint",
+      "label": "primary-key (orders_id, products_id)"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "orders_id"
+        ],
+        "databaseName": null,
+        "onDelete": null,
+        "onUpdate": null,
+        "references": [
+          "id"
+        ],
+        "table": "table:/OrderHeader_ProductItem",
+        "target": "table:/OrderHeader",
+        "type": "foreign-key"
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 5
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "constraint:table%3A%2FOrderHeader_ProductItem/foreign-key/%5B%22orders_id%22%5D/table%3A%2FOrderHeader",
+      "kind": "constraint",
+      "label": "foreign-key (orders_id)"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "products_id"
+        ],
+        "databaseName": null,
+        "onDelete": null,
+        "onUpdate": null,
+        "references": [
+          "id"
+        ],
+        "table": "table:/OrderHeader_ProductItem",
+        "target": "table:/ProductItem",
+        "type": "foreign-key"
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 5
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "constraint:table%3A%2FOrderHeader_ProductItem/foreign-key/%5B%22products_id%22%5D/table%3A%2FProductItem",
+      "kind": "constraint",
+      "label": "foreign-key (products_id)"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "appliedCoupons_code"
+        ],
+        "databaseName": null,
+        "table": "table:/OrderHeader_Coupon",
+        "type": "unique"
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 6
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "constraint:table%3A%2FOrderHeader_Coupon/unique/%5B%22appliedCoupons_code%22%5D",
+      "kind": "constraint",
+      "label": "unique (appliedCoupons_code)"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "Order_id"
+        ],
+        "databaseName": null,
+        "onDelete": null,
+        "onUpdate": null,
+        "references": [
+          "id"
+        ],
+        "table": "table:/OrderHeader_Coupon",
+        "target": "table:/OrderHeader",
+        "type": "foreign-key"
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 6
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "constraint:table%3A%2FOrderHeader_Coupon/foreign-key/%5B%22Order_id%22%5D/table%3A%2FOrderHeader",
+      "kind": "constraint",
+      "label": "foreign-key (Order_id)"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "appliedCoupons_code"
+        ],
+        "databaseName": null,
+        "onDelete": null,
+        "onUpdate": null,
+        "references": [
+          "code"
+        ],
+        "table": "table:/OrderHeader_Coupon",
+        "target": "table:/Coupon",
+        "type": "foreign-key"
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 6
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "constraint:table%3A%2FOrderHeader_Coupon/foreign-key/%5B%22appliedCoupons_code%22%5D/table%3A%2FCoupon",
+      "kind": "constraint",
+      "label": "foreign-key (appliedCoupons_code)"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "Order_id",
+          "tags_id"
+        ],
+        "databaseName": null,
+        "table": "table:/OrderTags",
+        "type": "primary-key"
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 7
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "constraint:table%3A%2FOrderTags/primary-key/%5B%22Order_id%22%2C%22tags_id%22%5D",
+      "kind": "constraint",
+      "label": "primary-key (Order_id, tags_id)"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "Order_id"
+        ],
+        "databaseName": null,
+        "onDelete": null,
+        "onUpdate": null,
+        "references": [
+          "id"
+        ],
+        "table": "table:/OrderTags",
+        "target": "table:/OrderHeader",
+        "type": "foreign-key"
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 7
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "constraint:table%3A%2FOrderTags/foreign-key/%5B%22Order_id%22%5D/table%3A%2FOrderHeader",
+      "kind": "constraint",
+      "label": "foreign-key (Order_id)"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "tags_id"
+        ],
+        "databaseName": null,
+        "onDelete": null,
+        "onUpdate": null,
+        "references": [
+          "id"
+        ],
+        "table": "table:/OrderTags",
+        "target": "table:/tag_values",
+        "type": "foreign-key"
+      },
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 7
+          },
+          "source": "Order.java"
+        }
+      ],
+      "id": "constraint:table%3A%2FOrderTags/foreign-key/%5B%22tags_id%22%5D/table%3A%2Ftag_values",
+      "kind": "constraint",
+      "label": "foreign-key (tags_id)"
+    }
+  ],
+  "metadata": {
+    "authority": "JPA annotations in Java and Kotlin sources, parsed by Projections",
+    "framework": "jpa",
+    "limitations": [
+      "Read statically from the annotations in the scanned sources, not from a running persistence unit or a live database: orm.xml and other XML mappings, programmatic configuration and schema migrations are not read.",
+      "Physical names follow JPA's defaults or Spring Boot's snake_case naming (inputs.naming); a custom PhysicalNamingStrategy or ImplicitNamingStrategy is not applied.",
+      "Column types are the declared Java or Kotlin types; dialect-specific SQL types are not inferred, and databaseType is only a declared columnDefinition.",
+      "Field access only: mapping annotations on getters (property access) are not read, and a Kotlin @get: target is ignored.",
+      "Not modeled: @SecondaryTable, @OrderColumn and map key columns, @MapsId, @Any, Hibernate @NaturalId and @Check, Bean Validation beyond @NotNull, collections inside an embeddable collection element, and generated constraint names.",
+      "Types, superclasses and constants are resolved only among the scanned sources; what they don't declare is listed in metadata.unresolved.",
+      "Annotation arguments are evaluated from literals and declared constants, with + on strings and integers and Kotlin templates of constant names; an argument evaluated any other way is listed in metadata.unresolved and JPA's default applies."
+    ],
+    "naming": "jpa",
+    "sources": [
+      "Order.java"
+    ]
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 4
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "table:/OrderHeader",
+      "id": "contains:table%3A%2FOrderHeader/column%3Atable%253A%252FOrderHeader%2Fid/",
+      "kind": "contains",
+      "to": "column:table%3A%2FOrderHeader/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 9
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "table:/ProductItem",
+      "id": "contains:table%3A%2FProductItem/column%3Atable%253A%252FProductItem%2Fid/",
+      "kind": "contains",
+      "to": "column:table%3A%2FProductItem/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 10
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "table:/Coupon",
+      "id": "contains:table%3A%2FCoupon/column%3Atable%253A%252FCoupon%2Fcode/",
+      "kind": "contains",
+      "to": "column:table%3A%2FCoupon/code"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 11
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "table:/tag_values",
+      "id": "contains:table%3A%2Ftag_values/column%3Atable%253A%252Ftag_values%2Fid/",
+      "kind": "contains",
+      "to": "column:table%3A%2Ftag_values/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 5
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "table:/OrderHeader_ProductItem",
+      "id": "contains:table%3A%2FOrderHeader_ProductItem/column%3Atable%253A%252FOrderHeader_ProductItem%2Forders_id/",
+      "kind": "contains",
+      "to": "column:table%3A%2FOrderHeader_ProductItem/orders_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 5
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "table:/OrderHeader_ProductItem",
+      "id": "contains:table%3A%2FOrderHeader_ProductItem/column%3Atable%253A%252FOrderHeader_ProductItem%2Fproducts_id/",
+      "kind": "contains",
+      "to": "column:table%3A%2FOrderHeader_ProductItem/products_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 6
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "table:/OrderHeader_Coupon",
+      "id": "contains:table%3A%2FOrderHeader_Coupon/column%3Atable%253A%252FOrderHeader_Coupon%2FOrder_id/",
+      "kind": "contains",
+      "to": "column:table%3A%2FOrderHeader_Coupon/Order_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 6
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "table:/OrderHeader_Coupon",
+      "id": "contains:table%3A%2FOrderHeader_Coupon/column%3Atable%253A%252FOrderHeader_Coupon%2FappliedCoupons_code/",
+      "kind": "contains",
+      "to": "column:table%3A%2FOrderHeader_Coupon/appliedCoupons_code"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 7
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "table:/OrderTags",
+      "id": "contains:table%3A%2FOrderTags/column%3Atable%253A%252FOrderTags%2FOrder_id/",
+      "kind": "contains",
+      "to": "column:table%3A%2FOrderTags/Order_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 7
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "table:/OrderTags",
+      "id": "contains:table%3A%2FOrderTags/column%3Atable%253A%252FOrderTags%2Ftags_id/",
+      "kind": "contains",
+      "to": "column:table%3A%2FOrderTags/tags_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 3
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "table:/OrderHeader",
+      "id": "contains:table%3A%2FOrderHeader/constraint%3Atable%253A%252FOrderHeader%2Fprimary-key%2F%255B%2522id%2522%255D/",
+      "kind": "contains",
+      "to": "constraint:table%3A%2FOrderHeader/primary-key/%5B%22id%22%5D"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 3
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "constraint:table%3A%2FOrderHeader/primary-key/%5B%22id%22%5D",
+      "id": "constrains:constraint%3Atable%253A%252FOrderHeader%2Fprimary-key%2F%255B%2522id%2522%255D/column%3Atable%253A%252FOrderHeader%2Fid/",
+      "kind": "constrains",
+      "to": "column:table%3A%2FOrderHeader/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 9
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "table:/ProductItem",
+      "id": "contains:table%3A%2FProductItem/constraint%3Atable%253A%252FProductItem%2Fprimary-key%2F%255B%2522id%2522%255D/",
+      "kind": "contains",
+      "to": "constraint:table%3A%2FProductItem/primary-key/%5B%22id%22%5D"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 9
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "constraint:table%3A%2FProductItem/primary-key/%5B%22id%22%5D",
+      "id": "constrains:constraint%3Atable%253A%252FProductItem%2Fprimary-key%2F%255B%2522id%2522%255D/column%3Atable%253A%252FProductItem%2Fid/",
+      "kind": "constrains",
+      "to": "column:table%3A%2FProductItem/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 10
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "table:/Coupon",
+      "id": "contains:table%3A%2FCoupon/constraint%3Atable%253A%252FCoupon%2Fprimary-key%2F%255B%2522code%2522%255D/",
+      "kind": "contains",
+      "to": "constraint:table%3A%2FCoupon/primary-key/%5B%22code%22%5D"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 10
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "constraint:table%3A%2FCoupon/primary-key/%5B%22code%22%5D",
+      "id": "constrains:constraint%3Atable%253A%252FCoupon%2Fprimary-key%2F%255B%2522code%2522%255D/column%3Atable%253A%252FCoupon%2Fcode/",
+      "kind": "constrains",
+      "to": "column:table%3A%2FCoupon/code"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 11
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "table:/tag_values",
+      "id": "contains:table%3A%2Ftag_values/constraint%3Atable%253A%252Ftag_values%2Fprimary-key%2F%255B%2522id%2522%255D/",
+      "kind": "contains",
+      "to": "constraint:table%3A%2Ftag_values/primary-key/%5B%22id%22%5D"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 11
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "constraint:table%3A%2Ftag_values/primary-key/%5B%22id%22%5D",
+      "id": "constrains:constraint%3Atable%253A%252Ftag_values%2Fprimary-key%2F%255B%2522id%2522%255D/column%3Atable%253A%252Ftag_values%2Fid/",
+      "kind": "constrains",
+      "to": "column:table%3A%2Ftag_values/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 5
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "table:/OrderHeader_ProductItem",
+      "id": "contains:table%3A%2FOrderHeader_ProductItem/constraint%3Atable%253A%252FOrderHeader_ProductItem%2Fprimary-key%2F%255B%2522orders_id%2522%252C%2522products_id%2522%255D/",
+      "kind": "contains",
+      "to": "constraint:table%3A%2FOrderHeader_ProductItem/primary-key/%5B%22orders_id%22%2C%22products_id%22%5D"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 5
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "constraint:table%3A%2FOrderHeader_ProductItem/primary-key/%5B%22orders_id%22%2C%22products_id%22%5D",
+      "id": "constrains:constraint%3Atable%253A%252FOrderHeader_ProductItem%2Fprimary-key%2F%255B%2522orders_id%2522%252C%2522products_id%2522%255D/column%3Atable%253A%252FOrderHeader_ProductItem%2Forders_id/",
+      "kind": "constrains",
+      "to": "column:table%3A%2FOrderHeader_ProductItem/orders_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 5
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "constraint:table%3A%2FOrderHeader_ProductItem/primary-key/%5B%22orders_id%22%2C%22products_id%22%5D",
+      "id": "constrains:constraint%3Atable%253A%252FOrderHeader_ProductItem%2Fprimary-key%2F%255B%2522orders_id%2522%252C%2522products_id%2522%255D/column%3Atable%253A%252FOrderHeader_ProductItem%2Fproducts_id/",
+      "kind": "constrains",
+      "to": "column:table%3A%2FOrderHeader_ProductItem/products_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 5
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "table:/OrderHeader_ProductItem",
+      "id": "contains:table%3A%2FOrderHeader_ProductItem/constraint%3Atable%253A%252FOrderHeader_ProductItem%2Fforeign-key%2F%255B%2522orders_id%2522%255D%2Ftable%253A%252FOrderHeader/",
+      "kind": "contains",
+      "to": "constraint:table%3A%2FOrderHeader_ProductItem/foreign-key/%5B%22orders_id%22%5D/table%3A%2FOrderHeader"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 5
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "constraint:table%3A%2FOrderHeader_ProductItem/foreign-key/%5B%22orders_id%22%5D/table%3A%2FOrderHeader",
+      "id": "references:constraint%3Atable%253A%252FOrderHeader_ProductItem%2Fforeign-key%2F%255B%2522orders_id%2522%255D%2Ftable%253A%252FOrderHeader/table%3A%2FOrderHeader/",
+      "kind": "references",
+      "to": "table:/OrderHeader"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 5
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "constraint:table%3A%2FOrderHeader_ProductItem/foreign-key/%5B%22orders_id%22%5D/table%3A%2FOrderHeader",
+      "id": "constrains:constraint%3Atable%253A%252FOrderHeader_ProductItem%2Fforeign-key%2F%255B%2522orders_id%2522%255D%2Ftable%253A%252FOrderHeader/column%3Atable%253A%252FOrderHeader_ProductItem%2Forders_id/",
+      "kind": "constrains",
+      "to": "column:table%3A%2FOrderHeader_ProductItem/orders_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 5
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "column:table%3A%2FOrderHeader_ProductItem/orders_id",
+      "id": "foreign-key:column%3Atable%253A%252FOrderHeader_ProductItem%2Forders_id/column%3Atable%253A%252FOrderHeader%2Fid/constraint%3Atable%253A%252FOrderHeader_ProductItem%2Fforeign-key%2F%255B%2522orders_id%2522%255D%2Ftable%253A%252FOrderHeader",
+      "kind": "foreign-key",
+      "to": "column:table%3A%2FOrderHeader/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 5
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "table:/OrderHeader_ProductItem",
+      "id": "contains:table%3A%2FOrderHeader_ProductItem/constraint%3Atable%253A%252FOrderHeader_ProductItem%2Fforeign-key%2F%255B%2522products_id%2522%255D%2Ftable%253A%252FProductItem/",
+      "kind": "contains",
+      "to": "constraint:table%3A%2FOrderHeader_ProductItem/foreign-key/%5B%22products_id%22%5D/table%3A%2FProductItem"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 5
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "constraint:table%3A%2FOrderHeader_ProductItem/foreign-key/%5B%22products_id%22%5D/table%3A%2FProductItem",
+      "id": "references:constraint%3Atable%253A%252FOrderHeader_ProductItem%2Fforeign-key%2F%255B%2522products_id%2522%255D%2Ftable%253A%252FProductItem/table%3A%2FProductItem/",
+      "kind": "references",
+      "to": "table:/ProductItem"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 5
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "constraint:table%3A%2FOrderHeader_ProductItem/foreign-key/%5B%22products_id%22%5D/table%3A%2FProductItem",
+      "id": "constrains:constraint%3Atable%253A%252FOrderHeader_ProductItem%2Fforeign-key%2F%255B%2522products_id%2522%255D%2Ftable%253A%252FProductItem/column%3Atable%253A%252FOrderHeader_ProductItem%2Fproducts_id/",
+      "kind": "constrains",
+      "to": "column:table%3A%2FOrderHeader_ProductItem/products_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 5
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "column:table%3A%2FOrderHeader_ProductItem/products_id",
+      "id": "foreign-key:column%3Atable%253A%252FOrderHeader_ProductItem%2Fproducts_id/column%3Atable%253A%252FProductItem%2Fid/constraint%3Atable%253A%252FOrderHeader_ProductItem%2Fforeign-key%2F%255B%2522products_id%2522%255D%2Ftable%253A%252FProductItem",
+      "kind": "foreign-key",
+      "to": "column:table%3A%2FProductItem/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 6
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "table:/OrderHeader_Coupon",
+      "id": "contains:table%3A%2FOrderHeader_Coupon/constraint%3Atable%253A%252FOrderHeader_Coupon%2Funique%2F%255B%2522appliedCoupons_code%2522%255D/",
+      "kind": "contains",
+      "to": "constraint:table%3A%2FOrderHeader_Coupon/unique/%5B%22appliedCoupons_code%22%5D"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 6
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "constraint:table%3A%2FOrderHeader_Coupon/unique/%5B%22appliedCoupons_code%22%5D",
+      "id": "constrains:constraint%3Atable%253A%252FOrderHeader_Coupon%2Funique%2F%255B%2522appliedCoupons_code%2522%255D/column%3Atable%253A%252FOrderHeader_Coupon%2FappliedCoupons_code/",
+      "kind": "constrains",
+      "to": "column:table%3A%2FOrderHeader_Coupon/appliedCoupons_code"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 6
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "table:/OrderHeader_Coupon",
+      "id": "contains:table%3A%2FOrderHeader_Coupon/constraint%3Atable%253A%252FOrderHeader_Coupon%2Fforeign-key%2F%255B%2522Order_id%2522%255D%2Ftable%253A%252FOrderHeader/",
+      "kind": "contains",
+      "to": "constraint:table%3A%2FOrderHeader_Coupon/foreign-key/%5B%22Order_id%22%5D/table%3A%2FOrderHeader"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 6
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "constraint:table%3A%2FOrderHeader_Coupon/foreign-key/%5B%22Order_id%22%5D/table%3A%2FOrderHeader",
+      "id": "references:constraint%3Atable%253A%252FOrderHeader_Coupon%2Fforeign-key%2F%255B%2522Order_id%2522%255D%2Ftable%253A%252FOrderHeader/table%3A%2FOrderHeader/",
+      "kind": "references",
+      "to": "table:/OrderHeader"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 6
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "constraint:table%3A%2FOrderHeader_Coupon/foreign-key/%5B%22Order_id%22%5D/table%3A%2FOrderHeader",
+      "id": "constrains:constraint%3Atable%253A%252FOrderHeader_Coupon%2Fforeign-key%2F%255B%2522Order_id%2522%255D%2Ftable%253A%252FOrderHeader/column%3Atable%253A%252FOrderHeader_Coupon%2FOrder_id/",
+      "kind": "constrains",
+      "to": "column:table%3A%2FOrderHeader_Coupon/Order_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 6
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "column:table%3A%2FOrderHeader_Coupon/Order_id",
+      "id": "foreign-key:column%3Atable%253A%252FOrderHeader_Coupon%2FOrder_id/column%3Atable%253A%252FOrderHeader%2Fid/constraint%3Atable%253A%252FOrderHeader_Coupon%2Fforeign-key%2F%255B%2522Order_id%2522%255D%2Ftable%253A%252FOrderHeader",
+      "kind": "foreign-key",
+      "to": "column:table%3A%2FOrderHeader/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 6
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "table:/OrderHeader_Coupon",
+      "id": "contains:table%3A%2FOrderHeader_Coupon/constraint%3Atable%253A%252FOrderHeader_Coupon%2Fforeign-key%2F%255B%2522appliedCoupons_code%2522%255D%2Ftable%253A%252FCoupon/",
+      "kind": "contains",
+      "to": "constraint:table%3A%2FOrderHeader_Coupon/foreign-key/%5B%22appliedCoupons_code%22%5D/table%3A%2FCoupon"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 6
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "constraint:table%3A%2FOrderHeader_Coupon/foreign-key/%5B%22appliedCoupons_code%22%5D/table%3A%2FCoupon",
+      "id": "references:constraint%3Atable%253A%252FOrderHeader_Coupon%2Fforeign-key%2F%255B%2522appliedCoupons_code%2522%255D%2Ftable%253A%252FCoupon/table%3A%2FCoupon/",
+      "kind": "references",
+      "to": "table:/Coupon"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 6
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "constraint:table%3A%2FOrderHeader_Coupon/foreign-key/%5B%22appliedCoupons_code%22%5D/table%3A%2FCoupon",
+      "id": "constrains:constraint%3Atable%253A%252FOrderHeader_Coupon%2Fforeign-key%2F%255B%2522appliedCoupons_code%2522%255D%2Ftable%253A%252FCoupon/column%3Atable%253A%252FOrderHeader_Coupon%2FappliedCoupons_code/",
+      "kind": "constrains",
+      "to": "column:table%3A%2FOrderHeader_Coupon/appliedCoupons_code"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 6
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "column:table%3A%2FOrderHeader_Coupon/appliedCoupons_code",
+      "id": "foreign-key:column%3Atable%253A%252FOrderHeader_Coupon%2FappliedCoupons_code/column%3Atable%253A%252FCoupon%2Fcode/constraint%3Atable%253A%252FOrderHeader_Coupon%2Fforeign-key%2F%255B%2522appliedCoupons_code%2522%255D%2Ftable%253A%252FCoupon",
+      "kind": "foreign-key",
+      "to": "column:table%3A%2FCoupon/code"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 7
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "table:/OrderTags",
+      "id": "contains:table%3A%2FOrderTags/constraint%3Atable%253A%252FOrderTags%2Fprimary-key%2F%255B%2522Order_id%2522%252C%2522tags_id%2522%255D/",
+      "kind": "contains",
+      "to": "constraint:table%3A%2FOrderTags/primary-key/%5B%22Order_id%22%2C%22tags_id%22%5D"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 7
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "constraint:table%3A%2FOrderTags/primary-key/%5B%22Order_id%22%2C%22tags_id%22%5D",
+      "id": "constrains:constraint%3Atable%253A%252FOrderTags%2Fprimary-key%2F%255B%2522Order_id%2522%252C%2522tags_id%2522%255D/column%3Atable%253A%252FOrderTags%2FOrder_id/",
+      "kind": "constrains",
+      "to": "column:table%3A%2FOrderTags/Order_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 7
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "constraint:table%3A%2FOrderTags/primary-key/%5B%22Order_id%22%2C%22tags_id%22%5D",
+      "id": "constrains:constraint%3Atable%253A%252FOrderTags%2Fprimary-key%2F%255B%2522Order_id%2522%252C%2522tags_id%2522%255D/column%3Atable%253A%252FOrderTags%2Ftags_id/",
+      "kind": "constrains",
+      "to": "column:table%3A%2FOrderTags/tags_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 7
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "table:/OrderTags",
+      "id": "contains:table%3A%2FOrderTags/constraint%3Atable%253A%252FOrderTags%2Fforeign-key%2F%255B%2522Order_id%2522%255D%2Ftable%253A%252FOrderHeader/",
+      "kind": "contains",
+      "to": "constraint:table%3A%2FOrderTags/foreign-key/%5B%22Order_id%22%5D/table%3A%2FOrderHeader"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 7
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "constraint:table%3A%2FOrderTags/foreign-key/%5B%22Order_id%22%5D/table%3A%2FOrderHeader",
+      "id": "references:constraint%3Atable%253A%252FOrderTags%2Fforeign-key%2F%255B%2522Order_id%2522%255D%2Ftable%253A%252FOrderHeader/table%3A%2FOrderHeader/",
+      "kind": "references",
+      "to": "table:/OrderHeader"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 7
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "constraint:table%3A%2FOrderTags/foreign-key/%5B%22Order_id%22%5D/table%3A%2FOrderHeader",
+      "id": "constrains:constraint%3Atable%253A%252FOrderTags%2Fforeign-key%2F%255B%2522Order_id%2522%255D%2Ftable%253A%252FOrderHeader/column%3Atable%253A%252FOrderTags%2FOrder_id/",
+      "kind": "constrains",
+      "to": "column:table%3A%2FOrderTags/Order_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 7
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "column:table%3A%2FOrderTags/Order_id",
+      "id": "foreign-key:column%3Atable%253A%252FOrderTags%2FOrder_id/column%3Atable%253A%252FOrderHeader%2Fid/constraint%3Atable%253A%252FOrderTags%2Fforeign-key%2F%255B%2522Order_id%2522%255D%2Ftable%253A%252FOrderHeader",
+      "kind": "foreign-key",
+      "to": "column:table%3A%2FOrderHeader/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 7
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "table:/OrderTags",
+      "id": "contains:table%3A%2FOrderTags/constraint%3Atable%253A%252FOrderTags%2Fforeign-key%2F%255B%2522tags_id%2522%255D%2Ftable%253A%252Ftag_values/",
+      "kind": "contains",
+      "to": "constraint:table%3A%2FOrderTags/foreign-key/%5B%22tags_id%22%5D/table%3A%2Ftag_values"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 7
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "constraint:table%3A%2FOrderTags/foreign-key/%5B%22tags_id%22%5D/table%3A%2Ftag_values",
+      "id": "references:constraint%3Atable%253A%252FOrderTags%2Fforeign-key%2F%255B%2522tags_id%2522%255D%2Ftable%253A%252Ftag_values/table%3A%2Ftag_values/",
+      "kind": "references",
+      "to": "table:/tag_values"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 7
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "constraint:table%3A%2FOrderTags/foreign-key/%5B%22tags_id%22%5D/table%3A%2Ftag_values",
+      "id": "constrains:constraint%3Atable%253A%252FOrderTags%2Fforeign-key%2F%255B%2522tags_id%2522%255D%2Ftable%253A%252Ftag_values/column%3Atable%253A%252FOrderTags%2Ftags_id/",
+      "kind": "constrains",
+      "to": "column:table%3A%2FOrderTags/tags_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "jpa-mapping",
+          "location": {
+            "line": 7
+          },
+          "source": "Order.java"
+        }
+      ],
+      "from": "column:table%3A%2FOrderTags/tags_id",
+      "id": "foreign-key:column%3Atable%253A%252FOrderTags%2Ftags_id/column%3Atable%253A%252Ftag_values%2Fid/constraint%3Atable%253A%252FOrderTags%2Fforeign-key%2F%255B%2522tags_id%2522%255D%2Ftable%253A%252Ftag_values",
+      "kind": "foreign-key",
+      "to": "column:table%3A%2Ftag_values/id"
+    }
+  ],
+  "schema": "database/v0"
+}

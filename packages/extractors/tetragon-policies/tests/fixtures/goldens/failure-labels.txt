@@ -1,0 +1,1 @@
+In policy.yaml: TracingPolicy p spec.kprobes[0] has two selectors labelled a

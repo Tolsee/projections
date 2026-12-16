@@ -1,0 +1,142 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "linkage": "automatic",
+        "package": "Dock",
+        "type": "library"
+      },
+      "id": "swiftpm:.:product:Dock",
+      "kind": "product",
+      "label": "Dock"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "package": "Dock",
+        "type": "regular"
+      },
+      "id": "swiftpm:.:target:Dock",
+      "kind": "target",
+      "label": "Dock"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "package": "Dock",
+        "type": "test"
+      },
+      "id": "swiftpm:.:target:DockTests",
+      "kind": "target",
+      "label": "DockTests"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "linkage": "automatic",
+        "package": "Local",
+        "type": "library"
+      },
+      "id": "swiftpm:Local:product:Local",
+      "kind": "product",
+      "label": "Local"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "package": "Local",
+        "type": "regular"
+      },
+      "id": "swiftpm:Local:target:Local",
+      "kind": "target",
+      "label": "Local"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "location": "https://example.com/acme/rope.git",
+        "requirement": "1.0.0..<2.0.0",
+        "source": "repository"
+      },
+      "id": "swiftpm:package:rope",
+      "kind": "external-package",
+      "label": "rope"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "Local also has Package@swift-5.10.swift, which SwiftPM uses instead of Package.swift with a matching toolchain; set `inputs.manifest` to \"dump-package\" to read the one it picks."
+    ],
+    "packages": [
+      {
+        "manifest": "static",
+        "name": "Dock",
+        "path": ".",
+        "toolsVersion": "5.9"
+      },
+      {
+        "manifest": "static",
+        "name": "Local",
+        "path": "Local",
+        "toolsVersion": "5.9"
+      }
+    ],
+    "resolved": null,
+    "unresolved": [
+      [
+        "swiftpm:.:product:Dock",
+        "Missing"
+      ],
+      [
+        "swiftpm:.:target:Dock",
+        "Gone"
+      ],
+      [
+        "swiftpm:.:target:Dock",
+        "Absent"
+      ],
+      [
+        "swiftpm:.:target:Dock",
+        "Nowhere"
+      ]
+    ]
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "product": "Rope"
+      },
+      "from": "swiftpm:.:target:Dock",
+      "id": "depends-on:swiftpm%3A.%3Atarget%3ADock:swiftpm%3Apackage%3Arope:Rope",
+      "kind": "depends-on",
+      "to": "swiftpm:package:rope"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "swiftpm:.:target:DockTests",
+      "id": "depends-on:swiftpm%3A.%3Atarget%3ADockTests:swiftpm%3A.%3Atarget%3ADock:Dock",
+      "kind": "depends-on",
+      "to": "swiftpm:.:target:Dock"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "swiftpm:.:product:Dock",
+      "id": "includes:swiftpm%3A.%3Aproduct%3ADock:swiftpm%3A.%3Atarget%3ADock",
+      "kind": "includes",
+      "to": "swiftpm:.:target:Dock"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "swiftpm:Local:product:Local",
+      "id": "includes:swiftpm%3ALocal%3Aproduct%3ALocal:swiftpm%3ALocal%3Atarget%3ALocal",
+      "kind": "includes",
+      "to": "swiftpm:Local:target:Local"
+    }
+  ],
+  "schema": "graph/v0"
+}

@@ -1,4 +1,4 @@
-use super::{batch_item, enforce, painted_enforce, rule_outcome, verification};
+use super::{batch_item, enforce, overall, painted_enforce, rule_outcome, verification};
 use crate::colour::Paint;
 use serde_json::{Value, json};
 
@@ -151,4 +151,12 @@ fn an_enforcement_is_coloured_only_when_asked() {
     assert!(painted.ends_with("Structural verification: \x1b[31mfail\x1b[0m (1 projection)\n"));
     assert_eq!(painted_enforce(&document, Paint::PLAIN), enforce(&document));
     assert!(!enforce(&document).contains('\x1b'));
+}
+
+#[test]
+fn several_enforcements_fail_when_any_fails_else_warn_when_any_warns() {
+    assert_eq!(overall(&["pass", "warn", "fail", "pass"]), "fail");
+    assert_eq!(overall(&["pass", "warn", "pass"]), "warn");
+    assert_eq!(overall(&["pass", "pass"]), "pass");
+    assert_eq!(overall(&[]), "pass");
 }

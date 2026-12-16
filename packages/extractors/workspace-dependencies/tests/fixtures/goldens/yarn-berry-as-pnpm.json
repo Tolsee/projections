@@ -1,0 +1,64 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "acme",
+        "path": ".",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 2
+          },
+          "source": "package.json"
+        }
+      ],
+      "id": "workspace-root",
+      "kind": "package",
+      "label": "acme"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "is-number"
+      },
+      "id": "package:is-number",
+      "kind": "external-package",
+      "label": "is-number"
+    }
+  ],
+  "metadata": {
+    "lockfile": null,
+    "packageManager": "pnpm",
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "devDependencies",
+        "version": "^7.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 10
+          },
+          "source": "package.json"
+        }
+      ],
+      "from": "workspace-root",
+      "id": "dependency:[\".\",\"devDependencies\",\"is-number\"]",
+      "kind": "devDependencies",
+      "label": "^7.0.0",
+      "to": "package:is-number"
+    }
+  ],
+  "schema": "graph/v0"
+}

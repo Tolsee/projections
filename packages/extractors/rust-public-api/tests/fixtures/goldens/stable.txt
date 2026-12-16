@@ -1,0 +1,1 @@
+`rust-public-api` reads rustdoc's JSON output, which requires a nightly toolchain: set `inputs.toolchain` to an installed nightly (for example `nightly-2026-09-17`), or import a generated file with `inputs.rustdocJson`: Extractor tool cargo failed: error: the option `Z` is only accepted on the nightly compiler

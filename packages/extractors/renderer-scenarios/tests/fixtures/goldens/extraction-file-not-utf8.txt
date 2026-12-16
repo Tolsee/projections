@@ -1,0 +1,1 @@
+a/scenarios.json: scenario a: extraction a/binary.json is not UTF-8: invalid utf-8 sequence of 1 bytes from index 0

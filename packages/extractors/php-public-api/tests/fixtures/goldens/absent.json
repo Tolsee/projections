@@ -1,0 +1,13 @@
+{
+  "entities": [],
+  "metadata": {
+    "ecosystem": "php"
+  },
+  "missingInputs": [
+    "composer.json"
+  ],
+  "presence": "absent",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "api/v0"
+}

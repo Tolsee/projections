@@ -1,0 +1,187 @@
+{
+  "entities": [
+    {
+      "id": "directory:.",
+      "kind": "directory",
+      "label": "."
+    },
+    {
+      "data": {
+        "lines": 1,
+        "path": "README.md",
+        "size": 6
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "README.md"
+        }
+      ],
+      "id": "file:README.md",
+      "kind": "file",
+      "label": "README.md"
+    },
+    {
+      "data": {
+        "path": "bin"
+      },
+      "id": "directory:bin",
+      "kind": "directory",
+      "label": "bin"
+    },
+    {
+      "data": {
+        "path": "bin/blob.dat",
+        "size": 3
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "bin/blob.dat"
+        }
+      ],
+      "id": "file:bin/blob.dat",
+      "kind": "file",
+      "label": "blob.dat"
+    },
+    {
+      "data": {
+        "lines": 2,
+        "path": "notes.txt",
+        "size": 7
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "notes.txt"
+        }
+      ],
+      "id": "file:notes.txt",
+      "kind": "file",
+      "label": "notes.txt"
+    },
+    {
+      "data": {
+        "path": "src"
+      },
+      "id": "directory:src",
+      "kind": "directory",
+      "label": "src"
+    },
+    {
+      "data": {
+        "lines": 1,
+        "path": "src/[literal].ts",
+        "size": 3
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "src/[literal].ts"
+        }
+      ],
+      "id": "file:src/[literal].ts",
+      "kind": "file",
+      "label": "[literal].ts"
+    },
+    {
+      "data": {
+        "lines": 1,
+        "path": "src/app.ts",
+        "size": 13
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "src/app.ts"
+        }
+      ],
+      "id": "file:src/app.ts",
+      "kind": "file",
+      "label": "app.ts"
+    },
+    {
+      "data": {
+        "path": "src/deep"
+      },
+      "id": "directory:src/deep",
+      "kind": "directory",
+      "label": "deep"
+    },
+    {
+      "data": {
+        "lines": 1,
+        "path": "src/deep/lib.ts",
+        "size": 11
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "src/deep/lib.ts"
+        }
+      ],
+      "id": "file:src/deep/lib.ts",
+      "kind": "file",
+      "label": "lib.ts"
+    }
+  ],
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "from": "directory:.",
+      "id": "contains:file:README.md",
+      "kind": "contains",
+      "to": "file:README.md"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:directory:bin",
+      "kind": "contains",
+      "to": "directory:bin"
+    },
+    {
+      "from": "directory:bin",
+      "id": "contains:file:bin/blob.dat",
+      "kind": "contains",
+      "to": "file:bin/blob.dat"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:file:notes.txt",
+      "kind": "contains",
+      "to": "file:notes.txt"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:directory:src",
+      "kind": "contains",
+      "to": "directory:src"
+    },
+    {
+      "from": "directory:src",
+      "id": "contains:file:src/[literal].ts",
+      "kind": "contains",
+      "to": "file:src/[literal].ts"
+    },
+    {
+      "from": "directory:src",
+      "id": "contains:file:src/app.ts",
+      "kind": "contains",
+      "to": "file:src/app.ts"
+    },
+    {
+      "from": "directory:src",
+      "id": "contains:directory:src/deep",
+      "kind": "contains",
+      "to": "directory:src/deep"
+    },
+    {
+      "from": "directory:src/deep",
+      "id": "contains:file:src/deep/lib.ts",
+      "kind": "contains",
+      "to": "file:src/deep/lib.ts"
+    }
+  ],
+  "schema": "graph/v0"
+}

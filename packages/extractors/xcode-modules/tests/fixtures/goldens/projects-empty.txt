@@ -1,0 +1,1 @@
+`inputs.projects` must name at least one .xcodeproj directory

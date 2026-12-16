@@ -1,0 +1,1 @@
+inputs.namespaces names PHP namespaces such as `Acme\Ledger`, not "Acme Ledger"

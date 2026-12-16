@@ -1,0 +1,86 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "package",
+          "term": "crate",
+          "visibility": "public"
+        },
+        "signature": "crate fixture"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 1
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:fixture",
+      "kind": "crate",
+      "label": "fixture"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "function",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "name",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "&str"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "String"
+              }
+            }
+          ],
+          "term": "function",
+          "visibility": "public"
+        },
+        "signature": "pub fn hello(name: &str) -> String"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 1
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:fixture::hello",
+      "kind": "function",
+      "label": "hello"
+    }
+  ],
+  "metadata": {
+    "crate": "fixture",
+    "crateVersion": "0.1.0",
+    "ecosystem": "rust",
+    "rustdocFormat": 61
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "rust:fixture",
+      "id": "contains:rust%3Afixture:rust%3Afixture%3A%3Ahello",
+      "kind": "contains",
+      "to": "rust:fixture::hello"
+    }
+  ],
+  "schema": "api/v0"
+}

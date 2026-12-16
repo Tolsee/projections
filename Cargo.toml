@@ -17,7 +17,7 @@ exclude = ["packages/extractors/sdk-go"]
 resolver = "2"
 
 [workspace.package]
-version = "0.7.0-rc.4"
+version = "0.7.0"
 edition = "2024"
 license = "MIT"
 # Where releases are published; dist builds installer download URLs from it.

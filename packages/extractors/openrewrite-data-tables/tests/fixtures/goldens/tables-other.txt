@@ -1,0 +1,1 @@
+None of other/notes.csv is an OpenRewrite data table this extractor reads. It reads org.openrewrite.java.table.TypeUses, org.openrewrite.java.table.MethodCalls, org.openrewrite.maven.table.DependenciesInUse, identified by the `# @name` line OpenRewrite writes above the header, else by the file name

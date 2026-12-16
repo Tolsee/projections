@@ -265,6 +265,11 @@ fn main() -> std::process::ExitCode {
             return failed();
         }
         let report = diagnostics::report(&error);
+        // An input file the command can't use exits as an invalid command line does, never as a failed check would.
+        let failed = || match error.downcast_ref::<projections_cli::runtime::InvalidInput>() {
+            Some(_) => std::process::ExitCode::from(projections_cli::runtime::INVALID_INPUT_STATUS),
+            None => failed(),
+        };
         if json {
             let _ = output(&diagnostics::document(report.clone()), None, 32 * 1024 * 1024);
         }

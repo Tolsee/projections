@@ -1,0 +1,101 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "app",
+        "path": ".",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "package.json"
+        }
+      ],
+      "id": "workspace-root",
+      "kind": "package",
+      "label": "app"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "path": "packages/a",
+        "version": "1.0.0",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "packages/a/package.json"
+        }
+      ],
+      "id": "workspace:./packages/a",
+      "kind": "package",
+      "label": "packages/a"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "b",
+        "path": "packages/b",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/b/package.json"
+        }
+      ],
+      "id": "workspace:./packages/b",
+      "kind": "package",
+      "label": "b"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "a"
+      },
+      "id": "package:a",
+      "kind": "external-package",
+      "label": "a"
+    }
+  ],
+  "metadata": {
+    "lockfile": null,
+    "packageManager": "npm",
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": "*"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/b/package.json"
+        }
+      ],
+      "from": "workspace:./packages/b",
+      "id": "dependency:[\"./packages/b\",\"dependencies\",\"a\"]",
+      "kind": "dependencies",
+      "label": "*",
+      "to": "package:a"
+    }
+  ],
+  "schema": "graph/v0"
+}

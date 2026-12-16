@@ -34,7 +34,10 @@ export const lerpBox = (a: SchemaBox, b: SchemaBox, t: number): SchemaBox => ({
   height: lerp(a.height, b.height, t),
 })
 
-/** A link drawn another way in the next stage fades out on its old drawing, is absent mid-move, and fades in on its new one. */
+/**
+ * A link drawn another way in the next stage, that no morph carries (see `link-morph.ts`), fades out on its old drawing,
+ * is absent mid-move, and fades in on its new one.
+ */
 export function redrawPresence(mix: number): number {
   return showsAfter(mix) ? smooth(Math.max(0, (mix - (1 - redrawFade)) / redrawFade)) : 1 - smooth(Math.min(1, mix / redrawFade))
 }

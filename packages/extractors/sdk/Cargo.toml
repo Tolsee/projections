@@ -14,8 +14,8 @@ categories = ["development-tools"]
 [dependencies]
 anyhow = "1"
 # The Engine's strict JSON parser, which rejects duplicate keys and unsafe numbers.
-projections-engine = { path = "../../engine", version = "0.7.0-rc.4", default-features = false }
-projections-tokens = { path = "../../tokens", version = "0.7.0-rc.4" }
+projections-engine = { path = "../../engine", version = "0.7.0", default-features = false }
+projections-tokens = { path = "../../tokens", version = "0.7.0" }
 regex = "1"
 serde_json = { version = "1", features = ["float_roundtrip"] }
 yaml-rust2 = { version = "0.13.0", default-features = false }

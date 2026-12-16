@@ -7,6 +7,7 @@ const {session} = require('./helpers.cjs')
 
 const workflows = [
   require('./workflows/testing.cjs'),
+  require('./workflows/structural-rules.cjs'),
   require('./workflows/rules-language.cjs'),
   require('./workflows/explore.cjs'),
   require('./workflows/inspector.cjs'),

@@ -134,15 +134,16 @@ fn a_teams_naming_strategy_composes_on_the_default() {
             "purchase_order_gift_notes",
         ])
     );
-    // Every table the strategy names is prefixed: an entity's, a collection table's, and a join table's, named from
-    // its owner's. A quoted name is kept as written.
+    // Every table the strategy names is prefixed: an entity's, a collection table's, and a join table's, whose implicit
+    // name is built from its owner's prefixed name and prefixed again, as Hibernate does. A quoted name is kept as
+    // written.
     assert_eq!(
         tables(&extended),
         set(&[
             "LegacyCoupon",
             "shop_customer",
             "shop_purchase_order",
-            "shop_purchase_order_applied_coupons",
+            "shop_shop_purchase_order_applied_coupons",
             "shop_purchase_order_gift_notes",
         ])
     );

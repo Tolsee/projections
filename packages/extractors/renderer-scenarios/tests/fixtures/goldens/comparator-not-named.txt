@@ -1,0 +1,1 @@
+a/scenarios.json: scenario a: comparator must name a comparator file: `comparator.yaml`, or a name ending in `.comparator.yaml` (or `.yml`)

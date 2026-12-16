@@ -1,0 +1,488 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "../../engines/billing",
+        "version": "0.1.0",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 27
+          },
+          "source": "apps/web/Gemfile.lock"
+        }
+      ],
+      "id": "package:billing",
+      "kind": "package",
+      "label": "billing"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/ https://gems.example.com/",
+        "version": "1.17.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 39
+          },
+          "source": "apps/web/Gemfile.lock"
+        }
+      ],
+      "id": "package:ffi",
+      "kind": "package",
+      "label": "ffi"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "ref": "2222222",
+        "revision": "2222222222222222222222222222222222222222",
+        "source": "git+https://github.com/acme/gadgets.git",
+        "version": "0.3.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 16
+          },
+          "source": "apps/web/Gemfile.lock"
+        }
+      ],
+      "id": "package:gadgets",
+      "kind": "package",
+      "label": "gadgets"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/ https://gems.example.com/",
+        "version": "2.8.7"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 49
+          },
+          "source": "apps/web/Gemfile.lock"
+        }
+      ],
+      "id": "package:mini_portile2",
+      "kind": "package",
+      "label": "mini_portile2"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/ https://gems.example.com/",
+        "version": "6.19.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 41
+          },
+          "source": "apps/web/Gemfile.lock"
+        }
+      ],
+      "id": "package:money",
+      "kind": "package",
+      "label": "money"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/ https://gems.example.com/",
+        "version": "1.16.7"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 42
+          },
+          "source": "apps/web/Gemfile.lock"
+        }
+      ],
+      "id": "package:nokogiri",
+      "kind": "package",
+      "label": "nokogiri"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "../../../outside",
+        "version": "0.0.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 33
+          },
+          "source": "apps/web/Gemfile.lock"
+        }
+      ],
+      "id": "package:outside",
+      "kind": "package",
+      "label": "outside"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/ https://gems.example.com/",
+        "version": "1.7.3"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 48
+          },
+          "source": "apps/web/Gemfile.lock"
+        }
+      ],
+      "id": "package:racc@1.7.3",
+      "kind": "package",
+      "label": "racc"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/ https://gems.example.com/",
+        "version": "1.8.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 47
+          },
+          "source": "apps/web/Gemfile.lock"
+        }
+      ],
+      "id": "package:racc@1.8.1",
+      "kind": "package",
+      "label": "racc"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "plugin": "artifactory",
+        "source": "https://packages.example.com/",
+        "version": "1.2.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 22
+          },
+          "source": "apps/web/Gemfile.lock"
+        }
+      ],
+      "id": "package:vault",
+      "kind": "package",
+      "label": "vault"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "glob": "gems/*/*.gemspec",
+        "revision": "1111111111111111111111111111111111111111",
+        "source": "git+https://github.com/acme/widgets.git",
+        "tag": "v2.0.0",
+        "version": "2.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 7
+          },
+          "source": "apps/web/Gemfile.lock"
+        }
+      ],
+      "id": "package:widgets",
+      "kind": "package",
+      "label": "widgets"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "id": "package:windows-only",
+      "kind": "package",
+      "label": "windows-only"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "bundler": "2.5.18",
+        "path": "apps/web",
+        "platforms": [
+          "arm64-darwin",
+          "x86_64-linux"
+        ],
+        "ruby": "3.3.4p94"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "apps/web/Gemfile.lock"
+        }
+      ],
+      "id": "project-root",
+      "kind": "project",
+      "label": "Gemfile"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "Gemfile.lock records neither Gemfile groups (development, test) nor platform conditions, so every declared gem is drawn as a dependency of the project; the Gemfile itself, Ruby code, isn't read.",
+      "A gem locked for several platforms (nokogiri for x86_64-linux and arm64-darwin) is one package, with the dependencies of every platform."
+    ],
+    "lockfile": "apps/web/Gemfile.lock",
+    "unresolved": [
+      [
+        "project-root",
+        "windows-only"
+      ]
+    ]
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 6.19"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 28
+          },
+          "source": "apps/web/Gemfile.lock"
+        }
+      ],
+      "from": "package:billing",
+      "id": "depends-on:package%3Abilling:package%3Amoney",
+      "kind": "depends-on",
+      "label": "~> 6.19",
+      "to": "package:money"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 2.8.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 45
+          },
+          "source": "apps/web/Gemfile.lock"
+        }
+      ],
+      "from": "package:nokogiri",
+      "id": "depends-on:package%3Anokogiri:package%3Amini_portile2",
+      "kind": "depends-on",
+      "label": "~> 2.8.2",
+      "to": "package:mini_portile2"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 43
+          },
+          "source": "apps/web/Gemfile.lock"
+        }
+      ],
+      "from": "package:nokogiri",
+      "id": "depends-on:package%3Anokogiri:package%3Aracc%401.7.3",
+      "kind": "depends-on",
+      "label": "~> 1.4",
+      "to": "package:racc@1.7.3"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 43
+          },
+          "source": "apps/web/Gemfile.lock"
+        }
+      ],
+      "from": "package:nokogiri",
+      "id": "depends-on:package%3Anokogiri:package%3Aracc%401.8.1",
+      "kind": "depends-on",
+      "label": "~> 1.4",
+      "to": "package:racc@1.8.1"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 56
+          },
+          "source": "apps/web/Gemfile.lock"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Abilling",
+      "kind": "depends-on",
+      "to": "package:billing"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 57
+          },
+          "source": "apps/web/Gemfile.lock"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Affi",
+      "kind": "depends-on",
+      "to": "package:ffi"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 58
+          },
+          "source": "apps/web/Gemfile.lock"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agadgets",
+      "kind": "depends-on",
+      "to": "package:gadgets"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 1.16, < 2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 59
+          },
+          "source": "apps/web/Gemfile.lock"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Anokogiri",
+      "kind": "depends-on",
+      "label": ">= 1.16, < 2",
+      "to": "package:nokogiri"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 60
+          },
+          "source": "apps/web/Gemfile.lock"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Aoutside",
+      "kind": "depends-on",
+      "to": "package:outside"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 61
+          },
+          "source": "apps/web/Gemfile.lock"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Avault",
+      "kind": "depends-on",
+      "to": "package:vault"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 62
+          },
+          "source": "apps/web/Gemfile.lock"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Awidgets",
+      "kind": "depends-on",
+      "to": "package:widgets"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 63
+          },
+          "source": "apps/web/Gemfile.lock"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Awindows-only",
+      "kind": "depends-on",
+      "label": "~> 1.0",
+      "to": "package:windows-only"
+    }
+  ],
+  "schema": "graph/v0"
+}

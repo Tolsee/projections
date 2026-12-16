@@ -1,0 +1,1 @@
+inputs.paths names migrations of one application; select it with inputs.application

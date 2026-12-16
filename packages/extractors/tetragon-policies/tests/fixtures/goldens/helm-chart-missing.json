@@ -1,0 +1,19 @@
+{
+  "entities": [],
+  "metadata": {
+    "engine": "tetragon",
+    "limitations": [],
+    "policies": 0,
+    "sources": []
+  },
+  "missingInputs": [
+    "deploy/missing"
+  ],
+  "presence": "absent",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "architecture/v0",
+  "vocabularies": [
+    "runtime-policy/v0"
+  ]
+}

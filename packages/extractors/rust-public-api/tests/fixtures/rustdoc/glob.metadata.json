@@ -1,0 +1,149 @@
+{
+ "build_directory": "{root}/target",
+ "metadata": null,
+ "packages": [
+  {
+   "authors": [],
+   "categories": [],
+   "default_run": null,
+   "dependencies": [
+    {
+     "features": [
+      "color"
+     ],
+     "kind": null,
+     "name": "facade-inner",
+     "optional": false,
+     "path": "{root}/inner",
+     "registry": null,
+     "rename": "inner",
+     "req": "*",
+     "source": null,
+     "target": null,
+     "uses_default_features": true
+    }
+   ],
+   "description": null,
+   "documentation": null,
+   "edition": "2021",
+   "features": {},
+   "homepage": null,
+   "id": "path+file://{root}/facade#0.1.0",
+   "keywords": [],
+   "license": null,
+   "license_file": null,
+   "links": null,
+   "manifest_path": "{root}/facade/Cargo.toml",
+   "metadata": null,
+   "name": "facade",
+   "publish": null,
+   "readme": null,
+   "repository": null,
+   "rust_version": null,
+   "source": null,
+   "targets": [
+    {
+     "crate_types": [
+      "lib"
+     ],
+     "doc": true,
+     "doctest": true,
+     "edition": "2021",
+     "kind": [
+      "lib"
+     ],
+     "name": "facade",
+     "src_path": "{root}/facade/src/lib.rs",
+     "test": true
+    }
+   ],
+   "version": "0.1.0"
+  },
+  {
+   "authors": [],
+   "categories": [],
+   "default_run": null,
+   "dependencies": [],
+   "description": null,
+   "documentation": null,
+   "edition": "2021",
+   "features": {
+    "color": []
+   },
+   "homepage": null,
+   "id": "path+file://{root}/inner#facade-inner@0.1.0",
+   "keywords": [],
+   "license": null,
+   "license_file": null,
+   "links": null,
+   "manifest_path": "{root}/inner/Cargo.toml",
+   "metadata": null,
+   "name": "facade-inner",
+   "publish": null,
+   "readme": null,
+   "repository": null,
+   "rust_version": null,
+   "source": null,
+   "targets": [
+    {
+     "crate_types": [
+      "lib"
+     ],
+     "doc": true,
+     "doctest": true,
+     "edition": "2021",
+     "kind": [
+      "lib"
+     ],
+     "name": "facade_inner",
+     "src_path": "{root}/inner/src/lib.rs",
+     "test": true
+    }
+   ],
+   "version": "0.1.0"
+  }
+ ],
+ "resolve": {
+  "nodes": [
+   {
+    "dependencies": [
+     "path+file://{root}/inner#facade-inner@0.1.0"
+    ],
+    "deps": [
+     {
+      "dep_kinds": [
+       {
+        "kind": null,
+        "target": null
+       }
+      ],
+      "name": "inner",
+      "pkg": "path+file://{root}/inner#facade-inner@0.1.0"
+     }
+    ],
+    "features": [],
+    "id": "path+file://{root}/facade#0.1.0"
+   },
+   {
+    "dependencies": [],
+    "deps": [],
+    "features": [
+     "color"
+    ],
+    "id": "path+file://{root}/inner#facade-inner@0.1.0"
+   }
+  ],
+  "root": null
+ },
+ "target_directory": "{root}/target",
+ "version": 1,
+ "workspace_default_members": [
+  "path+file://{root}/facade#0.1.0",
+  "path+file://{root}/inner#facade-inner@0.1.0"
+ ],
+ "workspace_members": [
+  "path+file://{root}/facade#0.1.0",
+  "path+file://{root}/inner#facade-inner@0.1.0"
+ ],
+ "workspace_root": "{root}"
+}

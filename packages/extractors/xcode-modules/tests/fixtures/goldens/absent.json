@@ -1,0 +1,20 @@
+{
+  "entities": [],
+  "metadata": {
+    "limitations": [
+      "Imports are read from the Swift sources' text: imports inside `#if` count whichever branch they're in (marked `conditional`), and `canImport` isn't evaluated."
+    ],
+    "missingSources": [],
+    "projects": [],
+    "unreadSources": [],
+    "unresolved": [],
+    "unresolvedModules": []
+  },
+  "missingInputs": [
+    "**/*.xcodeproj/project.pbxproj"
+  ],
+  "presence": "absent",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "graph/v0"
+}

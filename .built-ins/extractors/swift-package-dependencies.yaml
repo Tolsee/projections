@@ -1,2 +1,7 @@
-decomposed: {}
-pending: [extractors/swift-package-dependencies]
+decomposed:
+  extractors/swift-package-dependencies:
+    library: [packages/extractors/swift-packages]
+    entry: [packages/extractors/swift-package-dependencies/src/lib.rs]
+    composition: defaults
+    conformance: packages/extractors/swift-packages/tests/extend.rs
+pending: []

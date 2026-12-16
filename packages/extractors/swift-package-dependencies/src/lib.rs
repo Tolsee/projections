@@ -1,15 +1,18 @@
-//! A Swift package's graph: its products and targets, what each target
-//! depends on, and the packages it uses with the versions `Package.resolved`
-//! pins. `Package.swift` is read without running it by default; SwiftPM's own
-//! evaluation (`swift package dump-package`) is opt-in.
+//! Swift package dependencies: a Swift package's graph, its products and targets, what each target depends on, and the
+//! packages it uses with the versions `Package.resolved` pins. `Package.swift` is read without running it by default;
+//! SwiftPM's own evaluation (`swift package dump-package`) is opt-in.
+//!
+//! The built-in is composable (see docs/design/decomposable-built-ins.md): everything it extracts is the public
+//! `projections-extractor-swift-packages` library, and its extraction is that library's default composition,
+//! `extract(cx, defaults())`, as a custom extractor that composes its own conventions on top runs it. This crate only
+//! describes it.
 
-mod graph;
-mod packages;
-
-use anyhow::{Result, bail};
-use packages::Mode;
-use projections_extractor_sdk::{Context, Descriptor, Trust, extraction, input, repository_path};
+use anyhow::Result;
+use projections_extractor_sdk::{Context, Descriptor, Trust};
+use projections_extractor_swift_packages::{defaults, extract};
 use serde_json::{Value, json};
+
+pub use projections_extractor_swift_packages::requires_trust;
 
 pub const ID: &str = "swift-package-dependencies";
 
@@ -35,11 +38,6 @@ pub fn descriptor() -> Descriptor {
     }
 }
 
-/// Only `swift package dump-package` runs anything: it compiles and runs the manifest.
-pub fn requires_trust(inputs: &Value) -> bool {
-    inputs.get("manifest").and_then(Value::as_str) == Some("dump-package")
-}
-
 /// The files whose changes may change what it shows, given `inputs`: its default relevance hints, globs relative to the
 /// project ([`projections_extractor_sdk::relevance`]). Soft: they never limit what it reads.
 pub fn relevance(inputs: &Value) -> Vec<String> {
@@ -62,71 +60,7 @@ pub fn programs(inputs: &Value) -> Vec<projections_extractor_sdk::Program> {
     ]
 }
 
+/// The default composition of the `swift-packages` library's passes.
 pub fn collect(cx: &Context) -> Result<Value> {
-    let definition = cx.definition();
-    let root = repository_path(input(definition, "root", Some("."))?)?;
-    let mode = mode(definition)?;
-    let manifest = join(&root, "Package.swift");
-    let declared = match &mode {
-        Mode::Imported(path) => path.to_string(),
-        _ => manifest,
-    };
-    // A revision without the package (before it was added) has no graph.
-    if !cx.subject_exists(&declared)? {
-        return Ok(extraction(
-            "graph/v0",
-            vec![],
-            vec![],
-            Some(json!({"packages": [], "unresolved": []})),
-        ));
-    }
-    let packages = packages::read(cx, &root, &mode)?;
-    let resolved = join(&root, "Package.resolved");
-    let pins = if cx.exists(&resolved)? {
-        projections_extractor_swift_support::resolved::read(&cx.read_json(&resolved)?)?
-    } else {
-        Vec::new()
-    };
-    let graph = graph::Graph::build(&packages, &pins);
-    let mut metadata = json!({
-        "packages": packages.iter().map(packages::Package::describe).collect::<Vec<_>>(),
-        "resolved": (!pins.is_empty() || cx.exists(&resolved)?).then_some(resolved),
-        "unresolved": graph.unresolved,
-    });
-    let limitations = packages::limitations(cx, &packages)?;
-    if !limitations.is_empty() {
-        metadata["limitations"] = json!(limitations);
-    }
-    Ok(extraction("graph/v0", graph.entities, graph.relationships, Some(metadata)))
+    extract(cx, defaults())
 }
-
-fn mode(definition: &Value) -> Result<Mode<'_>> {
-    let inputs = &definition["inputs"];
-    let imported = inputs
-        .get("manifestJsonPath")
-        .map(|_| input(definition, "manifestJsonPath", None))
-        .transpose()?;
-    match (input(definition, "manifest", Some("static"))?, imported) {
-        ("static", None) => Ok(Mode::Static),
-        ("static", Some(path)) => Ok(Mode::Imported(path)),
-        ("dump-package", None) => Ok(Mode::DumpPackage {
-            swift: input(definition, "swiftPath", Some("swift"))?,
-        }),
-        ("dump-package", Some(_)) => {
-            bail!("`inputs.manifestJsonPath` imports dump-package output; it can't be combined with `inputs.manifest: \"dump-package\"`")
-        }
-        (other, _) => bail!("`inputs.manifest` must be \"static\" or \"dump-package\", not {other:?}"),
-    }
-}
-
-/// `name` in the directory `dir` (empty for the project's root).
-pub(crate) fn join(dir: &str, name: &str) -> String {
-    if dir.is_empty() || dir == "." {
-        name.to_owned()
-    } else {
-        format!("{dir}/{name}")
-    }
-}
-
-#[cfg(test)]
-mod tests;

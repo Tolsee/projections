@@ -1,0 +1,957 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "reference": "06de7dd0b896d76bbb6a9af0cb7784bf8aea7fba",
+        "source": "https://github.com/guzzle/guzzle.git",
+        "version": "7.8.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 63
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "id": "package:guzzlehttp%2Fguzzle",
+      "kind": "package",
+      "label": "guzzlehttp/guzzle"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "reference": "d91f37acc4c92d8949cd1ff671d5ebba2f7d61fd",
+        "source": "https://github.com/guzzle/promises.git",
+        "version": "2.0.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 90
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "id": "package:guzzlehttp%2Fpromises",
+      "kind": "package",
+      "label": "guzzlehttp/promises"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "reference": "9909fa18b12262ce8356f4f1552de0ae90d475c3",
+        "source": "https://github.com/guzzle/psr7.git",
+        "version": "2.6.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 109
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "id": "package:guzzlehttp%2Fpsr7",
+      "kind": "package",
+      "label": "guzzlehttp/psr7"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "dev": true,
+        "reference": "57d413c2bf70fd1f535e70e7a9f61f474204df29",
+        "source": "https://github.com/hamcrest/hamcrest-php.git",
+        "version": "v2.0.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 298
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "id": "package:hamcrest%2Fhamcrest-php",
+      "kind": "package",
+      "label": "hamcrest/hamcrest-php"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "dev": true,
+        "reference": "b7230923fec6a8c67cdfe8717db931301b666837",
+        "source": "https://github.com/mockery/mockery.git",
+        "version": "1.6.7"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 317
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "id": "package:mockery%2Fmockery",
+      "kind": "package",
+      "label": "mockery/mockery"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "reference": "3e56b1d17c75b58ec91ba5b1ebaf15cf74445d9e",
+        "source": "https://github.com/moneyphp/money.git",
+        "version": "v4.5.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 135
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "id": "package:moneyphp%2Fmoney",
+      "kind": "package",
+      "label": "moneyphp/money"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "reference": "e949ddf4398bb3296343f9f4992783a757cf2afe",
+        "source": "https://github.com/Seldaek/monolog.git",
+        "version": "3.5.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 157
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "id": "package:monolog%2Fmonolog",
+      "kind": "package",
+      "label": "monolog/monolog"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "dev": true,
+        "reference": "e7b1114cde38504b3c66abcb5b47eb1447bde4e0",
+        "source": "https://github.com/myclabs/DeepCopy.git",
+        "version": "1.11.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 338
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "id": "package:myclabs%2Fdeep-copy",
+      "kind": "package",
+      "label": "myclabs/deep-copy"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "dev": true,
+        "reference": "f90749a6bc5be596bce51390d66dde071ab0839b",
+        "source": "https://github.com/sebastianbergmann/phpunit.git",
+        "version": "10.5.5"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 357
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "id": "package:phpunit%2Fphpunit",
+      "kind": "package",
+      "label": "phpunit/phpunit"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "reference": "ee7568a7e4f75afc62b64b4a510229dcd415bb52",
+        "source": "https://github.com/php-fig/http-client.git",
+        "version": "1.0.3"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 180
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "id": "package:psr%2Fhttp-client",
+      "kind": "package",
+      "label": "psr/http-client"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "reference": "875c92f38af24d3b57066e04ece53d5b05f0a449",
+        "source": "https://github.com/php-fig/http-factory.git",
+        "version": "1.0.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 200
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "id": "package:psr%2Fhttp-factory",
+      "kind": "package",
+      "label": "psr/http-factory"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "reference": "50619c93457737ee05007c405f17b0069a6b0edc",
+        "source": "https://github.com/php-fig/http-message.git",
+        "version": "2.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 220
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "id": "package:psr%2Fhttp-message",
+      "kind": "package",
+      "label": "psr/http-message"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "reference": "81d7ba178c3ef12511d13ff00eb25d7d32a99a64",
+        "source": "https://github.com/php-fig/log.git",
+        "version": "3.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 239
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "id": "package:psr%2Flog",
+      "kind": "package",
+      "label": "psr/log"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "reference": "d64ce99c3472c9291006fee3bd4a1c380ce9619d",
+        "source": "https://github.com/ralouphie/getallheaders.git",
+        "version": "3.0.3"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 258
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "id": "package:ralouphie%2Fgetallheaders",
+      "kind": "package",
+      "label": "ralouphie/getallheaders"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "dev": true,
+        "reference": "08ff8cb7fa09e919f1692e559add8659229e3641",
+        "source": "https://github.com/sebastianbergmann/version.git",
+        "version": "4.0.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 379
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "id": "package:sebastian%2Fversion",
+      "kind": "package",
+      "label": "sebastian/version"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "reference": "f1b4cd293fe189ea742fd3e236f4fa0cb12511bc",
+        "source": "https://github.com/symfony/deprecation-contracts.git",
+        "version": "v3.4.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 277
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "id": "package:symfony%2Fdeprecation-contracts",
+      "kind": "package",
+      "label": "symfony/deprecation-contracts"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "lockfile": "composer.lock",
+        "name": "acme/storefront",
+        "path": ".",
+        "php": "^8.2",
+        "platform": [
+          "ext-intl *",
+          "ext-pdo *"
+        ],
+        "platformDev": [
+          "ext-xdebug *"
+        ],
+        "replace": [
+          "symfony/polyfill-php80 *"
+        ],
+        "type": "project"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "composer.json"
+        }
+      ],
+      "id": "project:.",
+      "kind": "project",
+      "label": "acme/storefront"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "lockfile": "composer.lock",
+        "name": "acme/billing",
+        "path": "packages/billing",
+        "php": "^8.2",
+        "type": "library"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "packages/billing/composer.json"
+        }
+      ],
+      "id": "project:packages%2Fbilling",
+      "kind": "project",
+      "label": "acme/billing"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "lockfile": "composer.lock",
+        "name": "acme/catalog",
+        "path": "packages/catalog",
+        "php": "^8.2",
+        "type": "library"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "packages/catalog/composer.json"
+        }
+      ],
+      "id": "project:packages%2Fcatalog",
+      "kind": "project",
+      "label": "acme/catalog"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "lockfile": "composer.lock",
+        "name": "acme/support",
+        "path": "packages/support",
+        "php": "^8.2",
+        "type": "library"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "packages/support/composer.json"
+        }
+      ],
+      "id": "project:packages%2Fsupport",
+      "kind": "project",
+      "label": "acme/support"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "Every composer.json is a project, outside vendor, node_modules and test fixture directories. Each is resolved with the composer.lock beside it, else with the lockfile of a project that installs it from a path repository; without either, its requirements are constraints with no versions and no packages of their own.",
+      "A required name is the repository's own project when a lockfile installs it from a path repository, when some project's path repository installs from a project of that name, or when some project replaces it. Composer reads repositories from the root package only; any project's path repositories count here.",
+      "Platform requirements (php, ext-*, lib-*, composer-plugin-api) aren't packages: a project's are its php, platform and platformDev data, and a locked package's aren't drawn.",
+      "Only the files are read: neither repositories other than path ones (VCS, Satis, private Packagist) nor Composer's resolution is consulted, so a project without a lockfile shows what it requires, not what Composer would install."
+    ],
+    "lockfiles": [
+      "composer.lock"
+    ],
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "2.0.2",
+        "version": "^1.5.3 || ^2.0.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 63
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "from": "package:guzzlehttp%2Fguzzle",
+      "id": "depends-on:package%3Aguzzlehttp%252Fguzzle:package%3Aguzzlehttp%252Fpromises",
+      "kind": "depends-on",
+      "label": "^1.5.3 || ^2.0.1",
+      "to": "package:guzzlehttp%2Fpromises"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "2.6.2",
+        "version": "^1.9.1 || ^2.5.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 63
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "from": "package:guzzlehttp%2Fguzzle",
+      "id": "depends-on:package%3Aguzzlehttp%252Fguzzle:package%3Aguzzlehttp%252Fpsr7",
+      "kind": "depends-on",
+      "label": "^1.9.1 || ^2.5.1",
+      "to": "package:guzzlehttp%2Fpsr7"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "1.0.3",
+        "version": "^1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 63
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "from": "package:guzzlehttp%2Fguzzle",
+      "id": "depends-on:package%3Aguzzlehttp%252Fguzzle:package%3Apsr%252Fhttp-client",
+      "kind": "depends-on",
+      "label": "^1.0",
+      "to": "package:psr%2Fhttp-client"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "v3.4.0",
+        "version": "^2.2 || ^3.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 63
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "from": "package:guzzlehttp%2Fguzzle",
+      "id": "depends-on:package%3Aguzzlehttp%252Fguzzle:package%3Asymfony%252Fdeprecation-contracts",
+      "kind": "depends-on",
+      "label": "^2.2 || ^3.0",
+      "to": "package:symfony%2Fdeprecation-contracts"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "1.0.2",
+        "version": "^1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 109
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "from": "package:guzzlehttp%2Fpsr7",
+      "id": "depends-on:package%3Aguzzlehttp%252Fpsr7:package%3Apsr%252Fhttp-factory",
+      "kind": "depends-on",
+      "label": "^1.0",
+      "to": "package:psr%2Fhttp-factory"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "2.0",
+        "version": "^1.1 || ^2.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 109
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "from": "package:guzzlehttp%2Fpsr7",
+      "id": "depends-on:package%3Aguzzlehttp%252Fpsr7:package%3Apsr%252Fhttp-message",
+      "kind": "depends-on",
+      "label": "^1.1 || ^2.0",
+      "to": "package:psr%2Fhttp-message"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "3.0.3",
+        "version": "^3.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 109
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "from": "package:guzzlehttp%2Fpsr7",
+      "id": "depends-on:package%3Aguzzlehttp%252Fpsr7:package%3Aralouphie%252Fgetallheaders",
+      "kind": "depends-on",
+      "label": "^3.0",
+      "to": "package:ralouphie%2Fgetallheaders"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "v2.0.1",
+        "version": "^2.0.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 317
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "from": "package:mockery%2Fmockery",
+      "id": "depends-on:package%3Amockery%252Fmockery:package%3Ahamcrest%252Fhamcrest-php",
+      "kind": "depends-on",
+      "label": "^2.0.1",
+      "to": "package:hamcrest%2Fhamcrest-php"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "3.0.0",
+        "version": "^2.0 || ^3.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 157
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "from": "package:monolog%2Fmonolog",
+      "id": "depends-on:package%3Amonolog%252Fmonolog:package%3Apsr%252Flog",
+      "kind": "depends-on",
+      "label": "^2.0 || ^3.0",
+      "to": "package:psr%2Flog"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "1.11.1",
+        "version": "^1.10.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 357
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "from": "package:phpunit%2Fphpunit",
+      "id": "depends-on:package%3Aphpunit%252Fphpunit:package%3Amyclabs%252Fdeep-copy",
+      "kind": "depends-on",
+      "label": "^1.10.1",
+      "to": "package:myclabs%2Fdeep-copy"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "4.0.1",
+        "version": "^4.0.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 357
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "from": "package:phpunit%2Fphpunit",
+      "id": "depends-on:package%3Aphpunit%252Fphpunit:package%3Asebastian%252Fversion",
+      "kind": "depends-on",
+      "label": "^4.0.1",
+      "to": "package:sebastian%2Fversion"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "2.0",
+        "version": "^1.0 || ^2.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 180
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "from": "package:psr%2Fhttp-client",
+      "id": "depends-on:package%3Apsr%252Fhttp-client:package%3Apsr%252Fhttp-message",
+      "kind": "depends-on",
+      "label": "^1.0 || ^2.0",
+      "to": "package:psr%2Fhttp-message"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "2.0",
+        "version": "^1.0 || ^2.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 200
+          },
+          "source": "composer.lock"
+        }
+      ],
+      "from": "package:psr%2Fhttp-factory",
+      "id": "depends-on:package%3Apsr%252Fhttp-factory:package%3Apsr%252Fhttp-message",
+      "kind": "depends-on",
+      "label": "^1.0 || ^2.0",
+      "to": "package:psr%2Fhttp-message"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "7.8.1",
+        "version": "^7.8"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 11
+          },
+          "source": "composer.json"
+        }
+      ],
+      "from": "project:.",
+      "id": "depends-on:project%3A.:package%3Aguzzlehttp%252Fguzzle",
+      "kind": "depends-on",
+      "label": "^7.8",
+      "to": "package:guzzlehttp%2Fguzzle"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "3.5.0",
+        "version": "^3.5"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 12
+          },
+          "source": "composer.json"
+        }
+      ],
+      "from": "project:.",
+      "id": "depends-on:project%3A.:package%3Amonolog%252Fmonolog",
+      "kind": "depends-on",
+      "label": "^3.5",
+      "to": "package:monolog%2Fmonolog"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "dev-main",
+        "version": "@dev"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 9
+          },
+          "source": "composer.json"
+        }
+      ],
+      "from": "project:.",
+      "id": "depends-on:project%3A.:project%3Apackages%252Fbilling",
+      "kind": "depends-on",
+      "label": "@dev",
+      "to": "project:packages%2Fbilling"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "dev-main",
+        "version": "@dev"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 10
+          },
+          "source": "composer.json"
+        }
+      ],
+      "from": "project:.",
+      "id": "depends-on:project%3A.:project%3Apackages%252Fcatalog",
+      "kind": "depends-on",
+      "label": "@dev",
+      "to": "project:packages%2Fcatalog"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "v4.5.0",
+        "version": "^4.3"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 7
+          },
+          "source": "packages/billing/composer.json"
+        }
+      ],
+      "from": "project:packages%2Fbilling",
+      "id": "depends-on:project%3Apackages%252Fbilling:package%3Amoneyphp%252Fmoney",
+      "kind": "depends-on",
+      "label": "^4.3",
+      "to": "package:moneyphp%2Fmoney"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "dev-main",
+        "version": "@dev"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 6
+          },
+          "source": "packages/billing/composer.json"
+        }
+      ],
+      "from": "project:packages%2Fbilling",
+      "id": "depends-on:project%3Apackages%252Fbilling:project%3Apackages%252Fsupport",
+      "kind": "depends-on",
+      "label": "@dev",
+      "to": "project:packages%2Fsupport"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "psr/log-implementation",
+        "resolved": "3.5.0",
+        "version": "^1.0 || ^2.0 || ^3.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 7
+          },
+          "source": "packages/catalog/composer.json"
+        }
+      ],
+      "from": "project:packages%2Fcatalog",
+      "id": "depends-on:project%3Apackages%252Fcatalog:package%3Amonolog%252Fmonolog:psr%2Flog-implementation",
+      "kind": "depends-on",
+      "label": "^1.0 || ^2.0 || ^3.0",
+      "to": "package:monolog%2Fmonolog"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "dev-main",
+        "version": "@dev"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 6
+          },
+          "source": "packages/catalog/composer.json"
+        }
+      ],
+      "from": "project:packages%2Fcatalog",
+      "id": "depends-on:project%3Apackages%252Fcatalog:project%3Apackages%252Fsupport",
+      "kind": "depends-on",
+      "label": "@dev",
+      "to": "project:packages%2Fsupport"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "3.0.0",
+        "version": "^3.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 6
+          },
+          "source": "packages/support/composer.json"
+        }
+      ],
+      "from": "project:packages%2Fsupport",
+      "id": "depends-on:project%3Apackages%252Fsupport:package%3Apsr%252Flog",
+      "kind": "depends-on",
+      "label": "^3.0",
+      "to": "package:psr%2Flog"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "1.6.7",
+        "version": "^1.6"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 17
+          },
+          "source": "composer.json"
+        }
+      ],
+      "from": "project:.",
+      "id": "devDependencies:project%3A.:package%3Amockery%252Fmockery",
+      "kind": "devDependencies",
+      "label": "^1.6",
+      "to": "package:mockery%2Fmockery"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "10.5.5",
+        "version": "^10.5"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 16
+          },
+          "source": "composer.json"
+        }
+      ],
+      "from": "project:.",
+      "id": "devDependencies:project%3A.:package%3Aphpunit%252Fphpunit",
+      "kind": "devDependencies",
+      "label": "^10.5",
+      "to": "package:phpunit%2Fphpunit"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "^10.5"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 10
+          },
+          "source": "packages/billing/composer.json"
+        }
+      ],
+      "from": "project:packages%2Fbilling",
+      "id": "devDependencies:project%3Apackages%252Fbilling:package%3Aphpunit%252Fphpunit",
+      "kind": "devDependencies",
+      "label": "^10.5",
+      "to": "package:phpunit%2Fphpunit"
+    }
+  ],
+  "schema": "graph/v0"
+}

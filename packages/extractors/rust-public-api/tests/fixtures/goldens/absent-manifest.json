@@ -1,0 +1,13 @@
+{
+  "entities": [],
+  "metadata": {
+    "ecosystem": "rust"
+  },
+  "missingInputs": [
+    "crates/missing/Cargo.toml"
+  ],
+  "presence": "absent",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "api/v0"
+}

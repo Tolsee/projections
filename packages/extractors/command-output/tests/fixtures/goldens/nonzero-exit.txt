@@ -1,0 +1,2 @@
+Extractor tool /bin/sh failed: /bin/sh exited with exit status: 3: it broke
+

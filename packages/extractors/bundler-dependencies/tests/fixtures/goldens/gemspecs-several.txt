@@ -1,0 +1,1 @@
+Gemfile.lock isn't tracked and 2 gemspecs are beside it (ledger.gemspec, other.gemspec); name one with inputs.gemspec

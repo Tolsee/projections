@@ -16,6 +16,8 @@ import {
   useSummaryFit,
   scopeHiddenShort,
   scopeHiddenText,
+  verificationFigureKey,
+  verificationToggle,
   type ProjectionController,
   type SummaryDelta,
   type SummaryFigure,
@@ -24,6 +26,7 @@ import {uiCodicons} from './codicons.js'
 import {regeneratedLabel} from './view-controls.js'
 import {Overlay} from './overlay/overlay.js'
 import {runningText, type Running} from './running.js'
+import {VerificationFigure} from './verification.js'
 
 /**
  * A fact's icon: its theme icon token drawn in the text color, a badge (`badgeIconNames`: a change kind, a planned
@@ -168,8 +171,8 @@ function Figure({
  * description-foreground text over the side bar's background, under a hairline. A figure per kind in the renderer's
  * words (`12 workspaces · 18 dependencies`), and in a comparison the changes of each in VS Code's Git decoration colors
  * (`+1 −1`); every figure filters to its items. The counts of items regenerated from the same inputs (the sparkle
- * codicon) and that varied within tolerance (the pulse codicon) sit at its end. Figures that don't fit move into a "…"
- * widget. A host that runs the view's jobs (`running`, `null`
+ * codicon) and that varied within tolerance (the pulse codicon) sit at its end, then, with a verification, the
+ * structural rules' figure (`VerificationFigure`). Figures that don't fit move into a "…" widget. A host that runs the view's jobs (`running`, `null`
  * while none runs) gets a slot at the very end, kept whether or not a job runs so nothing moves: a spinning `sync`
  * codicon (still under reduced motion) while one extracts or compares, with "Extracting…" or "Comparing…" as its
  * tooltip and in a polite live region.
@@ -195,10 +198,12 @@ export function SummaryBar({
   const lead = presenceLabel(p.presence)
   // What the Changes scope leaves out, at the bar's end beside Show all.
   const hiddenShort = p.comparing && p.scope === 'changes' ? scopeHiddenShort(p.scopeHidden) : undefined
+  // What the structural rules' figure shows, so the bar measures again when it changes.
+  const rules = verificationFigureKey(p.verification, () => verificationToggle(p.summaryFilter, p.violatingRows.length))
   const shown = useSummaryFit(
     bar,
     figures.length,
-    `${sentence}|${within}|${regenerated}|${p.comparing}|${running !== undefined}|${hiddenShort ?? ''}`,
+    `${sentence}|${within}|${regenerated}|${p.comparing}|${running !== undefined}|${hiddenShort ?? ''}|${rules}`,
   )
   const hidden = figures.slice(shown)
   return (
@@ -307,6 +312,7 @@ export function SummaryBar({
           </button>
         </span>
       )}
+      <VerificationFigure projection={p} />
       {running !== undefined && (
         <span
           data-summary-fixed=""

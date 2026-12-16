@@ -15,6 +15,9 @@ export const partIcons = {
   renderer: 'projections-renderer',
 } as const
 
+/** The structural rules' product icon: three arcs ringing the extraction's dot, which the rules judge. */
+export const rulesIcon = 'projections-rules'
+
 /** A part's value as a short fact: a file's name, a bundle's package (`cards/dist`), else the value verbatim. */
 function partFact(node: DefinitionNode): string {
   if (node.file) return node.file.split('/').at(-1) ?? node.file
@@ -38,10 +41,16 @@ const open = (context: ItemContext, path: string): vscode.Command => ({
   arguments: [at(context, path)],
 })
 
-/** What a file row holds, as its tooltip says: the definition, the comparator's tests, or a custom renderer's source. */
-function fileMeaning(kind: DefinitionNode['kind']): string {
-  if (kind === 'definition') return 'The definition: its extractor, comparator and renderer.'
-  return kind === 'tests' ? "The comparator's tests: run them in the Testing view, or from the gutter." : "The custom renderer's source."
+/** What each tests file row holds, by its group: the comparator's tests or the structural rules'. */
+const testsMeanings: Partial<Record<DefinitionNode['group'], string>> = {
+  Comparator: "The comparator's tests: run them in the Testing view, or from the gutter.",
+  Rules: "The structural rules' tests: run them in the Testing view, or from the gutter.",
+}
+
+/** What a file row holds, as its tooltip says: the definition, a tests file, or a custom renderer's source. */
+function fileMeaning(node: DefinitionNode): string {
+  if (node.kind === 'definition') return 'The definition: its extractor, comparator and renderer.'
+  return node.kind === 'tests' ? (testsMeanings[node.group] ?? '') : "The custom renderer's source."
 }
 
 /** What clicking a part says it does (as `partCommand` does it): open its file, reveal its bundle, read its docs, else open its entry. */
@@ -61,10 +70,11 @@ function partCommand(node: DefinitionNode, bundle: vscode.Uri | undefined, conte
 
 /** A file (the definition, a tests file, a renderer's source): its file icon and name, as the Explorer shows it. */
 function fileItem(item: vscode.TreeItem, node: DefinitionNode, context: ItemContext) {
-  item.resourceUri = at(context, node.file!)
+  const file = node.file ?? ''
+  item.resourceUri = at(context, file)
   item.iconPath = vscode.ThemeIcon.File
-  item.tooltip = new vscode.MarkdownString([`\`${node.file}\``, '', fileMeaning(node.kind)].join('\n'))
-  item.command = open(context, node.file!)
+  item.tooltip = new vscode.MarkdownString([`\`${file}\``, '', fileMeaning(node)].join('\n'))
+  item.command = open(context, file)
 }
 
 function scenariosItem(item: vscode.TreeItem, node: DefinitionNode, context: ItemContext) {
@@ -76,13 +86,27 @@ function scenariosItem(item: vscode.TreeItem, node: DefinitionNode, context: Ite
   item.command = {title: 'Open Renderer Scenarios', command: 'projections.openScenarios', arguments: [at(context, node.value ?? '.')]}
 }
 
+/** The structural rules: their file, opened on a click, and Enforce Structural Rules inline. */
+function rulesItem(item: vscode.TreeItem, node: DefinitionNode, context: ItemContext) {
+  item.description = node.value ?? ''
+  item.iconPath = new vscode.ThemeIcon(rulesIcon)
+  item.tooltip = new vscode.MarkdownString(
+    [
+      `**Rules:** \`${node.file}\``,
+      '',
+      "The projection's structural rules, each true or false of one extraction: Enforce Structural Rules judges the working tree's and puts what they find in Problems.",
+    ].join('\n'),
+  )
+  item.command = open(context, node.file ?? '')
+}
+
 function environmentItem(item: vscode.TreeItem, node: DefinitionNode, context: ItemContext) {
   item.description = node.value ?? ''
   item.iconPath = new vscode.ThemeIcon('server-environment')
   item.tooltip = new vscode.MarkdownString(
     [`\`${node.file}\``, '', 'The repository environment the extractors run in (Projections: Prepare Environment).'].join('\n'),
   )
-  item.command = open(context, node.file!)
+  item.command = open(context, node.file ?? '')
 }
 
 /** An extractor, comparator or renderer: its value, its build when the extension builds it, and where a click goes. */
@@ -137,6 +161,9 @@ export function definitionItem(node: DefinitionNode, context: ItemContext, id: s
       break
     case 'environment':
       environmentItem(item, node, context)
+      break
+    case 'rules':
+      rulesItem(item, node, context)
       break
     case 'extractor':
     case 'comparator':

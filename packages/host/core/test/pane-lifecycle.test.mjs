@@ -9,6 +9,7 @@ const capabilities = {protocolVersion: 1, controls: [{id: 'zoom', type: 'action'
 const events = [
   {type: 'ready', capabilities},
   {type: 'revealed'},
+  {type: 'presented'},
   {type: 'failed', message: 'timed out'},
   {type: 'rendered', progress: 1, init: first},
   {type: 'rendered', progress: 1, init: first, size: {width: 800, height: 600}},
@@ -33,7 +34,7 @@ const events = [
   {type: 'reloaded'},
 ]
 
-test('a pane is loading until revealed, fails for good, and starts over only with a new bundle', () => {
+test('a pane is loading until revealed, presenting until its frame is drawn, fails for good, and starts over only with a new bundle', () => {
   explore(paneLifecycle, {
     from: loadingLifecycle,
     events,
@@ -53,11 +54,24 @@ test('a pane is loading until revealed, fails for good, and starts over only wit
     transitions: {
       'a failed pane leaves failed only for a new bundle': ({from, event, to}) =>
         from.kind !== 'failed' || to.kind === 'failed' || event.type === 'reloaded',
-      'a pane becomes ready only when revealed': ({from, event, to}) =>
-        to.kind !== 'ready' || from.kind === 'ready' || event.type === 'revealed',
+      'a revealed pane presents its frame before it is ready': ({from, event, to}) =>
+        to.kind !== 'presenting' || from.kind === 'presenting' || (from.kind === 'loading' && event.type === 'revealed'),
+      'a pane becomes ready only once its frame is presented': ({from, event, to}) =>
+        to.kind !== 'ready' || from.kind === 'ready' || (from.kind === 'presenting' && event.type === 'presented'),
     },
     complete: true,
   })
+})
+
+test('a presenting pane still shows its loading status, while it counts frames or its fallback runs out', () => {
+  const presenting = paneLifecycle.transition(loadingLifecycle, {type: 'revealed'}).state
+  assert.equal(presenting.kind, 'presenting')
+  assert.equal(paneStateOf(presenting).status, 'loading')
+  assert.deepEqual(
+    paneLifecycle.activities(presenting).map(activity => activity.type),
+    ['frames', 'machine.after'],
+  )
+  assert.equal(paneStateOf(paneLifecycle.transition(presenting, {type: 'presented'}).state).status, 'ready')
 })
 
 test('the pane reports its status, failure and what its renderer said, as PaneState', () => {
@@ -68,6 +82,8 @@ test('the pane reports its status, failure and what its renderer said, as PaneSt
   assert.equal(paneStateOf(state).status, 'loading')
   send({type: 'rendered', progress: 0.5, init: first})
   send({type: 'revealed'})
+  assert.equal(paneStateOf(state).status, 'loading')
+  send({type: 'presented'})
   assert.equal(paneStateOf(state).status, 'ready')
   assert.equal(paneStateOf(state).rendered, 0.5)
   send({type: 'reinit'})
@@ -88,7 +104,7 @@ test('the pane reports its status, failure and what its renderer said, as PaneSt
 
 test('the pane keeps what its renderer says it draws for the document it has, and a new document clears it', () => {
   const send = (state, ...sent) => sent.reduce((current, event) => paneLifecycle.transition(current, event).state, state)
-  const ready = send(loadingLifecycle, {type: 'ready', capabilities}, {type: 'revealed'})
+  const ready = send(loadingLifecycle, {type: 'ready', capabilities}, {type: 'revealed'}, {type: 'presented'})
   const drawn = send(ready, {type: 'drawn', items: 40, changes: 6})
   assert.deepEqual(paneStateOf(drawn).drawn, {items: 40, changes: 6})
   assert.equal(send(drawn, {type: 'drawn', items: 40, changes: 6}), drawn, 'the same size changes nothing')
@@ -101,7 +117,7 @@ test('the pane keeps what its renderer says it draws for the document it has, an
 
 test('a renderer that acknowledges a paint without saying what it draws breaks the contract, until the next document', () => {
   const send = (state, ...sent) => sent.reduce((current, event) => paneLifecycle.transition(current, event).state, state)
-  const ready = send(loadingLifecycle, {type: 'ready', capabilities}, {type: 'revealed'})
+  const ready = send(loadingLifecycle, {type: 'ready', capabilities}, {type: 'revealed'}, {type: 'presented'})
   const said = send(ready, {type: 'drawn', items: 4, changes: 1}, {type: 'rendered', progress: 1, init: first})
   assert.equal(paneStateOf(said).undrawn, undefined)
   assert.deepEqual(paneDiagnostics(paneStateOf(said)), [])
@@ -121,7 +137,7 @@ test('a renderer that acknowledges a paint without saying what it draws breaks t
 
 test("the pane keeps its renderer's last details, of whichever item, until a new document", () => {
   const send = (state, ...sent) => sent.reduce((current, event) => paneLifecycle.transition(current, event).state, state)
-  const ready = send(loadingLifecycle, {type: 'ready', capabilities}, {type: 'revealed'})
+  const ready = send(loadingLifecycle, {type: 'ready', capabilities}, {type: 'revealed'}, {type: 'presented'})
   const sections = [{title: 'Covers', items: [{type: 'line', text: 'One', change: 'added'}]}]
   const described = send(ready, {type: 'details', id: 'a', sections})
   assert.deepEqual(paneStateOf(described).details, {id: 'a', sections})
@@ -132,7 +148,7 @@ test("the pane keeps its renderer's last details, of whichever item, until a new
 
 test('a report repeating what the pane knows, in a new copy, keeps its state', () => {
   const send = (state, ...sent) => sent.reduce((current, event) => paneLifecycle.transition(current, event).state, state)
-  const ready = send(loadingLifecycle, {type: 'ready', capabilities}, {type: 'revealed'})
+  const ready = send(loadingLifecycle, {type: 'ready', capabilities}, {type: 'revealed'}, {type: 'presented'})
   const reported = send(
     ready,
     {type: 'rendered', progress: 1, init: first},

@@ -61,6 +61,20 @@ paths outside the project, invalid extractions, or failing comparators.
 
 <!-- end generated: inputs -->
 
+## Extending it with your conventions
+
+The built-in is composable: it is composed from the public
+[`scenario-catalog`](../../../packages/extractors/scenario-catalog/README.md)
+library. When your team has conventions of its own, such as leaving out draft
+scenarios or showing on each scenario the team that owns its renderer, add them
+as a pass over the documents and scenarios the built-in reads. You write this in
+a small typed program, run as a custom extractor, without forking the built-in;
+it keeps every document and scenario the built-in draws, under the same IDs.
+Comparing a scenario's before and after needs the comparison service the
+`projections` CLI gives only its built-ins, so an extension draws scenarios that
+show one extraction. See
+[Extending](../../../packages/extractors/renderer-scenarios/README.md#extending).
+
 ## What a comparison shows
 
 - **Scenarios** that were added, removed, or modified (including changes to

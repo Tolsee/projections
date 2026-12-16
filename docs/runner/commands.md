@@ -182,11 +182,11 @@ projections validate /tmp/services.extraction.json
   package's `scenarios.json`. Each check reports `pass`, `fail`, `warn`, or
   `skip` in plain words, and the command exits nonzero if any check fails. Pass
   `--png FILE` to also render the single projection's working tree (failing only
-  that step if the file already exists), `--from FILE` to check raw extractor
-  output for that projection without extracting or comparing, `--no-render` to
-  skip the browser checks, `--parity REV` to compare a local extraction against
-  CI's (see [CI artifacts](caches.md#ci-artifacts-as-a-source)), or `--json` to
-  print the `projections.check` document.
+  that step if the file already exists), `--from FILE` to check a saved or raw
+  extraction for that projection without extracting or comparing, `--no-render`
+  to skip the browser checks, `--parity REV` to compare a local extraction
+  against CI's (see [CI artifacts](caches.md#ci-artifacts-as-a-source)), or
+  `--json` to print the `projections.check` document.
 - `doctor [-p ID]...` inspects what this checkout needs to run its projections:
   the Git checkout, commits and clone, definition validity, the environment
   (what is declared, what the working tree has prepared, stale steps, and
@@ -214,10 +214,10 @@ projections validate /tmp/services.extraction.json
   every defined projection. A revision without it uses the working tree's
   definition, with a note; `--definition-revision REV` applies another's. With
   `--from FILE`, `show` renders a saved extraction or comparison without running
-  an extractor; combined with `-p ID`, `FILE` is treated as raw extractor stdout
-  (even hand-written), which the working tree's definition normalizes, digests,
-  and validates. Pass `--png FILE` to also render an image (see
-  [Images](#images)).
+  an extractor; combined with `-p ID` (which a saved document must be of),
+  `FILE` may also be raw extractor stdout (even hand-written), which the working
+  tree's definition normalizes, digests, and validates. Pass `--png FILE` to
+  also render an image (see [Images](#images)).
 - `compare <BASE>[..<HEAD>]` extracts both revisions using one definition, runs
   the comparator, and prints the comparison. Passing a single revision compares
   it with the working tree; `<BASE>...<HEAD>` starts at their merge base; an
@@ -294,11 +294,11 @@ of reusing stored ones). `serve --stdio` and `mcp` accept the same options.
 ## Errors
 
 When a command fails, it writes an error message and next steps to stderr and
-exits with status 1 (or 2 for an invalid command line). Extractor failures
-include the exit status and stderr; invalid extractions list every issue with
-its error code and JSON pointer. When `--json` or `--output` is set, failures
-also print a `projections.error` document to stdout so scripts and agents can
-handle them programmatically:
+exits with status 1, or 2 for an invalid command line or input file (`--from`:
+`INVALID_INPUT`). Extractor failures include the exit status and stderr; invalid
+extractions list every issue with its error code and JSON pointer. When `--json`
+or `--output` is set, failures also print a `projections.error` document to
+stdout so scripts and agents can handle them programmatically:
 
 ```json
 {

@@ -1,0 +1,9 @@
+{
+    "name": "example/helpdesk",
+    "type": "project",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^10.0",
+        "laravel/sanctum": "^4.0"
+    }
+}

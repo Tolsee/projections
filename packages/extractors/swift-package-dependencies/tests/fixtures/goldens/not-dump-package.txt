@@ -1,0 +1,1 @@
+harbor/Package.resolved isn't dump-package output: products must be an array

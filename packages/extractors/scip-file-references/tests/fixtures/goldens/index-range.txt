@@ -1,0 +1,1 @@
+SCIP occurrence in src/lib.ts has an invalid range [2, -1, 4]

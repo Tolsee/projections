@@ -38,6 +38,7 @@ const READS: &[&str] = &[
     "/api/scenarios",
     "/api/comparator",
     "/api/comparator-tests",
+    "/api/rule-tests",
     "/api/renderers",
     "/api/identity",
     "/api/environment",

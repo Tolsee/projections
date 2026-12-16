@@ -40,6 +40,7 @@ pub mod reference;
 pub mod render;
 pub mod renderer_builds;
 pub mod replace;
+pub mod rules_api;
 pub mod runtime;
 pub mod scaffold;
 pub mod service;

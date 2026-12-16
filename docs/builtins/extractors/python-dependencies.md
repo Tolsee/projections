@@ -75,6 +75,20 @@ package rather than a removal and an addition.
 
 <!-- end generated: inputs -->
 
+## Extending it with your conventions
+
+The built-in is composable: it is composed from the public
+[`python-packages`](../../../packages/extractors/python-packages/README.md)
+library. When your packages follow conventions your package manager knows
+nothing about, such as the private index your own packages are served from, or
+the team that owns each workspace member, recorded in a `[tool.<team>]` table of
+its `pyproject.toml`, add them as a pass after the graph is drawn: it can read
+each project's whole `pyproject.toml` and the locked package behind each
+package. You write this in a small typed program, run as a custom extractor,
+without forking the built-in; it keeps every project, package and relationship
+the built-in draws, under the same IDs. See
+[Extending](../../../packages/extractors/python-dependencies/README.md#extending).
+
 ## What a comparison shows
 
 - **Added or removed packages** — a new dependency with everything it pulls in,
@@ -157,7 +171,9 @@ each lockfile's reading rules and the extraction model.
 
 ## Build your own
 
-Consider writing a custom extractor when lockfiles don't capture what you need:
+To add your conventions to this graph, extend the built-in (see
+[above](#extending-it-with-your-conventions)). Consider writing a custom
+extractor of your own when lockfiles don't capture what you need:
 
 - **Other tools or layouts**, such as Pipenv's `Pipfile.lock`, Conda
   environments, or Pants and Bazel build graphs.

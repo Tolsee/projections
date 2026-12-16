@@ -1,0 +1,412 @@
+{
+  "entities": [
+    {
+      "confidence": "derived",
+      "evidence": [
+        {
+          "kind": "scip-document",
+          "source": "src/app.ts"
+        }
+      ],
+      "id": "file:src%2Fapp.ts",
+      "kind": "file",
+      "label": "src/app.ts"
+    },
+    {
+      "confidence": "derived",
+      "evidence": [
+        {
+          "kind": "scip-document",
+          "source": "src/lib.ts"
+        }
+      ],
+      "id": "file:src%2Flib.ts",
+      "kind": "file",
+      "label": "src/lib.ts"
+    },
+    {
+      "confidence": "derived",
+      "evidence": [
+        {
+          "kind": "scip-document",
+          "source": "src/util.ts"
+        }
+      ],
+      "id": "file:src%2Futil.ts",
+      "kind": "file",
+      "label": "src/util.ts"
+    }
+  ],
+  "metadata": {
+    "excludedDocuments": 1,
+    "externalReferences": 1,
+    "index": "indexer",
+    "limitations": [
+      "Only cross-file references to definitions in indexed repository files are modeled; source positions are evidence, not identity.",
+      "Symbols are SCIP symbol strings without their package version; each relationship lists at most 50, in sorted order, and counts all of them in symbolCount."
+    ],
+    "source": "SCIP definition and reference occurrences",
+    "tool": {
+      "name": "scip-typescript",
+      "version": "0.3.0"
+    }
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "derived",
+      "data": {
+        "references": 2,
+        "symbolCount": 1,
+        "symbols": [
+          "scip-typescript npm example src/`lib.ts`/double()."
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 10,
+            "line": 1
+          },
+          "source": "src/app.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 5,
+            "line": 4
+          },
+          "source": "src/app.ts"
+        }
+      ],
+      "from": "file:src%2Fapp.ts",
+      "id": "references:src%2Fapp.ts:src%2Flib.ts",
+      "kind": "references",
+      "to": "file:src%2Flib.ts"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "references": 60,
+        "symbolCount": 60,
+        "symbols": [
+          "scip-typescript npm example src/`util.ts`/helper0().",
+          "scip-typescript npm example src/`util.ts`/helper1().",
+          "scip-typescript npm example src/`util.ts`/helper10().",
+          "scip-typescript npm example src/`util.ts`/helper11().",
+          "scip-typescript npm example src/`util.ts`/helper12().",
+          "scip-typescript npm example src/`util.ts`/helper13().",
+          "scip-typescript npm example src/`util.ts`/helper14().",
+          "scip-typescript npm example src/`util.ts`/helper15().",
+          "scip-typescript npm example src/`util.ts`/helper16().",
+          "scip-typescript npm example src/`util.ts`/helper17().",
+          "scip-typescript npm example src/`util.ts`/helper18().",
+          "scip-typescript npm example src/`util.ts`/helper19().",
+          "scip-typescript npm example src/`util.ts`/helper2().",
+          "scip-typescript npm example src/`util.ts`/helper20().",
+          "scip-typescript npm example src/`util.ts`/helper21().",
+          "scip-typescript npm example src/`util.ts`/helper22().",
+          "scip-typescript npm example src/`util.ts`/helper23().",
+          "scip-typescript npm example src/`util.ts`/helper24().",
+          "scip-typescript npm example src/`util.ts`/helper25().",
+          "scip-typescript npm example src/`util.ts`/helper26().",
+          "scip-typescript npm example src/`util.ts`/helper27().",
+          "scip-typescript npm example src/`util.ts`/helper28().",
+          "scip-typescript npm example src/`util.ts`/helper29().",
+          "scip-typescript npm example src/`util.ts`/helper3().",
+          "scip-typescript npm example src/`util.ts`/helper30().",
+          "scip-typescript npm example src/`util.ts`/helper31().",
+          "scip-typescript npm example src/`util.ts`/helper32().",
+          "scip-typescript npm example src/`util.ts`/helper33().",
+          "scip-typescript npm example src/`util.ts`/helper34().",
+          "scip-typescript npm example src/`util.ts`/helper35().",
+          "scip-typescript npm example src/`util.ts`/helper36().",
+          "scip-typescript npm example src/`util.ts`/helper37().",
+          "scip-typescript npm example src/`util.ts`/helper38().",
+          "scip-typescript npm example src/`util.ts`/helper39().",
+          "scip-typescript npm example src/`util.ts`/helper4().",
+          "scip-typescript npm example src/`util.ts`/helper40().",
+          "scip-typescript npm example src/`util.ts`/helper41().",
+          "scip-typescript npm example src/`util.ts`/helper42().",
+          "scip-typescript npm example src/`util.ts`/helper43().",
+          "scip-typescript npm example src/`util.ts`/helper44().",
+          "scip-typescript npm example src/`util.ts`/helper45().",
+          "scip-typescript npm example src/`util.ts`/helper46().",
+          "scip-typescript npm example src/`util.ts`/helper47().",
+          "scip-typescript npm example src/`util.ts`/helper48().",
+          "scip-typescript npm example src/`util.ts`/helper49().",
+          "scip-typescript npm example src/`util.ts`/helper5().",
+          "scip-typescript npm example src/`util.ts`/helper50().",
+          "scip-typescript npm example src/`util.ts`/helper51().",
+          "scip-typescript npm example src/`util.ts`/helper52().",
+          "scip-typescript npm example src/`util.ts`/helper53()."
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 11
+          },
+          "source": "src/app.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 12
+          },
+          "source": "src/app.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 13
+          },
+          "source": "src/app.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 14
+          },
+          "source": "src/app.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 15
+          },
+          "source": "src/app.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 16
+          },
+          "source": "src/app.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 17
+          },
+          "source": "src/app.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 18
+          },
+          "source": "src/app.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 19
+          },
+          "source": "src/app.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 20
+          },
+          "source": "src/app.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 21
+          },
+          "source": "src/app.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 22
+          },
+          "source": "src/app.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 23
+          },
+          "source": "src/app.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 24
+          },
+          "source": "src/app.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 25
+          },
+          "source": "src/app.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 26
+          },
+          "source": "src/app.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 27
+          },
+          "source": "src/app.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 28
+          },
+          "source": "src/app.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 29
+          },
+          "source": "src/app.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 30
+          },
+          "source": "src/app.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 31
+          },
+          "source": "src/app.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 32
+          },
+          "source": "src/app.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 33
+          },
+          "source": "src/app.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 34
+          },
+          "source": "src/app.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 35
+          },
+          "source": "src/app.ts"
+        }
+      ],
+      "from": "file:src%2Fapp.ts",
+      "id": "references:src%2Fapp.ts:src%2Futil.ts",
+      "kind": "references",
+      "to": "file:src%2Futil.ts"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "references": 1,
+        "symbolCount": 1,
+        "symbols": [
+          "scip-typescript npm example src/`util.ts`/clamp()."
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 4
+          },
+          "source": "src/lib.ts"
+        }
+      ],
+      "from": "file:src%2Flib.ts",
+      "id": "references:src%2Flib.ts:src%2Futil.ts",
+      "kind": "references",
+      "to": "file:src%2Futil.ts"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "references": 2,
+        "symbolCount": 1,
+        "symbols": [
+          "scip-typescript npm example src/`lib.ts`/double()."
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 72
+          },
+          "source": "src/util.ts"
+        },
+        {
+          "kind": "scip-reference",
+          "location": {
+            "column": 1,
+            "line": 81
+          },
+          "source": "src/util.ts"
+        }
+      ],
+      "from": "file:src%2Futil.ts",
+      "id": "references:src%2Futil.ts:src%2Flib.ts",
+      "kind": "references",
+      "to": "file:src%2Flib.ts"
+    }
+  ],
+  "schema": "graph/v0"
+}

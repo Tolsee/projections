@@ -1,0 +1,140 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "id": "package:click",
+      "kind": "package",
+      "label": "click"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "id": "package:httpx",
+      "kind": "package",
+      "label": "httpx"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "id": "package:psycopg",
+      "kind": "package",
+      "label": "psycopg"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "id": "package:pytest",
+      "kind": "package",
+      "label": "pytest"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "path": ".",
+        "requiresPython": "^3.10",
+        "version": "2.1.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "poetry/pyproject.toml"
+        }
+      ],
+      "id": "project:ledger",
+      "kind": "project",
+      "label": "ledger"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "No lockfile was read, so dependencies show their declared ranges without resolved versions or the packages they pull in.",
+      "Environment markers are recorded on relationships as `marker` but not evaluated: the graph covers every platform and Python version at once."
+    ],
+    "lockfile": null,
+    "manager": "pdm",
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": "^8.1"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "poetry/pyproject.toml"
+        }
+      ],
+      "from": "project:ledger",
+      "id": "dependency:[\"ledger\",\"dependencies\",\"click\"]",
+      "kind": "dependencies",
+      "label": "^8.1",
+      "to": "package:click"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "extras": [
+          "socks"
+        ],
+        "type": "dependencies",
+        "version": ">=0.27"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "poetry/pyproject.toml"
+        }
+      ],
+      "from": "project:ledger",
+      "id": "dependency:[\"ledger\",\"dependencies\",\"httpx\"]",
+      "kind": "dependencies",
+      "label": ">=0.27",
+      "to": "package:httpx"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "group": "test",
+        "type": "devDependencies",
+        "version": "^8"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "poetry/pyproject.toml"
+        }
+      ],
+      "from": "project:ledger",
+      "id": "dependency:[\"ledger\",\"devDependencies\",\"test\",\"pytest\"]",
+      "kind": "devDependencies",
+      "label": "^8",
+      "to": "package:pytest"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "extra": "postgres",
+        "type": "optionalDependencies",
+        "version": "^3.2"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "poetry/pyproject.toml"
+        }
+      ],
+      "from": "project:ledger",
+      "id": "dependency:[\"ledger\",\"optionalDependencies\",\"postgres\",\"psycopg\"]",
+      "kind": "optionalDependencies",
+      "label": "^3.2",
+      "to": "package:psycopg"
+    }
+  ],
+  "schema": "graph/v0"
+}

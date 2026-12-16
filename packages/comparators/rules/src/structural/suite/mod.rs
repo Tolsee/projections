@@ -70,13 +70,19 @@ fn differs_when_omitted(rule: &Rule, written: &Evaluation, omitted: &Evaluation,
 }
 
 /// Runs a rules file's tests: a `projections.rule-test-report`.
-pub fn run(file: &RulesFile, document: &Document) -> Result<Value, Failure> {
+pub fn run(file: &RulesFile, document: &Document, only: Option<&[usize]>) -> Result<Value, Failure> {
     let cases = read(document, file)?;
     let mut fires: BTreeMap<&str, bool> = file.rules.iter().map(|rule| (rule.id.as_str(), false)).collect();
     let mut witnessed = fires.clone();
     let mut reports = Vec::new();
-    for case in cases {
+    for (index, case) in cases.into_iter().enumerate() {
+        if only.is_some_and(|only| !only.contains(&index)) {
+            reports.push(json!({"name": case.name, "ok": true, "skipped": true, "failures": [], "found": {}}));
+            continue;
+        }
         let mut failures: Vec<String> = Vec::new();
+        // What each rule the case expects something of found, so a host can show it beside what was expected.
+        let mut found = serde_json::Map::new();
         if let Err(failure) = Extraction::from_json(&case.extraction, &format!("{}/extraction", case.path)) {
             failures.extend(failure.iter().map(|diagnostic| format!("The extraction is invalid: {diagnostic}")));
             reports.push(json!({"name": case.name, "ok": false, "failures": failures}));
@@ -103,6 +109,11 @@ pub fn run(file: &RulesFile, document: &Document) -> Result<Value, Failure> {
             }
             let Some(expected) = case.expect.get(&rule.id) else { continue };
             let outcome = evaluation.outcome.name();
+            let keys: Vec<Value> = evaluation.violations.iter().map(|violation| violation.keys.clone()).collect();
+            found.insert(
+                rule.id.clone(),
+                json!({"outcome": outcome, "selected": evaluation.selected, "violations": keys}),
+            );
             if expected["outcome"] != outcome {
                 let why = match (&evaluation.error, evaluation.violations.first()) {
                     (Some(error), _) => format!(": {error}"),
@@ -141,11 +152,13 @@ pub fn run(file: &RulesFile, document: &Document) -> Result<Value, Failure> {
                 }
             }
         }
-        reports.push(json!({"name": case.name, "ok": failures.is_empty(), "failures": failures}));
+        reports.push(json!({"name": case.name, "ok": failures.is_empty(), "failures": failures, "found": found}));
     }
+    // Coverage takes every case: a run of some says nothing of it.
     let rules: Vec<Value> = file
         .rules
         .iter()
+        .filter(|_| only.is_none())
         .map(|rule| {
             let mut problems = Vec::new();
             if !fires[rule.id.as_str()] {

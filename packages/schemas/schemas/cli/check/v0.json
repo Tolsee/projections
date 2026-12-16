@@ -164,6 +164,32 @@
         "entries": {"description": "The rules interpreter's raw coverage."}
       }
     },
+    "rulesProblem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule", "level", "message", "location"],
+      "properties": {
+        "rule": {
+          "description": "`<projection>/<rule>`, or a rules file's own problem: `stale-exception`, `loose-exception` or `unenforceable-rules`.",
+          "type": "string"
+        },
+        "level": {
+          "description": "SARIF's level: `error` for a required rule's violation and anything else that fails, `warning` for an advisory rule's, `note` for an inconclusive rule.",
+          "enum": ["error", "warning", "note"]
+        },
+        "message": {"type": "string"},
+        "location": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path"],
+          "properties": {
+            "path": {"type": "string"},
+            "line": {"type": "integer", "minimum": 0, "maximum": 9007199254740991},
+            "column": {"type": "integer", "minimum": 0, "maximum": 9007199254740991}
+          }
+        }
+      }
+    },
     "step": {
       "type": "object",
       "additionalProperties": false,
@@ -196,6 +222,11 @@
         "verification": {
           "$ref": "https://schemas.projections.githubnext.com/verification/v0.json",
           "description": "On a structural rules step: what enforcing the rules found in the working tree's extraction."
+        },
+        "problems": {
+          "description": "On a structural rules or rule tests step: what it found, each at its place, for an editor's problems; excepted violations aren't problems.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/rulesProblem"}
         }
       }
     },

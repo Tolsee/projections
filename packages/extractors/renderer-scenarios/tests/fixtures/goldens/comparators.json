@@ -1,0 +1,858 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "path": "a/scenarios.json",
+        "renderer": "graph",
+        "scenarios": [
+          "scenario:a%2Fscenarios.json:string",
+          "scenario:a%2Fscenarios.json:folder",
+          "scenario:a%2Fscenarios.json:yml",
+          "scenario:a%2Fscenarios.json:named-yml",
+          "scenario:a%2Fscenarios.json:shared",
+          "scenario:a%2Fscenarios.json:options-only",
+          "scenario:a%2Fscenarios.json:empty"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "a/scenarios.json"
+        }
+      ],
+      "id": "scenarios:a%2Fscenarios.json",
+      "kind": "scenarios",
+      "label": "a/scenarios.json"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "after": {
+          "entities": [
+            {
+              "data": {},
+              "id": "orders",
+              "kind": "service",
+              "label": "ORDERS"
+            },
+            {
+              "data": {},
+              "id": "payments",
+              "kind": "service",
+              "label": "PAYMENTS"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "before": {
+          "entities": [
+            {
+              "data": {},
+              "id": "billing",
+              "kind": "service",
+              "label": "BILLING"
+            },
+            {
+              "data": {},
+              "id": "orders",
+              "kind": "service",
+              "label": "ORDERS"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "comparator": "a/x.comparator.yaml",
+        "comparison": {
+          "changes": [
+            {
+              "after": [],
+              "before": [
+                "billing"
+              ],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "billing",
+              "status": "removed",
+              "varied": []
+            },
+            {
+              "after": [
+                "orders"
+              ],
+              "before": [
+                "orders"
+              ],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "orders",
+              "status": "unchanged",
+              "varied": []
+            },
+            {
+              "after": [
+                "payments"
+              ],
+              "before": [],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "payments",
+              "status": "added",
+              "varied": []
+            }
+          ],
+          "comparator": {
+            "bytes": 31,
+            "file": "a/x.comparator.yaml"
+          },
+          "options": {},
+          "protocolVersion": 0,
+          "steps": []
+        },
+        "group": "a/scenarios.json",
+        "mode": "comparison",
+        "renderer": "graph",
+        "review": {
+          "content": 2,
+          "identity": 0,
+          "reviewable": 2,
+          "status": "changed",
+          "variation": 0
+        }
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "a/scenarios.json"
+        }
+      ],
+      "id": "scenario:a%2Fscenarios.json:string",
+      "kind": "scenario",
+      "label": "string"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "after": {
+          "entities": [
+            {
+              "data": {},
+              "id": "orders",
+              "kind": "service",
+              "label": "ORDERS"
+            },
+            {
+              "data": {},
+              "id": "payments",
+              "kind": "service",
+              "label": "PAYMENTS"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "before": {
+          "entities": [
+            {
+              "data": {},
+              "id": "billing",
+              "kind": "service",
+              "label": "BILLING"
+            },
+            {
+              "data": {},
+              "id": "orders",
+              "kind": "service",
+              "label": "ORDERS"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "comparator": "a/comparator.yaml",
+        "comparison": {
+          "changes": [
+            {
+              "after": [],
+              "before": [
+                "billing"
+              ],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "billing",
+              "status": "removed",
+              "varied": []
+            },
+            {
+              "after": [
+                "orders"
+              ],
+              "before": [
+                "orders"
+              ],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "orders",
+              "status": "unchanged",
+              "varied": []
+            },
+            {
+              "after": [
+                "payments"
+              ],
+              "before": [],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "payments",
+              "status": "added",
+              "varied": []
+            }
+          ],
+          "comparator": {
+            "bytes": 49,
+            "file": "a/comparator.yaml"
+          },
+          "options": {},
+          "protocolVersion": 0,
+          "steps": []
+        },
+        "group": "a/scenarios.json",
+        "mode": "comparison",
+        "renderer": "graph",
+        "review": {
+          "content": 2,
+          "identity": 0,
+          "reviewable": 2,
+          "status": "changed",
+          "variation": 0
+        }
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "a/scenarios.json"
+        }
+      ],
+      "id": "scenario:a%2Fscenarios.json:folder",
+      "kind": "scenario",
+      "label": "folder"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "after": {
+          "entities": [
+            {
+              "data": {},
+              "id": "orders",
+              "kind": "service",
+              "label": "ORDERS"
+            },
+            {
+              "data": {},
+              "id": "payments",
+              "kind": "service",
+              "label": "PAYMENTS"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "before": {
+          "entities": [
+            {
+              "data": {},
+              "id": "billing",
+              "kind": "service",
+              "label": "BILLING"
+            },
+            {
+              "data": {},
+              "id": "orders",
+              "kind": "service",
+              "label": "ORDERS"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "comparator": "a/comparator.yml",
+        "comparison": {
+          "changes": [
+            {
+              "after": [],
+              "before": [
+                "billing"
+              ],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "billing",
+              "status": "removed",
+              "varied": []
+            },
+            {
+              "after": [
+                "orders"
+              ],
+              "before": [
+                "orders"
+              ],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "orders",
+              "status": "unchanged",
+              "varied": []
+            },
+            {
+              "after": [
+                "payments"
+              ],
+              "before": [],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "payments",
+              "status": "added",
+              "varied": []
+            }
+          ],
+          "comparator": {
+            "bytes": 48,
+            "file": "a/comparator.yml"
+          },
+          "options": {},
+          "protocolVersion": 0,
+          "steps": []
+        },
+        "group": "a/scenarios.json",
+        "mode": "comparison",
+        "renderer": "graph",
+        "review": {
+          "content": 2,
+          "identity": 0,
+          "reviewable": 2,
+          "status": "changed",
+          "variation": 0
+        }
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "a/scenarios.json"
+        }
+      ],
+      "id": "scenario:a%2Fscenarios.json:yml",
+      "kind": "scenario",
+      "label": "yml"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "after": {
+          "entities": [
+            {
+              "data": {},
+              "id": "orders",
+              "kind": "service",
+              "label": "ORDERS"
+            },
+            {
+              "data": {},
+              "id": "payments",
+              "kind": "service",
+              "label": "PAYMENTS"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "before": {
+          "entities": [
+            {
+              "data": {},
+              "id": "billing",
+              "kind": "service",
+              "label": "BILLING"
+            },
+            {
+              "data": {},
+              "id": "orders",
+              "kind": "service",
+              "label": "ORDERS"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "comparator": "a/b.comparator.yml",
+        "comparison": {
+          "changes": [
+            {
+              "after": [],
+              "before": [
+                "billing"
+              ],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "billing",
+              "status": "removed",
+              "varied": []
+            },
+            {
+              "after": [
+                "orders"
+              ],
+              "before": [
+                "orders"
+              ],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "orders",
+              "status": "unchanged",
+              "varied": []
+            },
+            {
+              "after": [
+                "payments"
+              ],
+              "before": [],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "payments",
+              "status": "added",
+              "varied": []
+            }
+          ],
+          "comparator": {
+            "bytes": 50,
+            "file": "a/b.comparator.yml"
+          },
+          "options": {},
+          "protocolVersion": 0,
+          "steps": []
+        },
+        "group": "a/scenarios.json",
+        "mode": "comparison",
+        "renderer": "graph",
+        "review": {
+          "content": 2,
+          "identity": 0,
+          "reviewable": 2,
+          "status": "changed",
+          "variation": 0
+        }
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "a/scenarios.json"
+        }
+      ],
+      "id": "scenario:a%2Fscenarios.json:named-yml",
+      "kind": "scenario",
+      "label": "named-yml"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "after": {
+          "entities": [
+            {
+              "data": {},
+              "id": "orders",
+              "kind": "service",
+              "label": "ORDERS"
+            },
+            {
+              "data": {},
+              "id": "payments",
+              "kind": "service",
+              "label": "PAYMENTS"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "before": {
+          "entities": [
+            {
+              "data": {},
+              "id": "billing",
+              "kind": "service",
+              "label": "BILLING"
+            },
+            {
+              "data": {},
+              "id": "orders",
+              "kind": "service",
+              "label": "ORDERS"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "comparator": "shared/c.comparator.yaml",
+        "comparison": {
+          "changes": [
+            {
+              "after": [],
+              "before": [
+                "billing"
+              ],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "billing",
+              "status": "removed",
+              "varied": []
+            },
+            {
+              "after": [
+                "orders"
+              ],
+              "before": [
+                "orders"
+              ],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "orders",
+              "status": "unchanged",
+              "varied": []
+            },
+            {
+              "after": [
+                "payments"
+              ],
+              "before": [],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "payments",
+              "status": "added",
+              "varied": []
+            }
+          ],
+          "comparator": {
+            "bytes": 61,
+            "file": "shared/c.comparator.yaml"
+          },
+          "options": {
+            "focus": [
+              "orders"
+            ]
+          },
+          "protocolVersion": 0,
+          "steps": []
+        },
+        "group": "a/scenarios.json",
+        "mode": "comparison",
+        "renderer": "graph",
+        "review": {
+          "content": 2,
+          "identity": 0,
+          "reviewable": 2,
+          "status": "changed",
+          "variation": 0
+        }
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "a/scenarios.json"
+        }
+      ],
+      "id": "scenario:a%2Fscenarios.json:shared",
+      "kind": "scenario",
+      "label": "shared"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "after": {
+          "entities": [
+            {
+              "data": {},
+              "id": "orders",
+              "kind": "service",
+              "label": "ORDERS"
+            },
+            {
+              "data": {},
+              "id": "payments",
+              "kind": "service",
+              "label": "PAYMENTS"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "before": {
+          "entities": [
+            {
+              "data": {},
+              "id": "billing",
+              "kind": "service",
+              "label": "BILLING"
+            },
+            {
+              "data": {},
+              "id": "orders",
+              "kind": "service",
+              "label": "ORDERS"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "comparator": "default",
+        "comparison": {
+          "changes": [
+            {
+              "after": [],
+              "before": [
+                "billing"
+              ],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "billing",
+              "status": "removed",
+              "varied": []
+            },
+            {
+              "after": [
+                "orders"
+              ],
+              "before": [
+                "orders"
+              ],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "orders",
+              "status": "unchanged",
+              "varied": []
+            },
+            {
+              "after": [
+                "payments"
+              ],
+              "before": [],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "payments",
+              "status": "added",
+              "varied": []
+            }
+          ],
+          "comparator": "default",
+          "options": {
+            "focus": [
+              "orders"
+            ]
+          },
+          "protocolVersion": 0,
+          "steps": []
+        },
+        "group": "a/scenarios.json",
+        "mode": "comparison",
+        "renderer": "graph",
+        "review": {
+          "content": 2,
+          "identity": 0,
+          "reviewable": 2,
+          "status": "changed",
+          "variation": 0
+        }
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "a/scenarios.json"
+        }
+      ],
+      "id": "scenario:a%2Fscenarios.json:options-only",
+      "kind": "scenario",
+      "label": "options-only"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "after": {
+          "entities": [
+            {
+              "data": {},
+              "id": "orders",
+              "kind": "service",
+              "label": "ORDERS"
+            },
+            {
+              "data": {},
+              "id": "payments",
+              "kind": "service",
+              "label": "PAYMENTS"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "before": {
+          "entities": [
+            {
+              "data": {},
+              "id": "billing",
+              "kind": "service",
+              "label": "BILLING"
+            },
+            {
+              "data": {},
+              "id": "orders",
+              "kind": "service",
+              "label": "ORDERS"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "comparator": "default",
+        "comparison": {
+          "changes": [
+            {
+              "after": [],
+              "before": [
+                "billing"
+              ],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "billing",
+              "status": "removed",
+              "varied": []
+            },
+            {
+              "after": [
+                "orders"
+              ],
+              "before": [
+                "orders"
+              ],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "orders",
+              "status": "unchanged",
+              "varied": []
+            },
+            {
+              "after": [
+                "payments"
+              ],
+              "before": [],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "payments",
+              "status": "added",
+              "varied": []
+            }
+          ],
+          "comparator": "default",
+          "options": {},
+          "protocolVersion": 0,
+          "steps": []
+        },
+        "group": "a/scenarios.json",
+        "mode": "comparison",
+        "renderer": "graph",
+        "review": {
+          "content": 2,
+          "identity": 0,
+          "reviewable": 2,
+          "status": "changed",
+          "variation": 0
+        }
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "a/scenarios.json"
+        }
+      ],
+      "id": "scenario:a%2Fscenarios.json:empty",
+      "kind": "scenario",
+      "label": "empty"
+    }
+  ],
+  "metadata": {
+    "documents": 1,
+    "limitations": [
+      "Custom renderer bundles are named, not run: only built-in renderers draw nested."
+    ],
+    "source": "projections.scenarios documents and the fixtures they name"
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "scenarios:a%2Fscenarios.json",
+      "id": "contains:scenarios%3Aa%252Fscenarios.json:scenario%3Aa%252Fscenarios.json%3Astring",
+      "kind": "contains",
+      "to": "scenario:a%2Fscenarios.json:string"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "scenarios:a%2Fscenarios.json",
+      "id": "contains:scenarios%3Aa%252Fscenarios.json:scenario%3Aa%252Fscenarios.json%3Afolder",
+      "kind": "contains",
+      "to": "scenario:a%2Fscenarios.json:folder"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "scenarios:a%2Fscenarios.json",
+      "id": "contains:scenarios%3Aa%252Fscenarios.json:scenario%3Aa%252Fscenarios.json%3Ayml",
+      "kind": "contains",
+      "to": "scenario:a%2Fscenarios.json:yml"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "scenarios:a%2Fscenarios.json",
+      "id": "contains:scenarios%3Aa%252Fscenarios.json:scenario%3Aa%252Fscenarios.json%3Anamed-yml",
+      "kind": "contains",
+      "to": "scenario:a%2Fscenarios.json:named-yml"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "scenarios:a%2Fscenarios.json",
+      "id": "contains:scenarios%3Aa%252Fscenarios.json:scenario%3Aa%252Fscenarios.json%3Ashared",
+      "kind": "contains",
+      "to": "scenario:a%2Fscenarios.json:shared"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "scenarios:a%2Fscenarios.json",
+      "id": "contains:scenarios%3Aa%252Fscenarios.json:scenario%3Aa%252Fscenarios.json%3Aoptions-only",
+      "kind": "contains",
+      "to": "scenario:a%2Fscenarios.json:options-only"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "scenarios:a%2Fscenarios.json",
+      "id": "contains:scenarios%3Aa%252Fscenarios.json:scenario%3Aa%252Fscenarios.json%3Aempty",
+      "kind": "contains",
+      "to": "scenario:a%2Fscenarios.json:empty"
+    }
+  ],
+  "schema": "graph/v0",
+  "vocabularies": [
+    "scenarios/v0"
+  ]
+}

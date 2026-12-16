@@ -1,0 +1,1 @@
+inputs.assetsPaths must name at least one assets file

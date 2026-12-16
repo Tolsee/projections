@@ -1,0 +1,1 @@
+warning: src/Bad.php:9: src/Bad.php can't be read, so its declarations are left out: a string is never closed

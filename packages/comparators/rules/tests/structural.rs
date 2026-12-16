@@ -200,7 +200,7 @@ fn only_judges_the_scope_against_its_allowed_forms_and_table_rows() {
     assert_eq!(libraries["enforcement"], "warn");
     assert_eq!(
         libraries["violations"][0]["message"],
-        "`workspace:@acme/engine` dependencies `package:@radix-ui/react-menu`: `non-skins` never reaches `libraries` (libraries-only-in-skins)."
+        "`workspace:@acme/engine` depends on `package:@radix-ui/react-menu` directly (libraries-only-in-skins). Only skins use component libraries."
     );
     assert_eq!(verification["enforcement"], "fail");
 }
@@ -358,7 +358,7 @@ rules:
     assert_eq!(found["violations"][0]["evidence"]["entities"], json!(["ui", "api", "db"]));
     assert_eq!(
         found["violations"][0]["message"],
-        "`ui` reaches `db` through `ui` → `api` → `db`: the rule's `from` never reaches the rule's `to` (ui-never-reaches-db)."
+        "`ui` reaches `db` through `ui` → `api` → `db` (ui-never-reaches-db). The UI never depends on the database layer."
     );
     let errors = load_errors(&format!(
         "{rules}    exceptions:\n      - {{from: ui, to: db, reason: Accepted.}}\n"
@@ -394,7 +394,7 @@ fn generated_messages_name_entities_by_label_and_a_never_message_reads_the_path(
     let found = result(&verification, "web-never-reaches-db");
     assert_eq!(
         found["violations"][0]["message"],
-        "`@acme/web` reaches `@acme/db` through `@acme/web` → `@acme/ui` → `@acme/db`: the rule's `from` never reaches the rule's `to` (web-never-reaches-db)."
+        "`@acme/web` reaches `@acme/db` through `@acme/web` → `@acme/ui` → `@acme/db` (web-never-reaches-db). D."
     );
     // Keys stay IDs.
     assert_eq!(
@@ -707,6 +707,14 @@ fn rule_tests_judge_cases_and_require_a_violation_and_a_witness_per_rule() {
             .unwrap()
             .starts_with("skins-depend-only-on-primitives: unexpected violation")
     );
+    // A run of some cases runs only those, in their places, and says nothing of coverage.
+    let report = rules.test_cases(&wrong, &[0]).unwrap();
+    let cases = report["cases"].as_array().unwrap();
+    assert_eq!(cases.len(), 2);
+    assert_eq!(cases[0]["ok"], true);
+    assert_eq!(cases[1]["skipped"], true);
+    assert_eq!(report["rules"], json!([]));
+    assert_eq!(report["ok"], true);
 }
 
 #[test]
@@ -722,6 +730,15 @@ fn the_module_entry_points_answer_in_json() {
     let input = json!({"protocolVersion": 0, "rules": WORKSPACES, "tests": TESTS});
     let output: Value = serde_json::from_slice(&test(input.to_string().as_bytes())).unwrap();
     assert_eq!(output["report"]["format"], "projections.rule-test-report");
+    // A file that doesn't load is named, so a host reports its diagnostics in it.
+    let rules_invalid = json!({"protocolVersion": 0, "rules": "format: nope\n", "tests": TESTS});
+    let output: Value = serde_json::from_slice(&test(rules_invalid.to_string().as_bytes())).unwrap();
+    assert_eq!(output["file"], "rules");
+    assert!(output["diagnostics"].as_array().is_some_and(|list| !list.is_empty()));
+    let tests_invalid = json!({"protocolVersion": 0, "rules": WORKSPACES, "tests": "format: nope\n"});
+    let output: Value = serde_json::from_slice(&test(tests_invalid.to_string().as_bytes())).unwrap();
+    assert_eq!(output["file"], "tests");
+    assert!(output["diagnostics"].as_array().is_some_and(|list| !list.is_empty()));
 }
 
 const RENAMED: &str = r#"

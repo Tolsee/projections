@@ -2,7 +2,7 @@
 // icons (extractor, comparator, renderer), drawn from one geometry on the 16px grid. Writes:
 //   brand/parts/<part>.svg                       the sources, single color (currentColor), 1px strokes
 //   packages/integrations/vscode/media/icons/projections-icons.woff    the VS Code product icon font (contributes.icons): the mark at
-//                                                U+E000, the parts at U+E001–U+E003
+//                                                U+E000, the parts at U+E001–U+E003, the rules at U+E004
 //   packages/renderers/sdk/src/part-icons.generated.ts    the SDK's default icon tokens, at the default UI's icon weight
 // The font writer is plain Node (tools/scripts/icon-font.mjs); no dependencies.
 //
@@ -11,7 +11,8 @@
 //
 // The dot is the extraction. It is the same size in every icon, strokes never touch it, and each stops the same
 // distance from it: the extractor's three strokes converge on the dot, the comparator is the renderer's dot and the
-// extractor's dot either side of a dashed divider, and the renderer's strokes diverge from its dot.
+// extractor's dot either side of a dashed divider, and the renderer's strokes diverge from its dot. A projection's
+// structural rules hold the dot centred in a ring of three arcs: one extraction, judged all round.
 import {readFile, writeFile} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 import {iconFont} from './icon-font.mjs'
@@ -36,21 +37,26 @@ export const geometry = {
     [7, 8],
     [11, 12],
   ],
+  /** The rules' ring around the centred dot: its radius, and the clear gap between its three arcs' round caps, one gap at the top. */
+  ring: {radius: 5.5, gap: 2},
 }
 
 /** The font's code points: the Projections mark, then the parts. */
-export const codepoints = {mark: 0xe000, extractor: 0xe001, comparator: 0xe002, renderer: 0xe003}
-export const parts = /** @type {const} */ (['extractor', 'comparator', 'renderer'])
+export const codepoints = {mark: 0xe000, extractor: 0xe001, comparator: 0xe002, renderer: 0xe003, rules: 0xe004}
+export const parts = /** @type {const} */ (['extractor', 'comparator', 'renderer', 'rules'])
 
 /** Each part's name as an icon's label, written out. */
-const partLabels = {extractor: 'Extractor', comparator: 'Comparator', renderer: 'Renderer'}
+const partLabels = {extractor: 'Extractor', comparator: 'Comparator', renderer: 'Renderer', rules: 'Rules'}
 
 const round = value => Math.round(value * 1000) / 1000
 const turn = {horizontal: ([x, y]) => [x, y], rotated: ([x, y]) => [15 - y, x]}[orientation]
 const point = (x, y) => turn([x, y]).map(round)
 
-/** A part's drawing: dots `{cx, cy, r}` and 1px round-capped strokes `{from, to}`, horizontal then turned. */
-export function primitives(part, {dot, gap, angle, outer, middle, dashes} = geometry) {
+/**
+ * A part's drawing: dots `{cx, cy, r}`, 1px round-capped strokes `{from, to}` and arcs `{from, to, r}` (clockwise),
+ * horizontal then turned.
+ */
+export function primitives(part, {dot, gap, angle, outer, middle, dashes, ring} = geometry) {
   const cy = 7.5
   const right = 14 - dot
   const left = 1 + dot
@@ -68,15 +74,32 @@ export function primitives(part, {dot, gap, angle, outer, middle, dashes} = geom
     const [x, y] = point(cx, cy)
     return {cx: x, cy: y, r: dot}
   }
-  if (part === 'extractor') return {dots: [disc(right)], strokes: fan(right, -1)}
-  if (part === 'renderer') return {dots: [disc(left)], strokes: fan(left, 1)}
-  return {dots: [disc(left), disc(right)], strokes: dashes.map(([a, b]) => ({from: point(7.5, a), to: point(7.5, b)}))}
+  if (part === 'extractor') return {dots: [disc(right)], strokes: fan(right, -1), arcs: []}
+  if (part === 'renderer') return {dots: [disc(left)], strokes: fan(left, 1), arcs: []}
+  if (part === 'rules') {
+    // Each gap is centred at the top or 120° on; a round cap reaches half the stroke past an arc's end.
+    const half = Math.asin((ring.gap + 1) / (2 * ring.radius))
+    const at = radians => point(7.5 + ring.radius * Math.cos(radians), cy + ring.radius * Math.sin(radians))
+    const arcs = [0, 1, 2].map(k => {
+      const start = -Math.PI / 2 + (k * 2 * Math.PI) / 3
+      return {from: at(start + half), to: at(start + (2 * Math.PI) / 3 - half), r: ring.radius}
+    })
+    return {dots: [disc(7.5)], strokes: [], arcs}
+  }
+  return {
+    dots: [disc(left), disc(right)],
+    strokes: dashes.map(([a, b]) => ({from: point(7.5, a), to: point(7.5, b)})),
+    arcs: [],
+  }
 }
 
 /** A part as an SVG: strokes in `color` at `width`, the dots filled. */
 export function svg(part, {color = 'currentColor', width = 1, label = false} = {}) {
-  const {dots, strokes} = primitives(part)
-  const d = strokes.map(({from, to}) => `M${from.join(' ')}L${to.join(' ')}`).join('')
+  const {dots, strokes, arcs} = primitives(part)
+  const d = [
+    ...strokes.map(({from, to}) => `M${from.join(' ')}L${to.join(' ')}`),
+    ...arcs.map(({from, to, r}) => `M${from.join(' ')}A${r} ${r} 0 0 1 ${to.join(' ')}`),
+  ].join('')
   const name = partLabels[part] ?? part
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"${label ? ` width="16" height="16" role="img" aria-label="${name}"` : ''}>`,
@@ -86,9 +109,9 @@ export function svg(part, {color = 'currentColor', width = 1, label = false} = {
   ].join('')
 }
 
-/** A part as one filled path (the strokes outlined as capsules), for the font. */
+/** A part as one filled path (the strokes and arcs outlined, with round caps), for the font. */
 export function outline(part) {
-  const {dots, strokes} = primitives(part)
+  const {dots, strokes, arcs} = primitives(part)
   const h = 0.5
   const f = value => round(value)
   const circle = ({cx, cy, r}) => `M${f(cx - r)} ${f(cy)}A${r} ${r} 0 1 0 ${f(cx + r)} ${f(cy)}A${r} ${r} 0 1 0 ${f(cx - r)} ${f(cy)}Z`
@@ -98,7 +121,17 @@ export function outline(part) {
     const p = (x, y) => `${f(x)} ${f(y)}`
     return `M${p(x1 + nx, y1 + ny)}L${p(x2 + nx, y2 + ny)}A${h} ${h} 0 0 0 ${p(x2 - nx, y2 - ny)}L${p(x1 - nx, y1 - ny)}A${h} ${h} 0 0 0 ${p(x1 + nx, y1 + ny)}Z`
   }
-  return [...strokes.map(capsule), ...dots.map(circle)].join('')
+  // An arc's band: its outer edge clockwise, the round cap at its end, its inner edge back, the cap at its start.
+  const band = ({from: [x1, y1], to: [x2, y2], r}) => {
+    const [cx, cy] = point(7.5, 7.5)
+    const toward = (x, y, radius) => {
+      const length = Math.hypot(x - cx, y - cy)
+      return `${f(cx + ((x - cx) / length) * radius)} ${f(cy + ((y - cy) / length) * radius)}`
+    }
+    const [outer, inner] = [r + h, r - h]
+    return `M${toward(x1, y1, outer)}A${outer} ${outer} 0 0 1 ${toward(x2, y2, outer)}A${h} ${h} 0 0 1 ${toward(x2, y2, inner)}A${inner} ${inner} 0 0 0 ${toward(x1, y1, inner)}A${h} ${h} 0 0 1 ${toward(x1, y1, outer)}Z`
+  }
+  return [...strokes.map(capsule), ...arcs.map(band), ...dots.map(circle)].join('')
 }
 
 const root = new URL('../../', import.meta.url)
@@ -133,7 +166,7 @@ const outputs = {
   }),
   'packages/renderers/sdk/src/part-icons.generated.ts': `${header}
 /**
- * The projection parts' icons, the defaults of the \`extractor\`, \`comparator\` and \`renderer\` icon tokens: black on
+ * The projection parts' icons, the defaults of the \`extractor\`, \`comparator\`, \`renderer\` and \`rules\` icon tokens: black on
  * the 16px grid at the default UI's icon weight (Lucide's 2.25 on its 24px grid), drawn as masks.
  */
 export const partIconSvgs = {

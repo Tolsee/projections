@@ -1,0 +1,1 @@
+SCIP document path "../outside.ts": Path must stay within the repository: ../outside.ts

@@ -1,0 +1,119 @@
+{
+  "entities": [
+    {
+      "id": "directory:.",
+      "kind": "directory",
+      "label": "."
+    },
+    {
+      "data": {
+        "path": "a"
+      },
+      "id": "directory:a",
+      "kind": "directory",
+      "label": "a"
+    },
+    {
+      "data": {
+        "path": "a/b"
+      },
+      "id": "directory:a/b",
+      "kind": "directory",
+      "label": "b"
+    },
+    {
+      "data": {
+        "path": "a/b/one.txt",
+        "size": 2
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "a/b/one.txt"
+        }
+      ],
+      "id": "file:a/b/one.txt",
+      "kind": "file",
+      "label": "one.txt"
+    },
+    {
+      "data": {
+        "path": "a/two.txt",
+        "size": 2
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "a/two.txt"
+        }
+      ],
+      "id": "file:a/two.txt",
+      "kind": "file",
+      "label": "two.txt"
+    },
+    {
+      "data": {
+        "path": "c"
+      },
+      "id": "directory:c",
+      "kind": "directory",
+      "label": "c"
+    },
+    {
+      "data": {
+        "path": "c/three.txt",
+        "size": 2
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "c/three.txt"
+        }
+      ],
+      "id": "file:c/three.txt",
+      "kind": "file",
+      "label": "three.txt"
+    }
+  ],
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "from": "directory:.",
+      "id": "contains:directory:a",
+      "kind": "contains",
+      "to": "directory:a"
+    },
+    {
+      "from": "directory:a",
+      "id": "contains:directory:a/b",
+      "kind": "contains",
+      "to": "directory:a/b"
+    },
+    {
+      "from": "directory:a/b",
+      "id": "contains:file:a/b/one.txt",
+      "kind": "contains",
+      "to": "file:a/b/one.txt"
+    },
+    {
+      "from": "directory:a",
+      "id": "contains:file:a/two.txt",
+      "kind": "contains",
+      "to": "file:a/two.txt"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:directory:c",
+      "kind": "contains",
+      "to": "directory:c"
+    },
+    {
+      "from": "directory:c",
+      "id": "contains:file:c/three.txt",
+      "kind": "contains",
+      "to": "file:c/three.txt"
+    }
+  ],
+  "schema": "graph/v0"
+}

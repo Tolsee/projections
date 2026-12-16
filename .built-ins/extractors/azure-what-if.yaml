@@ -1,2 +1,7 @@
-decomposed: {}
-pending: [extractors/azure-what-if]
+decomposed:
+  extractors/azure-what-if:
+    library: [packages/extractors/arm]
+    entry: [packages/extractors/azure-what-if/src/lib.rs]
+    composition: defaults
+    conformance: packages/extractors/arm/tests/extend.rs
+pending: []

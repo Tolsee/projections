@@ -1,0 +1,152 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "hookType": "kprobe",
+        "return": false,
+        "syscall": true,
+        "target": "f"
+      },
+      "evidence": [
+        {
+          "kind": "tetragon-tracing-policy",
+          "location": {
+            "line": 7
+          },
+          "source": "policy.yaml"
+        }
+      ],
+      "id": "probe:tetragon:TracingPolicy:p/kprobe:f",
+      "kind": "probe",
+      "label": "f"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "actions": [],
+        "binaries": [],
+        "conditions": [],
+        "effect": "observe",
+        "enforcement": "none",
+        "implicit": true,
+        "ordinal": 1
+      },
+      "evidence": [
+        {
+          "kind": "tetragon-tracing-policy",
+          "source": "policy.yaml"
+        }
+      ],
+      "id": "selector:tetragon:TracingPolicy:p/kprobe:f/*",
+      "kind": "selector",
+      "label": "every call"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "effect": "observe",
+        "enforcing": 0,
+        "engine": "tetragon",
+        "mode": "enforce",
+        "modeSource": "default",
+        "name": "p",
+        "namespace": null,
+        "nodeSelector": null,
+        "nodes": "all nodes",
+        "path": "policy.yaml",
+        "probes": 1,
+        "resource": "TracingPolicy",
+        "scope": "all host and pod workloads",
+        "selectors": 1
+      },
+      "evidence": [
+        {
+          "kind": "tetragon-tracing-policy",
+          "location": {
+            "line": 2
+          },
+          "source": "policy.yaml"
+        }
+      ],
+      "id": "policy:tetragon:TracingPolicy:p",
+      "kind": "policy",
+      "label": "p"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "category": "other",
+        "hookType": "kprobe",
+        "stability": "kernel-internal",
+        "target": "f"
+      },
+      "id": "hook:kprobe:f",
+      "kind": "hook",
+      "label": "f"
+    },
+    {
+      "data": {
+        "all": true,
+        "containers": null,
+        "display": "all host and pod workloads",
+        "host": true,
+        "namespace": null,
+        "pods": [],
+        "subjectKind": "workloads"
+      },
+      "id": "subject:workloads:all%20host%20and%20pod%20workloads",
+      "kind": "subject",
+      "label": "all host and pod workloads"
+    }
+  ],
+  "metadata": {
+    "engine": "tetragon",
+    "limitations": [
+      "Skipped 2 malformed or duplicate policies in the files `paths` selects; the first copy of a duplicate, by path, is kept:\n`broken.yaml`: Invalid YAML (document 1): while parsing a node, did not find expected node content at line 7 column 1\n`policy.yaml` (line 9): TracingPolicy p is declared more than once (first in policy.yaml, again in policy.yaml)"
+    ],
+    "policies": 1,
+    "sources": [
+      "policy.yaml"
+    ]
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "policy:tetragon:TracingPolicy:p",
+      "id": "declares:probe:tetragon:TracingPolicy:p/kprobe:f",
+      "kind": "declares",
+      "to": "probe:tetragon:TracingPolicy:p/kprobe:f"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "probe:tetragon:TracingPolicy:p/kprobe:f",
+      "id": "attaches:probe:tetragon:TracingPolicy:p/kprobe:f",
+      "kind": "attaches",
+      "to": "hook:kprobe:f"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "ordinal": 1
+      },
+      "from": "probe:tetragon:TracingPolicy:p/kprobe:f",
+      "id": "filters:selector:tetragon:TracingPolicy:p/kprobe:f/*",
+      "kind": "filters",
+      "to": "selector:tetragon:TracingPolicy:p/kprobe:f/*"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "policy:tetragon:TracingPolicy:p",
+      "id": "applies-to:policy:tetragon:TracingPolicy:p",
+      "kind": "applies-to",
+      "to": "subject:workloads:all%20host%20and%20pod%20workloads"
+    }
+  ],
+  "schema": "architecture/v0",
+  "vocabularies": [
+    "runtime-policy/v0"
+  ]
+}

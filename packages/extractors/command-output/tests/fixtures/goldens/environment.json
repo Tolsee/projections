@@ -1,0 +1,24 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "formatted",
+        "text": "1|dumb|C.UTF-8|C.UTF-8|UTC||"
+      },
+      "id": "output:environment",
+      "kind": "output",
+      "label": "environment"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "Command output may depend on external state or tool versions; run in a pinned, trusted environment."
+    ],
+    "source": "CLI stdout"
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "graph/v0"
+}

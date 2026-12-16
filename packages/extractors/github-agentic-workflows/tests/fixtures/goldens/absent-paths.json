@@ -1,0 +1,27 @@
+{
+  "entities": [],
+  "metadata": {
+    "compilers": [],
+    "engine": "gh-aw",
+    "ghAw": {
+      "commit": "789cc9c2da60fca3b4e0396591c7179be3b5d9eb",
+      "release": "v1.3.0",
+      "schema": "https://github.com/github/gh-aw/blob/v1.3.0/pkg/parser/schemas/main_workflow_schema.json"
+    },
+    "limitations": [
+      "The front matter as declared, merged with local imports: gh-aw's compiler isn't run, so natural-language triggers stay as written and defaults gh-aw fills in are shown only where noted.",
+      "Imports from other repositories are listed but not read; gh-aw fetches them when it compiles."
+    ],
+    "workflows": 0
+  },
+  "missingInputs": [
+    "agents/*.md"
+  ],
+  "presence": "absent",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "architecture/v0",
+  "vocabularies": [
+    "agentic-workflows/v0"
+  ]
+}

@@ -1,12 +1,18 @@
 import * as vscode from 'vscode'
+import type {RulesProblem} from '@githubnext/projections-schemas'
 import {checkItem, checkOutcomes, checkStatus, defaultChecks, type CheckStepSummary} from '../test-items.js'
+import {stepProblems} from '../rules-problems-model.js'
+import type {ProblemsSink} from '../testing.js'
 import type {Checks, TestState, Watched} from './state.js'
 
+/** A step as the check tool reports it, with a structural rules step's problems. */
+type ReportedStep = CheckStepSummary & {problems?: unknown}
+
 /** `projections check` for one projection, through the tools layer: its steps. */
-async function checkSteps(watched: Watched, projection: string, signal: AbortSignal): Promise<CheckStepSummary[]> {
+async function checkSteps(watched: Watched, projection: string, signal: AbortSignal): Promise<ReportedStep[]> {
   const runner = await watched.lease.current()
   const result = await runner.callTool('check', {projections: [projection]}, signal)
-  const report = result.structuredContent as {projections?: {steps?: Partial<CheckStepSummary>[]}[]} | undefined
+  const report = result.structuredContent as {projections?: {steps?: Partial<ReportedStep>[]}[]} | undefined
   const listed = report?.projections?.[0]?.steps
   if (!listed) throw new Error(result.content.map(part => part.text ?? '').join('\n') || 'The check reported nothing')
   return listed.map(step => {
@@ -16,6 +22,7 @@ async function checkSteps(watched: Watched, projection: string, signal: AbortSig
       title: step.title ?? step.id ?? '',
       status: checkStatus(step.status),
       ...(said ? {message: String(step.message)} : {}),
+      ...(step.problems !== undefined ? {problems: step.problems} : {}),
     }
   })
 }
@@ -41,6 +48,7 @@ export async function runChecks(
   entry: Checks,
   signal: AbortSignal,
   apply: (watched: Watched) => Promise<void>,
+  onProblems: ProblemsSink,
 ) {
   const watched = state.watched.get(entry.folder.uri.toString())
   if (!watched) return
@@ -57,6 +65,9 @@ export async function runChecks(
     steps.filter(step => step.status !== 'skip' || defaultChecks.includes(checkItem(step.id))).map(step => step.id),
   )
   await apply(watched)
+  // The structural rules' findings, in Problems; a run that judged no rules clears the projection's.
+  const problems: RulesProblem[] | undefined = stepProblems(steps)
+  onProblems(entry.folder, entry.projection, problems)
   const items = reportingItems(state, run, entry)
   const found = checkOutcomes(
     steps,

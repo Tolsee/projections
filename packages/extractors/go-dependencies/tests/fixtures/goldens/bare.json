@@ -1,0 +1,32 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "go": "1.22",
+        "path": "."
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "go.mod"
+        }
+      ],
+      "id": "project-root",
+      "kind": "project",
+      "label": "."
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "go.mod records which modules the main module requires, not which module requires which: requirements marked `// indirect` are drawn from the module and marked indirect.",
+      "Versions are the ones go.mod requires, which the go command selects; go.sum, go.work and vendor/modules.txt aren't read."
+    ],
+    "manifest": "go.mod",
+    "module": null
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "graph/v0"
+}

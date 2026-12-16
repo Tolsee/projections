@@ -1,0 +1,1 @@
+database/schema/mysql-schema.sql:35: not applied (a statement of the schema dump Projections doesn't read): CREATE TRIGGER tickets_touch BEFORE UPDATE ON tickets FOR EACH ROW SET NEW

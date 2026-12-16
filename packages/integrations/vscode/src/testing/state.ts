@@ -26,13 +26,17 @@ export interface Cases {
   items: vscode.TestItem[]
 }
 
-/** A folder's backend lease, notification subscription, listed test files and each projection's last checks. */
+/**
+ * A folder's backend lease, notification subscription, listed test files (comparator and rule tests), each projection's
+ * rules file and each projection's last checks.
+ */
 export interface Watched {
   folder: vscode.WorkspaceFolder
   lease: Lease
   unsubscribe?: (() => void) | undefined
   timer?: ReturnType<typeof setTimeout> | undefined
   files: ListedFile[]
+  rules: Map<string, string>
   reported: Map<string, string[]>
   /** The tree last applied, to skip applying it again unchanged. */
   applied?: string

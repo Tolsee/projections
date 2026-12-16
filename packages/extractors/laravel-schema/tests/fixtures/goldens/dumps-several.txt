@@ -1,0 +1,1 @@
+database/schema holds dumps of several connections (database/schema/mysql-schema.sql, database/schema/sqlite-schema.sql); select one with inputs.dump

@@ -1,0 +1,34 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "formatted",
+        "text": "the revision's own file\nnested\n"
+      },
+      "id": "output:cat",
+      "kind": "output",
+      "label": "cat"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "formatted",
+        "text": "nested\n"
+      },
+      "id": "output:relative",
+      "kind": "output",
+      "label": "relative"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "Command output may depend on external state or tool versions; run in a pinned, trusted environment."
+    ],
+    "source": "CLI stdout"
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "graph/v0"
+}

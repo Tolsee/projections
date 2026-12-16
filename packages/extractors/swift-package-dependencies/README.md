@@ -22,7 +22,8 @@ external packages with the versions `Package.resolved` pins. The user guide is
 ## Reading manifests
 
 [`swift-support`](../swift-support/README.md) holds both readers; each returns
-the same model.
+the same model, which the [`swift-packages`](../swift-packages/README.md)
+library reads the packages with.
 
 - **Static** (`manifest::statics`): a Swift lexer and a parser for literal
   expressions find the top-level `let package = Package(…)` and evaluate its
@@ -70,7 +71,51 @@ package read (`path`, `name`, `toolsVersion`, how its `manifest` was read), the
 `resolved` file, `unresolved` dependencies (`[from ID, name]`) and
 `limitations`.
 
+## Extending
+
+The built-in is composable: it is the default composition of the
+[`swift-packages`](../swift-packages/README.md) library's passes, `packages`,
+`pins`, `graph` and `limitations`. A team's conventions the manifests don't say
+(which targets ship, which layer or team a target belongs to) are passes of its
+own before or after one of them. The extension is a custom extractor: a small
+Rust program that runs the library's `main` with the default composition and
+your passes. It draws every other item the built-in draws, under the same IDs:
+
+```rust
+use projections_extractor_swift_packages::{PASS_GRAPH, Pass, defaults};
+
+fn main() -> std::process::ExitCode {
+    // The package's test targets aren't part of what it ships.
+    let shipped = Pass::new("shipped", |dependencies| {
+        for package in &mut dependencies.packages {
+            package.manifest.targets.retain(|target| target.kind != "test");
+        }
+        Ok(())
+    });
+    projections_extractor_swift_packages::main(defaults().before(PASS_GRAPH, [shipped]))
+}
+```
+
+```json
+{
+  "id": "swift-packages",
+  "extractor": {
+    "command": ["cargo", "run", "--quiet", "--manifest-path", "tools/swift-packages/Cargo.toml"],
+    "sources": ["tools/swift-packages"]
+  },
+  "renderer": "dependencies"
+}
+```
+
+It runs a command, so it requires `--trust` whatever its inputs, as every custom
+extractor does. The [`swift-packages` README](../swift-packages/README.md)
+describes the core (`read`, `mode`, the IDs), the passes, and the example its
+extension conformance test runs.
+
 ## Tests
+
+`tests/output.rs` pins the extraction (or failure) the built-in writes for each
+fixture and input in `tests/fixtures/goldens`, byte for byte.
 
 `tests/fixtures/harbor` is a real package with a local package, which SwiftPM
 resolved and built: its `Package.resolved` is SwiftPM's.
@@ -80,7 +125,8 @@ manifest (Swift 6.4), with the fixtures' directory replaced by `/fixtures`.
 evaluation of each manifest, compares the extraction with
 `harbor.expected.json`, and checks that `tests/fixtures/computed`, whose targets
 depend on `#if`, is refused statically and read from its export. None of them
-runs Swift. Regenerate the golden file with
+runs Swift. `tests/dump.rs` checks the commands `dump-package` runs, with a
+stand-in toolchain. Regenerate the golden files with
 `PROJECTIONS_UPDATE_GOLDEN=1 cargo test -p projections-extractor-swift-package-dependencies`.
 
 The native test runs the real toolchain and is opt-in:

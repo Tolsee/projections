@@ -1,0 +1,243 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "path": "a%b/scenarios.json",
+        "renderer": "graph",
+        "scenarios": [
+          "scenario:a%25b%2Fscenarios.json:only"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "a%b/scenarios.json"
+        }
+      ],
+      "id": "scenarios:a%25b%2Fscenarios.json",
+      "kind": "scenarios",
+      "label": "a%b/scenarios.json"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "extraction": {
+          "entities": [
+            {
+              "data": {},
+              "id": "a",
+              "kind": "service",
+              "label": "A"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "group": "a%b/scenarios.json",
+        "mode": "extraction",
+        "renderer": "graph"
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "a%b/scenarios.json"
+        }
+      ],
+      "id": "scenario:a%25b%2Fscenarios.json:only",
+      "kind": "scenario",
+      "label": "Only"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "path": "my graph/scenarios.json",
+        "renderer": "graph",
+        "scenarios": [
+          "scenario:my%20graph%2Fscenarios.json:only"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "my graph/scenarios.json"
+        }
+      ],
+      "id": "scenarios:my%20graph%2Fscenarios.json",
+      "kind": "scenarios",
+      "label": "my graph/scenarios.json"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "extraction": {
+          "entities": [
+            {
+              "data": {},
+              "id": "a",
+              "kind": "service",
+              "label": "A"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "group": "my graph/scenarios.json",
+        "mode": "extraction",
+        "renderer": "graph"
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "my graph/scenarios.json"
+        }
+      ],
+      "id": "scenario:my%20graph%2Fscenarios.json:only",
+      "kind": "scenario",
+      "label": "Only"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "path": "scenarios.json",
+        "renderer": "graph",
+        "scenarios": [
+          "scenario:scenarios.json:only"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "scenarios.json"
+        }
+      ],
+      "id": "scenarios:scenarios.json",
+      "kind": "scenarios",
+      "label": "scenarios.json"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "extraction": {
+          "entities": [
+            {
+              "data": {},
+              "id": "a",
+              "kind": "service",
+              "label": "A"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "group": "scenarios.json",
+        "mode": "extraction",
+        "renderer": "graph"
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "scenarios.json"
+        }
+      ],
+      "id": "scenario:scenarios.json:only",
+      "kind": "scenario",
+      "label": "Only"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "path": "z/scenarios.json",
+        "renderer": "graph",
+        "scenarios": [
+          "scenario:z%2Fscenarios.json:only"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "z/scenarios.json"
+        }
+      ],
+      "id": "scenarios:z%2Fscenarios.json",
+      "kind": "scenarios",
+      "label": "z/scenarios.json"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "extraction": {
+          "entities": [
+            {
+              "data": {},
+              "id": "a",
+              "kind": "service",
+              "label": "A"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "group": "z/scenarios.json",
+        "mode": "extraction",
+        "renderer": "graph"
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "z/scenarios.json"
+        }
+      ],
+      "id": "scenario:z%2Fscenarios.json:only",
+      "kind": "scenario",
+      "label": "Only"
+    }
+  ],
+  "metadata": {
+    "documents": 4,
+    "limitations": [
+      "Custom renderer bundles are named, not run: only built-in renderers draw nested."
+    ],
+    "source": "projections.scenarios documents and the fixtures they name"
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "scenarios:a%25b%2Fscenarios.json",
+      "id": "contains:scenarios%3Aa%2525b%252Fscenarios.json:scenario%3Aa%2525b%252Fscenarios.json%3Aonly",
+      "kind": "contains",
+      "to": "scenario:a%25b%2Fscenarios.json:only"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "scenarios:my%20graph%2Fscenarios.json",
+      "id": "contains:scenarios%3Amy%2520graph%252Fscenarios.json:scenario%3Amy%2520graph%252Fscenarios.json%3Aonly",
+      "kind": "contains",
+      "to": "scenario:my%20graph%2Fscenarios.json:only"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "scenarios:scenarios.json",
+      "id": "contains:scenarios%3Ascenarios.json:scenario%3Ascenarios.json%3Aonly",
+      "kind": "contains",
+      "to": "scenario:scenarios.json:only"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "scenarios:z%2Fscenarios.json",
+      "id": "contains:scenarios%3Az%252Fscenarios.json:scenario%3Az%252Fscenarios.json%3Aonly",
+      "kind": "contains",
+      "to": "scenario:z%2Fscenarios.json:only"
+    }
+  ],
+  "schema": "graph/v0",
+  "vocabularies": [
+    "scenarios/v0"
+  ]
+}

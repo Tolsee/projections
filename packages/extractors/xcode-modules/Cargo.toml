@@ -9,8 +9,9 @@ rust-version.workspace = true
 [dependencies]
 anyhow = "1"
 projections-extractor-sdk = { path = "../sdk" }
-projections-extractor-swift-support = { path = "../swift-support" }
+projections-extractor-xcode-project = { path = "../xcode-project" }
 serde_json = { version = "1", features = ["float_roundtrip"] }
 
 [dev-dependencies]
 projections-extractor-sdk = { path = "../sdk", features = ["testing"] }
+tempfile = "3"

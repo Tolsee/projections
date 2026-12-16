@@ -8,12 +8,10 @@ rust-version.workspace = true
 
 [dependencies]
 anyhow = "1"
+projections-extractor-code-counts = { path = "../code-counts" }
 projections-extractor-sdk = { path = "../sdk" }
-regex = "1"
 serde_json = { version = "1", features = ["float_roundtrip"] }
-# Pinned exactly: tokei's language definitions decide every count, so an
-# upgrade is a deliberate change to the measurement (update TOKEI in lib.rs).
-tokei = { version = "=15.0.0", default-features = false }
 
 [dev-dependencies]
 projections-extractor-sdk = { path = "../sdk", features = ["testing"] }
+tempfile = "3"

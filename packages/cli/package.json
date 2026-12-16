@@ -1,6 +1,6 @@
 {
   "name": "@githubnext/projections-cli",
-  "version": "0.7.0-rc.4",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -16,11 +16,11 @@
     "typecheck": "tsc -p browser/tsconfig.json"
   },
   "devDependencies": {
-    "@githubnext/projections-sdk": "0.7.0-rc.4",
-    "@githubnext/projections-engine": "0.7.0-rc.4",
-    "@githubnext/projections-inspector": "0.7.0-rc.4",
-    "@githubnext/projections-renderer-testing": "0.7.0-rc.4",
-    "@githubnext/projections-typescript-support": "0.7.0-rc.4",
+    "@githubnext/projections-sdk": "0.7.0",
+    "@githubnext/projections-engine": "0.7.0",
+    "@githubnext/projections-inspector": "0.7.0",
+    "@githubnext/projections-renderer-testing": "0.7.0",
+    "@githubnext/projections-typescript-support": "0.7.0",
     "@playwright/test": "^1.55.0",
     "ajv": "^8.17.1",
     "yaml": "^2.8.0"

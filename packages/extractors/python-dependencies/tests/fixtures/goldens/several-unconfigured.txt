@@ -1,0 +1,1 @@
+Several lockfiles (uv.lock, pdm.lock): set inputs.manager to the one to read

@@ -1,0 +1,24 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "formatted",
+        "text": "hello\n"
+      },
+      "id": "output:greeting",
+      "kind": "output",
+      "label": "greeting"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "Command output may depend on external state or tool versions; run in a pinned, trusted environment."
+    ],
+    "source": "CLI stdout"
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "graph/v0"
+}

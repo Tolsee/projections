@@ -14,6 +14,11 @@ SCIP replaces LSIF, which this extractor read in earlier versions
 and SCIP indexers exist for TypeScript and JavaScript, Rust, Go, Python, Java
 and other JVM languages, C and C++, Ruby and .NET.
 
+The built-in is composable: it is the default composition of the public
+[`scip`](../scip/README.md) library's passes, and this crate only describes it.
+The files a team's codegen writes, and the components its files belong to, are
+passes it adds in a small custom extractor; see [Extending](#extending).
+
 ## Running the project's indexer
 
 Name the indexer the project already uses as an argv. `{output}` is replaced
@@ -122,13 +127,76 @@ revision (generated or ignored files) are excluded and counted in
 `metadata.excludedDocuments`. `metadata.tool` names the indexer and version the
 index records.
 
+## Extending
+
+A team's index covers files it doesn't review: the ones its codegen writes under
+`__generated__/`, say. Its files also belong to components the index knows
+nothing about. A pass after `documents` leaves the generated files out, so their
+references aren't drawn; a pass after `graph` draws the team's components around
+the files. The extension is a custom extractor: a small Rust program that runs
+the library's `main` with the default composition and your passes. It draws
+every file and reference the built-in draws, under the same IDs, plus what your
+passes add:
+
+```rust
+use projections_extractor_scip::{PASS_DOCUMENTS, PASS_GRAPH, Pass, defaults, file_id};
+use projections_extractor_sdk::{key, relationship};
+use serde_json::json;
+use std::collections::BTreeSet;
+
+fn main() -> std::process::ExitCode {
+    // The team's codegen writes `__generated__/` files, which nobody reviews.
+    let generated = Pass::new("generated", |database| {
+        database.documents.retain(|file, _| !file.contains("/__generated__/"));
+        Ok(())
+    });
+    // Each directory under `src/` is a component, drawn around its files.
+    let components = Pass::new("components", |database| {
+        let mut drawn = BTreeSet::new();
+        for file in database.connections.keys().flat_map(|(from, to)| [from, to]) {
+            let Some((component, _)) = file.strip_prefix("src/").and_then(|rest| rest.split_once('/')) else { continue };
+            let id = key(&["component", component]);
+            if drawn.insert(component.to_owned()) {
+                database.entities.push(json!({"id": id, "kind": "component", "label": component}));
+            }
+            let edge = relationship("contains", &id, &file_id(file));
+            if !database.relationships.contains(&edge) {
+                database.relationships.push(edge);
+            }
+        }
+        Ok(())
+    });
+    let passes = defaults().after(PASS_DOCUMENTS, [generated]).after(PASS_GRAPH, [components]);
+    projections_extractor_scip::main(passes)
+}
+```
+
+```json
+{
+  "id": "impact",
+  "extractor": {
+    "command": ["cargo", "run", "--quiet", "--manifest-path", "tools/impact/Cargo.toml"],
+    "sources": ["tools/impact"]
+  },
+  "inputs": { "indexer": ["scip-typescript", "index", "--output", "{output}"] },
+  "renderer": "graph"
+}
+```
+
+The [`scip` README](../scip/README.md) describes the core (the indexer runner,
+symbol keys and document roots), the passes and what each leaves in the
+`Database`, and the example its extension conformance test runs.
+
 ## Tests
 
 `tests/references.rs` builds indexes with the `scip` bindings and runs a
 stand-in indexer process. `tests/fixtures/scip-typescript` holds a small
 TypeScript project and the `index.scip` that `scip-typescript index` 0.6.1 wrote
-for it, which the CLI's collector tests read. The opt-in native suite runs a
-real `scip-typescript` at two revisions:
+for it, which the CLI's collector tests read. `tests/output.rs` pins the
+extraction (or failure) the built-in writes for that index and for built
+indexes, byte for byte, in `tests/fixtures/goldens`: an indexer's index with
+either output, committed, stale and malformed indexes, and invalid inputs. The
+opt-in native suite runs a real `scip-typescript` at two revisions:
 
 ```sh
 PROJECTIONS_NATIVE_ECOSYSTEMS=1 PROJECTIONS_SCIP_TYPESCRIPT=/path/to/scip-typescript \

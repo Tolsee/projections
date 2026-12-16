@@ -76,3 +76,61 @@ use the optional isolated container runner for reproducible results. Stdout is
 stored in collection artifacts: avoid printing secrets. The
 [polyglot example](../../../examples/polyglot/README.md) demonstrates the same
 protocol independently in Node and Python, with exact historical scripts.
+
+## Extending
+
+A convention of your own, such as taking out a build stamp your CLI prints with
+every version, is a pass over the outputs the built-in captures. The extension
+is a custom extractor: a small Rust program that runs the
+[`command-results`](../command-results/README.md) library's `main` with the
+default composition and your pass. It draws every output the built-in draws,
+under the same IDs, with what your pass changes:
+
+```rust
+use projections_extractor_command_results::{PASS_RUN, Pass, defaults};
+
+fn main() -> std::process::ExitCode {
+    // The team's CLI prints a `built:` line with its version that changes on every build.
+    let without_build_stamp = Pass::new("without-build-stamp", |results| {
+        for captured in &mut results.captured {
+            let kept: Vec<&str> = captured.text.split_inclusive('\n').filter(|line| !line.starts_with("built: ")).collect();
+            captured.text = kept.concat();
+        }
+        Ok(())
+    });
+    projections_extractor_command_results::main(defaults().after(PASS_RUN, [without_build_stamp]))
+}
+```
+
+```json
+{
+  "id": "parcel-output",
+  "extractor": {
+    "command": ["cargo", "run", "--quiet", "--manifest-path", "tools/parcel-output/Cargo.toml"],
+    "sources": ["tools/parcel-output"]
+  },
+  "renderer": "text-diff",
+  "inputs": {
+    "commands": [{"id": "version", "label": "parcel --version", "command": ["node", "cli.mjs", "--version"]}]
+  }
+}
+```
+
+Like the built-in, it runs commands, so it needs `--trust`. The
+[`command-results` README](../command-results/README.md) describes the command
+reader and runner, the passes and the complete example its extension conformance
+test runs.
+
+## Tests
+
+`tests/output.rs` pins the extraction (or failure) in `tests/fixtures/goldens`,
+byte for byte: the CLI's own cases, each presentation, command order, empty,
+whitespace and Unicode output, the checkout commands run in, their argv and
+environment (granted or not), stderr as diagnostics, the most commands and the
+longest ID, every failure while running (control characters, invalid UTF-8, too
+much output, a nonzero exit, a missing tool and the first failure stopping the
+rest), an empty revision, every invalid input, and running untrusted. The cases
+that run commands use small `/bin/sh` scripts, as the CLI's tests do, so they
+run only on Unix. After an intentional change, regenerate them with
+`PROJECTIONS_UPDATE_GOLDEN=1 cargo test -p projections-extractor-command-output`
+and review the diff.

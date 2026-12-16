@@ -1,0 +1,1 @@
+`cargo rustdoc` wrote 2 JSON documents; select one library with `inputs.package`

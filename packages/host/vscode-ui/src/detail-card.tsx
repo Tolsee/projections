@@ -12,6 +12,7 @@ import {uiCodicons} from './codicons.js'
 import {FieldRow} from './detail-card/field.js'
 import {ChangesSection, ConnectionsSection, EvidenceSection} from './detail-card/sections.js'
 import {RendererDetailSections} from './detail-card/renderer-details.js'
+import {RuleViolations} from './verification.js'
 
 /** The props of `DetailCard`; `beforeLabel` (default "Before") marks the before revision's evidence in a comparison. */
 export interface DetailCardProps {
@@ -41,7 +42,7 @@ export interface DetailCardProps {
 /**
  * The detail card for the selection, anchored to the selected item over the stage (`useDetailCard`), drawn as VS Code's hover widget (`--vscode-editorHoverWidget-*`): the
  * renderer's own details of it first, where it gives any (`ProjectionController.rendererDetails`), its raw fields then a disclosure away; what changed,
- * field by field, with the comparator's classification; where in the code, as links (`evidenceLink`) or open
+ * field by field, with the comparator's classification; the structural rules it breaks; where in the code, as links (`evidenceLink`) or open
  * requests (`onOpen`); and the item's connections, each selecting its item. Nothing moves when it opens. Escape, "Close
  * details" or a press outside close it; a new selection opens it again. Renders nothing while closed.
  */
@@ -91,6 +92,7 @@ export function DetailCard({
           field={change => <FieldRow key={change.key} change={change} projection={p} row={row} marks={marks} />}
         />
       )}
+      <RuleViolations projection={p} row={row} />
       {details.evidence.length > 0 && (
         <EvidenceSection
           id={`${id}-evidence`}

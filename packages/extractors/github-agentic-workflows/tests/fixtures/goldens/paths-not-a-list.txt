@@ -1,0 +1,1 @@
+inputs.paths must be an array

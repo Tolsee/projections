@@ -1,2 +1,7 @@
-decomposed: {}
-pending: [extractors/cargo-dependencies]
+decomposed:
+  extractors/cargo-dependencies:
+    library: [packages/extractors/cargo-packages]
+    entry: [packages/extractors/cargo-dependencies/src/lib.rs]
+    composition: defaults
+    conformance: packages/extractors/cargo-packages/tests/extend.rs
+pending: []

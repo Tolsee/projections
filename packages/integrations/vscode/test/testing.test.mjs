@@ -11,7 +11,7 @@ import {fileURLToPath} from 'node:url'
 import {BackendPool} from '../src/backends.ts'
 import {diagnosticsText, failureMessages, outcomes, runBodies} from '../src/comparator-tests/outcomes.ts'
 import {listPath, repositoryPath, runPath} from '../src/comparator-tests/wire.ts'
-import {parseListing, parseResults, refusalMessage} from '../src/comparator-tests/parse.ts'
+import {parseListing, parseResults, parseRulesFiles, refusalMessage} from '../src/comparator-tests/parse.ts'
 import {startRunner} from '../src/runner.ts'
 
 const noop = () => undefined
@@ -45,6 +45,7 @@ test('a listing maps to files and located cases, dropping what is malformed', ()
   assert.deepEqual(files, [
     {
       path: 'tools/order.comparator.test.yaml',
+      kind: 'comparator',
       comparator: 'tools/order.comparator.yaml',
       projections: ['deps'],
       cases: [
@@ -55,6 +56,7 @@ test('a listing maps to files and located cases, dropping what is malformed', ()
     },
     {
       path: 'broken.comparator.test.yaml',
+      kind: 'comparator',
       comparator: 'broken.comparator.yaml',
       projections: [],
       cases: [],
@@ -149,6 +151,101 @@ test("several projections' runs of one file merge: a failure in any fails the ca
     durationMs: 6,
     messages: [{message: '[b] wrong order'}],
   })
+})
+
+const rulesAt = (line, column = 11) => ({path: '.github/projections/deps/rules.test.yaml', line, column})
+
+test("a rule tests listing is the rules file's tests with located cases, and every projection's rules file", () => {
+  const body = {
+    files: [
+      {
+        path: '.github/projections/deps/rules.test.yaml',
+        rules: '.github/projections/deps/rules.yaml',
+        projections: ['deps'],
+        cases: [{id: 'the UI on the database', name: 'the UI on the database', index: 0, location: rulesAt(4)}],
+        diagnostics: [],
+      },
+    ],
+    rules: [
+      {projection: 'deps', path: '.github/projections/deps/rules.yaml'},
+      {projection: 'untested', path: '.github/projections/untested/rules.yaml'},
+      {projection: 'outside', path: '../rules.yaml'},
+    ],
+  }
+  assert.deepEqual(parseListing(body, 'rules'), [
+    {
+      path: '.github/projections/deps/rules.test.yaml',
+      kind: 'rules',
+      comparator: '.github/projections/deps/rules.yaml',
+      projections: ['deps'],
+      cases: [{id: 'the UI on the database', name: 'the UI on the database', location: rulesAt(4)}],
+      diagnostics: [],
+    },
+  ])
+  assert.deepEqual(
+    [...parseRulesFiles(body)],
+    [
+      ['deps', '.github/projections/deps/rules.yaml'],
+      ['untested', '.github/projections/untested/rules.yaml'],
+    ],
+  )
+  assert.throws(() => parseListing({}, 'rules'), /listed rule tests in an unexpected shape/u)
+})
+
+test("a rule tests run's failures show the expectation and what the rule found, and its rule coverage problems", () => {
+  const files = outcomes(
+    parseResults({
+      results: [
+        {
+          path: '.github/projections/deps/rules.test.yaml',
+          rules: '.github/projections/deps/rules.yaml',
+          projection: 'deps',
+          diagnostics: [],
+          cases: [
+            {
+              id: 'through the API',
+              name: 'through the API',
+              status: 'fail',
+              location: rulesAt(16),
+              failures: [
+                {
+                  rule: 'ui-never-uses-db',
+                  message: 'ui-never-uses-db: expected outcome "violation", got pass (0 violations)',
+                  location: rulesAt(27, 25),
+                  expected: '{\n  "outcome": "violation"\n}',
+                  actual: '{\n  "outcome": "pass"\n}',
+                },
+              ],
+            },
+          ],
+          coverage: [
+            {
+              rule: 'ui-never-uses-db',
+              problems: ['No case shows the rule reporting a violation, so nothing shows it can fire'],
+              location: {path: '.github/projections/deps/rules.yaml', line: 8, column: 9},
+            },
+          ],
+        },
+      ],
+    }),
+  )
+  const file = files.get('.github/projections/deps/rules.test.yaml')
+  assert.deepEqual(file.cases.get('through the API').messages, [
+    {
+      message: 'ui-never-uses-db: expected outcome "violation", got pass (0 violations)',
+      location: rulesAt(27, 25),
+      // The backend gives both as text, which the diff shows as it is.
+      expected: '{\n  "outcome": "violation"\n}',
+      actual: '{\n  "outcome": "pass"\n}',
+    },
+  ])
+  assert.deepEqual(file.coverage, [
+    {
+      message: 'ui-never-uses-db: No case shows the rule reporting a violation, so nothing shows it can fire',
+      location: {path: '.github/projections/deps/rules.yaml', line: 8, column: 9},
+    },
+  ])
+  assert.deepEqual(file.errors, [])
 })
 
 test('run bodies: everything, whole files, or chosen cases merged per file, with update', () => {

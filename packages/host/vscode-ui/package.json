@@ -1,6 +1,6 @@
 {
   "name": "@githubnext/projections-host-vscode",
-  "version": "0.7.0-rc.4",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -35,9 +35,9 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@githubnext/projections-host": "0.7.0-rc.4",
-    "@githubnext/projections-renderer-sdk": "0.7.0-rc.4",
-    "@githubnext/projections-schemas": "0.7.0-rc.4",
+    "@githubnext/projections-host": "0.7.0",
+    "@githubnext/projections-renderer-sdk": "0.7.0",
+    "@githubnext/projections-schemas": "0.7.0",
     "@vscode-elements/elements": "2.5.1",
     "@vscode/codicons": "0.0.45"
   },

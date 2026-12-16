@@ -1,0 +1,4 @@
+Skipped docs/guide.yaml: it mentions TracingPolicy but declares no policy, and isn't valid YAML (Invalid YAML in docs/guide.yaml (document 1): "-" is only valid inside a block at line 3 column 3)
+Warning: Skipped 2 malformed or duplicate policies in the files `paths` selects; the first copy of a duplicate, by path, is kept:
+`broken.yaml`: Invalid YAML (document 1): while parsing a node, did not find expected node content at line 7 column 1
+`policy.yaml` (line 9): TracingPolicy p is declared more than once (first in policy.yaml, again in policy.yaml)

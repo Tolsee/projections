@@ -14,7 +14,7 @@ use super::image::{Drawn, Png, draw, draw_with, ready_to_draw, renderer_revision
 use super::{Definition, Execution, batch_failed, install_cancellation, install_cancellation_for, present, write_sarif};
 use crate::{
     artifact, help_text, render,
-    runtime::{DefinitionSource, Runner},
+    runtime::{self, DefinitionSource, Runner},
 };
 
 #[derive(Args)]
@@ -49,7 +49,7 @@ pub struct Show {
     /// With --all, also write the structural verification of every projection with rules to a new FILE as SARIF 2.1.0, as projections enforce --sarif does
     #[arg(long, value_name = "FILE", requires = "all")]
     pub sarif: Option<PathBuf>,
-    /// Present a saved extraction or comparison document instead of running extractors; with -p, an extractor's raw output, which the working tree's definition of that projection normalizes, digests and validates
+    /// Present a saved extraction or comparison document instead of running extractors; with -p, which it must be of, also an extractor's raw output (or a saved extraction edited by hand), which the working tree's definition of that projection normalizes, digests and validates. A file that is none of these is an input error (exit status 2)
     #[arg(long, value_name = "FILE", conflicts_with_all = ["revision", "all", "definition_revision", "container_image"])]
     pub from: Option<PathBuf>,
     /// With --from and --png, --apng, --frames or --html, a folder laid out as .github/projections that holds the saved document's custom renderer as a built bundle (index.html and renderer.json) [default: the repository's renderer at the document's revision, else in the working tree, else a projections folder beside the document's documents/ folder]
@@ -85,7 +85,7 @@ pub struct Compare {
     /// Apply this revision's definition and component code to both instead, for example working-tree to try uncommitted projection code on real history
     #[arg(long, value_name = "REVISION", conflicts_with_all = ["definition", "all"])]
     pub definition_revision: Option<String>,
-    /// Compare two saved extractions instead of running extractors. With -p ID, either may also be extractor output (or a saved extraction edited by hand), made a document with the working tree's definition of ID
+    /// Compare two saved extractions instead of running extractors. With -p ID, which they must be of, either may also be extractor output (or a saved extraction edited by hand), made a document with the working tree's definition of ID. A file that is none of these is an input error (exit status 2)
     #[arg(long, value_name = "FILE", requires = "after_extraction",
         conflicts_with_all = ["range", "all", "container_image"])]
     pub before_extraction: Option<PathBuf>,
@@ -177,10 +177,11 @@ fn saved_renderer(runner: &Runner, document: &Value, file: &Path, projections: O
 pub async fn show(directory: &Path, args: Show) -> Result<()> {
     ready_to_draw(&args.png, args.from.is_none().then_some(false))?;
     if let Some(file) = &args.from {
-        let document = match &args.projection {
-            Some(id) => Runner::at_checkout(directory.to_path_buf(), false).supplied(id, file)?,
-            None => artifact::read_document(file)?,
-        };
+        let document = Runner::at_checkout(directory.to_path_buf(), false).extraction_input(
+            file,
+            args.projection.as_deref(),
+            runtime::Accepted::PRESENTED,
+        )?;
         let text = |document: &Value| {
             if document["format"] == "projections.comparison" {
                 render::comparison(document, &[])
@@ -342,8 +343,9 @@ async fn compare_saved(directory: &Path, args: &Compare, before_file: &Path) -> 
     // Nothing is extracted; --trust lets the definition's custom renderer draw the image.
     let runner = Runner::at_checkout(directory.to_path_buf(), args.execution.trust);
     let id = args.projection.as_deref();
-    let before = runner.saved_or_supplied(id, before_file)?;
-    let after = runner.saved_or_supplied(id, args.after_extraction.as_deref().context("Missing after extraction")?)?;
+    let before = runner.extraction_input(before_file, id, runtime::Accepted::EXTRACTION)?;
+    let after_file = args.after_extraction.as_deref().context("Missing after extraction")?;
+    let after = runner.extraction_input(after_file, id, runtime::Accepted::EXTRACTION)?;
     // The comparator file: as given, else (with -p) the one the working tree's definition names.
     let comparator = match (&args.comparator, artifact::custom_comparator(&before["provenance"]["definition"])) {
         (Some(path), _) => Some((

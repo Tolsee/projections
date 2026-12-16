@@ -1,0 +1,1 @@
+Output for "delete" contains non-text control characters

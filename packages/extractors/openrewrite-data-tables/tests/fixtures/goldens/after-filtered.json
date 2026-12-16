@@ -1,0 +1,442 @@
+{
+  "entities": [
+    {
+      "data": {
+        "version": "2.2"
+      },
+      "id": "artifact:org.hamcrest:hamcrest",
+      "kind": "artifact",
+      "label": "org.hamcrest:hamcrest"
+    },
+    {
+      "data": {
+        "version": "5.11.4"
+      },
+      "id": "artifact:org.junit.jupiter:junit-jupiter",
+      "kind": "artifact",
+      "label": "org.junit.jupiter:junit-jupiter"
+    },
+    {
+      "data": {
+        "version": "5.11.4"
+      },
+      "id": "artifact:org.junit.jupiter:junit-jupiter-api",
+      "kind": "artifact",
+      "label": "org.junit.jupiter:junit-jupiter-api"
+    },
+    {
+      "data": {
+        "version": "5.11.4"
+      },
+      "id": "artifact:org.junit.jupiter:junit-jupiter-engine",
+      "kind": "artifact",
+      "label": "org.junit.jupiter:junit-jupiter-engine"
+    },
+    {
+      "data": {
+        "version": "5.11.4"
+      },
+      "id": "artifact:org.junit.jupiter:junit-jupiter-params",
+      "kind": "artifact",
+      "label": "org.junit.jupiter:junit-jupiter-params"
+    },
+    {
+      "data": {
+        "version": "1.11.4"
+      },
+      "id": "artifact:org.junit.platform:junit-platform-commons",
+      "kind": "artifact",
+      "label": "org.junit.platform:junit-platform-commons"
+    },
+    {
+      "data": {
+        "version": "1.11.4"
+      },
+      "id": "artifact:org.junit.platform:junit-platform-engine",
+      "kind": "artifact",
+      "label": "org.junit.platform:junit-platform-engine"
+    },
+    {
+      "data": {
+        "version": "5.11.0"
+      },
+      "id": "artifact:org.mockito:mockito-core",
+      "kind": "artifact",
+      "label": "org.mockito:mockito-core"
+    },
+    {
+      "id": "module:larkspur-core",
+      "kind": "module",
+      "label": "larkspur-core"
+    },
+    {
+      "id": "package:org.junit.jupiter.api",
+      "kind": "package",
+      "label": "org.junit.jupiter.api"
+    },
+    {
+      "id": "package:org.junit.jupiter.api.io",
+      "kind": "package",
+      "label": "org.junit.jupiter.api.io"
+    },
+    {
+      "id": "package:org.junit.jupiter.params",
+      "kind": "package",
+      "label": "org.junit.jupiter.params"
+    },
+    {
+      "id": "package:org.junit.jupiter.params.provider",
+      "kind": "package",
+      "label": "org.junit.jupiter.params.provider"
+    },
+    {
+      "id": "project:Larkspur%20Core",
+      "kind": "project",
+      "label": "Larkspur Core"
+    },
+    {
+      "data": {
+        "sourceSet": "test"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "larkspur-core/src/test/java/com/example/larkspur/alert/AlertDispatcherTest.java"
+        }
+      ],
+      "id": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Falert%2FAlertDispatcherTest.java",
+      "kind": "test-source",
+      "label": "AlertDispatcherTest"
+    },
+    {
+      "data": {
+        "sourceSet": "test"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "larkspur-core/src/test/java/com/example/larkspur/forecast/ForecastCacheTest.java"
+        }
+      ],
+      "id": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fforecast%2FForecastCacheTest.java",
+      "kind": "test-source",
+      "label": "ForecastCacheTest"
+    },
+    {
+      "data": {
+        "sourceSet": "test"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "larkspur-core/src/test/java/com/example/larkspur/sensor/SensorReadingParserTest.java"
+        }
+      ],
+      "id": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fsensor%2FSensorReadingParserTest.java",
+      "kind": "test-source",
+      "label": "SensorReadingParserTest"
+    },
+    {
+      "data": {
+        "sourceSet": "test"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "larkspur-core/src/test/java/com/example/larkspur/station/StationRegistryTest.java"
+        }
+      ],
+      "id": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fstation%2FStationRegistryTest.java",
+      "kind": "test-source",
+      "label": "StationRegistryTest"
+    },
+    {
+      "data": {
+        "sourceSet": "test"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "larkspur-core/src/test/java/com/example/larkspur/units/UnitConverterTest.java"
+        }
+      ],
+      "id": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Funits%2FUnitConverterTest.java",
+      "kind": "test-source",
+      "label": "UnitConverterTest"
+    }
+  ],
+  "metadata": {
+    "ignoredFiles": [],
+    "missingTables": [],
+    "tables": [
+      {
+        "path": "rewrite/org.openrewrite.java.table.MethodCalls.csv",
+        "table": "org.openrewrite.java.table.MethodCalls"
+      },
+      {
+        "path": "rewrite/org.openrewrite.java.table.TypeUses.csv",
+        "table": "org.openrewrite.java.table.TypeUses"
+      },
+      {
+        "path": "rewrite/org.openrewrite.maven.table.DependenciesInUse.csv",
+        "table": "org.openrewrite.maven.table.DependenciesInUse"
+      }
+    ]
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "module:larkspur-core",
+      "id": "contains:module%3Alarkspur-core:project%3ALarkspur%2520Core",
+      "kind": "contains",
+      "to": "project:Larkspur%20Core"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "module:larkspur-core",
+      "id": "contains:module%3Alarkspur-core:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Falert%252FAlertDispatcherTest.java",
+      "kind": "contains",
+      "to": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Falert%2FAlertDispatcherTest.java"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "module:larkspur-core",
+      "id": "contains:module%3Alarkspur-core:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fforecast%252FForecastCacheTest.java",
+      "kind": "contains",
+      "to": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fforecast%2FForecastCacheTest.java"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "module:larkspur-core",
+      "id": "contains:module%3Alarkspur-core:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fsensor%252FSensorReadingParserTest.java",
+      "kind": "contains",
+      "to": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fsensor%2FSensorReadingParserTest.java"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "module:larkspur-core",
+      "id": "contains:module%3Alarkspur-core:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fstation%252FStationRegistryTest.java",
+      "kind": "contains",
+      "to": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fstation%2FStationRegistryTest.java"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "module:larkspur-core",
+      "id": "contains:module%3Alarkspur-core:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Funits%252FUnitConverterTest.java",
+      "kind": "contains",
+      "to": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Funits%2FUnitConverterTest.java"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "scope": "test",
+        "version": "2.2"
+      },
+      "from": "project:Larkspur%20Core",
+      "id": "depends-on:project%3ALarkspur%2520Core:artifact%3Aorg.hamcrest%3Ahamcrest",
+      "kind": "depends-on",
+      "to": "artifact:org.hamcrest:hamcrest"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "scope": "test",
+        "version": "5.11.4"
+      },
+      "from": "project:Larkspur%20Core",
+      "id": "depends-on:project%3ALarkspur%2520Core:artifact%3Aorg.junit.jupiter%3Ajunit-jupiter",
+      "kind": "depends-on",
+      "to": "artifact:org.junit.jupiter:junit-jupiter"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "scope": "test",
+        "version": "5.11.4"
+      },
+      "from": "project:Larkspur%20Core",
+      "id": "depends-on:project%3ALarkspur%2520Core:artifact%3Aorg.junit.jupiter%3Ajunit-jupiter-api",
+      "kind": "depends-on",
+      "to": "artifact:org.junit.jupiter:junit-jupiter-api"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "scope": "test",
+        "version": "5.11.4"
+      },
+      "from": "project:Larkspur%20Core",
+      "id": "depends-on:project%3ALarkspur%2520Core:artifact%3Aorg.junit.jupiter%3Ajunit-jupiter-engine",
+      "kind": "depends-on",
+      "to": "artifact:org.junit.jupiter:junit-jupiter-engine"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "scope": "test",
+        "version": "5.11.4"
+      },
+      "from": "project:Larkspur%20Core",
+      "id": "depends-on:project%3ALarkspur%2520Core:artifact%3Aorg.junit.jupiter%3Ajunit-jupiter-params",
+      "kind": "depends-on",
+      "to": "artifact:org.junit.jupiter:junit-jupiter-params"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "scope": "test",
+        "version": "1.11.4"
+      },
+      "from": "project:Larkspur%20Core",
+      "id": "depends-on:project%3ALarkspur%2520Core:artifact%3Aorg.junit.platform%3Ajunit-platform-commons",
+      "kind": "depends-on",
+      "to": "artifact:org.junit.platform:junit-platform-commons"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "scope": "test",
+        "version": "1.11.4"
+      },
+      "from": "project:Larkspur%20Core",
+      "id": "depends-on:project%3ALarkspur%2520Core:artifact%3Aorg.junit.platform%3Ajunit-platform-engine",
+      "kind": "depends-on",
+      "to": "artifact:org.junit.platform:junit-platform-engine"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "scope": "test",
+        "version": "5.11.0"
+      },
+      "from": "project:Larkspur%20Core",
+      "id": "depends-on:project%3ALarkspur%2520Core:artifact%3Aorg.mockito%3Amockito-core",
+      "kind": "depends-on",
+      "to": "artifact:org.mockito:mockito-core"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "members": [
+          "Assertions.assertEquals"
+        ],
+        "types": [
+          "Assertions",
+          "BeforeEach",
+          "Test"
+        ]
+      },
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Falert%2FAlertDispatcherTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Falert%252FAlertDispatcherTest.java:package%3Aorg.junit.jupiter.api",
+      "kind": "uses",
+      "to": "package:org.junit.jupiter.api"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "members": [
+          "Assertions.assertEquals",
+          "Assertions.assertFalse"
+        ],
+        "types": [
+          "Assertions",
+          "Test"
+        ]
+      },
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fforecast%2FForecastCacheTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fforecast%252FForecastCacheTest.java:package%3Aorg.junit.jupiter.api",
+      "kind": "uses",
+      "to": "package:org.junit.jupiter.api"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "types": [
+          "TempDir"
+        ]
+      },
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fforecast%2FForecastCacheTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fforecast%252FForecastCacheTest.java:package%3Aorg.junit.jupiter.api.io",
+      "kind": "uses",
+      "to": "package:org.junit.jupiter.api.io"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "members": [
+          "Assertions.assertEquals",
+          "Assertions.assertThrows"
+        ],
+        "types": [
+          "Assertions"
+        ]
+      },
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fsensor%2FSensorReadingParserTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fsensor%252FSensorReadingParserTest.java:package%3Aorg.junit.jupiter.api",
+      "kind": "uses",
+      "to": "package:org.junit.jupiter.api"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "types": [
+          "ParameterizedTest"
+        ]
+      },
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fsensor%2FSensorReadingParserTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fsensor%252FSensorReadingParserTest.java:package%3Aorg.junit.jupiter.params",
+      "kind": "uses",
+      "to": "package:org.junit.jupiter.params"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "types": [
+          "MethodSource"
+        ]
+      },
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fsensor%2FSensorReadingParserTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fsensor%252FSensorReadingParserTest.java:package%3Aorg.junit.jupiter.params.provider",
+      "kind": "uses",
+      "to": "package:org.junit.jupiter.params.provider"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "members": [
+          "Assertions.assertEquals",
+          "Assertions.assertNull",
+          "Assertions.assertTrue"
+        ],
+        "types": [
+          "Assertions",
+          "BeforeEach",
+          "Test"
+        ]
+      },
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fstation%2FStationRegistryTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fstation%252FStationRegistryTest.java:package%3Aorg.junit.jupiter.api",
+      "kind": "uses",
+      "to": "package:org.junit.jupiter.api"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "members": [
+          "Assertions.assertEquals"
+        ],
+        "types": [
+          "Assertions",
+          "Test"
+        ]
+      },
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Funits%2FUnitConverterTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Funits%252FUnitConverterTest.java:package%3Aorg.junit.jupiter.api",
+      "kind": "uses",
+      "to": "package:org.junit.jupiter.api"
+    }
+  ],
+  "schema": "graph/v0"
+}

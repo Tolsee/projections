@@ -230,3 +230,6 @@
 [data-icon='renderer'] {
   --projections-icon: var(--projections-icon-renderer);
 }
+[data-icon='rules'] {
+  --projections-icon: var(--projections-icon-rules);
+}

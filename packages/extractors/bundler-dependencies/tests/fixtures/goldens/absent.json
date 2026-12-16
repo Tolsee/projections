@@ -1,0 +1,10 @@
+{
+  "entities": [],
+  "missingInputs": [
+    "Gemfile.lock"
+  ],
+  "presence": "absent",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "graph/v0"
+}

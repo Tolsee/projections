@@ -1,0 +1,1 @@
+What-if failed: Deployment template validation failed

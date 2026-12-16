@@ -1,0 +1,1 @@
+In policy.yaml: TracingPolicyNamespaced p spec.hostSelector must be null in a TracingPolicyNamespaced

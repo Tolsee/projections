@@ -142,6 +142,18 @@ Your package's targets and products sit on the left as the graph's roots.
 
 <!-- end generated: definition -->
 
+## Extending it with your conventions
+
+The built-in is composable: it is composed from the public
+[`swift-packages`](../../../packages/extractors/swift-packages/README.md)
+library. When your package follows conventions its manifest doesn't say (which
+targets ship, which layer or team a target belongs to), change the manifests
+before the graph is drawn, or draw what your conventions mean beside it. You
+write this in a small typed program, run as a custom extractor, without forking
+the built-in; it keeps every other target, product and package the built-in
+reads, under the same IDs. See
+[Extending](../../../packages/extractors/swift-package-dependencies/README.md#extending).
+
 ## Limitations
 
 - Because it doesn't run full package resolution, it can't show which package

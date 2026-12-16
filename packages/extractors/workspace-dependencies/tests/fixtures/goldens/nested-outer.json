@@ -1,0 +1,33 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "outer",
+        "path": ".",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "package.json"
+        }
+      ],
+      "id": "workspace-root",
+      "kind": "package",
+      "label": "outer"
+    }
+  ],
+  "metadata": {
+    "lockfile": null,
+    "packageManager": "npm",
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "graph/v0"
+}

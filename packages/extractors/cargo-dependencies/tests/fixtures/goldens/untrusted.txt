@@ -1,0 +1,1 @@
+Extractor tool cargo failed: deps executes ecosystem tools or repository code; review it and pass --trust.

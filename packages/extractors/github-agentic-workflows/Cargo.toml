@@ -8,8 +8,8 @@ rust-version.workspace = true
 
 [dependencies]
 anyhow = "1"
+projections-extractor-agentic-workflows = { path = "../agentic-workflows" }
 projections-extractor-sdk = { path = "../sdk" }
-regex = "1"
 serde_json = { version = "1", features = ["float_roundtrip"] }
 
 [dev-dependencies]

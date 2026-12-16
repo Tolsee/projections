@@ -16,6 +16,7 @@ import {
   borderMix,
   channelMax,
   chartColors,
+  chromeRadiusPerToken,
   edgeContrast,
   fillFade,
   fillFadeTries,
@@ -226,6 +227,7 @@ export function hostChromeVariables(
   }
   if (tokens['font-family']) variables['--pj-font-family'] = tokens['font-family']
   if (tokens['font-family-mono']) variables['--pj-font-family-mono'] = tokens['font-family-mono']
+  if (tokens.radius) variables['--pj-radius'] = `calc(${tokens.radius} * ${chromeRadiusPerToken})`
   return variables
 }
 

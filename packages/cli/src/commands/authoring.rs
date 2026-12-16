@@ -91,7 +91,7 @@ pub struct Check {
     /// Also write a PNG of the (one) projection's working tree, drawn by its renderer
     #[arg(long, value_name = "FILE")]
     pub png: Option<PathBuf>,
-    /// Check this extractor output (what the extractor writes to stdout) for the one projection instead of extracting the working tree; nothing runs, so hand-made extractions can be drawn and checked
+    /// Check this saved extraction (a projections.extraction document, as show --output writes it) or extractor output (what the extractor writes to stdout) for the one projection instead of extracting the working tree; nothing runs, so hand-made extractions can be drawn and checked. A file that is neither, or another projection's, is an input error (exit status 2)
     #[arg(long, value_name = "FILE")]
     pub from: Option<PathBuf>,
     /// Skip the renderer checks, which need Chrome, Chromium or Edge

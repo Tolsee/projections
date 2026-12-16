@@ -1,0 +1,10 @@
+{
+  "entities": [],
+  "missingInputs": [
+    "go-cli/v3/go.mod"
+  ],
+  "presence": "absent",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "graph/v0"
+}

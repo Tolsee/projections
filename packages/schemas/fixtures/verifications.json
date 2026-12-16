@@ -55,7 +55,7 @@
               },
               "exception": "/rules/0/exceptions/0",
               "from": "ui-admin",
-              "message": "`ui-admin` depends `db`: the rule's `from` never reaches the rule's `to` (ui-never-uses-db).",
+              "message": "`ui-admin` depends on `db` directly (ui-never-uses-db). The UI reaches the database only through the API.",
               "reason": "The admin console reads the database until it moves to the API.",
               "to": "db"
             },
@@ -70,7 +70,7 @@
                 ]
               },
               "from": "ui-dashboard",
-              "message": "`ui-dashboard` depends `db`: the rule's `from` never reaches the rule's `to` (ui-never-uses-db).",
+              "message": "`ui-dashboard` depends on `db` directly (ui-never-uses-db). The UI reaches the database only through the API.",
               "to": "db"
             },
             {
@@ -84,7 +84,7 @@
                 ]
               },
               "from": "ui-reports",
-              "message": "`ui-reports` depends `db`: the rule's `from` never reaches the rule's `to` (ui-never-uses-db).",
+              "message": "`ui-reports` depends on `db` directly (ui-never-uses-db). The UI reaches the database only through the API.",
               "rejectedBy": {
                 "exception": "/rules/0/exceptions/1",
                 "why": "a relationship of the violation is outside the entry's `via`"
@@ -102,7 +102,7 @@
                 ]
               },
               "from": "ui-settings",
-              "message": "`ui-settings` depends `db`: the rule's `from` never reaches the rule's `to` (ui-never-uses-db).",
+              "message": "`ui-settings` depends on `db` directly (ui-never-uses-db). The UI reaches the database only through the API.",
               "to": "db"
             }
           ]
@@ -201,7 +201,7 @@
               },
               "exception": "/rules/2/exceptions/0",
               "from": "api",
-              "message": "`api` depends `db`: the rule's `from` never reaches anything (few-dependencies).",
+              "message": "`api` depends on `db` directly (few-dependencies). The API depends on little.",
               "reason": "The API needs the database and nothing else.",
               "to": "db"
             }
@@ -336,7 +336,7 @@
               },
               "exception": "/rules/0/exceptions/0",
               "from": "ui-admin",
-              "message": "`ui-admin` depends `db`: the rule's `from` never reaches the rule's `to` (ui-never-uses-db).",
+              "message": "`ui-admin` depends on `db` directly (ui-never-uses-db). The UI reaches the database only through the API.",
               "reason": "The admin console reads the database until it moves to the API.",
               "to": "db"
             },
@@ -351,7 +351,7 @@
                 ]
               },
               "from": "ui-dashboard",
-              "message": "`ui-dashboard` depends `db`: the rule's `from` never reaches the rule's `to` (ui-never-uses-db).",
+              "message": "`ui-dashboard` depends on `db` directly (ui-never-uses-db). The UI reaches the database only through the API.",
               "to": "db"
             },
             {
@@ -365,7 +365,7 @@
                 ]
               },
               "from": "ui-reports",
-              "message": "`ui-reports` depends `db`: the rule's `from` never reaches the rule's `to` (ui-never-uses-db).",
+              "message": "`ui-reports` depends on `db` directly (ui-never-uses-db). The UI reaches the database only through the API.",
               "rejectedBy": {
                 "exception": "/rules/0/exceptions/1",
                 "why": "a relationship of the violation is outside the entry's `via`"
@@ -383,7 +383,7 @@
                 ]
               },
               "from": "ui-settings",
-              "message": "`ui-settings` depends `db`: the rule's `from` never reaches the rule's `to` (ui-never-uses-db).",
+              "message": "`ui-settings` depends on `db` directly (ui-never-uses-db). The UI reaches the database only through the API.",
               "to": "db"
             }
           ]
@@ -482,7 +482,7 @@
               },
               "exception": "/rules/2/exceptions/0",
               "from": "api",
-              "message": "`api` depends `db`: the rule's `from` never reaches anything (few-dependencies).",
+              "message": "`api` depends on `db` directly (few-dependencies). The API depends on little.",
               "reason": "The API needs the database and nothing else.",
               "to": "db"
             }
@@ -607,7 +607,7 @@
               },
               "exception": "/rules/0/exceptions/0",
               "from": "ui-admin",
-              "message": "`ui-admin` depends `db`: the rule's `from` never reaches the rule's `to` (ui-never-uses-db).",
+              "message": "`ui-admin` depends on `db` directly (ui-never-uses-db). The UI reaches the database only through the API.",
               "reason": "The admin console reads the database until it moves to the API.",
               "to": "db"
             },
@@ -622,7 +622,7 @@
                 ]
               },
               "from": "ui-dashboard",
-              "message": "`ui-dashboard` depends `db`: the rule's `from` never reaches the rule's `to` (ui-never-uses-db).",
+              "message": "`ui-dashboard` depends on `db` directly (ui-never-uses-db). The UI reaches the database only through the API.",
               "to": "db"
             },
             {
@@ -636,7 +636,7 @@
                 ]
               },
               "from": "ui-reports",
-              "message": "`ui-reports` depends `db`: the rule's `from` never reaches the rule's `to` (ui-never-uses-db).",
+              "message": "`ui-reports` depends on `db` directly (ui-never-uses-db). The UI reaches the database only through the API.",
               "rejectedBy": {
                 "exception": "/rules/0/exceptions/1",
                 "why": "a relationship of the violation is outside the entry's `via`"
@@ -654,7 +654,7 @@
                 ]
               },
               "from": "ui-settings",
-              "message": "`ui-settings` depends `db`: the rule's `from` never reaches the rule's `to` (ui-never-uses-db).",
+              "message": "`ui-settings` depends on `db` directly (ui-never-uses-db). The UI reaches the database only through the API.",
               "to": "db"
             }
           ]
@@ -751,7 +751,7 @@
               },
               "exception": "/rules/2/exceptions/0",
               "from": "api",
-              "message": "`api` depends `db`: the rule's `from` never reaches anything (few-dependencies).",
+              "message": "`api` depends on `db` directly (few-dependencies). The API depends on little.",
               "reason": "The API needs the database and nothing else.",
               "to": "db"
             }
@@ -876,7 +876,7 @@
               },
               "exception": "/rules/0/exceptions/0",
               "from": "ui-admin",
-              "message": "`ui-admin` depends `db`: the rule's `from` never reaches the rule's `to` (ui-never-uses-db).",
+              "message": "`ui-admin` depends on `db` directly (ui-never-uses-db). The UI reaches the database only through the API.",
               "reason": "The admin console reads the database until it moves to the API.",
               "to": "db"
             },
@@ -891,7 +891,7 @@
                 ]
               },
               "from": "ui-dashboard",
-              "message": "`ui-dashboard` depends `db`: the rule's `from` never reaches the rule's `to` (ui-never-uses-db).",
+              "message": "`ui-dashboard` depends on `db` directly (ui-never-uses-db). The UI reaches the database only through the API.",
               "to": "db"
             },
             {
@@ -905,7 +905,7 @@
                 ]
               },
               "from": "ui-reports",
-              "message": "`ui-reports` depends `db`: the rule's `from` never reaches the rule's `to` (ui-never-uses-db).",
+              "message": "`ui-reports` depends on `db` directly (ui-never-uses-db). The UI reaches the database only through the API.",
               "rejectedBy": {
                 "exception": "/rules/0/exceptions/1",
                 "why": "a relationship of the violation is outside the entry's `via`"
@@ -923,7 +923,7 @@
                 ]
               },
               "from": "ui-settings",
-              "message": "`ui-settings` depends `db`: the rule's `from` never reaches the rule's `to` (ui-never-uses-db).",
+              "message": "`ui-settings` depends on `db` directly (ui-never-uses-db). The UI reaches the database only through the API.",
               "to": "db"
             }
           ]
@@ -1020,7 +1020,7 @@
               },
               "exception": "/rules/2/exceptions/0",
               "from": "api",
-              "message": "`api` depends `db`: the rule's `from` never reaches anything (few-dependencies).",
+              "message": "`api` depends on `db` directly (few-dependencies). The API depends on little.",
               "reason": "The API needs the database and nothing else.",
               "to": "db"
             }

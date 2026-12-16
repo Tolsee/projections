@@ -704,6 +704,7 @@ export type {
   EnvironmentReport,
   ExtractorDescriptor,
   InvalidDefinition,
+  RulesProblem,
   SweepCell,
   SweepChange,
   SweepProjection,

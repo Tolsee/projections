@@ -1,0 +1,33 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "catalog-demo",
+        "path": ".",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 2
+          },
+          "source": "package.json"
+        }
+      ],
+      "id": "workspace-root",
+      "kind": "package",
+      "label": "catalog-demo"
+    }
+  ],
+  "metadata": {
+    "lockfile": null,
+    "packageManager": "npm",
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "graph/v0"
+}

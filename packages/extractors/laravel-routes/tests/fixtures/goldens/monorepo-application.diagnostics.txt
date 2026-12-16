@@ -1,0 +1,2 @@
+apps/legacy/routes/partners.php isn't registered by app/Providers/RouteServiceProvider.php; its routes are read without a group's middleware or prefix
+1 routing declarations weren't expanded; they are listed as unresolved entities

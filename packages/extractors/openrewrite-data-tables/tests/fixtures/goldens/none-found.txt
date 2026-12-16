@@ -1,0 +1,1 @@
+No OpenRewrite data tables were found. Declare where your build writes them in execution.buildOutputs (such as target/rewrite/datatables/**/*.csv), or commit the CSV files your OpenRewrite run exported (org.openrewrite.java.table.TypeUses.csv, org.openrewrite.java.table.MethodCalls.csv, org.openrewrite.maven.table.DependenciesInUse.csv) and set inputs.tables to their directory

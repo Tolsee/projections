@@ -1,0 +1,1 @@
+inputs.commands must contain 1–16 commands

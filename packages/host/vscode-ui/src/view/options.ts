@@ -86,6 +86,7 @@ export function projectionOptions(
     ...given(props),
     onSelectionChange,
     ...(props.annotations && props.features?.annotations !== false ? {annotations: props.annotations} : {}),
+    ...(props.verification ? {verification: props.verification} : {}),
     ...(presentationMode ? {initialMode: presentationMode} : {}),
   }
 }

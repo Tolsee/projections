@@ -1,0 +1,294 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "args": [
+          {
+            "index": 0,
+            "type": "file"
+          },
+          {
+            "index": 1,
+            "type": "int"
+          }
+        ],
+        "hookType": "kprobe",
+        "return": false,
+        "syscall": false,
+        "target": "security_file_permission"
+      },
+      "evidence": [
+        {
+          "kind": "tetragon-tracing-policy",
+          "location": {
+            "line": 7
+          },
+          "source": "deploy/protect-shadow.yaml"
+        }
+      ],
+      "id": "probe:tetragon:TracingPolicy:protect-shadow/kprobe:security_file_permission",
+      "kind": "probe",
+      "label": "security_file_permission"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "actions": [
+          {
+            "action": "Sigkill",
+            "display": "Kill (`Sigkill`)",
+            "phase": "call"
+          }
+        ],
+        "binaries": [],
+        "conditions": [
+          {
+            "display": "`arg0` (`file`) = `/etc/shadow`",
+            "filter": "matchArgs",
+            "index": 0,
+            "operator": "Equal",
+            "values": [
+              "/etc/shadow"
+            ]
+          }
+        ],
+        "effect": "enforce",
+        "enforcement": "active",
+        "ordinal": 1
+      },
+      "evidence": [
+        {
+          "kind": "tetragon-tracing-policy",
+          "source": "deploy/protect-shadow.yaml"
+        }
+      ],
+      "id": "selector:tetragon:TracingPolicy:protect-shadow/kprobe:security_file_permission/%231",
+      "kind": "selector",
+      "label": "selector 1"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "effect": "enforce",
+        "enforcing": 1,
+        "engine": "tetragon",
+        "mode": "enforce",
+        "modeSource": "default",
+        "name": "protect-shadow",
+        "namespace": null,
+        "nodeSelector": null,
+        "nodes": "all nodes",
+        "path": "deploy/protect-shadow.yaml",
+        "probes": 1,
+        "resource": "TracingPolicy",
+        "scope": "all host and pod workloads",
+        "selectors": 1
+      },
+      "evidence": [
+        {
+          "kind": "tetragon-tracing-policy",
+          "location": {
+            "line": 2
+          },
+          "source": "deploy/protect-shadow.yaml"
+        }
+      ],
+      "id": "policy:tetragon:TracingPolicy:protect-shadow",
+      "kind": "policy",
+      "label": "protect-shadow"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "hookType": "kprobe",
+        "return": false,
+        "syscall": false,
+        "target": "do_init_module"
+      },
+      "evidence": [
+        {
+          "kind": "tetragon-tracing-policy",
+          "location": {
+            "line": 8
+          },
+          "source": "examples/library.yaml"
+        }
+      ],
+      "id": "probe:tetragon:TracingPolicy:module-loading/kprobe:do_init_module",
+      "kind": "probe",
+      "label": "do_init_module"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "actions": [],
+        "binaries": [],
+        "conditions": [],
+        "effect": "observe",
+        "enforcement": "none",
+        "implicit": true,
+        "ordinal": 1
+      },
+      "evidence": [
+        {
+          "kind": "tetragon-tracing-policy",
+          "source": "examples/library.yaml"
+        }
+      ],
+      "id": "selector:tetragon:TracingPolicy:module-loading/kprobe:do_init_module/*",
+      "kind": "selector",
+      "label": "every call"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "effect": "observe",
+        "enforcing": 0,
+        "engine": "tetragon",
+        "mode": "enforce",
+        "modeSource": "default",
+        "name": "module-loading",
+        "namespace": null,
+        "nodeSelector": null,
+        "nodes": "all nodes",
+        "path": "examples/library.yaml",
+        "probes": 1,
+        "resource": "TracingPolicy",
+        "scope": "all host and pod workloads",
+        "selectors": 1
+      },
+      "evidence": [
+        {
+          "kind": "tetragon-tracing-policy",
+          "location": {
+            "line": 3
+          },
+          "source": "examples/library.yaml"
+        }
+      ],
+      "id": "policy:tetragon:TracingPolicy:module-loading",
+      "kind": "policy",
+      "label": "module-loading"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "category": "kernel-modules",
+        "hookType": "kprobe",
+        "stability": "kernel-internal",
+        "target": "do_init_module"
+      },
+      "id": "hook:kprobe:do_init_module",
+      "kind": "hook",
+      "label": "do_init_module"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "category": "file",
+        "hookType": "kprobe",
+        "stability": "kernel-internal",
+        "target": "security_file_permission"
+      },
+      "id": "hook:kprobe:security_file_permission",
+      "kind": "hook",
+      "label": "security_file_permission"
+    },
+    {
+      "data": {
+        "all": true,
+        "containers": null,
+        "display": "all host and pod workloads",
+        "host": true,
+        "namespace": null,
+        "pods": [],
+        "subjectKind": "workloads"
+      },
+      "id": "subject:workloads:all%20host%20and%20pod%20workloads",
+      "kind": "subject",
+      "label": "all host and pod workloads"
+    }
+  ],
+  "metadata": {
+    "engine": "tetragon",
+    "limitations": [
+      "Skipped 3 malformed or duplicate policies in the files `paths` selects; the first copy of a duplicate, by path, is kept:\n`docs/deny-connection.yaml`: Invalid YAML (document 1): while parsing a block mapping, did not find expected key at line 16 column 18\n`examples/library.yaml` (line 11): Policy undefined-list references undefined list missing\n`examples/protect-shadow.yaml` (line 1): TracingPolicy protect-shadow is declared more than once (first in deploy/protect-shadow.yaml, again in examples/protect-shadow.yaml)"
+    ],
+    "policies": 2,
+    "sources": [
+      "deploy/protect-shadow.yaml",
+      "examples/library.yaml"
+    ]
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "policy:tetragon:TracingPolicy:protect-shadow",
+      "id": "declares:probe:tetragon:TracingPolicy:protect-shadow/kprobe:security_file_permission",
+      "kind": "declares",
+      "to": "probe:tetragon:TracingPolicy:protect-shadow/kprobe:security_file_permission"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "probe:tetragon:TracingPolicy:protect-shadow/kprobe:security_file_permission",
+      "id": "attaches:probe:tetragon:TracingPolicy:protect-shadow/kprobe:security_file_permission",
+      "kind": "attaches",
+      "to": "hook:kprobe:security_file_permission"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "ordinal": 1
+      },
+      "from": "probe:tetragon:TracingPolicy:protect-shadow/kprobe:security_file_permission",
+      "id": "filters:selector:tetragon:TracingPolicy:protect-shadow/kprobe:security_file_permission/%231",
+      "kind": "filters",
+      "to": "selector:tetragon:TracingPolicy:protect-shadow/kprobe:security_file_permission/%231"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "policy:tetragon:TracingPolicy:protect-shadow",
+      "id": "applies-to:policy:tetragon:TracingPolicy:protect-shadow",
+      "kind": "applies-to",
+      "to": "subject:workloads:all%20host%20and%20pod%20workloads"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "policy:tetragon:TracingPolicy:module-loading",
+      "id": "declares:probe:tetragon:TracingPolicy:module-loading/kprobe:do_init_module",
+      "kind": "declares",
+      "to": "probe:tetragon:TracingPolicy:module-loading/kprobe:do_init_module"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "probe:tetragon:TracingPolicy:module-loading/kprobe:do_init_module",
+      "id": "attaches:probe:tetragon:TracingPolicy:module-loading/kprobe:do_init_module",
+      "kind": "attaches",
+      "to": "hook:kprobe:do_init_module"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "ordinal": 1
+      },
+      "from": "probe:tetragon:TracingPolicy:module-loading/kprobe:do_init_module",
+      "id": "filters:selector:tetragon:TracingPolicy:module-loading/kprobe:do_init_module/*",
+      "kind": "filters",
+      "to": "selector:tetragon:TracingPolicy:module-loading/kprobe:do_init_module/*"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "policy:tetragon:TracingPolicy:module-loading",
+      "id": "applies-to:policy:tetragon:TracingPolicy:module-loading",
+      "kind": "applies-to",
+      "to": "subject:workloads:all%20host%20and%20pod%20workloads"
+    }
+  ],
+  "schema": "architecture/v0",
+  "vocabularies": [
+    "runtime-policy/v0"
+  ]
+}

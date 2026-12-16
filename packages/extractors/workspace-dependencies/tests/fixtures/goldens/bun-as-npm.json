@@ -1,0 +1,293 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "acme",
+        "path": ".",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 2
+          },
+          "source": "package.json"
+        }
+      ],
+      "id": "workspace-root",
+      "kind": "package",
+      "label": "acme"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "@acme/api",
+        "path": "packages/api",
+        "version": "1.0.0",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/api/package.json"
+        }
+      ],
+      "id": "workspace:./packages/api",
+      "kind": "package",
+      "label": "@acme/api"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "@acme/shared",
+        "path": "packages/shared",
+        "version": "2.1.0",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/shared/package.json"
+        }
+      ],
+      "id": "workspace:./packages/shared",
+      "kind": "package",
+      "label": "@acme/shared"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "@acme/cli",
+        "path": "tools/cli",
+        "version": "0.1.0",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "tools/cli/package.json"
+        }
+      ],
+      "id": "workspace:./tools/cli",
+      "kind": "package",
+      "label": "@acme/cli"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "is-even"
+      },
+      "id": "package:is-even",
+      "kind": "external-package",
+      "label": "is-even"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "is-number"
+      },
+      "id": "package:is-number",
+      "kind": "external-package",
+      "label": "is-number"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "is-odd"
+      },
+      "id": "package:is-odd",
+      "kind": "external-package",
+      "label": "is-odd"
+    }
+  ],
+  "metadata": {
+    "lockfile": null,
+    "packageManager": "npm",
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "devDependencies",
+        "version": "^7.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 5
+          },
+          "source": "package.json"
+        }
+      ],
+      "from": "workspace-root",
+      "id": "dependency:[\".\",\"devDependencies\",\"is-number\"]",
+      "kind": "devDependencies",
+      "label": "^7.0.0",
+      "to": "package:is-number"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": "^2.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/api/package.json"
+        }
+      ],
+      "from": "workspace:./packages/api",
+      "id": "dependency:[\"./packages/api\",\"dependencies\",\"@acme/shared\"]",
+      "kind": "dependencies",
+      "label": "^2.0.0",
+      "to": "workspace:./packages/shared"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": "^3.0.1"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/api/package.json"
+        }
+      ],
+      "from": "workspace:./packages/api",
+      "id": "dependency:[\"./packages/api\",\"dependencies\",\"is-odd\"]",
+      "kind": "dependencies",
+      "label": "^3.0.1",
+      "to": "package:is-odd"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "alias": "number-check",
+        "type": "dependencies",
+        "version": "npm:is-number@^6.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/api/package.json"
+        }
+      ],
+      "from": "workspace:./packages/api",
+      "id": "dependency:[\"./packages/api\",\"dependencies\",\"number-check\"]",
+      "kind": "dependencies",
+      "label": "npm:is-number@^6.0.0",
+      "to": "package:is-number"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": "^7.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/shared/package.json"
+        }
+      ],
+      "from": "workspace:./packages/shared",
+      "id": "dependency:[\"./packages/shared\",\"dependencies\",\"is-number\"]",
+      "kind": "dependencies",
+      "label": "^7.0.0",
+      "to": "package:is-number"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "peerDependencies",
+        "version": "*"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/shared/package.json"
+        }
+      ],
+      "from": "workspace:./packages/shared",
+      "id": "dependency:[\"./packages/shared\",\"peerDependencies\",\"is-odd\"]",
+      "kind": "peerDependencies",
+      "label": "*",
+      "to": "package:is-odd"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "devDependencies",
+        "version": "^1.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "tools/cli/package.json"
+        }
+      ],
+      "from": "workspace:./tools/cli",
+      "id": "dependency:[\"./tools/cli\",\"devDependencies\",\"@acme/api\"]",
+      "kind": "devDependencies",
+      "label": "^1.0.0",
+      "to": "workspace:./packages/api"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "optionalDependencies",
+        "version": "1.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "tools/cli/package.json"
+        }
+      ],
+      "from": "workspace:./tools/cli",
+      "id": "dependency:[\"./tools/cli\",\"optionalDependencies\",\"is-even\"]",
+      "kind": "optionalDependencies",
+      "label": "1.0.0",
+      "to": "package:is-even"
+    }
+  ],
+  "schema": "graph/v0"
+}

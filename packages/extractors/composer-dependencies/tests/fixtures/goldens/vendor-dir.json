@@ -1,0 +1,186 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "composer.json"
+        }
+      ],
+      "id": "package:acme%2Fother",
+      "kind": "package",
+      "label": "acme/other"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "acme/app",
+        "path": ".",
+        "php": "^8.3",
+        "platform": [
+          "ext-intl *"
+        ],
+        "provide": [
+          "psr/container-implementation 2.0"
+        ],
+        "replace": [
+          "symfony/polyfill-mbstring *"
+        ],
+        "type": "project",
+        "version": "1.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "composer.json"
+        }
+      ],
+      "id": "project:.",
+      "kind": "project",
+      "label": "acme/app"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "acme/cli",
+        "path": "tools/cli"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "tools/cli/composer.json"
+        }
+      ],
+      "id": "project:tools%2Fcli",
+      "kind": "project",
+      "label": "acme/cli"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "acme/cli",
+        "path": "tools/copy"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "tools/copy/composer.json"
+        }
+      ],
+      "id": "project:tools%2Fcopy",
+      "kind": "project",
+      "label": "acme/cli"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "Every composer.json is a project, outside vendor, node_modules and test fixture directories. Each is resolved with the composer.lock beside it, else with the lockfile of a project that installs it from a path repository; without either, its requirements are constraints with no versions and no packages of their own.",
+      "A required name is the repository's own project when a lockfile installs it from a path repository, when some project's path repository installs from a project of that name, or when some project replaces it. Composer reads repositories from the root package only; any project's path repositories count here.",
+      "Platform requirements (php, ext-*, lib-*, composer-plugin-api) aren't packages: a project's are its php, platform and platformDev data, and a locked package's aren't drawn.",
+      "Only the files are read: neither repositories other than path ones (VCS, Satis, private Packagist) nor Composer's resolution is consulted, so a project without a lockfile shows what it requires, not what Composer would install.",
+      "Several composer.json files name acme/cli (tools/cli, tools/copy): it means the first."
+    ],
+    "lockfiles": [],
+    "skipped": [
+      {
+        "path": "tools/array/composer.json",
+        "reason": "tools/array/composer.json is not a JSON object"
+      },
+      {
+        "path": "tools/template/composer.json",
+        "reason": "tools/template/composer.json is not JSON: Engine rejected input: [{\"code\":\"invalid-json\",\"message\":\"key must be a string at line 1 column 11\",\"path\":\"/name\",\"severity\":\"error\"}]"
+      }
+    ],
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "*"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "composer.json"
+        }
+      ],
+      "from": "project:.",
+      "id": "depends-on:project%3A.:package%3Aacme%252Fother",
+      "kind": "depends-on",
+      "label": "*",
+      "to": "package:acme%2Fother"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "@dev"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "composer.json"
+        }
+      ],
+      "from": "project:.",
+      "id": "depends-on:project%3A.:project%3Atools%252Fcli",
+      "kind": "depends-on",
+      "label": "@dev",
+      "to": "project:tools%2Fcli"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "^1"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "tools/cli/composer.json"
+        }
+      ],
+      "from": "project:tools%2Fcli",
+      "id": "depends-on:project%3Atools%252Fcli:package%3Aacme%252Fother",
+      "kind": "depends-on",
+      "label": "^1",
+      "to": "package:acme%2Fother"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "self.version"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "composer.json"
+        }
+      ],
+      "from": "project:.",
+      "id": "replaces:project%3A.:project%3Atools%252Fcli",
+      "kind": "replaces",
+      "label": "self.version",
+      "to": "project:tools%2Fcli"
+    }
+  ],
+  "schema": "graph/v0"
+}

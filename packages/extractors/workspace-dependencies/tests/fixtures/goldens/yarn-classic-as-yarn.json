@@ -1,0 +1,629 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "acme",
+        "path": ".",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 2
+          },
+          "source": "package.json"
+        }
+      ],
+      "id": "workspace-root",
+      "kind": "package",
+      "label": "acme"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "@acme/api",
+        "path": "packages/api",
+        "version": "1.0.0",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/api/package.json"
+        }
+      ],
+      "id": "workspace:./packages/api",
+      "kind": "package",
+      "label": "@acme/api"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "@acme/legacy",
+        "path": "packages/legacy",
+        "version": "0.0.1",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/legacy/package.json"
+        }
+      ],
+      "id": "workspace:./packages/legacy",
+      "kind": "package",
+      "label": "@acme/legacy"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "@acme/shared",
+        "path": "packages/shared",
+        "version": "2.1.0",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/shared/package.json"
+        }
+      ],
+      "id": "workspace:./packages/shared",
+      "kind": "package",
+      "label": "@acme/shared"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "@acme/cli",
+        "path": "tools/cli",
+        "version": "0.1.0",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "tools/cli/package.json"
+        }
+      ],
+      "id": "workspace:./tools/cli",
+      "kind": "package",
+      "label": "@acme/cli"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "integrity": {
+          "algorithm": "sha512",
+          "fingerprint": "ced16539e31ac0a9"
+        },
+        "name": "is-buffer",
+        "source": {
+          "host": "https://registry.yarnpkg.com",
+          "kind": "registry"
+        },
+        "version": "1.1.6"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "yarn.lock"
+        }
+      ],
+      "id": "package:is-buffer",
+      "kind": "external-package",
+      "label": "is-buffer"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "integrity": {
+          "algorithm": "sha512",
+          "fingerprint": "d863ad1614e9c63d"
+        },
+        "name": "is-even",
+        "source": {
+          "host": "https://registry.yarnpkg.com",
+          "kind": "registry"
+        },
+        "version": "1.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "yarn.lock"
+        }
+      ],
+      "id": "package:is-even",
+      "kind": "external-package",
+      "label": "is-even"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "integrity": {
+          "algorithm": "sha512",
+          "fingerprint": "135a77817ddd36f3"
+        },
+        "name": "is-number",
+        "source": {
+          "host": "https://registry.yarnpkg.com",
+          "kind": "registry"
+        },
+        "version": "6.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "yarn.lock"
+        }
+      ],
+      "id": "package:is-number",
+      "kind": "external-package",
+      "label": "is-number"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "integrity": {
+          "algorithm": "sha512",
+          "fingerprint": "2d01688b1024619b"
+        },
+        "name": "is-number",
+        "source": {
+          "host": "https://registry.yarnpkg.com",
+          "kind": "registry"
+        },
+        "version": "1.1.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "yarn.lock"
+        }
+      ],
+      "id": "package:is-number@1",
+      "kind": "external-package",
+      "label": "is-number"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "integrity": {
+          "algorithm": "sha512",
+          "fingerprint": "f2872f295505bdd6"
+        },
+        "name": "is-number",
+        "source": {
+          "host": "https://registry.yarnpkg.com",
+          "kind": "registry"
+        },
+        "version": "3.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "yarn.lock"
+        }
+      ],
+      "id": "package:is-number@3",
+      "kind": "external-package",
+      "label": "is-number"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "integrity": {
+          "algorithm": "sha512",
+          "fingerprint": "bac3073daad13e58"
+        },
+        "name": "is-number",
+        "source": {
+          "host": "https://registry.yarnpkg.com",
+          "kind": "registry"
+        },
+        "version": "7.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "yarn.lock"
+        }
+      ],
+      "id": "package:is-number@7",
+      "kind": "external-package",
+      "label": "is-number"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "integrity": {
+          "algorithm": "sha512",
+          "fingerprint": "0cc5837e7e2e6227"
+        },
+        "name": "is-odd",
+        "source": {
+          "host": "https://registry.yarnpkg.com",
+          "kind": "registry"
+        },
+        "version": "0.1.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "yarn.lock"
+        }
+      ],
+      "id": "package:is-odd",
+      "kind": "external-package",
+      "label": "is-odd"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "integrity": {
+          "algorithm": "sha512",
+          "fingerprint": "1e57644866a9ffd4"
+        },
+        "name": "is-odd",
+        "source": {
+          "host": "https://registry.yarnpkg.com",
+          "kind": "registry"
+        },
+        "version": "3.0.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "yarn.lock"
+        }
+      ],
+      "id": "package:is-odd@3",
+      "kind": "external-package",
+      "label": "is-odd"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "integrity": {
+          "algorithm": "sha512",
+          "fingerprint": "0339a73ae95b0b31"
+        },
+        "name": "kind-of",
+        "source": {
+          "host": "https://registry.yarnpkg.com",
+          "kind": "registry"
+        },
+        "version": "3.2.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "yarn.lock"
+        }
+      ],
+      "id": "package:kind-of",
+      "kind": "external-package",
+      "label": "kind-of"
+    }
+  ],
+  "metadata": {
+    "ignoredPatterns": [
+      "!packages/legacy"
+    ],
+    "limitations": [
+      "Yarn classic ignores negated workspace patterns, so the packages they name remain workspaces."
+    ],
+    "lockfile": "yarn.lock",
+    "lockfileVersion": "1",
+    "packageManager": "yarn-classic",
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "7.0.0",
+        "type": "devDependencies",
+        "version": "^7.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 10
+          },
+          "source": "package.json"
+        }
+      ],
+      "from": "workspace-root",
+      "id": "dependency:[\".\",\"devDependencies\",\"is-number\"]",
+      "kind": "devDependencies",
+      "label": "^7.0.0",
+      "to": "package:is-number@7"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "2.1.0",
+        "type": "dependencies",
+        "version": "^2.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/api/package.json"
+        }
+      ],
+      "from": "workspace:./packages/api",
+      "id": "dependency:[\"./packages/api\",\"dependencies\",\"@acme/shared\"]",
+      "kind": "dependencies",
+      "label": "^2.0.0",
+      "to": "workspace:./packages/shared"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "3.0.1",
+        "type": "dependencies",
+        "version": "^3.0.1"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/api/package.json"
+        }
+      ],
+      "from": "workspace:./packages/api",
+      "id": "dependency:[\"./packages/api\",\"dependencies\",\"is-odd\"]",
+      "kind": "dependencies",
+      "label": "^3.0.1",
+      "to": "package:is-odd@3"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "alias": "number-check",
+        "resolved": "6.0.0",
+        "type": "dependencies",
+        "version": "npm:is-number@^6.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/api/package.json"
+        }
+      ],
+      "from": "workspace:./packages/api",
+      "id": "dependency:[\"./packages/api\",\"dependencies\",\"number-check\"]",
+      "kind": "dependencies",
+      "label": "npm:is-number@^6.0.0",
+      "to": "package:is-number"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "1.1.2",
+        "type": "dependencies",
+        "version": "^1.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/legacy/package.json"
+        }
+      ],
+      "from": "workspace:./packages/legacy",
+      "id": "dependency:[\"./packages/legacy\",\"dependencies\",\"is-number\"]",
+      "kind": "dependencies",
+      "label": "^1.0.0",
+      "to": "package:is-number@1"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "7.0.0",
+        "type": "dependencies",
+        "version": "^7.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/shared/package.json"
+        }
+      ],
+      "from": "workspace:./packages/shared",
+      "id": "dependency:[\"./packages/shared\",\"dependencies\",\"is-number\"]",
+      "kind": "dependencies",
+      "label": "^7.0.0",
+      "to": "package:is-number@7"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "peerDependencies",
+        "version": "*"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/shared/package.json"
+        }
+      ],
+      "from": "workspace:./packages/shared",
+      "id": "dependency:[\"./packages/shared\",\"peerDependencies\",\"is-odd\"]",
+      "kind": "peerDependencies",
+      "label": "*",
+      "to": "package:is-odd"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "1.0.0",
+        "type": "devDependencies",
+        "version": "^1.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "tools/cli/package.json"
+        }
+      ],
+      "from": "workspace:./tools/cli",
+      "id": "dependency:[\"./tools/cli\",\"devDependencies\",\"@acme/api\"]",
+      "kind": "devDependencies",
+      "label": "^1.0.0",
+      "to": "workspace:./packages/api"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "1.0.0",
+        "type": "optionalDependencies",
+        "version": "1.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "tools/cli/package.json"
+        }
+      ],
+      "from": "workspace:./tools/cli",
+      "id": "dependency:[\"./tools/cli\",\"optionalDependencies\",\"is-even\"]",
+      "kind": "optionalDependencies",
+      "label": "1.0.0",
+      "to": "package:is-even"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": "^0.1.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "yarn.lock"
+        }
+      ],
+      "from": "package:is-even",
+      "id": "dependency:[\"package:is-even\",\"dependencies\",\"is-odd\"]",
+      "kind": "dependencies",
+      "label": "^0.1.2",
+      "to": "package:is-odd"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": "^3.0.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "yarn.lock"
+        }
+      ],
+      "from": "package:is-number@3",
+      "id": "dependency:[\"package:is-number@3\",\"dependencies\",\"kind-of\"]",
+      "kind": "dependencies",
+      "label": "^3.0.2",
+      "to": "package:kind-of"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": "^3.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "yarn.lock"
+        }
+      ],
+      "from": "package:is-odd",
+      "id": "dependency:[\"package:is-odd\",\"dependencies\",\"is-number\"]",
+      "kind": "dependencies",
+      "label": "^3.0.0",
+      "to": "package:is-number@3"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": "^6.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "yarn.lock"
+        }
+      ],
+      "from": "package:is-odd@3",
+      "id": "dependency:[\"package:is-odd@3\",\"dependencies\",\"is-number\"]",
+      "kind": "dependencies",
+      "label": "^6.0.0",
+      "to": "package:is-number"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": "^1.1.5"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "yarn.lock"
+        }
+      ],
+      "from": "package:kind-of",
+      "id": "dependency:[\"package:kind-of\",\"dependencies\",\"is-buffer\"]",
+      "kind": "dependencies",
+      "label": "^1.1.5",
+      "to": "package:is-buffer"
+    }
+  ],
+  "schema": "graph/v0"
+}

@@ -21,6 +21,9 @@ sources import. The user guide is
 
 ## How it reads a project
 
+The readers are the [`xcode-project`](../xcode-project/README.md) library's
+modules:
+
 - `plist`: `project.pbxproj` is an old-style (OpenStep) property list, parsed
   into JSON values.
 - `project`: every file reference's and group's project-relative path, through
@@ -73,6 +76,45 @@ Relationships: `depends-on` between targets (`explicit`, `linked`, `imported`,
 `unresolved` (`[target ID, product]`), `unreadSources` (`{file, reason}`),
 `missingSources` (listed sources the revision lacks) and `limitations`.
 
+## Extending
+
+A convention of your own, such as leaving out test bundles, naming the feature
+each `<Feature>Kit` framework implements or marking your organization's own
+Swift packages, is a pass over the targets or the graph the built-in reads. The
+extension is a custom extractor: a small Rust program that runs the
+[`xcode-project`](../xcode-project/README.md) library's `main` with the default
+composition and your pass. It draws every target and package the built-in draws,
+under the same IDs, with what your pass changes:
+
+```rust
+use projections_extractor_xcode_project::{PASS_TARGETS, Pass, defaults};
+
+fn main() -> std::process::ExitCode {
+    // Test bundles aren't drawn: the team's reviews are about what ships.
+    let without_tests = Pass::new("without-tests", |xcode| {
+        xcode
+            .targets
+            .retain(|target| !matches!(target.kind.as_str(), "bundle.unit-test" | "bundle.ui-testing"));
+        Ok(())
+    });
+    projections_extractor_xcode_project::main(defaults().after(PASS_TARGETS, [without_tests]))
+}
+```
+
+```json
+{
+  "id": "xcode",
+  "extractor": {
+    "command": ["cargo", "run", "--quiet", "--manifest-path", "tools/xcode-modules/Cargo.toml"],
+    "sources": ["tools/xcode-modules"]
+  },
+  "renderer": "dependencies"
+}
+```
+
+The [`xcode-project` README](../xcode-project/README.md) describes the project
+model, the passes and the complete example its extension conformance test runs.
+
 ## Tests
 
 `tests/fixtures/harbor-app` is an Xcode 16 project (object version 77): an app
@@ -84,6 +126,10 @@ local Swift package. `xcodebuild` lists, builds and reports its build settings
 the extraction with `harbor-app.expected.json` and asserts the module names
 `xcodebuild -showBuildSettings` reports. Regenerate the golden file with
 `PROJECTIONS_UPDATE_GOLDEN=1 cargo test -p projections-extractor-xcode-modules`.
+`tests/output.rs` pins the extraction (or failure) for each fixture and input in
+`tests/fixtures/goldens`, byte for byte: every input, several projects pinning a
+package differently, a revision without a project, a local package outside the
+repository and listed sources the revision lacks.
 
 The native test, on macOS with Xcode, checks every target's module name against
 `xcodebuild -showBuildSettings -json`:

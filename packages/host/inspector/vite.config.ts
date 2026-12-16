@@ -148,12 +148,16 @@ export default defineConfig({
             logLevel: 'warn',
             root: fileURLToPath(new URL('./', import.meta.url)),
             define: {'process.env.NODE_ENV': JSON.stringify('production')},
-            // Lib mode keeps an ES module's whitespace; each byte here is a byte of every exported page.
+            // Lib mode keeps an ES module's whitespace; each byte here is a byte of every exported page. Last, since
+            // Vite's own transpile of an ES library prints the chunk again with its whitespace.
             plugins: [
               {
                 name: 'projections-export-minify',
-                async renderChunk(code) {
-                  return (await transformWithEsbuild(code, `${name}.js`, {minify: true})).code
+                renderChunk: {
+                  order: 'post',
+                  async handler(code) {
+                    return (await transformWithEsbuild(code, `${name}.js`, {minify: true})).code
+                  },
                 },
               },
             ],

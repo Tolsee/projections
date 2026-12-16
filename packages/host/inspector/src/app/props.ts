@@ -54,6 +54,11 @@ export interface InspectorAppProps {
   /** In the viewer's page (`chrome` `viewer`), a pane at the start of what is under the banner: its projections pane. */
   aside?: ReactNode
   /**
+   * In a bare view, detail the selection in a panel docked beside the view (`DetailPanel`), or under it on a narrow
+   * frame, instead of the view's card floating over the stage: a pull request artifact's page.
+   */
+  detailsPanel?: boolean
+  /**
    * In a bare view, what a one-revision view shows, at its toolbar's start where a comparison's mode switch sits, so
    * the toolbar spans the view in every state (the viewer's shows a commit's short hash there, or nothing).
    */

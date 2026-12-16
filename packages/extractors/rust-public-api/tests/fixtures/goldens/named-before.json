@@ -1,0 +1,524 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "package",
+          "term": "crate",
+          "visibility": "public"
+        },
+        "signature": "crate facade"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 1
+          },
+          "source": "facade/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade",
+      "kind": "crate",
+      "label": "facade"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "module",
+          "term": "module",
+          "visibility": "public"
+        },
+        "signature": "pub mod serve"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 3
+          },
+          "source": "facade/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade::serve",
+      "kind": "module",
+      "label": "serve"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "struct",
+          "native": {
+            "shape": "plain"
+          },
+          "term": "struct",
+          "visibility": "public"
+        },
+        "signature": "pub struct Limiter { .. }"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 5
+          },
+          "source": "facade/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade::serve::Limiter",
+      "kind": "struct",
+      "label": "Limiter"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "field",
+          "term": "field",
+          "type": {
+            "text": "usize"
+          },
+          "visibility": "public"
+        },
+        "signature": "pub max: usize"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 6
+          },
+          "source": "facade/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade::serve::Limiter.max",
+      "kind": "field",
+      "label": "max"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "RefUnwindSafe"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Limiter"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl RefUnwindSafe for Limiter"
+      },
+      "id": "rust:facade::serve::Limiter: RefUnwindSafe",
+      "kind": "impl",
+      "label": "impl RefUnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Send"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Limiter"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Send for Limiter"
+      },
+      "id": "rust:facade::serve::Limiter: Send",
+      "kind": "impl",
+      "label": "impl Send"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Sync"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Limiter"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Sync for Limiter"
+      },
+      "id": "rust:facade::serve::Limiter: Sync",
+      "kind": "impl",
+      "label": "impl Sync"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Unpin"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Limiter"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Unpin for Limiter"
+      },
+      "id": "rust:facade::serve::Limiter: Unpin",
+      "kind": "impl",
+      "label": "impl Unpin"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "UnwindSafe"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Limiter"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl UnwindSafe for Limiter"
+      },
+      "id": "rust:facade::serve::Limiter: UnwindSafe",
+      "kind": "impl",
+      "label": "impl UnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "self",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "&Self"
+                  },
+                  "variadic": false
+                },
+                {
+                  "name": "open",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "usize"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "bool"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "pub fn check(&self, open: usize) -> bool"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 10
+          },
+          "source": "facade/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade::serve::Limiter::check",
+      "kind": "method",
+      "label": "check"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "interface",
+          "native": {
+            "dynCompatible": true
+          },
+          "term": "trait",
+          "visibility": "public"
+        },
+        "signature": "pub trait Listener"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 16
+          },
+          "source": "facade/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade::serve::Listener",
+      "kind": "trait",
+      "label": "Listener"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "abstract": true,
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "self",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "&mut Self"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "Option<u16>"
+              }
+            }
+          ],
+          "term": "trait-method",
+          "visibility": "public"
+        },
+        "signature": "fn accept(&mut self) -> Option<u16>;"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 17
+          },
+          "source": "facade/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade::serve::Listener::accept",
+      "kind": "method",
+      "label": "accept"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "function",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "port",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "u16"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "Limiter"
+              }
+            }
+          ],
+          "term": "function",
+          "visibility": "public"
+        },
+        "signature": "pub fn serve(port: u16) -> Limiter"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 21
+          },
+          "source": "facade/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade::serve::serve",
+      "kind": "function",
+      "label": "serve"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "function",
+          "signatures": [
+            {
+              "parameters": [],
+              "returns": {
+                "text": "&'static str"
+              }
+            }
+          ],
+          "term": "function",
+          "visibility": "public"
+        },
+        "signature": "pub fn version() -> &'static str"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 27
+          },
+          "source": "facade/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade::version",
+      "kind": "function",
+      "label": "version"
+    }
+  ],
+  "metadata": {
+    "crate": "facade",
+    "crateVersion": "0.1.0",
+    "ecosystem": "rust",
+    "rustdocFormat": 61
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::serve::Limiter",
+      "id": "contains:rust%3Afacade%3A%3Aserve%3A%3ALimiter:rust%3Afacade%3A%3Aserve%3A%3ALimiter%3A%20RefUnwindSafe",
+      "kind": "contains",
+      "to": "rust:facade::serve::Limiter: RefUnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::serve::Limiter",
+      "id": "contains:rust%3Afacade%3A%3Aserve%3A%3ALimiter:rust%3Afacade%3A%3Aserve%3A%3ALimiter%3A%20Send",
+      "kind": "contains",
+      "to": "rust:facade::serve::Limiter: Send"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::serve::Limiter",
+      "id": "contains:rust%3Afacade%3A%3Aserve%3A%3ALimiter:rust%3Afacade%3A%3Aserve%3A%3ALimiter%3A%20Sync",
+      "kind": "contains",
+      "to": "rust:facade::serve::Limiter: Sync"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::serve::Limiter",
+      "id": "contains:rust%3Afacade%3A%3Aserve%3A%3ALimiter:rust%3Afacade%3A%3Aserve%3A%3ALimiter%3A%20Unpin",
+      "kind": "contains",
+      "to": "rust:facade::serve::Limiter: Unpin"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::serve::Limiter",
+      "id": "contains:rust%3Afacade%3A%3Aserve%3A%3ALimiter:rust%3Afacade%3A%3Aserve%3A%3ALimiter%3A%20UnwindSafe",
+      "kind": "contains",
+      "to": "rust:facade::serve::Limiter: UnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::serve::Limiter",
+      "id": "contains:rust%3Afacade%3A%3Aserve%3A%3ALimiter:rust%3Afacade%3A%3Aserve%3A%3ALimiter%3A%3Acheck",
+      "kind": "contains",
+      "to": "rust:facade::serve::Limiter::check"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::serve::Limiter",
+      "id": "contains:rust%3Afacade%3A%3Aserve%3A%3ALimiter:rust%3Afacade%3A%3Aserve%3A%3ALimiter.max",
+      "kind": "contains",
+      "to": "rust:facade::serve::Limiter.max"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::serve::Listener",
+      "id": "contains:rust%3Afacade%3A%3Aserve%3A%3AListener:rust%3Afacade%3A%3Aserve%3A%3AListener%3A%3Aaccept",
+      "kind": "contains",
+      "to": "rust:facade::serve::Listener::accept"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::serve",
+      "id": "contains:rust%3Afacade%3A%3Aserve:rust%3Afacade%3A%3Aserve%3A%3ALimiter",
+      "kind": "contains",
+      "to": "rust:facade::serve::Limiter"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::serve",
+      "id": "contains:rust%3Afacade%3A%3Aserve:rust%3Afacade%3A%3Aserve%3A%3AListener",
+      "kind": "contains",
+      "to": "rust:facade::serve::Listener"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::serve",
+      "id": "contains:rust%3Afacade%3A%3Aserve:rust%3Afacade%3A%3Aserve%3A%3Aserve",
+      "kind": "contains",
+      "to": "rust:facade::serve::serve"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade",
+      "id": "contains:rust%3Afacade:rust%3Afacade%3A%3Aserve",
+      "kind": "contains",
+      "to": "rust:facade::serve"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade",
+      "id": "contains:rust%3Afacade:rust%3Afacade%3A%3Aversion",
+      "kind": "contains",
+      "to": "rust:facade::version"
+    }
+  ],
+  "schema": "api/v0"
+}

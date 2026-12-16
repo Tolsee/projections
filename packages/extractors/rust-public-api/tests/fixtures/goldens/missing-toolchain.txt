@@ -1,0 +1,1 @@
+`rust-public-api` uses an installed rustup toolchain and never installs one: install `inputs.toolchain` with `rustup toolchain install`, and grant `RUSTUP_HOME` and `CARGO_HOME` in `execution.environment` when rustup isn't in your home directory: Extractor tool cargo failed: error: toolchain 'nightly-2026-09-17-aarch64-apple-darwin' is not installed

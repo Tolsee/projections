@@ -1,0 +1,409 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "path": "renderers/custom/scenarios.json",
+        "scenarios": [
+          "scenario:renderers%2Fcustom%2Fscenarios.json:named",
+          "scenario:renderers%2Fcustom%2Fscenarios.json:unbuilt"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "renderers/custom/scenarios.json"
+        }
+      ],
+      "id": "scenarios:renderers%2Fcustom%2Fscenarios.json",
+      "kind": "scenarios",
+      "label": "renderers/custom/scenarios.json"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "bundle": "renderers/custom/dist",
+        "extraction": {
+          "entities": [
+            {
+              "data": {},
+              "id": "a",
+              "kind": "service",
+              "label": "A"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "group": "renderers/custom/scenarios.json",
+        "mode": "extraction",
+        "renderer": "cards"
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "renderers/custom/scenarios.json"
+        }
+      ],
+      "id": "scenario:renderers%2Fcustom%2Fscenarios.json:named",
+      "kind": "scenario",
+      "label": "Named bundle"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "bundle": "renderers/custom/missing",
+        "extraction": {
+          "entities": [
+            {
+              "data": {},
+              "id": "a",
+              "kind": "service",
+              "label": "A"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "group": "renderers/custom/scenarios.json",
+        "mode": "extraction",
+        "renderer": "custom"
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "renderers/custom/scenarios.json"
+        }
+      ],
+      "id": "scenario:renderers%2Fcustom%2Fscenarios.json:unbuilt",
+      "kind": "scenario",
+      "label": "Unbuilt bundle"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "path": "renderers/graph/scenarios.json",
+        "renderer": "graph",
+        "scenarios": [
+          "scenario:renderers%2Fgraph%2Fscenarios.json:platform",
+          "scenario:renderers%2Fgraph%2Fscenarios.json:priority",
+          "scenario:renderers%2Fgraph%2Fscenarios.json:snapshot"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "renderers/graph/scenarios.json"
+        }
+      ],
+      "id": "scenarios:renderers%2Fgraph%2Fscenarios.json",
+      "kind": "scenarios",
+      "label": "Graph"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "after": {
+          "entities": [
+            {
+              "data": {},
+              "id": "orders",
+              "kind": "service",
+              "label": "ORDERS"
+            },
+            {
+              "data": {},
+              "id": "payments",
+              "kind": "service",
+              "label": "PAYMENTS"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "before": {
+          "entities": [
+            {
+              "data": {},
+              "id": "billing",
+              "kind": "service",
+              "label": "BILLING"
+            },
+            {
+              "data": {},
+              "id": "orders",
+              "kind": "service",
+              "label": "ORDERS"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "comparator": "default",
+        "comparison": {
+          "changes": [
+            {
+              "after": [],
+              "before": [
+                "billing"
+              ],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "billing",
+              "status": "removed",
+              "varied": []
+            },
+            {
+              "after": [
+                "orders"
+              ],
+              "before": [
+                "orders"
+              ],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "orders",
+              "status": "unchanged",
+              "varied": []
+            },
+            {
+              "after": [
+                "payments"
+              ],
+              "before": [],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "payments",
+              "status": "added",
+              "varied": []
+            }
+          ],
+          "comparator": "default",
+          "options": {},
+          "protocolVersion": 0,
+          "steps": []
+        },
+        "description": "Payments split out.",
+        "group": "Graph",
+        "mode": "comparison",
+        "renderer": "graph",
+        "review": {
+          "content": 2,
+          "identity": 0,
+          "reviewable": 2,
+          "status": "changed",
+          "variation": 0
+        }
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "renderers/graph/scenarios.json"
+        }
+      ],
+      "id": "scenario:renderers%2Fgraph%2Fscenarios.json:platform",
+      "kind": "scenario",
+      "label": "Service platform"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "after": {
+          "entities": [
+            {
+              "data": {},
+              "id": "orders",
+              "kind": "service",
+              "label": "ORDERS"
+            },
+            {
+              "data": {},
+              "id": "payments",
+              "kind": "service",
+              "label": "PAYMENTS"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "before": {
+          "entities": [
+            {
+              "data": {},
+              "id": "billing",
+              "kind": "service",
+              "label": "BILLING"
+            },
+            {
+              "data": {},
+              "id": "orders",
+              "kind": "service",
+              "label": "ORDERS"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "comparator": "renderers/comparators/priority.comparator.yaml",
+        "comparison": {
+          "changes": [
+            {
+              "after": [],
+              "before": [
+                "billing"
+              ],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "billing",
+              "status": "removed",
+              "varied": []
+            },
+            {
+              "after": [
+                "orders"
+              ],
+              "before": [
+                "orders"
+              ],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "orders",
+              "status": "unchanged",
+              "varied": []
+            },
+            {
+              "after": [
+                "payments"
+              ],
+              "before": [],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "payments",
+              "status": "added",
+              "varied": []
+            }
+          ],
+          "comparator": {
+            "bytes": 31,
+            "file": "renderers/comparators/priority.comparator.yaml"
+          },
+          "options": {
+            "priority": [
+              "payments"
+            ]
+          },
+          "protocolVersion": 0,
+          "steps": []
+        },
+        "group": "Custom order",
+        "mode": "comparison",
+        "presentation": {
+          "mode": "side-by-side"
+        },
+        "renderer": "graph",
+        "review": {
+          "content": 2,
+          "identity": 0,
+          "reviewable": 2,
+          "status": "changed",
+          "variation": 0
+        }
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "renderers/graph/scenarios.json"
+        }
+      ],
+      "id": "scenario:renderers%2Fgraph%2Fscenarios.json:priority",
+      "kind": "scenario",
+      "label": "Payments first"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "extraction": {
+          "entities": [
+            {
+              "data": {},
+              "id": "api",
+              "kind": "service",
+              "label": "API"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "group": "Graph",
+        "mode": "extraction",
+        "renderer": "graph"
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "renderers/graph/scenarios.json"
+        }
+      ],
+      "id": "scenario:renderers%2Fgraph%2Fscenarios.json:snapshot",
+      "kind": "scenario",
+      "label": "One revision"
+    }
+  ],
+  "metadata": {
+    "documents": 2,
+    "limitations": [
+      "Custom renderer bundles are named, not run: only built-in renderers draw nested."
+    ],
+    "source": "projections.scenarios documents and the fixtures they name"
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "scenarios:renderers%2Fcustom%2Fscenarios.json",
+      "id": "contains:scenarios%3Arenderers%252Fcustom%252Fscenarios.json:scenario%3Arenderers%252Fcustom%252Fscenarios.json%3Anamed",
+      "kind": "contains",
+      "to": "scenario:renderers%2Fcustom%2Fscenarios.json:named"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "scenarios:renderers%2Fcustom%2Fscenarios.json",
+      "id": "contains:scenarios%3Arenderers%252Fcustom%252Fscenarios.json:scenario%3Arenderers%252Fcustom%252Fscenarios.json%3Aunbuilt",
+      "kind": "contains",
+      "to": "scenario:renderers%2Fcustom%2Fscenarios.json:unbuilt"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "scenarios:renderers%2Fgraph%2Fscenarios.json",
+      "id": "contains:scenarios%3Arenderers%252Fgraph%252Fscenarios.json:scenario%3Arenderers%252Fgraph%252Fscenarios.json%3Aplatform",
+      "kind": "contains",
+      "to": "scenario:renderers%2Fgraph%2Fscenarios.json:platform"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "scenarios:renderers%2Fgraph%2Fscenarios.json",
+      "id": "contains:scenarios%3Arenderers%252Fgraph%252Fscenarios.json:scenario%3Arenderers%252Fgraph%252Fscenarios.json%3Apriority",
+      "kind": "contains",
+      "to": "scenario:renderers%2Fgraph%2Fscenarios.json:priority"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "scenarios:renderers%2Fgraph%2Fscenarios.json",
+      "id": "contains:scenarios%3Arenderers%252Fgraph%252Fscenarios.json:scenario%3Arenderers%252Fgraph%252Fscenarios.json%3Asnapshot",
+      "kind": "contains",
+      "to": "scenario:renderers%2Fgraph%2Fscenarios.json:snapshot"
+    }
+  ],
+  "schema": "graph/v0",
+  "vocabularies": [
+    "scenarios/v0"
+  ]
+}

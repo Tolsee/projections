@@ -14,7 +14,7 @@ import type {
   TargetAnnotation,
   ViewSubject,
 } from '@githubnext/projections-host'
-import type {Diagnostic} from '@githubnext/projections-schemas'
+import type {Diagnostic, Verification} from '@githubnext/projections-schemas'
 import type {PairForm, VscodeProjectionFeatures, ViewKind} from '../blocks.js'
 import type {ColorMode} from '../theme/kinds.js'
 import type {Running} from '../running.js'
@@ -80,6 +80,12 @@ export interface VscodeProjectionViewProps {
   annotations?: readonly TargetAnnotation[]
   /** Called when a person activates a marker, in a renderer or a host view. The item is selected first. */
   onAnnotationActivate?: (activation: AnnotationActivation) => void
+  /**
+   * What enforcing the projection's structural rules found in the extraction shown (`ProjectionOptions.verification`),
+   * as the Inspector shows it: markers on the items that break a rule, a figure at the summary bar's end that filters to
+   * them and opens the whole verification, and the rules each item breaks in its details.
+   */
+  verification?: Verification | undefined
   /** Consumer content at the end of the detail card (`.ph-details-slot`). */
   renderDetails?: (selection: ProjectionSelection, projection: ProjectionController) => ReactNode
   /** Receives the controller, for example to call `selectTarget` or `anchorFor`. */

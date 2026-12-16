@@ -724,6 +724,32 @@ fn every_built_in_extracts_a_missing_declared_input_as_empty_and_names_it() {
             vec!["web/lib/shop_web/router.ex"],
         ),
         ("ecto-schema", json!({"paths":["web/lib"]}), false, vec!["web/lib"]),
+        (
+            "laravel-routes",
+            json!({}),
+            false,
+            vec![
+                "**/app/Providers/RouteServiceProvider.php",
+                "**/bootstrap/app.php",
+                "**/routes/*.php",
+            ],
+        ),
+        (
+            "laravel-routes",
+            json!({"application":"web"}),
+            false,
+            vec![
+                "web/app/Providers/RouteServiceProvider.php",
+                "web/bootstrap/app.php",
+                "web/routes/*.php",
+            ],
+        ),
+        (
+            "laravel-schema",
+            json!({"application":"web"}),
+            false,
+            vec!["web/database/migrations/*.php", "web/database/schema/*-schema.sql"],
+        ),
         ("go-orm-schema", json!({"paths":["server/models"]}), false, vec!["server/models"]),
         ("go-orm-schema", json!({}), false, vec!["**/*.go"]),
         (
@@ -760,6 +786,8 @@ fn every_built_in_extracts_a_missing_declared_input_as_empty_and_names_it() {
         ("workspace-dependencies", json!({"root":"web"}), false, vec!["web/package.json"]),
         ("composer-dependencies", json!({}), false, vec!["**/composer.json"]),
         ("composer-dependencies", json!({"root":"web"}), false, vec!["web/**/composer.json"]),
+        ("php-public-api", json!({}), false, vec!["composer.json"]),
+        ("php-public-api", json!({"root":"lib"}), false, vec!["lib/composer.json"]),
         (
             "cargo-dependencies",
             json!({"metadataPath":"cargo-metadata.json"}),

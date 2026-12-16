@@ -1,0 +1,1 @@
+In policy.yaml: TracingPolicy p spec.kprobes[0].syscall must be true or false, not "false"

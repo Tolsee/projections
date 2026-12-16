@@ -1,0 +1,1 @@
+NuGet v4 framework.framework must be a nonempty string

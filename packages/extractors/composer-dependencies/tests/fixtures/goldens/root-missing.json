@@ -1,0 +1,10 @@
+{
+  "entities": [],
+  "missingInputs": [
+    "apps/**/composer.json"
+  ],
+  "presence": "absent",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "graph/v0"
+}

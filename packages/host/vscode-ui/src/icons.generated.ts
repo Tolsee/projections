@@ -121,6 +121,8 @@ export const codiconTokens: Record<IconTokenName, string> = {
     'url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M7.5%203L7.5%204M7.5%207L7.5%208M7.5%2011L7.5%2012%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%223%22%20cy%3D%227.5%22%20r%3D%222%22%20fill%3D%22%23000%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%227.5%22%20r%3D%222%22%20fill%3D%22%23000%22%2F%3E%3C%2Fsvg%3E")',
   'icon-renderer':
     'url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M6.277%205.206L9.144%203.198M7%207.5L12%207.5M6.277%209.794L9.144%2011.802%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%223%22%20cy%3D%227.5%22%20r%3D%222%22%20fill%3D%22%23000%22%2F%3E%3C%2Fsvg%3E")',
+  'icon-rules':
+    'url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M9%202.208A5.5%205.5%200%200%201%2012.833%208.847M11.333%2011.445A5.5%205.5%200%200%201%203.667%2011.445M2.167%208.847A5.5%205.5%200%200%201%206%202.208%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%227.5%22%20cy%3D%227.5%22%20r%3D%222%22%20fill%3D%22%23000%22%2F%3E%3C%2Fsvg%3E")',
 }
 
 /** The codicon each outline renderer icon is drawn with (`part:<name>` is the projection part's own icon, brand/parts); the badge icons are the SDK's badge glyphs. */
@@ -170,4 +172,5 @@ export const codiconNames: Record<string, string> = {
   extractor: 'part:extractor',
   comparator: 'part:comparator',
   renderer: 'part:renderer',
+  rules: 'part:rules',
 }

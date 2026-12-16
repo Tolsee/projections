@@ -23,6 +23,7 @@ The VS Code extension also opens these pages when you select a built-in part.
 | [`go-request-flows`](extractors/go-request-flows.md) | The HTTP routes a Go module registers (net/http, chi, gorilla/mux, gin, echo, fiber), the module functions they call and the databases, caches, queues, outside services and feature flags those read, write, call or check. | `architecture/v0` | [`architecture`](renderers/graph.md) |
 | [`swift-public-api`](extractors/swift-public-api.md) | Swift compiler symbol graph public declarations. | `api/v0` | [`api`](renderers/api.md) |
 | [`python-public-api`](extractors/python-public-api.md) | A Python package's public modules, functions, classes and constants, parsed without importing it. | `api/v0` | [`api`](renderers/api.md) |
+| [`php-public-api`](extractors/php-public-api.md) | A Composer package's public namespaces, classes, interfaces, traits, enums, functions and constants, parsed without running PHP. | `api/v0` | [`api`](renderers/api.md) |
 | [`cargo-dependencies`](extractors/cargo-dependencies.md) | Resolved Cargo metadata. | `graph/v0` | [`dependencies`](renderers/graph.md) |
 | [`swift-package-dependencies`](extractors/swift-package-dependencies.md) | Swift package products, targets, target dependencies and package dependencies with Package.resolved versions. | `graph/v0` | [`dependencies`](renderers/graph.md) |
 | [`xcode-modules`](extractors/xcode-modules.md) | Xcode targets with their module names, target and package product dependencies, and the modules their Swift sources import. | `graph/v0` | [`dependencies`](renderers/graph.md) |
@@ -56,6 +57,8 @@ The VS Code extension also opens these pages when you select a built-in part.
 | [`rails-routes`](extractors/rails-routes.md) | Rails config/routes.rb: each route's verb, path, controller action and name. | `api/v0` | [`api`](renderers/api.md) |
 | [`ecto-schema`](extractors/ecto-schema.md) | Ecto schema modules: tables, fields, keys, associations and embeds, with the indexes and check constraints migrations add. | `database/v0` | [`database`](renderers/database.md) |
 | [`phoenix-routes`](extractors/phoenix-routes.md) | A Phoenix router: each route's verb, path, controller or LiveView action and pipelines. | `api/v0` | [`api`](renderers/api.md) |
+| [`laravel-schema`](extractors/laravel-schema.md) | The tables a Laravel application's migrations build: columns, keys, indexes and foreign keys. | `database/v0` | [`database`](renderers/database.md) |
+| [`laravel-routes`](extractors/laravel-routes.md) | A Laravel application's routes: each route's verbs, path, controller action, name and middleware. | `api/v0` | [`api`](renderers/api.md) |
 | [`go-orm-schema`](extractors/go-orm-schema.md) | Tables, columns, keys and indexes of the xorm and GORM models a Go application registers, read from their struct tags. | `database/v0` | [`database`](renderers/database.md) |
 | [`openapi-spec`](extractors/openapi-spec.md) | The operations, schemas, shared parameters and responses, and security schemes an OpenAPI 3.x or Swagger 2.0 document declares, read from the committed JSON or YAML. | `api/v0` | [`api`](renderers/api.md) |
 | [`renderer-scenarios`](extractors/renderer-scenarios.md) | Renderer fixture scenarios (projections.scenarios documents) with their synthetic extractions and comparisons. | `graph/v0` | [`gallery`](renderers/gallery.md) |

@@ -1,0 +1,661 @@
+{
+  "entities": [
+    {
+      "data": {
+        "version": "4.13.2"
+      },
+      "id": "artifact:junit:junit",
+      "kind": "artifact",
+      "label": "junit:junit"
+    },
+    {
+      "data": {
+        "version": "2.2"
+      },
+      "id": "artifact:org.hamcrest:hamcrest",
+      "kind": "artifact",
+      "label": "org.hamcrest:hamcrest"
+    },
+    {
+      "data": {
+        "version": "5.10.0"
+      },
+      "id": "artifact:org.mockito:mockito-core",
+      "kind": "artifact",
+      "label": "org.mockito:mockito-core"
+    },
+    {
+      "id": "module:larkspur-core",
+      "kind": "module",
+      "label": "larkspur-core"
+    },
+    {
+      "id": "package:org.hamcrest",
+      "kind": "package",
+      "label": "org.hamcrest"
+    },
+    {
+      "id": "package:org.junit",
+      "kind": "package",
+      "label": "org.junit"
+    },
+    {
+      "id": "package:org.junit.rules",
+      "kind": "package",
+      "label": "org.junit.rules"
+    },
+    {
+      "id": "package:org.junit.runner",
+      "kind": "package",
+      "label": "org.junit.runner"
+    },
+    {
+      "id": "package:org.junit.runners",
+      "kind": "package",
+      "label": "org.junit.runners"
+    },
+    {
+      "id": "package:org.mockito",
+      "kind": "package",
+      "label": "org.mockito"
+    },
+    {
+      "id": "project:Larkspur%20Core",
+      "kind": "project",
+      "label": "Larkspur Core"
+    },
+    {
+      "data": {
+        "sourceSet": "test"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "larkspur-core/src/test/java/com/example/larkspur/alert/AlertDispatcherTest.java"
+        }
+      ],
+      "id": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Falert%2FAlertDispatcherTest.java",
+      "kind": "test-source",
+      "label": "AlertDispatcherTest"
+    },
+    {
+      "data": {
+        "sourceSet": "test"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "larkspur-core/src/test/java/com/example/larkspur/forecast/ForecastCacheTest.java"
+        }
+      ],
+      "id": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fforecast%2FForecastCacheTest.java",
+      "kind": "test-source",
+      "label": "ForecastCacheTest"
+    },
+    {
+      "data": {
+        "sourceSet": "test"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "larkspur-core/src/test/java/com/example/larkspur/sensor/SensorReadingParserTest.java"
+        }
+      ],
+      "id": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fsensor%2FSensorReadingParserTest.java",
+      "kind": "test-source",
+      "label": "SensorReadingParserTest"
+    },
+    {
+      "data": {
+        "sourceSet": "test"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "larkspur-core/src/test/java/com/example/larkspur/station/StationRegistryTest.java"
+        }
+      ],
+      "id": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fstation%2FStationRegistryTest.java",
+      "kind": "test-source",
+      "label": "StationRegistryTest"
+    },
+    {
+      "data": {
+        "sourceSet": "test"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "larkspur-core/src/test/java/com/example/larkspur/units/UnitConverterTest.java"
+        }
+      ],
+      "id": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Funits%2FUnitConverterTest.java",
+      "kind": "test-source",
+      "label": "UnitConverterTest"
+    },
+    {
+      "data": {
+        "qualifiedName": "org.hamcrest.MatcherAssert"
+      },
+      "id": "type:org.hamcrest.MatcherAssert",
+      "kind": "type",
+      "label": "MatcherAssert"
+    },
+    {
+      "data": {
+        "qualifiedName": "org.hamcrest.Matchers"
+      },
+      "id": "type:org.hamcrest.Matchers",
+      "kind": "type",
+      "label": "Matchers"
+    },
+    {
+      "data": {
+        "qualifiedName": "org.junit.Assert"
+      },
+      "id": "type:org.junit.Assert",
+      "kind": "type",
+      "label": "Assert"
+    },
+    {
+      "data": {
+        "qualifiedName": "org.junit.Before"
+      },
+      "id": "type:org.junit.Before",
+      "kind": "type",
+      "label": "Before"
+    },
+    {
+      "data": {
+        "qualifiedName": "org.junit.Rule"
+      },
+      "id": "type:org.junit.Rule",
+      "kind": "type",
+      "label": "Rule"
+    },
+    {
+      "data": {
+        "qualifiedName": "org.junit.Test"
+      },
+      "id": "type:org.junit.Test",
+      "kind": "type",
+      "label": "Test"
+    },
+    {
+      "data": {
+        "qualifiedName": "org.junit.rules.TemporaryFolder"
+      },
+      "id": "type:org.junit.rules.TemporaryFolder",
+      "kind": "type",
+      "label": "TemporaryFolder"
+    },
+    {
+      "data": {
+        "qualifiedName": "org.junit.rules.TemporaryFolder$Builder"
+      },
+      "id": "type:org.junit.rules.TemporaryFolder%24Builder",
+      "kind": "type",
+      "label": "TemporaryFolder.Builder"
+    },
+    {
+      "data": {
+        "qualifiedName": "org.junit.runner.RunWith"
+      },
+      "id": "type:org.junit.runner.RunWith",
+      "kind": "type",
+      "label": "RunWith"
+    },
+    {
+      "data": {
+        "qualifiedName": "org.junit.runners.Parameterized"
+      },
+      "id": "type:org.junit.runners.Parameterized",
+      "kind": "type",
+      "label": "Parameterized"
+    },
+    {
+      "data": {
+        "qualifiedName": "org.junit.runners.Parameterized$Parameters"
+      },
+      "id": "type:org.junit.runners.Parameterized%24Parameters",
+      "kind": "type",
+      "label": "Parameterized.Parameters"
+    },
+    {
+      "data": {
+        "qualifiedName": "org.mockito.ArgumentMatchers"
+      },
+      "id": "type:org.mockito.ArgumentMatchers",
+      "kind": "type",
+      "label": "ArgumentMatchers"
+    },
+    {
+      "data": {
+        "qualifiedName": "org.mockito.Mockito"
+      },
+      "id": "type:org.mockito.Mockito",
+      "kind": "type",
+      "label": "Mockito"
+    }
+  ],
+  "metadata": {
+    "ignoredFiles": [],
+    "missingTables": [],
+    "tables": [
+      {
+        "path": "rewrite/org.openrewrite.java.table.MethodCalls.csv",
+        "table": "org.openrewrite.java.table.MethodCalls"
+      },
+      {
+        "path": "rewrite/org.openrewrite.java.table.TypeUses.csv",
+        "table": "org.openrewrite.java.table.TypeUses"
+      },
+      {
+        "path": "rewrite/org.openrewrite.maven.table.DependenciesInUse.csv",
+        "table": "org.openrewrite.maven.table.DependenciesInUse"
+      }
+    ]
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "module:larkspur-core",
+      "id": "contains:module%3Alarkspur-core:project%3ALarkspur%2520Core",
+      "kind": "contains",
+      "to": "project:Larkspur%20Core"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "module:larkspur-core",
+      "id": "contains:module%3Alarkspur-core:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Falert%252FAlertDispatcherTest.java",
+      "kind": "contains",
+      "to": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Falert%2FAlertDispatcherTest.java"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "module:larkspur-core",
+      "id": "contains:module%3Alarkspur-core:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fforecast%252FForecastCacheTest.java",
+      "kind": "contains",
+      "to": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fforecast%2FForecastCacheTest.java"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "module:larkspur-core",
+      "id": "contains:module%3Alarkspur-core:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fsensor%252FSensorReadingParserTest.java",
+      "kind": "contains",
+      "to": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fsensor%2FSensorReadingParserTest.java"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "module:larkspur-core",
+      "id": "contains:module%3Alarkspur-core:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fstation%252FStationRegistryTest.java",
+      "kind": "contains",
+      "to": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fstation%2FStationRegistryTest.java"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "module:larkspur-core",
+      "id": "contains:module%3Alarkspur-core:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Funits%252FUnitConverterTest.java",
+      "kind": "contains",
+      "to": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Funits%2FUnitConverterTest.java"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "package:org.hamcrest",
+      "id": "contains:package%3Aorg.hamcrest:type%3Aorg.hamcrest.MatcherAssert",
+      "kind": "contains",
+      "to": "type:org.hamcrest.MatcherAssert"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "package:org.hamcrest",
+      "id": "contains:package%3Aorg.hamcrest:type%3Aorg.hamcrest.Matchers",
+      "kind": "contains",
+      "to": "type:org.hamcrest.Matchers"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "package:org.junit.rules",
+      "id": "contains:package%3Aorg.junit.rules:type%3Aorg.junit.rules.TemporaryFolder",
+      "kind": "contains",
+      "to": "type:org.junit.rules.TemporaryFolder"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "package:org.junit.rules",
+      "id": "contains:package%3Aorg.junit.rules:type%3Aorg.junit.rules.TemporaryFolder%2524Builder",
+      "kind": "contains",
+      "to": "type:org.junit.rules.TemporaryFolder%24Builder"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "package:org.junit.runner",
+      "id": "contains:package%3Aorg.junit.runner:type%3Aorg.junit.runner.RunWith",
+      "kind": "contains",
+      "to": "type:org.junit.runner.RunWith"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "package:org.junit.runners",
+      "id": "contains:package%3Aorg.junit.runners:type%3Aorg.junit.runners.Parameterized",
+      "kind": "contains",
+      "to": "type:org.junit.runners.Parameterized"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "package:org.junit.runners",
+      "id": "contains:package%3Aorg.junit.runners:type%3Aorg.junit.runners.Parameterized%2524Parameters",
+      "kind": "contains",
+      "to": "type:org.junit.runners.Parameterized%24Parameters"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "package:org.junit",
+      "id": "contains:package%3Aorg.junit:type%3Aorg.junit.Assert",
+      "kind": "contains",
+      "to": "type:org.junit.Assert"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "package:org.junit",
+      "id": "contains:package%3Aorg.junit:type%3Aorg.junit.Before",
+      "kind": "contains",
+      "to": "type:org.junit.Before"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "package:org.junit",
+      "id": "contains:package%3Aorg.junit:type%3Aorg.junit.Rule",
+      "kind": "contains",
+      "to": "type:org.junit.Rule"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "package:org.junit",
+      "id": "contains:package%3Aorg.junit:type%3Aorg.junit.Test",
+      "kind": "contains",
+      "to": "type:org.junit.Test"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "package:org.mockito",
+      "id": "contains:package%3Aorg.mockito:type%3Aorg.mockito.ArgumentMatchers",
+      "kind": "contains",
+      "to": "type:org.mockito.ArgumentMatchers"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "package:org.mockito",
+      "id": "contains:package%3Aorg.mockito:type%3Aorg.mockito.Mockito",
+      "kind": "contains",
+      "to": "type:org.mockito.Mockito"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "scope": "test",
+        "version": "4.13.2"
+      },
+      "from": "project:Larkspur%20Core",
+      "id": "depends-on:project%3ALarkspur%2520Core:artifact%3Ajunit%3Ajunit",
+      "kind": "depends-on",
+      "to": "artifact:junit:junit"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "scope": "test",
+        "version": "2.2"
+      },
+      "from": "project:Larkspur%20Core",
+      "id": "depends-on:project%3ALarkspur%2520Core:artifact%3Aorg.hamcrest%3Ahamcrest",
+      "kind": "depends-on",
+      "to": "artifact:org.hamcrest:hamcrest"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "scope": "test",
+        "version": "5.10.0"
+      },
+      "from": "project:Larkspur%20Core",
+      "id": "depends-on:project%3ALarkspur%2520Core:artifact%3Aorg.mockito%3Amockito-core",
+      "kind": "depends-on",
+      "to": "artifact:org.mockito:mockito-core"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "members": [
+          "assertEquals"
+        ]
+      },
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Falert%2FAlertDispatcherTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Falert%252FAlertDispatcherTest.java:type%3Aorg.junit.Assert",
+      "kind": "uses",
+      "to": "type:org.junit.Assert"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Falert%2FAlertDispatcherTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Falert%252FAlertDispatcherTest.java:type%3Aorg.junit.Before",
+      "kind": "uses",
+      "to": "type:org.junit.Before"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Falert%2FAlertDispatcherTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Falert%252FAlertDispatcherTest.java:type%3Aorg.junit.Test",
+      "kind": "uses",
+      "to": "type:org.junit.Test"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "members": [
+          "any"
+        ]
+      },
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Falert%2FAlertDispatcherTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Falert%252FAlertDispatcherTest.java:type%3Aorg.mockito.ArgumentMatchers",
+      "kind": "uses",
+      "to": "type:org.mockito.ArgumentMatchers"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "members": [
+          "mock",
+          "never",
+          "verify"
+        ]
+      },
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Falert%2FAlertDispatcherTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Falert%252FAlertDispatcherTest.java:type%3Aorg.mockito.Mockito",
+      "kind": "uses",
+      "to": "type:org.mockito.Mockito"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "members": [
+          "assertEquals",
+          "assertFalse"
+        ]
+      },
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fforecast%2FForecastCacheTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fforecast%252FForecastCacheTest.java:type%3Aorg.junit.Assert",
+      "kind": "uses",
+      "to": "type:org.junit.Assert"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fforecast%2FForecastCacheTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fforecast%252FForecastCacheTest.java:type%3Aorg.junit.Rule",
+      "kind": "uses",
+      "to": "type:org.junit.Rule"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fforecast%2FForecastCacheTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fforecast%252FForecastCacheTest.java:type%3Aorg.junit.Test",
+      "kind": "uses",
+      "to": "type:org.junit.Test"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "members": [
+          "builder",
+          "newFolder"
+        ]
+      },
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fforecast%2FForecastCacheTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fforecast%252FForecastCacheTest.java:type%3Aorg.junit.rules.TemporaryFolder",
+      "kind": "uses",
+      "to": "type:org.junit.rules.TemporaryFolder"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "members": [
+          "assureDeletion",
+          "build"
+        ]
+      },
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fforecast%2FForecastCacheTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fforecast%252FForecastCacheTest.java:type%3Aorg.junit.rules.TemporaryFolder%2524Builder",
+      "kind": "uses",
+      "to": "type:org.junit.rules.TemporaryFolder%24Builder"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "members": [
+          "assertEquals",
+          "assertThrows"
+        ]
+      },
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fsensor%2FSensorReadingParserTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fsensor%252FSensorReadingParserTest.java:type%3Aorg.junit.Assert",
+      "kind": "uses",
+      "to": "type:org.junit.Assert"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fsensor%2FSensorReadingParserTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fsensor%252FSensorReadingParserTest.java:type%3Aorg.junit.Test",
+      "kind": "uses",
+      "to": "type:org.junit.Test"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fsensor%2FSensorReadingParserTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fsensor%252FSensorReadingParserTest.java:type%3Aorg.junit.runner.RunWith",
+      "kind": "uses",
+      "to": "type:org.junit.runner.RunWith"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fsensor%2FSensorReadingParserTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fsensor%252FSensorReadingParserTest.java:type%3Aorg.junit.runners.Parameterized",
+      "kind": "uses",
+      "to": "type:org.junit.runners.Parameterized"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fsensor%2FSensorReadingParserTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fsensor%252FSensorReadingParserTest.java:type%3Aorg.junit.runners.Parameterized%2524Parameters",
+      "kind": "uses",
+      "to": "type:org.junit.runners.Parameterized%24Parameters"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "members": [
+          "assertEquals",
+          "assertNull",
+          "assertTrue"
+        ]
+      },
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fstation%2FStationRegistryTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fstation%252FStationRegistryTest.java:type%3Aorg.junit.Assert",
+      "kind": "uses",
+      "to": "type:org.junit.Assert"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fstation%2FStationRegistryTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fstation%252FStationRegistryTest.java:type%3Aorg.junit.Before",
+      "kind": "uses",
+      "to": "type:org.junit.Before"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fstation%2FStationRegistryTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fstation%252FStationRegistryTest.java:type%3Aorg.junit.Test",
+      "kind": "uses",
+      "to": "type:org.junit.Test"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "members": [
+          "mock",
+          "when"
+        ]
+      },
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Fstation%2FStationRegistryTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Fstation%252FStationRegistryTest.java:type%3Aorg.mockito.Mockito",
+      "kind": "uses",
+      "to": "type:org.mockito.Mockito"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "members": [
+          "assertThat"
+        ]
+      },
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Funits%2FUnitConverterTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Funits%252FUnitConverterTest.java:type%3Aorg.hamcrest.MatcherAssert",
+      "kind": "uses",
+      "to": "type:org.hamcrest.MatcherAssert"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "members": [
+          "closeTo"
+        ]
+      },
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Funits%2FUnitConverterTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Funits%252FUnitConverterTest.java:type%3Aorg.hamcrest.Matchers",
+      "kind": "uses",
+      "to": "type:org.hamcrest.Matchers"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "members": [
+          "assertEquals"
+        ]
+      },
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Funits%2FUnitConverterTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Funits%252FUnitConverterTest.java:type%3Aorg.junit.Assert",
+      "kind": "uses",
+      "to": "type:org.junit.Assert"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "source:larkspur-core%2Fsrc%2Ftest%2Fjava%2Fcom%2Fexample%2Flarkspur%2Funits%2FUnitConverterTest.java",
+      "id": "uses:source%3Alarkspur-core%252Fsrc%252Ftest%252Fjava%252Fcom%252Fexample%252Flarkspur%252Funits%252FUnitConverterTest.java:type%3Aorg.junit.Test",
+      "kind": "uses",
+      "to": "type:org.junit.Test"
+    }
+  ],
+  "schema": "graph/v0"
+}

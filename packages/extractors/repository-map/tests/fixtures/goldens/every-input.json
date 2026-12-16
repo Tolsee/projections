@@ -1,0 +1,144 @@
+{
+  "entities": [
+    {
+      "id": "directory:.",
+      "kind": "directory",
+      "label": "."
+    },
+    {
+      "data": {
+        "path": "src"
+      },
+      "id": "directory:src",
+      "kind": "directory",
+      "label": "src"
+    },
+    {
+      "data": {
+        "path": "src/lib"
+      },
+      "id": "directory:src/lib",
+      "kind": "directory",
+      "label": "lib"
+    },
+    {
+      "data": {
+        "lines": 1,
+        "path": "src/lib/a.rs",
+        "size": 14
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "src/lib/a.rs"
+        }
+      ],
+      "id": "file:src/lib/a.rs",
+      "kind": "file",
+      "label": "a.rs"
+    },
+    {
+      "data": {
+        "lines": 1,
+        "path": "src/lib/mod.rs",
+        "size": 11
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "src/lib/mod.rs"
+        }
+      ],
+      "id": "file:src/lib/mod.rs",
+      "kind": "file",
+      "label": "mod.rs"
+    },
+    {
+      "data": {
+        "lines": 1,
+        "path": "src/main.rs",
+        "size": 13
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "src/main.rs"
+        }
+      ],
+      "id": "file:src/main.rs",
+      "kind": "file",
+      "label": "main.rs"
+    },
+    {
+      "data": {
+        "path": "web"
+      },
+      "id": "directory:web",
+      "kind": "directory",
+      "label": "web"
+    },
+    {
+      "data": {
+        "lines": 1,
+        "path": "web/app.ts",
+        "size": 22
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "web/app.ts"
+        }
+      ],
+      "id": "file:web/app.ts",
+      "kind": "file",
+      "label": "app.ts"
+    }
+  ],
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "from": "directory:.",
+      "id": "contains:directory:src",
+      "kind": "contains",
+      "to": "directory:src"
+    },
+    {
+      "from": "directory:src",
+      "id": "contains:directory:src/lib",
+      "kind": "contains",
+      "to": "directory:src/lib"
+    },
+    {
+      "from": "directory:src/lib",
+      "id": "contains:file:src/lib/a.rs",
+      "kind": "contains",
+      "to": "file:src/lib/a.rs"
+    },
+    {
+      "from": "directory:src/lib",
+      "id": "contains:file:src/lib/mod.rs",
+      "kind": "contains",
+      "to": "file:src/lib/mod.rs"
+    },
+    {
+      "from": "directory:src",
+      "id": "contains:file:src/main.rs",
+      "kind": "contains",
+      "to": "file:src/main.rs"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:directory:web",
+      "kind": "contains",
+      "to": "directory:web"
+    },
+    {
+      "from": "directory:web",
+      "id": "contains:file:web/app.ts",
+      "kind": "contains",
+      "to": "file:web/app.ts"
+    }
+  ],
+  "schema": "graph/v0"
+}

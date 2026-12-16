@@ -1,0 +1,1 @@
+a/scenarios.json.renderer must be a renderer name: 1 to 100 letters, digits, `.`, `_` and `-`, starting with a letter or digit

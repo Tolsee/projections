@@ -1,0 +1,1 @@
+package.json: dependencies.app uses the workspace: protocol, but no workspace package is named @scope/app

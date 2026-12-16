@@ -1,0 +1,1 @@
+inputs.detail must be package or type, not method

@@ -53,6 +53,47 @@ renderer folds such modules into the module's summary rather than counting them
 as direct. `metadata` names the `manifest`, the `module` path and `limitations`.
 Entities and relationships are sorted by ID; evidence names the go.mod line.
 
+## Extending
+
+A convention of your own, such as marking the modules your organisation
+publishes or leaving out sibling modules of the repository that are drawn by
+projections of their own, is a pass over the requirements the built-in lists.
+The extension is a custom extractor: a small Rust program that runs the
+[`go-modules`](../go-modules/README.md) library's `main` with the default
+composition and your pass. It draws every module the built-in draws, under the
+same IDs, with what your pass adds:
+
+```rust
+use projections_extractor_go_modules::{PASS_REQUIREMENTS, Pass, defaults};
+
+fn main() -> std::process::ExitCode {
+    // The team's own modules, of any major version, are marked internal.
+    let ours = Pass::new("ours", |modules| {
+        for requirement in &mut modules.requirements {
+            if requirement.require.path.starts_with("github.com/acme/") {
+                requirement.data.insert("internal".into(), true.into());
+            }
+        }
+        Ok(())
+    });
+    projections_extractor_go_modules::main(defaults().after(PASS_REQUIREMENTS, [ours]))
+}
+```
+
+```json
+{
+  "id": "go",
+  "extractor": {
+    "command": ["cargo", "run", "--quiet", "--manifest-path", "tools/go-dependencies/Cargo.toml"],
+    "sources": ["tools/go-dependencies"]
+  },
+  "renderer": "dependencies"
+}
+```
+
+The [`go-modules` README](../go-modules/README.md) describes the `go.mod` model,
+the passes and the complete example its extension conformance test runs.
+
 ## Tests
 
 `tests/fixtures/go-cli/v1` and `v2` are one command-line tool's `go.mod` a year
@@ -63,4 +104,5 @@ their old pins as this repository's dependencies (the tests copy them in as
 exclusion and tool against it, compares `v2` with `go-cli.expected.json`
 (`PROJECTIONS_UPDATE_GOLDEN=1` rewrites it), and checks replacements, an update
 within a module path and across one (`go-github/v62` to `/v72`), and a revision
-without the module.
+without the module. `tests/output.rs` pins the extraction (or failure) for each
+fixture and input in `tests/fixtures/goldens`, byte for byte.

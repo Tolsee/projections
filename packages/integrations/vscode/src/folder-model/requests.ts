@@ -1,4 +1,4 @@
-import {decodeRunnerResponse} from '@githubnext/projections-schemas/runner'
+import {decodeRunnerResponse, type RunnerResponse} from '@githubnext/projections-schemas/runner'
 import {jobPollMs, statusAccepted, statusOk} from '../constants.ts'
 import type {Lease} from '../backends.js'
 import {workspaceChanges} from '../bridge/responses.ts'
@@ -55,6 +55,40 @@ export function committedDefinitions(response: {status: number; body: unknown} |
   }
 }
 
+/** A job's result: the finished job (`completed`, `failed` or `cancelled`), or nothing when `signal` aborted it. */
+export type FinishedJob = RunnerResponse<'job'> | undefined
+
+/**
+ * Starts a job (`POST path`, answered `202`) and follows it until it finishes. When `signal` aborts, while it runs or
+ * mid-poll, the job is cancelled too and this answers nothing.
+ */
+export async function finishedJob(runner: Runner, path: string, body: unknown, signal: AbortSignal): Promise<FinishedJob> {
+  const created = await runner.request({method: 'POST', path, body}, signal)
+  if (created.status !== statusAccepted) throw new Error(readable(created.status, created.body))
+  let job = decodeRunnerResponse('job', created.body)
+  const {id} = job
+  const cancel = async () => {
+    await runner.request({method: 'POST', path: `/api/jobs/${id}/cancel`, body: {}}).catch(noop)
+    return undefined
+  }
+  while (job.status === 'running') {
+    if (signal.aborted) return cancel()
+    await new Promise(resolve => {
+      setTimeout(resolve, jobPollMs)
+    })
+    try {
+      const polled = await runner.request({method: 'GET', path: `/api/jobs/${id}`}, signal)
+      if (polled.status !== statusOk) throw new Error(readable(polled.status, polled.body))
+      job = decodeRunnerResponse('job', polled.body)
+    } catch (error) {
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- the signal can abort during the await
+      if (signal.aborted) return cancel()
+      throw error
+    }
+  }
+  return job
+}
+
 /**
  * Compares a pair for one projection, as one job: its change count, or why it failed; nothing when it was cancelled
  * (the job is cancelled too).
@@ -66,25 +100,8 @@ export async function countChanges(
   signal: AbortSignal,
 ): Promise<{count: number} | {failed: string} | undefined> {
   try {
-    const created = await runner.request(
-      {method: 'POST', path: '/api/jobs', body: {projectionId: projection, before: pair.before, after: pair.after}},
-      signal,
-    )
-    if (created.status !== statusAccepted) throw new Error(readable(created.status, created.body))
-    let job = decodeRunnerResponse('job', created.body)
-    const {id} = job
-    while (job.status === 'running') {
-      if (signal.aborted) {
-        await runner.request({method: 'POST', path: `/api/jobs/${id}/cancel`, body: {}}).catch(noop)
-        return undefined
-      }
-      await new Promise(resolve => {
-        setTimeout(resolve, jobPollMs)
-      })
-      const polled = await runner.request({method: 'GET', path: `/api/jobs/${id}`}, signal)
-      if (polled.status !== statusOk) throw new Error(readable(polled.status, polled.body))
-      job = decodeRunnerResponse('job', polled.body)
-    }
+    const job = await finishedJob(runner, '/api/jobs', {projectionId: projection, before: pair.before, after: pair.after}, signal)
+    if (!job) return undefined
     const count = jobChangeCount(job)
     return count === undefined ? {failed: job.diagnostics.map(item => item.message).join('; ') || 'The comparison failed'} : {count}
   } catch (error) {

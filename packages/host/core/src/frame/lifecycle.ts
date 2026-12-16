@@ -128,8 +128,9 @@ export class FrameLifecycle {
 
   private readonly loaded = () => {
     // A host that resolves the renderer's URL itself (an editor webview opening it as a Blob document) sets `src`
-    // after the frame is attached, so the frame first loads its initial empty document: only the renderer's count.
-    if (!this.iframe.getAttribute('src')) return
+    // or `srcdoc` after the frame is attached, so the frame first loads its initial empty document: only the
+    // renderer's count.
+    if (!this.iframe.getAttribute('src') && !this.iframe.hasAttribute('srcdoc')) return
     this.loads++
     if (this.loads > 1) this.fail('The renderer navigated its frame and was stopped')
     else if (this.reopen && this.status === 'loading') {

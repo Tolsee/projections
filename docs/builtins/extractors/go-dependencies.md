@@ -53,6 +53,17 @@ package.
 
 <!-- end generated: inputs -->
 
+## Extending it with your conventions
+
+The built-in is composable: it is composed from the public
+[`go-modules`](../../../packages/extractors/go-modules/README.md) library. When
+your organisation has conventions of its own, such as marking the modules it
+publishes or leaving out sibling modules of the repository that have projections
+of their own, add them as a pass over the requirements the built-in lists. You
+write this in a small typed program, run as a custom extractor, without forking
+the built-in; it keeps every module the built-in draws, under the same IDs. See
+[Extending](../../../packages/extractors/go-dependencies/README.md#extending).
+
 ## What a comparison shows
 
 - **Added or removed modules**, direct or indirect.

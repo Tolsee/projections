@@ -1,0 +1,56 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "example-api",
+        "source": "local",
+        "version": "1.2.0",
+        "workspaceMember": true
+      },
+      "id": "cargo:example-api:local",
+      "kind": "package",
+      "label": "example-api"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "example-support",
+        "source": "local",
+        "version": "0.3.0",
+        "workspaceMember": true
+      },
+      "id": "cargo:example-support:local",
+      "kind": "package",
+      "label": "example-support"
+    }
+  ],
+  "metadata": {
+    "effective": true,
+    "limitations": [
+      "Cargo resolve includes target-specific dependency conditions; it is not a single-target build graph."
+    ],
+    "source": "cargo metadata"
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "kinds": [
+          {
+            "kind": "normal",
+            "target": null
+          }
+        ],
+        "name": "example_support"
+      },
+      "from": "cargo:example-api:local",
+      "id": "depends-on:cargo%3Aexample-api%3Alocal:cargo%3Aexample-support%3Alocal:example_support",
+      "kind": "depends-on",
+      "to": "cargo:example-support:local"
+    }
+  ],
+  "schema": "graph/v0"
+}

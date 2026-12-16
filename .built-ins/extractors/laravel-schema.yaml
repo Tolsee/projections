@@ -1,0 +1,7 @@
+decomposed:
+  extractors/laravel-schema:
+    library: [packages/extractors/laravel-database]
+    entry: [packages/extractors/laravel-schema/src/lib.rs]
+    composition: defaults
+    conformance: packages/extractors/laravel-database/tests/extend.rs
+pending: []

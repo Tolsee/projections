@@ -1,0 +1,1 @@
+inputs.exclude must be an array

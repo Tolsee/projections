@@ -55,14 +55,16 @@ projections-extractor-sdk = { git = "https://github.com/githubnext/projections",
 ### Naming
 
 `Naming` is a physical naming strategy: the physical name of each table, column
-and namespace (schema or catalog) a mapping names, and a join table's default
-name. `Naming::jpa()` keeps JPA's names, as Hibernate's default strategy does;
-`Naming::spring_boot()` is Spring Boot's (`snake_case` for every name, and
-`<owning table>_<attribute>` for a join table). A strategy of your own, as a
-`PhysicalNamingStrategy` of your own applies it, is one of these with `tables`,
-`columns`, `namespaces` or `join_tables` replaced, and `named` for the name
-`metadata.naming` reports. A quoted name never reaches it: it is kept as
-written.
+and namespace (schema or catalog) a mapping names, and a join table's implicit
+name. `Naming::jpa()` keeps JPA's names, as Hibernate's default strategy does,
+and names a join table `<owning table>_<other table>`; `Naming::spring_boot()`
+is Spring Boot's (`snake_case` for every name, and `<owning table>_<attribute>`
+for a join table). A strategy of your own, as a `PhysicalNamingStrategy` of your
+own applies it, is one of these with `tables`, `columns`, `namespaces` or
+`join_tables` replaced, and `named` for the name `metadata.naming` reports. As
+in Hibernate, the table naming applies to every table: a join table's implicit
+name, built from the owning and other tables' physical names, is then named by
+`tables` too. A quoted name never reaches it: it is kept as written.
 
 ## Passes
 
@@ -107,8 +109,10 @@ fn main() -> std::process::ExitCode {
 }
 ```
 
-Entity, join and collection tables are all prefixed (a join table's default name
-is built from its owner's prefixed name), and foreign keys follow them.
+Entity, join and collection tables are all prefixed, and foreign keys follow
+them. A join table's implicit name is built from its owner's prefixed name and
+then prefixed again (`shop_shop_purchase_order_applied_coupons`), as Hibernate
+names it under such a strategy.
 
 [`tests/extend.rs`](tests/extend.rs) is the built-in's extension conformance
 test: it composes this pass on top of the default and checks that the extraction

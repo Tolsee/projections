@@ -1,0 +1,49 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "linkage": "automatic",
+        "package": "Port",
+        "type": "library"
+      },
+      "id": "swiftpm:.:product:Port",
+      "kind": "product",
+      "label": "Port"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "package": "Port",
+        "type": "regular"
+      },
+      "id": "swiftpm:.:target:Port",
+      "kind": "target",
+      "label": "Port"
+    }
+  ],
+  "metadata": {
+    "packages": [
+      {
+        "manifest": "imported",
+        "name": "Port",
+        "path": "computed",
+        "toolsVersion": null
+      }
+    ],
+    "resolved": null,
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "swiftpm:.:product:Port",
+      "id": "includes:swiftpm%3A.%3Aproduct%3APort:swiftpm%3A.%3Atarget%3APort",
+      "kind": "includes",
+      "to": "swiftpm:.:target:Port"
+    }
+  ],
+  "schema": "graph/v0"
+}

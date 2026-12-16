@@ -1,0 +1,1 @@
+command.command must be an array

@@ -72,14 +72,19 @@ export {presenceFigures, presenceSentence, viewPresence} from './presence.js'
 export {
   enforcementWords,
   exceptedText,
+  exceptionProblemWords,
+  markdownCode,
   resolveSummaryFilter,
   rowViolations,
   verificationAnnotations,
+  verificationFigureKey,
   verificationPasses,
   verificationSentence,
   verificationStatus,
+  verificationToggle,
   verificationView,
   violationItemsOf,
+  violationStanding,
   violationsFilter,
   violationsText,
 } from './verification.js'
@@ -211,6 +216,7 @@ export {copilotCanvasThemeTokens, copilotCanvasVariableNames, readCopilotCanvasT
 export type {CopilotCanvasTheme, CopilotCanvasVariables} from './copilot-canvas-theme.js'
 export {formatThemeSeed, parseThemeSeed, parseThemeSeedText, themeSeedKeys, themeSeedMaxLength, themeSeedTokens} from './theme-seed.js'
 export type {ThemeSeed, ThemeSeedColors, ThemeSeedResult} from './theme-seed.js'
+export {githubThemeSeed, githubThemeTokens} from './github-theme.js'
 export {
   rendererContentSecurityPolicy,
   rendererMetaContentSecurityPolicy,

@@ -1,2 +1,7 @@
-decomposed: {}
-pending: [extractors/composer-dependencies]
+decomposed:
+  extractors/composer-dependencies:
+    library: [packages/extractors/composer]
+    entry: [packages/extractors/composer-dependencies/src/lib.rs]
+    composition: defaults
+    conformance: packages/extractors/composer/tests/extend.rs
+pending: []

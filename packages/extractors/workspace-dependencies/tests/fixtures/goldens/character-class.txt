@@ -1,0 +1,1 @@
+Workspace pattern "packages/[ab]" uses character classes or extended globs, which are not supported

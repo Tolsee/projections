@@ -1,5 +1,6 @@
 //! `never`: no selected relationship, or no path of them.
 
+use super::relations::explanation;
 use super::{Evaluation, MAX_VIOLATIONS, Subject, code};
 use crate::structural::model::*;
 use projections_engine::utf16_cmp;
@@ -15,7 +16,7 @@ impl Subject<'_> {
                 evaluation.selected = selected.iter().filter(|&&yes| yes).count();
                 let pairs = self.pairs(&selected);
                 for ((source, target), indexes) in pairs {
-                    let message = self.never_message(rule, select, source, target, &indexes);
+                    let message = self.never_message(rule, source, target, &indexes);
                     evaluation
                         .violations
                         .push(self.pair_violation(rule, source, target, indexes, Some(&[source, target]), message)?);
@@ -26,15 +27,15 @@ impl Subject<'_> {
         Ok(())
     }
 
-    pub(super) fn never_message(&self, rule: &Rule, select: &Selection, source: usize, target: usize, indexes: &[usize]) -> String {
+    /// A direct violation in words: what relates the pair, as people say it, then the rule's description, which says
+    /// why it shouldn't: `` `web` depends on `billing` directly (web-skips-billing). The web app reaches billing only
+    /// through the API. ``
+    pub(super) fn never_message(&self, rule: &Rule, source: usize, target: usize, indexes: &[usize]) -> String {
         format!(
-            "{} {} {}: {} never reaches {} ({}).",
-            code(self.entity_name(source)),
-            self.kinds_of(indexes),
-            code(self.entity_name(target)),
-            Self::selector_name(&select.from, "from"),
-            Self::selector_name(&select.to, "to"),
-            rule.id
+            "{} ({}). {}",
+            self.relation(source, target, indexes, " directly"),
+            rule.id,
+            explanation(&rule.description)
         )
     }
 
@@ -95,13 +96,12 @@ impl Subject<'_> {
                 nodes.reverse();
                 let hops: Vec<String> = nodes.iter().map(|&node| code(self.entity_name(node))).collect();
                 let message = format!(
-                    "{} reaches {} through {}: {} never reaches {} ({}).",
+                    "{} reaches {} through {} ({}). {}",
                     code(self.entity_name(source)),
                     code(self.entity_name(target)),
                     hops.join(" → "),
-                    Self::selector_name(&select.from, "from"),
-                    Self::selector_name(&select.to, "to"),
-                    rule.id
+                    rule.id,
+                    explanation(&rule.description)
                 );
                 let mut violation = self.pair_violation(rule, source, target, path.clone(), Some(&nodes), message)?;
                 let mut entities: Vec<String> = nodes.iter().map(|&node| self.entity_id(node).to_owned()).collect();

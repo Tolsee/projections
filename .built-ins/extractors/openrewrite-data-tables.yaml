@@ -1,2 +1,7 @@
-decomposed: {}
-pending: [extractors/openrewrite-data-tables]
+decomposed:
+  extractors/openrewrite-data-tables:
+    library: [packages/extractors/openrewrite]
+    entry: [packages/extractors/openrewrite-data-tables/src/lib.rs]
+    composition: defaults
+    conformance: packages/extractors/openrewrite/tests/extend.rs
+pending: []

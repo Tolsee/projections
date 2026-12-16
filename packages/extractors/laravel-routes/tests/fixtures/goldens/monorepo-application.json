@@ -1,0 +1,393 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "entries": [
+          "App\\Http\\Middleware\\TrustProxies",
+          "Illuminate\\Http\\Middleware\\HandleCors"
+        ],
+        "role": "global",
+        "signature": "App\\Http\\Middleware\\TrustProxies, Illuminate\\Http\\Middleware\\HandleCors"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 9
+          },
+          "source": "apps/legacy/app/Http/Kernel.php"
+        }
+      ],
+      "id": "middleware:apps/legacy:global",
+      "kind": "middleware",
+      "label": "global"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "entries": [
+          "App\\Http\\Middleware\\EncryptCookies",
+          "Illuminate\\Session\\Middleware\\StartSession",
+          "App\\Http\\Middleware\\VerifyCsrfToken"
+        ],
+        "role": "group",
+        "signature": "App\\Http\\Middleware\\EncryptCookies, Illuminate\\Session\\Middleware\\StartSession, App\\Http\\Middleware\\VerifyCsrfToken"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/legacy/app/Http/Kernel.php"
+        }
+      ],
+      "id": "middleware:apps/legacy:group:web",
+      "kind": "middleware",
+      "label": "web"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "entries": [
+          "throttle:api",
+          "Illuminate\\Routing\\Middleware\\SubstituteBindings"
+        ],
+        "role": "group",
+        "signature": "throttle:api, Illuminate\\Routing\\Middleware\\SubstituteBindings"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/legacy/app/Http/Kernel.php"
+        }
+      ],
+      "id": "middleware:apps/legacy:group:api",
+      "kind": "middleware",
+      "label": "api"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "entries": [
+          "App\\Http\\Middleware\\Authenticate"
+        ],
+        "role": "alias",
+        "signature": "App\\Http\\Middleware\\Authenticate"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 27
+          },
+          "source": "apps/legacy/app/Http/Kernel.php"
+        }
+      ],
+      "id": "middleware:apps/legacy:alias:auth",
+      "kind": "middleware",
+      "label": "auth"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "entries": [
+          "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified"
+        ],
+        "role": "alias",
+        "signature": "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 27
+          },
+          "source": "apps/legacy/app/Http/Kernel.php"
+        }
+      ],
+      "id": "middleware:apps/legacy:alias:verified",
+      "kind": "middleware",
+      "label": "verified"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\HomeController@index",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\HomeController",
+        "domain": null,
+        "method": "index",
+        "middleware": [
+          "web"
+        ],
+        "name": "home",
+        "options": [],
+        "path": "/",
+        "signature": "App\\Http\\Controllers\\HomeController@index as home middleware [web]",
+        "uri": "/",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 5
+          },
+          "source": "apps/legacy/routes/web.php"
+        }
+      ],
+      "id": "route:apps/legacy:/ GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\AccountController@show",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\AccountController",
+        "domain": null,
+        "method": "show",
+        "middleware": [
+          "web",
+          "auth"
+        ],
+        "name": "account.show",
+        "options": [],
+        "path": "/account",
+        "signature": "App\\Http\\Controllers\\AccountController@show as account.show middleware [web, auth]",
+        "uri": "account",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 8
+          },
+          "source": "apps/legacy/routes/web.php"
+        }
+      ],
+      "id": "route:apps/legacy:/account GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /account"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Billing\\InvoiceController@index",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Billing\\InvoiceController",
+        "domain": null,
+        "method": "index",
+        "middleware": [
+          "web",
+          "auth"
+        ],
+        "name": "account.invoices.index",
+        "options": [],
+        "path": "/account/invoices",
+        "signature": "App\\Http\\Controllers\\Billing\\InvoiceController@index as account.invoices.index middleware [web, auth]",
+        "uri": "account/invoices",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 9
+          },
+          "source": "apps/legacy/routes/web.php"
+        }
+      ],
+      "id": "route:apps/legacy:/account/invoices GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /account/invoices"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Billing\\InvoiceController@show",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Billing\\InvoiceController",
+        "domain": null,
+        "method": "show",
+        "middleware": [
+          "web",
+          "auth"
+        ],
+        "name": "account.invoices.show",
+        "options": [],
+        "path": "/account/invoices/{invoice}",
+        "signature": "App\\Http\\Controllers\\Billing\\InvoiceController@show as account.invoices.show middleware [web, auth]",
+        "uri": "account/invoices/{invoice}",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 9
+          },
+          "source": "apps/legacy/routes/web.php"
+        }
+      ],
+      "id": "route:apps/legacy:/account/invoices/{invoice} GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /account/invoices/{invoice}"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "Closure",
+        "conditions": [],
+        "controller": null,
+        "domain": null,
+        "method": null,
+        "middleware": [
+          "api",
+          "auth:sanctum"
+        ],
+        "name": null,
+        "options": [],
+        "path": "/api/user",
+        "signature": "Closure middleware [api, auth:sanctum]",
+        "uri": "api/user",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 6
+          },
+          "source": "apps/legacy/routes/api.php"
+        }
+      ],
+      "id": "route:apps/legacy:/api/user GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /api/user"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\PartnerController@show",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\PartnerController",
+        "domain": null,
+        "method": "show",
+        "middleware": [],
+        "name": null,
+        "options": [],
+        "path": "/partners/{partner}",
+        "signature": "App\\Http\\Controllers\\PartnerController@show",
+        "uri": "partners/{partner}",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 5
+          },
+          "source": "apps/legacy/routes/partners.php"
+        }
+      ],
+      "id": "route:apps/legacy:/partners/{partner} GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /partners/{partner}"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "conditions": [],
+        "reason": "adds a package's routes, which aren't expanded",
+        "signature": "adds a package's routes, which aren't expanded",
+        "text": "Auth::routes(['register' => false])"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 12
+          },
+          "source": "apps/legacy/routes/web.php"
+        }
+      ],
+      "id": "unresolved:apps/legacy:apps/legacy/routes/web.php:Auth::routes(['register' => false])",
+      "kind": "unresolved",
+      "label": "Auth::routes(['register' => false])"
+    }
+  ],
+  "metadata": {
+    "applications": [
+      {
+        "files": [
+          {
+            "file": "apps/legacy/routes/api.php",
+            "registered": true
+          },
+          {
+            "file": "apps/legacy/routes/web.php",
+            "registered": true
+          },
+          {
+            "file": "apps/legacy/routes/partners.php",
+            "registered": false
+          }
+        ],
+        "path": "apps/legacy",
+        "registration": "app/Providers/RouteServiceProvider.php"
+      }
+    ],
+    "authority": "Laravel route files, evaluated statically by Projections",
+    "framework": "laravel",
+    "limitations": [
+      "The routes the application's route files declare, read statically: routes a package registers (Auth::routes(), Fortify, Folio pages, broadcasting) and routes built from computed values are listed as unresolved, not expanded; a foreach over a literal list is expanded.",
+      "The route files read are those bootstrap/app.php's withRouting or a RouteServiceProvider registers, under their middleware group and prefix (Laravel's web and api defaults when neither is found); other files in routes/ (but console.php and channels.php) are read without a group's attributes and listed in metadata.applications as unregistered.",
+      "Conditions such as `if (app()->environment('local'))` are recorded as written, not evaluated: a route under one is listed with it.",
+      "Middleware is listed as declared (group names, aliases and classes), not expanded into the members of Laravel's default web and api groups; the changes bootstrap/app.php's withMiddleware or app/Http/Kernel.php makes to them are their own entities.",
+      "Routes are listed by path, not in the order Laravel matches them; Route::resourceVerbs, model bindings and implicit enum bindings aren't read."
+    ],
+    "unresolved": 1
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "api/v0"
+}

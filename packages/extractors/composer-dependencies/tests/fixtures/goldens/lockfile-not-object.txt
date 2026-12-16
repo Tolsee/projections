@@ -1,0 +1,1 @@
+Cannot read composer.lock: composer.lock is not a JSON object

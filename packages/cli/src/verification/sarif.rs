@@ -162,8 +162,7 @@ struct Run {
     results: Vec<Value>,
 }
 
-impl Run {
-    /// The index of the rule `id`, added the first time.
+impl Sink for Run {
     fn rule(&mut self, id: &str, description: &str, level: &str) -> usize {
         if let Some(index) = self.indexes.get(id) {
             return *index;
@@ -178,10 +177,6 @@ impl Run {
         }));
         self.indexes.insert(id.to_owned(), self.rules.len() - 1);
         self.rules.len() - 1
-    }
-
-    fn tool_rule(&mut self, rule: &ToolRule) -> usize {
-        self.rule(rule.id, rule.description, "error")
     }
 
     fn result(&mut self, rule: usize, level: &str, message: String, location: Location, identity: Value) {
@@ -199,81 +194,128 @@ impl Run {
             "partialFingerprints": {"primaryLocationLineHash": fingerprint(&id, &identity)},
         }));
     }
+}
 
-    fn verified(&mut self, verification: &Value, rules: &str) {
-        let file = RulesFile::read(rules);
-        let projection = verification["projection"].as_str().unwrap_or_default();
-        let path = verification["rules"]["path"].as_str().unwrap_or_default();
-        let at = |pointer: &str| Location {
-            path: path.to_owned(),
-            line: file.line(pointer),
-        };
-        for result in verification["results"].as_array().into_iter().flatten() {
-            let text = |key: &str| result[key].as_str().unwrap_or_default();
-            let id = format!("{projection}/{}", text("rule"));
-            let level = violation_level(text("level"));
-            let index = self.rule(&id, text("description"), level);
-            let unexcepted = result["violations"].as_array().into_iter().flatten();
-            for violation in unexcepted.filter(|violation| violation.get("exception").is_none()) {
-                let mut message = violation["message"].as_str().unwrap_or_default().to_owned();
-                if let Some(rejection) = rejection(violation) {
-                    message = format!("{message} {rejection}");
-                }
-                let location = match violation["location"]["path"].as_str() {
-                    Some(cited) => Location {
-                        path: cited.to_owned(),
-                        line: violation["location"]["line"].as_u64(),
-                    },
-                    None => at(text("pointer")),
-                };
-                self.result(index, level, message, location, identity(violation));
+/// Where a verification's findings go: a SARIF run's rules and results, or a host's problems.
+trait Sink {
+    /// The index of the rule `id`, added the first time.
+    fn rule(&mut self, id: &str, description: &str, level: &str) -> usize;
+    fn tool_rule(&mut self, rule: &ToolRule) -> usize {
+        self.rule(rule.id, rule.description, "error")
+    }
+    fn result(&mut self, rule: usize, level: &str, message: String, location: Location, identity: Value);
+}
+
+/// What a verification finds, each a result of the SARIF log: every unexcepted violation, a rule that errs or is
+/// inconclusive, and a stale or loose exception.
+fn verified(sink: &mut impl Sink, verification: &Value, rules: &str) {
+    let file = RulesFile::read(rules);
+    let projection = verification["projection"].as_str().unwrap_or_default();
+    let path = verification["rules"]["path"].as_str().unwrap_or_default();
+    let at = |pointer: &str| Location {
+        path: path.to_owned(),
+        line: file.line(pointer),
+    };
+    for result in verification["results"].as_array().into_iter().flatten() {
+        let text = |key: &str| result[key].as_str().unwrap_or_default();
+        let id = format!("{projection}/{}", text("rule"));
+        let level = violation_level(text("level"));
+        let index = sink.rule(&id, text("description"), level);
+        let unexcepted = result["violations"].as_array().into_iter().flatten();
+        for violation in unexcepted.filter(|violation| violation.get("exception").is_none()) {
+            let mut message = violation["message"].as_str().unwrap_or_default().to_owned();
+            if let Some(rejection) = rejection(violation) {
+                message = format!("{message} {rejection}");
             }
-            match text("outcome") {
-                "error" => self.result(
+            let location = match violation["location"]["path"].as_str() {
+                Some(cited) => Location {
+                    path: cited.to_owned(),
+                    line: violation["location"]["line"].as_u64(),
+                },
+                None => at(text("pointer")),
+            };
+            sink.result(index, level, message, location, identity(violation));
+        }
+        match text("outcome") {
+            "error" => sink.result(
+                index,
+                "error",
+                format!("The rule couldn't be evaluated: {}", text("error")),
+                at(text("pointer")),
+                json!({"outcome": "error"}),
+            ),
+            "inconclusive" => {
+                let missing: Vec<&str> = result["missing"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .filter_map(Value::as_str)
+                    .collect();
+                sink.result(
                     index,
-                    "error",
-                    format!("The rule couldn't be evaluated: {}", text("error")),
+                    inconclusive_level(text("enforcement")),
+                    format!(
+                        "Inconclusive: the extraction doesn't declare complete what the rule reads: {}.",
+                        missing.join("; ")
+                    ),
                     at(text("pointer")),
-                    json!({"outcome": "error"}),
-                ),
-                "inconclusive" => {
-                    let missing: Vec<&str> = result["missing"]
-                        .as_array()
-                        .into_iter()
-                        .flatten()
-                        .filter_map(Value::as_str)
-                        .collect();
-                    self.result(
-                        index,
-                        inconclusive_level(text("enforcement")),
-                        format!(
-                            "Inconclusive: the extraction doesn't declare complete what the rule reads: {}.",
-                            missing.join("; ")
-                        ),
-                        at(text("pointer")),
-                        json!({"outcome": "inconclusive"}),
-                    );
-                }
-                _ => {}
-            }
-            for pointer in result["staleExceptions"].as_array().into_iter().flatten().filter_map(Value::as_str) {
-                let stale = self.tool_rule(&STALE_EXCEPTION);
-                let identity = json!({"rule": id, "exception": file.exception(pointer)});
-                self.result(
-                    stale,
-                    "error",
-                    format!("{id}: {}", stale_advice(result, pointer)),
-                    at(pointer),
-                    identity,
+                    json!({"outcome": "inconclusive"}),
                 );
             }
-            for pointer in result["looseExceptions"].as_array().into_iter().flatten().filter_map(Value::as_str) {
-                let loose = self.tool_rule(&LOOSE_EXCEPTION);
-                let identity = json!({"rule": id, "exception": file.exception(pointer)});
-                self.result(loose, "error", format!("{id}: {}", loose_advice(pointer)), at(pointer), identity);
-            }
+            _ => {}
+        }
+        for pointer in result["staleExceptions"].as_array().into_iter().flatten().filter_map(Value::as_str) {
+            let stale = sink.tool_rule(&STALE_EXCEPTION);
+            let identity = json!({"rule": id, "exception": file.exception(pointer)});
+            sink.result(
+                stale,
+                "error",
+                format!("{id}: {}", stale_advice(result, pointer)),
+                at(pointer),
+                identity,
+            );
+        }
+        for pointer in result["looseExceptions"].as_array().into_iter().flatten().filter_map(Value::as_str) {
+            let loose = sink.tool_rule(&LOOSE_EXCEPTION);
+            let identity = json!({"rule": id, "exception": file.exception(pointer)});
+            sink.result(loose, "error", format!("{id}: {}", loose_advice(pointer)), at(pointer), identity);
         }
     }
+}
+
+/// A host's problems, collected from a verification: each finding's rule, level and message, where SARIF puts them.
+#[derive(Default)]
+struct Problems {
+    rules: Vec<String>,
+    found: Vec<Value>,
+}
+
+impl Sink for Problems {
+    fn rule(&mut self, id: &str, _description: &str, _level: &str) -> usize {
+        if let Some(index) = self.rules.iter().position(|rule| rule == id) {
+            return index;
+        }
+        self.rules.push(id.to_owned());
+        self.rules.len() - 1
+    }
+
+    fn result(&mut self, rule: usize, level: &str, message: String, location: Location, _identity: Value) {
+        let mut at = json!({"path": location.path});
+        if let Some(line) = location.line {
+            at["line"] = json!(line);
+        }
+        self.found
+            .push(json!({"rule": self.rules[rule], "level": level, "message": message, "location": at}));
+    }
+}
+
+/// What a verification finds, as an editor's problems (the VS Code extension's Problems): the SARIF log's results,
+/// each `{rule, level, message, location: {path, line?}}`, its `level` SARIF's (`error`, `warning` or `note`) and its
+/// `rule` `<projection>/<rule>` or a tool rule's ID. Excepted violations are accepted, so none is a problem.
+pub fn problems(verification: &Value, rules: &str) -> Vec<Value> {
+    let mut problems = Problems::default();
+    verified(&mut problems, verification, rules);
+    problems.found
 }
 
 /// The SARIF log of a structural verification, written by Projections `version`.
@@ -281,7 +323,7 @@ pub fn log(projections: &[Projection<'_>], version: &str) -> Value {
     let mut run = Run::default();
     for projection in projections {
         match projection {
-            Projection::Verified { verification, rules } => run.verified(verification, rules),
+            Projection::Verified { verification, rules } => verified(&mut run, verification, rules),
             Projection::Unenforceable { projection, path, message } => {
                 let index = run.tool_rule(&UNENFORCEABLE_RULES);
                 let location = Location {

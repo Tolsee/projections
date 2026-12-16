@@ -592,6 +592,93 @@ test('every link in every frame is drafted from its tables where they are: legal
   }
 })
 
+test('a link both revisions draw stays drawn through every frame, each way: present, attached at both ends, drafted and clear of the cards, while cards move and its route changes', async () => {
+  const {readdir, readFile} = await import('node:fs/promises')
+  const {linkRoute} = await import('../node_modules/.cache/test/link-geometry.js')
+  const {diagonalStraights, largestKink} = await import('../../kit/test/quality.mjs')
+  const {sampleSpline} = await import('@githubnext/projections-renderer-kit')
+  const directory = new URL('../fixtures/', import.meta.url)
+  const load = async name => JSON.parse(await readFile(new URL(`${name}.json`, directory), 'utf8'))
+  const names = (await readdir(directory)).filter(file => file.endsWith('-before.json')).map(file => file.slice(0, -'-before.json'.length))
+  // Fully drawn: a link that never changes never dims, let alone vanishes, mid-move.
+  const drawn = 0.99
+  const inside = (point, box) =>
+    point.x > box.x + 1 && point.x < box.x + box.width - 1 && point.y > box.y + 1 && point.y < box.y + box.height - 1
+  const issues = []
+  for (const name of names) {
+    const [a, b] = await Promise.all([load(`${name}-before`), load(`${name}-after`)])
+    for (const available of [1100, 360]) {
+      for (const [from, to, direction] of [
+        [a, b, 'forward'],
+        [b, a, 'reverse'],
+      ]) {
+        const {transition} = await transitionOf(from, to, {available})
+        const unchanged = transition(1)
+          .links.filter(link => link.status === 'unchanged')
+          .map(link => link.key)
+        for (let index = 0; index <= 100; index++) {
+          const frame = transition(index / 100)
+          const cards = new Map(frame.tables.map(item => [item.change.id, item]))
+          const drawnLinks = new Map(frame.links.map(item => [item.key, item]))
+          for (const key of unchanged) {
+            const label = `${name} ${available} ${direction} ${key} at ${index}%`
+            const link = drawnLinks.get(key)
+            if (!link || link.opacity < drawn) {
+              issues.push(`${label}: opacity ${(link?.opacity ?? 0).toFixed(2)}`)
+              continue
+            }
+            for (const [point, id, side] of [
+              [link.points[0], link.dependent, link.sides[0]],
+              [link.points.at(-1), link.principal, link.sides[1]],
+            ]) {
+              const card = cards.get(id)
+              const x = card && (side === 'left' ? card.box.x : card.box.x + card.box.width)
+              if (!card || Math.abs(point.x - x) > 0.01 || point.y <= card.box.y || point.y >= card.box.y + card.box.height) {
+                issues.push(`${label}: detached from ${id}'s ${side} side`)
+              }
+            }
+            const route = linkRoute(link)
+            if (largestKink(route) >= 0.5 || diagonalStraights(route).length) issues.push(`${label}: not drafted`)
+            const crossed = frame.tables.find(card => card.opacity >= 0.05 && sampleSpline(route).some(point => inside(point, card.box)))
+            if (crossed) issues.push(`${label}: passes through ${crossed.change.id}`)
+          }
+        }
+      }
+    }
+  }
+  assert.equal(issues.length, 0, `${issues.length} problems, first:\n${issues.slice(0, 20).join('\n')}`)
+})
+
+test('a morph that would carry a link through a card between two checked frames is refused: on a long move, or clipping a corner', async () => {
+  const {linkMorph} = await import('../node_modules/.cache/test/link-morph.js')
+  const {morphStaysClear} = await import('../node_modules/.cache/test/morph-clearance.js')
+  // A link crossing one rank, drawn at an offset (dx, dy).
+  const shape = (dx, dy) => ({
+    mode: 'columns',
+    sides: ['left', 'right'],
+    route: [
+      {x: 666 + dx, y: 83 + dy},
+      {x: 366 + dx, y: 83 + dy},
+    ],
+    tracks: [0, 0],
+    ports: {from: 0, to: 0},
+    start: {x: 732 + dx, y: 83 + dy},
+    end: {x: 300 + dx, y: 83 + dy},
+    signature: `columns:left/right:${666 + dx},${366 + dx}`,
+  })
+  const clear = (from, to, card) => {
+    const layout = {tables: new Map([['table:in-the-way', card]])}
+    return morphStaysClear(linkMorph(from, to), [layout, layout], false, [])
+  }
+  // Sliding 3200px down, the crossing passes a card about 1/64 of the way through.
+  assert.equal(clear(shape(0, -29), shape(0, 3171), {x: 400, y: 74, width: 200, height: 71}), false)
+  assert.equal(clear(shape(0, -29), shape(0, 3171), {x: 400, y: 4000, width: 200, height: 71}), true)
+  // Moving diagonally, its end clips a card's corner near the middle of the move, between frames a looser check takes.
+  assert.equal(clear(shape(0, 0), shape(732, 400), {x: 366, y: 274, width: 300, height: 71}), false)
+  // A card the route never comes near is no reason to refuse it.
+  assert.equal(clear(shape(0, 0), shape(732, 400), {x: 0, y: 1000, width: 300, height: 71}), true)
+})
+
 test("diff mode's union draws every link as a revision does: legal ports, drafted S's on tracks, nothing crossed", async () => {
   const {readFile} = await import('node:fs/promises')
   const {linkRoute} = await import('../node_modules/.cache/test/link-geometry.js')

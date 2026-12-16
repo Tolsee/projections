@@ -225,7 +225,18 @@ Every violation carries a message naming its rule, such as:
 
 A generated message names each entity by its label, as people know it, and by
 its ID only where another entity of the extraction has the same label (or it has
-none). Keys and exceptions always use IDs.
+none). A relationship's message says it with its kind's verb, as people say it,
+then the rule's description as the explanation:
+
+> `@demo/web` depends on `@demo/billing` directly (web-skips-billing). The web
+> app reaches billing only through the API.
+
+The built-in extractors' kinds have verbs (`dependencies` and `depends-on`
+"depend on", `devDependencies` "depend on … in development", `imports`, `calls`
+and so on); a kind without one is named (`` is related to `b` by `wires` ``). A
+transitive `never` violation says the path:
+`` `ui` reaches `db` through `ui` → `api` → `db` (ui-never-reaches-db). `` and
+the description. Keys and exceptions always use IDs.
 
 ## Exceptions
 
@@ -393,7 +404,10 @@ witnesses nothing. `projections check -p <id>` runs a projection's rule tests.
   file and enforces its rules; `--json` prints a `projections.enforce` document
   (`cli/enforce/v0.json`) holding a verification document per projection. It
   exits 0 when every projection passes or only warns, and 1 when any fails;
-  `--strict` makes an inconclusive rule fail.
+  `--strict` makes an inconclusive rule fail. `--from FILE` judges a saved
+  extraction (as `show --output` writes it) or extractor output instead of
+  extracting, and exits 2, judging nothing, for a file that is neither or is
+  another projection's ([errors](../runner/commands.md#errors)).
 - `projections enforce --record` rewrites the working tree's rules files from a
   canonical, fully covered evaluation, keeping comments and order: it removes
   stale entries, moves renamed ones, lowers loose budgets and writes

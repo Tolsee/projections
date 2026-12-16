@@ -1,0 +1,1 @@
+Path must stay within the repository: /rooted.txt

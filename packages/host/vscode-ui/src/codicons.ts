@@ -48,6 +48,12 @@ export const uiCodicons = {
   close: 'close',
   dropdown: 'chevron-down',
   verified: 'workspace-trusted',
+  /** Structural rules: the verification's panel, the items that break a rule, and each violation's standing as Problems draws it. */
+  rules: 'checklist',
+  violations: 'workspace-untrusted',
+  required: 'error',
+  advisory: 'warning',
+  excepted: 'circle-slash',
   search: 'search',
   loading: 'loading',
   annotation: 'comment',

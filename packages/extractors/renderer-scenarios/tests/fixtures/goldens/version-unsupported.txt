@@ -1,0 +1,1 @@
+a/scenarios.json: unsupported scenarios version 1

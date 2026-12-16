@@ -1,0 +1,1 @@
+inputs.module must be a nonempty string

@@ -1,0 +1,288 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "Web",
+        "path": "Web.csproj"
+      },
+      "id": "nuget-project:Web.csproj",
+      "kind": "project",
+      "label": "Web"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "framework": "net8.0"
+      },
+      "id": "nuget-target:Web.csproj:net8.0",
+      "kind": "target-framework",
+      "label": "net8.0"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "target": "net8.0",
+        "type": "project",
+        "version": "1.0.0"
+      },
+      "id": "nuget-library:Web.csproj:net8.0:domain",
+      "kind": "project-reference",
+      "label": "Domain"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "target": "net8.0",
+        "type": "package",
+        "version": "2.1.0"
+      },
+      "id": "nuget-library:Web.csproj:net8.0:example.client",
+      "kind": "package",
+      "label": "Example.Client"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "target": "net8.0",
+        "type": "package",
+        "version": "1.4.2"
+      },
+      "id": "nuget-library:Web.csproj:net8.0:example.core",
+      "kind": "package",
+      "label": "Example.Core"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "framework": "net8.0"
+      },
+      "id": "nuget-target:Web.csproj:net8.0%2Flinux-x64",
+      "kind": "target-framework",
+      "label": "net8.0/linux-x64"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "target": "net8.0/linux-x64",
+        "type": "project",
+        "version": "1.0.0"
+      },
+      "id": "nuget-library:Web.csproj:net8.0%2Flinux-x64:domain",
+      "kind": "project-reference",
+      "label": "Domain"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "target": "net8.0/linux-x64",
+        "type": "package",
+        "version": "2.1.0"
+      },
+      "id": "nuget-library:Web.csproj:net8.0%2Flinux-x64:example.client",
+      "kind": "package",
+      "label": "Example.Client"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "target": "net8.0/linux-x64",
+        "type": "package",
+        "version": "1.4.2"
+      },
+      "id": "nuget-library:Web.csproj:net8.0%2Flinux-x64:example.core",
+      "kind": "package",
+      "label": "Example.Core"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "framework": "net9.0"
+      },
+      "id": "nuget-target:Web.csproj:net9.0",
+      "kind": "target-framework",
+      "label": "net9.0"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "target": "net9.0",
+        "type": "package",
+        "version": "2.1.0"
+      },
+      "id": "nuget-library:Web.csproj:net9.0:example.client",
+      "kind": "package",
+      "label": "Example.Client"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "target": "net9.0",
+        "type": "package",
+        "version": "1.4.2"
+      },
+      "id": "nuget-library:Web.csproj:net9.0:example.core",
+      "kind": "package",
+      "label": "Example.Core"
+    }
+  ],
+  "metadata": {
+    "effective": true,
+    "limitations": [
+      "Requires an existing successful restore; no restore is executed."
+    ],
+    "source": "NuGet project.assets.json"
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "nuget-project:Web.csproj",
+      "id": "targets:nuget-project%3AWeb.csproj:nuget-target%3AWeb.csproj%3Anet8.0",
+      "kind": "targets",
+      "to": "nuget-target:Web.csproj:net8.0"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:Web.csproj:net8.0",
+      "id": "resolved:nuget-target%3AWeb.csproj%3Anet8.0:nuget-library%3AWeb.csproj%3Anet8.0%3Adomain",
+      "kind": "resolved",
+      "to": "nuget-library:Web.csproj:net8.0:domain"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:Web.csproj:net8.0",
+      "id": "resolved:nuget-target%3AWeb.csproj%3Anet8.0:nuget-library%3AWeb.csproj%3Anet8.0%3Aexample.client",
+      "kind": "resolved",
+      "to": "nuget-library:Web.csproj:net8.0:example.client"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:Web.csproj:net8.0",
+      "id": "resolved:nuget-target%3AWeb.csproj%3Anet8.0:nuget-library%3AWeb.csproj%3Anet8.0%3Aexample.core",
+      "kind": "resolved",
+      "to": "nuget-library:Web.csproj:net8.0:example.core"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-library:Web.csproj:net8.0:domain",
+      "id": "depends-on:nuget-library%3AWeb.csproj%3Anet8.0%3Adomain:nuget-library%3AWeb.csproj%3Anet8.0%3Aexample.core",
+      "kind": "depends-on",
+      "to": "nuget-library:Web.csproj:net8.0:example.core"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-library:Web.csproj:net8.0:example.client",
+      "id": "depends-on:nuget-library%3AWeb.csproj%3Anet8.0%3Aexample.client:nuget-library%3AWeb.csproj%3Anet8.0%3Aexample.core",
+      "kind": "depends-on",
+      "to": "nuget-library:Web.csproj:net8.0:example.core"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:Web.csproj:net8.0",
+      "id": "direct-dependency:nuget-target%3AWeb.csproj%3Anet8.0:nuget-library%3AWeb.csproj%3Anet8.0%3Aexample.client",
+      "kind": "direct-dependency",
+      "to": "nuget-library:Web.csproj:net8.0:example.client"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:Web.csproj:net8.0",
+      "id": "direct-dependency:nuget-target%3AWeb.csproj%3Anet8.0:nuget-library%3AWeb.csproj%3Anet8.0%3Adomain",
+      "kind": "direct-dependency",
+      "to": "nuget-library:Web.csproj:net8.0:domain"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-project:Web.csproj",
+      "id": "targets:nuget-project%3AWeb.csproj:nuget-target%3AWeb.csproj%3Anet8.0%252Flinux-x64",
+      "kind": "targets",
+      "to": "nuget-target:Web.csproj:net8.0%2Flinux-x64"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:Web.csproj:net8.0%2Flinux-x64",
+      "id": "resolved:nuget-target%3AWeb.csproj%3Anet8.0%252Flinux-x64:nuget-library%3AWeb.csproj%3Anet8.0%252Flinux-x64%3Adomain",
+      "kind": "resolved",
+      "to": "nuget-library:Web.csproj:net8.0%2Flinux-x64:domain"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:Web.csproj:net8.0%2Flinux-x64",
+      "id": "resolved:nuget-target%3AWeb.csproj%3Anet8.0%252Flinux-x64:nuget-library%3AWeb.csproj%3Anet8.0%252Flinux-x64%3Aexample.client",
+      "kind": "resolved",
+      "to": "nuget-library:Web.csproj:net8.0%2Flinux-x64:example.client"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:Web.csproj:net8.0%2Flinux-x64",
+      "id": "resolved:nuget-target%3AWeb.csproj%3Anet8.0%252Flinux-x64:nuget-library%3AWeb.csproj%3Anet8.0%252Flinux-x64%3Aexample.core",
+      "kind": "resolved",
+      "to": "nuget-library:Web.csproj:net8.0%2Flinux-x64:example.core"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-library:Web.csproj:net8.0%2Flinux-x64:domain",
+      "id": "depends-on:nuget-library%3AWeb.csproj%3Anet8.0%252Flinux-x64%3Adomain:nuget-library%3AWeb.csproj%3Anet8.0%252Flinux-x64%3Aexample.core",
+      "kind": "depends-on",
+      "to": "nuget-library:Web.csproj:net8.0%2Flinux-x64:example.core"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-library:Web.csproj:net8.0%2Flinux-x64:example.client",
+      "id": "depends-on:nuget-library%3AWeb.csproj%3Anet8.0%252Flinux-x64%3Aexample.client:nuget-library%3AWeb.csproj%3Anet8.0%252Flinux-x64%3Aexample.core",
+      "kind": "depends-on",
+      "to": "nuget-library:Web.csproj:net8.0%2Flinux-x64:example.core"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:Web.csproj:net8.0%2Flinux-x64",
+      "id": "direct-dependency:nuget-target%3AWeb.csproj%3Anet8.0%252Flinux-x64:nuget-library%3AWeb.csproj%3Anet8.0%252Flinux-x64%3Aexample.client",
+      "kind": "direct-dependency",
+      "to": "nuget-library:Web.csproj:net8.0%2Flinux-x64:example.client"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:Web.csproj:net8.0%2Flinux-x64",
+      "id": "direct-dependency:nuget-target%3AWeb.csproj%3Anet8.0%252Flinux-x64:nuget-library%3AWeb.csproj%3Anet8.0%252Flinux-x64%3Adomain",
+      "kind": "direct-dependency",
+      "to": "nuget-library:Web.csproj:net8.0%2Flinux-x64:domain"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-project:Web.csproj",
+      "id": "targets:nuget-project%3AWeb.csproj:nuget-target%3AWeb.csproj%3Anet9.0",
+      "kind": "targets",
+      "to": "nuget-target:Web.csproj:net9.0"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:Web.csproj:net9.0",
+      "id": "resolved:nuget-target%3AWeb.csproj%3Anet9.0:nuget-library%3AWeb.csproj%3Anet9.0%3Aexample.client",
+      "kind": "resolved",
+      "to": "nuget-library:Web.csproj:net9.0:example.client"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:Web.csproj:net9.0",
+      "id": "resolved:nuget-target%3AWeb.csproj%3Anet9.0:nuget-library%3AWeb.csproj%3Anet9.0%3Aexample.core",
+      "kind": "resolved",
+      "to": "nuget-library:Web.csproj:net9.0:example.core"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-library:Web.csproj:net9.0:example.client",
+      "id": "depends-on:nuget-library%3AWeb.csproj%3Anet9.0%3Aexample.client:nuget-library%3AWeb.csproj%3Anet9.0%3Aexample.core",
+      "kind": "depends-on",
+      "to": "nuget-library:Web.csproj:net9.0:example.core"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:Web.csproj:net9.0",
+      "id": "direct-dependency:nuget-target%3AWeb.csproj%3Anet9.0:nuget-library%3AWeb.csproj%3Anet9.0%3Aexample.client",
+      "kind": "direct-dependency",
+      "to": "nuget-library:Web.csproj:net9.0:example.client"
+    }
+  ],
+  "schema": "graph/v0"
+}

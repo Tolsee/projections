@@ -9,9 +9,10 @@ rust-version.workspace = true
 [dependencies]
 anyhow = "1"
 projections-extractor-sdk = { path = "../sdk" }
-regex = "1"
+projections-extractor-tetragon = { path = "../tetragon" }
 serde_json = { version = "1", features = ["float_roundtrip"] }
 
 [dev-dependencies]
 projections-engine = { path = "../../engine" }
 projections-extractor-sdk = { path = "../sdk", features = ["testing"] }
+tempfile = "3"

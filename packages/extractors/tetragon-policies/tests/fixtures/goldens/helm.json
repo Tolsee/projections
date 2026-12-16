@@ -1,0 +1,150 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "hookType": "kprobe",
+        "return": false,
+        "syscall": true,
+        "target": "sys_ptrace"
+      },
+      "evidence": [
+        {
+          "kind": "tetragon-tracing-policy",
+          "location": {
+            "line": 8
+          },
+          "source": "helm template deploy/tetragon"
+        }
+      ],
+      "id": "probe:tetragon:TracingPolicy:rendered/kprobe:sys_ptrace",
+      "kind": "probe",
+      "label": "sys_ptrace"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "actions": [],
+        "binaries": [],
+        "conditions": [],
+        "effect": "observe",
+        "enforcement": "none",
+        "implicit": true,
+        "ordinal": 1
+      },
+      "evidence": [
+        {
+          "kind": "tetragon-tracing-policy",
+          "source": "helm template deploy/tetragon"
+        }
+      ],
+      "id": "selector:tetragon:TracingPolicy:rendered/kprobe:sys_ptrace/*",
+      "kind": "selector",
+      "label": "every call"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "effect": "observe",
+        "enforcing": 0,
+        "engine": "tetragon",
+        "mode": "enforce",
+        "modeSource": "default",
+        "name": "rendered",
+        "namespace": null,
+        "nodeSelector": null,
+        "nodes": "all nodes",
+        "path": "helm template deploy/tetragon",
+        "probes": 1,
+        "resource": "TracingPolicy",
+        "scope": "all host and pod workloads",
+        "selectors": 1
+      },
+      "evidence": [
+        {
+          "kind": "tetragon-tracing-policy",
+          "location": {
+            "line": 3
+          },
+          "source": "helm template deploy/tetragon"
+        }
+      ],
+      "id": "policy:tetragon:TracingPolicy:rendered",
+      "kind": "policy",
+      "label": "rendered"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "category": "process",
+        "hookType": "kprobe",
+        "stability": "syscall",
+        "target": "sys_ptrace"
+      },
+      "id": "hook:kprobe:sys_ptrace",
+      "kind": "hook",
+      "label": "sys_ptrace"
+    },
+    {
+      "data": {
+        "all": true,
+        "containers": null,
+        "display": "all host and pod workloads",
+        "host": true,
+        "namespace": null,
+        "pods": [],
+        "subjectKind": "workloads"
+      },
+      "id": "subject:workloads:all%20host%20and%20pod%20workloads",
+      "kind": "subject",
+      "label": "all host and pod workloads"
+    }
+  ],
+  "metadata": {
+    "engine": "tetragon",
+    "limitations": [],
+    "policies": 1,
+    "sources": [
+      "helm template deploy/tetragon"
+    ]
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "policy:tetragon:TracingPolicy:rendered",
+      "id": "declares:probe:tetragon:TracingPolicy:rendered/kprobe:sys_ptrace",
+      "kind": "declares",
+      "to": "probe:tetragon:TracingPolicy:rendered/kprobe:sys_ptrace"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "probe:tetragon:TracingPolicy:rendered/kprobe:sys_ptrace",
+      "id": "attaches:probe:tetragon:TracingPolicy:rendered/kprobe:sys_ptrace",
+      "kind": "attaches",
+      "to": "hook:kprobe:sys_ptrace"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "ordinal": 1
+      },
+      "from": "probe:tetragon:TracingPolicy:rendered/kprobe:sys_ptrace",
+      "id": "filters:selector:tetragon:TracingPolicy:rendered/kprobe:sys_ptrace/*",
+      "kind": "filters",
+      "to": "selector:tetragon:TracingPolicy:rendered/kprobe:sys_ptrace/*"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "policy:tetragon:TracingPolicy:rendered",
+      "id": "applies-to:policy:tetragon:TracingPolicy:rendered",
+      "kind": "applies-to",
+      "to": "subject:workloads:all%20host%20and%20pod%20workloads"
+    }
+  ],
+  "schema": "architecture/v0",
+  "vocabularies": [
+    "runtime-policy/v0"
+  ]
+}

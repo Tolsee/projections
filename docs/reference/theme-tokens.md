@@ -271,10 +271,11 @@ never carries meaning alone: it always accompanies its word.
   step), `symbol` (a function, type or other API member), `page` (a UI page
   or view), `plugin` (a plugin or adapter), `setting` (a config key or
   flag; the same gear as `settings`, the note) and `other`.
-- Projection parts: `extractor`, `comparator`, `renderer`. Their own
-  drawings, not Lucide's: a dot is the extraction, the same size in all
-  three; strokes converge on it (extract), two dots sit either side of a
-  dashed divider (compare), and strokes leave it (render).
+- Projection parts: `extractor`, `comparator`, `renderer`, and a
+  projection's structural `rules`. Their own drawings, not Lucide's: a dot
+  is the extraction, the same size in all four; strokes converge on it
+  (extract), two dots sit either side of a dashed divider (compare),
+  strokes leave it (render), and three arcs ring it (the rules judge it).
 
 The defaults are the default UI's icons, drawn in the text color beside them. Light and dark are the same image.
 
@@ -339,3 +340,4 @@ The defaults are the default UI's icons, drawn in the text color beside them. Li
 | `--projections-icon-extractor` | <span class="docs-icon" role="img" aria-label="extractor" style="--docs-icon: url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M8.723%205.206L5.856%203.198M8%207.5L3%207.5M8.723%209.794L5.856%2011.802%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%227.5%22%20r%3D%222%22%20fill%3D%22%23000%22%2F%3E%3C%2Fsvg%3E&quot;)"></span> |
 | `--projections-icon-comparator` | <span class="docs-icon" role="img" aria-label="comparator" style="--docs-icon: url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M7.5%203L7.5%204M7.5%207L7.5%208M7.5%2011L7.5%2012%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%223%22%20cy%3D%227.5%22%20r%3D%222%22%20fill%3D%22%23000%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%227.5%22%20r%3D%222%22%20fill%3D%22%23000%22%2F%3E%3C%2Fsvg%3E&quot;)"></span> |
 | `--projections-icon-renderer` | <span class="docs-icon" role="img" aria-label="renderer" style="--docs-icon: url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M6.277%205.206L9.144%203.198M7%207.5L12%207.5M6.277%209.794L9.144%2011.802%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%223%22%20cy%3D%227.5%22%20r%3D%222%22%20fill%3D%22%23000%22%2F%3E%3C%2Fsvg%3E&quot;)"></span> |
+| `--projections-icon-rules` | <span class="docs-icon" role="img" aria-label="rules" style="--docs-icon: url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M9%202.208A5.5%205.5%200%200%201%2012.833%208.847M11.333%2011.445A5.5%205.5%200%200%201%203.667%2011.445M2.167%208.847A5.5%205.5%200%200%201%206%202.208%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%227.5%22%20cy%3D%227.5%22%20r%3D%222%22%20fill%3D%22%23000%22%2F%3E%3C%2Fsvg%3E&quot;)"></span> |

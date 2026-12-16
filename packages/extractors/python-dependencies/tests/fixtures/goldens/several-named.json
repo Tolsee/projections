@@ -1,0 +1,63 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "id": "package:click",
+      "kind": "package",
+      "label": "click"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "path": "."
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "mixed/pyproject.toml"
+        }
+      ],
+      "id": "project:mixed",
+      "kind": "project",
+      "label": "mixed"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "Every extra and dependency group a project declares is included; a package's extras are followed only where a dependency in the graph requests them.",
+      "Environment markers are recorded on relationships as `marker` but not evaluated: the graph covers every platform and Python version at once."
+    ],
+    "lockfile": "mixed/pdm.lock",
+    "lockfileVersion": "4.5.1",
+    "manager": "pdm",
+    "unresolved": [
+      [
+        "mixed",
+        "dependencies",
+        "click"
+      ]
+    ]
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "mixed/pyproject.toml"
+        }
+      ],
+      "from": "project:mixed",
+      "id": "dependency:[\"mixed\",\"dependencies\",\"click\"]",
+      "kind": "dependencies",
+      "to": "package:click"
+    }
+  ],
+  "schema": "graph/v0"
+}

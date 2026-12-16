@@ -1,0 +1,1 @@
+Output for "color" contains non-text control characters

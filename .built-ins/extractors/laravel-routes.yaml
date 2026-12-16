@@ -1,0 +1,7 @@
+decomposed:
+  extractors/laravel-routes:
+    library: [packages/extractors/laravel-routing]
+    entry: [packages/extractors/laravel-routes/src/lib.rs]
+    composition: defaults
+    conformance: packages/extractors/laravel-routing/tests/extend.rs
+pending: []

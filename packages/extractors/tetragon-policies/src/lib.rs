@@ -1,29 +1,19 @@
-//! Tetragon runtime security policies: which kernel and user-space hooks
-//! `TracingPolicy` and `TracingPolicyNamespaced` resources observe or enforce,
-//! under which conditions and for which workloads.
+//! Tetragon runtime security policies: which kernel and user-space hooks `TracingPolicy` and
+//! `TracingPolicyNamespaced` resources observe or enforce, under which conditions and for which workloads.
 //!
-//! The checked-in YAML is the policy, so reading it runs nothing and needs no
-//! trust. The vocabulary is shared by every runtime policy extractor; see
-//! `docs/models/runtime-policy-model.md`.
-
-mod crd;
-mod documents;
-mod enrich;
-mod hooks;
-mod policy;
-mod scope;
-mod sources;
-mod terms;
+//! The built-in is composable (see docs/design/decomposable-built-ins.md): everything it extracts is the public
+//! `projections-extractor-tetragon` library, and its extraction is that library's default composition,
+//! `extract(cx, defaults())`, as a custom extractor that composes its own conventions on top runs it. This crate only
+//! describes it.
 
 use anyhow::Result;
-use projections_extractor_sdk::{Context, Descriptor, Trust, extraction, strings, text};
+use projections_extractor_sdk::{Context, Descriptor, Trust};
+use projections_extractor_tetragon::{defaults, extract};
 use serde_json::{Value, json};
-use sources::{matching, sources};
-use std::path::Path;
+
+pub use projections_extractor_tetragon::{SCHEMA, VOCABULARY};
 
 pub const ID: &str = "tetragon-policies";
-pub const SCHEMA: &str = "architecture/v0";
-
 pub fn descriptor() -> Descriptor {
     Descriptor {
         id: ID,
@@ -116,90 +106,7 @@ pub fn programs(inputs: &Value) -> Vec<projections_extractor_sdk::Program> {
     .collect()
 }
 
-/// The vocabulary every extraction declares, defined in `docs/models/runtime-policy-model.md`.
-pub const VOCABULARY: &str = "runtime-policy/v0";
-
+/// The default composition of the `tetragon` library's passes.
 pub fn collect(cx: &Context) -> Result<Value> {
-    let mut extraction = extract(cx)?;
-    extraction["vocabularies"] = json!([VOCABULARY]);
-    Ok(extraction)
-}
-
-fn extract(cx: &Context) -> Result<Value> {
-    let (root, files, definition) = (cx.root(), cx.files()?, cx.definition());
-    let inputs = &definition["inputs"];
-    let namespace = inputs
-        .get("namespace")
-        .filter(|v| !v.is_null())
-        .map(|v| text(v, "inputs.namespace"))
-        .transpose()?;
-    let (sources, present) = sources(root, files, definition, cx)?;
-    let crds = crds(cx, root, inputs)?;
-    let mut model = policy::Model::default();
-    let read = documents::read(cx, &mut model, &sources, crds.as_ref(), namespace)?;
-    if let Some(crds) = &crds {
-        model.limitations.insert(format!(
-            "Policies are checked against the CRDs in {} without their CEL rules (`x-kubernetes-validations`).",
-            crds.paths
-                .iter()
-                .map(|path| format!("`{}`", terms::escape(path)))
-                .collect::<Vec<_>>()
-                .join(", ")
-        ));
-    }
-    if let Some(path) = inputs.get("agentValuesPath").filter(|v| !v.is_null()) {
-        let path = text(path, "inputs.agentValuesPath")?;
-        // An absent policy set gains nothing from what describes where it would run.
-        if cx.input_exists(path)? && present {
-            enrich::agent(&mut model, root, path)?;
-        }
-    }
-    if let Some(path) = inputs.get("kernelProfilesPath").filter(|v| !v.is_null()) {
-        let path = text(path, "inputs.kernelProfilesPath")?;
-        if cx.input_exists(path)? && present {
-            enrich::kernels(&mut model, root, path)?;
-        }
-    }
-    if let Some(patterns) = inputs.get("workloadPaths").filter(|v| !v.is_null()) {
-        let patterns = matching(cx, files, patterns, "inputs.workloadPaths", false)?;
-        if patterns != json!([]) && present {
-            enrich::workloads(&mut model, root, files, &patterns, namespace)?;
-        }
-    }
-    let policies = model.identities.len();
-    let mut entities = model.entities;
-    entities.extend(model.hooks.into_values());
-    entities.extend(model.subjects.into_values());
-    Ok(extraction(
-        SCHEMA,
-        entities,
-        model.relationships,
-        Some(json!({
-            "engine":policy::ENGINE,"policies":policies,"sources":read,
-            "limitations":model.limitations.into_iter().collect::<Vec<_>>(),
-        })),
-    ))
-}
-
-/// The repository's policy CRDs, when `inputs.crdPath` names some that exist.
-fn crds(cx: &Context, root: &Path, inputs: &Value) -> Result<Option<crd::Crds>> {
-    match inputs.get("crdPath").filter(|v| !v.is_null()) {
-        None => None,
-        Some(Value::String(path)) => Some(vec![path.clone()]),
-        Some(paths) => Some(strings(paths, "inputs.crdPath")?),
-    }
-    .map(|paths| {
-        paths
-            .into_iter()
-            .filter_map(|path| match cx.input_exists(&path) {
-                Ok(true) => Some(Ok(path)),
-                Ok(false) => None,
-                Err(error) => Some(Err(error)),
-            })
-            .collect::<Result<Vec<_>>>()
-    })
-    .transpose()?
-    .filter(|paths| !paths.is_empty())
-    .map(|paths| crd::Crds::read(root, &paths, &["TracingPolicy", "TracingPolicyNamespaced"]))
-    .transpose()
+    extract(cx, defaults())
 }

@@ -1,0 +1,2470 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "module",
+          "term": "namespace",
+          "visibility": "public"
+        },
+        "signature": "namespace Acme\\Ledger"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 5
+          },
+          "source": "src/Entry.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\",
+      "kind": "module",
+      "label": "Acme\\Ledger"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "module",
+          "term": "namespace",
+          "visibility": "public"
+        },
+        "signature": "namespace Acme\\Ledger\\Concerns"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 5
+          },
+          "source": "src/Concerns/HasMemo.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Concerns\\",
+      "kind": "module",
+      "label": "Acme\\Ledger\\Concerns"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "class",
+          "term": "trait",
+          "visibility": "public"
+        },
+        "signature": "trait HasMemo"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 5
+          },
+          "source": "src/Concerns/HasMemo.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Concerns\\HasMemo",
+      "kind": "class",
+      "label": "Acme\\Ledger\\Concerns\\HasMemo"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "access": {
+            "read": "protected",
+            "write": "protected"
+          },
+          "declaration": "property",
+          "term": "property",
+          "type": {
+            "text": "?string"
+          },
+          "visibility": "protected"
+        },
+        "signature": "protected ?string $memo = null"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 7
+          },
+          "source": "src/Concerns/HasMemo.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Concerns\\HasMemo::$memo",
+      "kind": "property",
+      "label": "Acme\\Ledger\\Concerns\\HasMemo::$memo"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "abstract": true,
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [],
+              "returns": {
+                "text": "int"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "abstract public function count(): int"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 14
+          },
+          "source": "src/Concerns/HasMemo.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Concerns\\HasMemo::count()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Concerns\\HasMemo::count()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [],
+              "returns": {
+                "text": "?string"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function memo(): ?string"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 9
+          },
+          "source": "src/Concerns/HasMemo.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Concerns\\HasMemo::memo()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Concerns\\HasMemo::memo()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "class",
+          "native": {
+            "readonly": true
+          },
+          "sealed": true,
+          "term": "class",
+          "visibility": "public"
+        },
+        "signature": "final readonly class Entry"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 5
+          },
+          "source": "src/Entry.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Entry",
+      "kind": "class",
+      "label": "Acme\\Ledger\\Entry"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "access": {
+            "read": "public"
+          },
+          "declaration": "property",
+          "native": {
+            "promoted": true
+          },
+          "readonly": true,
+          "term": "property",
+          "type": {
+            "text": "int"
+          },
+          "visibility": "public"
+        },
+        "signature": "public int $amount"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 8
+          },
+          "source": "src/Entry.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Entry::$amount",
+      "kind": "property",
+      "label": "Acme\\Ledger\\Entry::$amount"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "access": {
+            "read": "public"
+          },
+          "declaration": "property",
+          "native": {
+            "promoted": true
+          },
+          "readonly": true,
+          "term": "property",
+          "type": {
+            "text": "Kind"
+          },
+          "visibility": "public"
+        },
+        "signature": "public Kind $kind"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 9
+          },
+          "source": "src/Entry.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Entry::$kind",
+      "kind": "property",
+      "label": "Acme\\Ledger\\Entry::$kind"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "access": {
+            "read": "public"
+          },
+          "declaration": "property",
+          "native": {
+            "promoted": true
+          },
+          "readonly": true,
+          "term": "property",
+          "type": {
+            "text": "?string"
+          },
+          "visibility": "public"
+        },
+        "signature": "public ?string $memo"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 11
+          },
+          "source": "src/Entry.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Entry::$memo",
+      "kind": "property",
+      "label": "Acme\\Ledger\\Entry::$memo"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "access": {
+            "read": "public"
+          },
+          "declaration": "property",
+          "native": {
+            "promoted": true
+          },
+          "readonly": true,
+          "term": "property",
+          "type": {
+            "text": "string"
+          },
+          "visibility": "public"
+        },
+        "signature": "public string $note"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 10
+          },
+          "source": "src/Entry.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Entry::$note",
+      "kind": "property",
+      "label": "Acme\\Ledger\\Entry::$note"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "constructor",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "amount",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "int"
+                  },
+                  "variadic": false
+                },
+                {
+                  "name": "kind",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "Kind"
+                  },
+                  "variadic": false
+                },
+                {
+                  "default": "''",
+                  "name": "note",
+                  "optional": true,
+                  "passing": "value",
+                  "type": {
+                    "text": "string"
+                  },
+                  "variadic": false
+                },
+                {
+                  "default": "null",
+                  "name": "memo",
+                  "optional": true,
+                  "passing": "value",
+                  "type": {
+                    "text": "?string"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "void"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function __construct(public int $amount, public Kind $kind, public string $note = '', public ?string $memo = null)"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 7
+          },
+          "source": "src/Entry.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Entry::__construct()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Entry::__construct()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "note",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "string"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "self"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "deprecated": "Use a new Entry with the note instead.",
+        "signature": "public function withNote(string $note): self"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 18
+          },
+          "source": "src/Entry.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Entry::withNote()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Entry::withNote()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "module",
+          "term": "namespace",
+          "visibility": "public"
+        },
+        "signature": "namespace Acme\\Ledger\\Formats"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 7
+          },
+          "source": "src/Formats/CsvWriter.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Formats\\",
+      "kind": "module",
+      "label": "Acme\\Ledger\\Formats"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "class",
+          "supertypes": [
+            {
+              "relation": "extends",
+              "type": "Writer"
+            }
+          ],
+          "term": "class",
+          "visibility": "public"
+        },
+        "signature": "class CsvWriter extends Writer"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 7
+          },
+          "source": "src/Formats/CsvWriter.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Formats\\CsvWriter",
+      "kind": "class",
+      "label": "Acme\\Ledger\\Formats\\CsvWriter"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "constructor",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "default": "','",
+                  "name": "separator",
+                  "optional": true,
+                  "passing": "value",
+                  "type": {
+                    "text": "string"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "void"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function __construct(private string $separator = ',')"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 9
+          },
+          "source": "src/Formats/CsvWriter.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Formats\\CsvWriter::__construct()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Formats\\CsvWriter::__construct()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "ledger",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "Ledger"
+                  },
+                  "variadic": false
+                },
+                {
+                  "name": "stream",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": ""
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "int"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function write(Ledger $ledger, $stream): int"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 13
+          },
+          "source": "src/Formats/CsvWriter.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Formats\\CsvWriter::write()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Formats\\CsvWriter::write()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "class",
+          "sealed": true,
+          "supertypes": [
+            {
+              "relation": "extends",
+              "type": "Writer"
+            }
+          ],
+          "term": "class",
+          "visibility": "public"
+        },
+        "signature": "final class JsonWriter extends Writer"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 7
+          },
+          "source": "src/Formats/JsonWriter.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Formats\\JsonWriter",
+      "kind": "class",
+      "label": "Acme\\Ledger\\Formats\\JsonWriter"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "access": {
+            "read": "public",
+            "write": "public"
+          },
+          "declaration": "property",
+          "native": {
+            "promoted": true
+          },
+          "term": "property",
+          "type": {
+            "text": "int"
+          },
+          "visibility": "public"
+        },
+        "signature": "public int $flags"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 9
+          },
+          "source": "src/Formats/JsonWriter.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Formats\\JsonWriter::$flags",
+      "kind": "property",
+      "label": "Acme\\Ledger\\Formats\\JsonWriter::$flags"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "constructor",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "default": "JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR",
+                  "name": "flags",
+                  "optional": true,
+                  "passing": "value",
+                  "type": {
+                    "text": "int"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "void"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function __construct(public int $flags = JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR)"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 9
+          },
+          "source": "src/Formats/JsonWriter.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Formats\\JsonWriter::__construct()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Formats\\JsonWriter::__construct()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "ledger",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "Ledger"
+                  },
+                  "variadic": false
+                },
+                {
+                  "name": "stream",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": ""
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "int"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function write(Ledger $ledger, $stream): int"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 13
+          },
+          "source": "src/Formats/JsonWriter.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Formats\\JsonWriter::write()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Formats\\JsonWriter::write()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "abstract": true,
+          "declaration": "class",
+          "term": "class",
+          "visibility": "public"
+        },
+        "signature": "abstract class Writer"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 7
+          },
+          "source": "src/Formats/Writer.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Formats\\Writer",
+      "kind": "class",
+      "label": "Acme\\Ledger\\Formats\\Writer"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [],
+              "returns": {
+                "text": "string"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "protected"
+        },
+        "signature": "protected function header(): string"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 11
+          },
+          "source": "src/Formats/Writer.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Formats\\Writer::header()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Formats\\Writer::header()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "abstract": true,
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "ledger",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "Ledger"
+                  },
+                  "variadic": false
+                },
+                {
+                  "name": "stream",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": ""
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "int"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "abstract public function write(Ledger $ledger, $stream): int"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 9
+          },
+          "source": "src/Formats/Writer.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Formats\\Writer::write()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Formats\\Writer::write()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "interface",
+          "term": "interface",
+          "visibility": "public"
+        },
+        "signature": "interface HasLabel"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 5
+          },
+          "source": "src/HasLabel.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\HasLabel",
+      "kind": "interface",
+      "label": "Acme\\Ledger\\HasLabel"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "abstract": true,
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [],
+              "returns": {
+                "text": "string"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function label(): string"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 7
+          },
+          "source": "src/HasLabel.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\HasLabel::label()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\HasLabel::label()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "enum",
+          "sealed": true,
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "HasLabel"
+            }
+          ],
+          "term": "enum",
+          "underlying": "string",
+          "visibility": "public"
+        },
+        "signature": "enum Kind: string implements HasLabel"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 5
+          },
+          "source": "src/Kind.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Kind",
+      "kind": "enum",
+      "label": "Acme\\Ledger\\Kind"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "variant",
+          "readonly": true,
+          "term": "case",
+          "value": "'credit'",
+          "visibility": "public"
+        },
+        "signature": "case Credit = 'credit'"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 7
+          },
+          "source": "src/Kind.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Kind::Credit",
+      "kind": "member",
+      "label": "Acme\\Ledger\\Kind::Credit"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "constant",
+          "readonly": true,
+          "term": "class constant",
+          "value": "self::Credit",
+          "visibility": "public"
+        },
+        "signature": "public const DEFAULT = self::Credit"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 11
+          },
+          "source": "src/Kind.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Kind::DEFAULT",
+      "kind": "constant",
+      "label": "Acme\\Ledger\\Kind::DEFAULT"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "variant",
+          "readonly": true,
+          "term": "case",
+          "value": "'debit'",
+          "visibility": "public"
+        },
+        "signature": "case Debit = 'debit'"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 8
+          },
+          "source": "src/Kind.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Kind::Debit",
+      "kind": "member",
+      "label": "Acme\\Ledger\\Kind::Debit"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "variant",
+          "readonly": true,
+          "term": "case",
+          "value": "'transfer'",
+          "visibility": "public"
+        },
+        "signature": "case Transfer = 'transfer'"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 9
+          },
+          "source": "src/Kind.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Kind::Transfer",
+      "kind": "member",
+      "label": "Acme\\Ledger\\Kind::Transfer"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [],
+              "returns": {
+                "text": "string"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function label(): string"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 13
+          },
+          "source": "src/Kind.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Kind::label()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Kind::label()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "class",
+          "native": {
+            "api": true,
+            "traits": [
+              "HasMemo"
+            ]
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Countable"
+            },
+            {
+              "relation": "implements",
+              "type": "IteratorAggregate"
+            }
+          ],
+          "term": "class",
+          "visibility": "public"
+        },
+        "signature": "class Ledger implements Countable, IteratorAggregate\n    use HasMemo;"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 17
+          },
+          "source": "src/Ledger.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Ledger",
+      "kind": "class",
+      "label": "Acme\\Ledger\\Ledger"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "access": {
+            "read": "public",
+            "write": "public"
+          },
+          "declaration": "property",
+          "static": true,
+          "term": "property",
+          "type": {
+            "text": "?self"
+          },
+          "visibility": "public"
+        },
+        "signature": "public static ?self $default = null"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 29
+          },
+          "source": "src/Ledger.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Ledger::$default",
+      "kind": "property",
+      "label": "Acme\\Ledger\\Ledger::$default"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "access": {
+            "read": "protected",
+            "write": "protected"
+          },
+          "declaration": "property",
+          "term": "property",
+          "type": {
+            "text": "array"
+          },
+          "visibility": "protected"
+        },
+        "signature": "protected array $entries = []"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 34
+          },
+          "source": "src/Ledger.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Ledger::$entries",
+      "kind": "property",
+      "label": "Acme\\Ledger\\Ledger::$entries"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "access": {
+            "read": "protected",
+            "write": "protected"
+          },
+          "declaration": "property",
+          "native": {
+            "promoted": true
+          },
+          "term": "property",
+          "type": {
+            "text": "Kind"
+          },
+          "visibility": "protected"
+        },
+        "signature": "protected Kind $kind"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 38
+          },
+          "source": "src/Ledger.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Ledger::$kind",
+      "kind": "property",
+      "label": "Acme\\Ledger\\Ledger::$kind"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "access": {
+            "read": "public"
+          },
+          "declaration": "property",
+          "native": {
+            "promoted": true
+          },
+          "readonly": true,
+          "term": "property",
+          "type": {
+            "text": "string"
+          },
+          "visibility": "public"
+        },
+        "signature": "public readonly string $name"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 37
+          },
+          "source": "src/Ledger.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Ledger::$name",
+      "kind": "property",
+      "label": "Acme\\Ledger\\Ledger::$name"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "access": {
+            "read": "public"
+          },
+          "declaration": "property",
+          "term": "property",
+          "type": {
+            "text": "int"
+          },
+          "visibility": "public"
+        },
+        "signature": "public private(set) int $version = 1"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 31
+          },
+          "source": "src/Ledger.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Ledger::$version",
+      "kind": "property",
+      "label": "Acme\\Ledger\\Ledger::$version"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "constant",
+          "readonly": true,
+          "term": "class constant",
+          "value": "['USD' => 'US dollar', 'EUR' => 'Euro', 'GBP' => 'Pound sterling', 'JPY' => 'Japanese yen', 'CHF' => 'Swiss franc']",
+          "visibility": "public"
+        },
+        "signature": "public const CURRENCIES = ['USD' => 'US dollar', 'EUR' => 'Euro', 'GBP' => 'Pound sterling', 'JPY' => 'Japanese yen', 'CHF' => 'Swiss franc']"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 23
+          },
+          "source": "src/Ledger.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Ledger::CURRENCIES",
+      "kind": "constant",
+      "label": "Acme\\Ledger\\Ledger::CURRENCIES"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "constant",
+          "readonly": true,
+          "term": "class constant",
+          "value": "2000",
+          "visibility": "public"
+        },
+        "signature": "public const MAX_ENTRIES = 2000"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 21
+          },
+          "source": "src/Ledger.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Ledger::MAX_ENTRIES",
+      "kind": "constant",
+      "label": "Acme\\Ledger\\Ledger::MAX_ENTRIES"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "constant",
+          "readonly": true,
+          "sealed": true,
+          "term": "class constant",
+          "type": {
+            "text": "int"
+          },
+          "value": "PHP_ROUND_HALF_UP",
+          "visibility": "protected"
+        },
+        "signature": "final protected const int ROUNDING = PHP_ROUND_HALF_UP"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 25
+          },
+          "source": "src/Ledger.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Ledger::ROUNDING",
+      "kind": "constant",
+      "label": "Acme\\Ledger\\Ledger::ROUNDING"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "constructor",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "name",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "string"
+                  },
+                  "variadic": false
+                },
+                {
+                  "default": "Kind::Credit",
+                  "name": "kind",
+                  "optional": true,
+                  "passing": "value",
+                  "type": {
+                    "text": "Kind"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "void"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function __construct(public readonly string $name, protected Kind $kind = Kind::Credit)"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 36
+          },
+          "source": "src/Ledger.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Ledger::__construct()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Ledger::__construct()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "default": "null",
+                  "name": "kind",
+                  "optional": true,
+                  "passing": "value",
+                  "type": {
+                    "text": "?Kind"
+                  },
+                  "variadic": false
+                },
+                {
+                  "default": "null",
+                  "name": "only",
+                  "optional": true,
+                  "passing": "value",
+                  "type": {
+                    "text": "(Countable&Traversable)|null"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "int"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "protected"
+        },
+        "signature": "protected function balance(?Kind $kind = null, (Countable&Traversable)|null $only = null): int"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 78
+          },
+          "source": "src/Ledger.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Ledger::balance()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Ledger::balance()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [],
+              "returns": {
+                "text": "int"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function count(): int"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 68
+          },
+          "source": "src/Ledger.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Ledger::count()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Ledger::count()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "id",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "int|string"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "?Entry"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function find(int|string $id): ?Entry"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 53
+          },
+          "source": "src/Ledger.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Ledger::find()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Ledger::find()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [],
+              "returns": {
+                "text": "Traversable"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function getIterator(): Traversable"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 73
+          },
+          "source": "src/Ledger.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Ledger::getIterator()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Ledger::getIterator()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "attributes": [
+            "#[\\Deprecated('Open ledgers with the helper function instead', since: '2.0')]"
+          ],
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "name",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "string"
+                  },
+                  "variadic": false
+                },
+                {
+                  "name": "kinds",
+                  "optional": true,
+                  "passing": "value",
+                  "type": {
+                    "text": "Kind"
+                  },
+                  "variadic": true
+                }
+              ],
+              "returns": {
+                "text": "static"
+              }
+            }
+          ],
+          "static": true,
+          "term": "method",
+          "visibility": "public"
+        },
+        "deprecated": "Open ledgers with the helper function instead",
+        "signature": "public static function open(string $name, Kind ...$kinds): static"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 43
+          },
+          "source": "src/Ledger.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Ledger::open()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Ledger::open()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "entry",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "Entry"
+                  },
+                  "variadic": false
+                },
+                {
+                  "name": "strict",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "bool"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "void"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function post(Entry $entry, bool $strict): void"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 48
+          },
+          "source": "src/Ledger.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Ledger::post()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Ledger::post()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "entry",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "Entry"
+                  },
+                  "variadic": false
+                },
+                {
+                  "default": "null",
+                  "name": "memo",
+                  "optional": true,
+                  "passing": "value",
+                  "type": {
+                    "text": "?string"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "Entry"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function reverse(Entry $entry, ?string $memo = null): Entry"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 58
+          },
+          "source": "src/Ledger.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Ledger::reverse()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Ledger::reverse()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "default": "[]",
+                  "name": "into",
+                  "optional": true,
+                  "passing": "ref",
+                  "type": {
+                    "text": "array"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "array"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function &totals(array &$into = []): array"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 63
+          },
+          "source": "src/Ledger.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Ledger::totals()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Ledger::totals()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "interface",
+          "supertypes": [
+            {
+              "relation": "extends",
+              "type": "\\Countable"
+            }
+          ],
+          "term": "interface",
+          "visibility": "public"
+        },
+        "signature": "interface Store extends \\Countable"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 5
+          },
+          "source": "src/Store.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Store",
+      "kind": "interface",
+      "label": "Acme\\Ledger\\Store"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "constant",
+          "readonly": true,
+          "term": "class constant",
+          "value": "1",
+          "visibility": "public"
+        },
+        "signature": "public const VERSION = 1"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 7
+          },
+          "source": "src/Store.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Store::VERSION",
+      "kind": "constant",
+      "label": "Acme\\Ledger\\Store::VERSION"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "abstract": true,
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "name",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "string"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "bool"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function delete(string $name): bool"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 13
+          },
+          "source": "src/Store.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Store::delete()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Store::delete()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "abstract": true,
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "name",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "string"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "?Ledger"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function load(string $name): ?Ledger"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 9
+          },
+          "source": "src/Store.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Store::load()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Store::load()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "abstract": true,
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "ledger",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "Ledger"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "void"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function save(Ledger $ledger): void"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 11
+          },
+          "source": "src/Store.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Store::save()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Store::save()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "function",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "name",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "string"
+                  },
+                  "variadic": false
+                },
+                {
+                  "default": "Kind::Credit",
+                  "name": "kind",
+                  "optional": true,
+                  "passing": "value",
+                  "type": {
+                    "text": "Kind"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "Ledger"
+              }
+            }
+          ],
+          "term": "function",
+          "visibility": "public"
+        },
+        "signature": "function open_ledger(string $name, Kind $kind = Kind::Credit): Ledger"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 6
+          },
+          "source": "src/helpers.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\open_ledger()",
+      "kind": "function",
+      "label": "Acme\\Ledger\\open_ledger()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "constant",
+          "readonly": true,
+          "term": "constant",
+          "value": "'2.0'",
+          "visibility": "public"
+        },
+        "signature": "const VERSION = '2.0'"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 4
+          },
+          "source": "src/helpers.php"
+        }
+      ],
+      "id": "php:const Acme\\Ledger\\VERSION",
+      "kind": "constant",
+      "label": "Acme\\Ledger\\VERSION"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "function",
+          "signatures": [
+            {
+              "parameters": [],
+              "returns": {
+                "text": "Ledger"
+              }
+            }
+          ],
+          "term": "function",
+          "visibility": "public"
+        },
+        "signature": "function ledger(): Ledger"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 19
+          },
+          "source": "src/helpers.php"
+        }
+      ],
+      "id": "php:ledger()",
+      "kind": "function",
+      "label": "ledger()"
+    }
+  ],
+  "metadata": {
+    "analysis": "PHP source read statically, never run: the files composer.json autoloads, their public declarations and the protected members of classes that can be extended, leaving out @internal ones",
+    "ecosystem": "php",
+    "files": 11,
+    "package": "acme/ledgerkit",
+    "sources": [
+      "src"
+    ]
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\",
+      "id": "contains:php:Acme\\Ledger\\->php:Acme\\Ledger\\Entry",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Entry"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\",
+      "id": "contains:php:Acme\\Ledger\\->php:Acme\\Ledger\\HasLabel",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\HasLabel"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\",
+      "id": "contains:php:Acme\\Ledger\\->php:Acme\\Ledger\\Kind",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Kind"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\",
+      "id": "contains:php:Acme\\Ledger\\->php:Acme\\Ledger\\Ledger",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Ledger"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\",
+      "id": "contains:php:Acme\\Ledger\\->php:Acme\\Ledger\\Store",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Store"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\",
+      "id": "contains:php:Acme\\Ledger\\->php:Acme\\Ledger\\open_ledger()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\open_ledger()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\",
+      "id": "contains:php:Acme\\Ledger\\->php:const Acme\\Ledger\\VERSION",
+      "kind": "contains",
+      "to": "php:const Acme\\Ledger\\VERSION"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Concerns\\",
+      "id": "contains:php:Acme\\Ledger\\Concerns\\->php:Acme\\Ledger\\Concerns\\HasMemo",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Concerns\\HasMemo"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Concerns\\HasMemo",
+      "id": "contains:php:Acme\\Ledger\\Concerns\\HasMemo->php:Acme\\Ledger\\Concerns\\HasMemo::$memo",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Concerns\\HasMemo::$memo"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Concerns\\HasMemo",
+      "id": "contains:php:Acme\\Ledger\\Concerns\\HasMemo->php:Acme\\Ledger\\Concerns\\HasMemo::count()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Concerns\\HasMemo::count()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Concerns\\HasMemo",
+      "id": "contains:php:Acme\\Ledger\\Concerns\\HasMemo->php:Acme\\Ledger\\Concerns\\HasMemo::memo()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Concerns\\HasMemo::memo()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Entry",
+      "id": "contains:php:Acme\\Ledger\\Entry->php:Acme\\Ledger\\Entry::$amount",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Entry::$amount"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Entry",
+      "id": "contains:php:Acme\\Ledger\\Entry->php:Acme\\Ledger\\Entry::$kind",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Entry::$kind"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Entry",
+      "id": "contains:php:Acme\\Ledger\\Entry->php:Acme\\Ledger\\Entry::$memo",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Entry::$memo"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Entry",
+      "id": "contains:php:Acme\\Ledger\\Entry->php:Acme\\Ledger\\Entry::$note",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Entry::$note"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Entry",
+      "id": "contains:php:Acme\\Ledger\\Entry->php:Acme\\Ledger\\Entry::__construct()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Entry::__construct()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Entry",
+      "id": "contains:php:Acme\\Ledger\\Entry->php:Acme\\Ledger\\Entry::withNote()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Entry::withNote()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Formats\\",
+      "id": "contains:php:Acme\\Ledger\\Formats\\->php:Acme\\Ledger\\Formats\\CsvWriter",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Formats\\CsvWriter"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Formats\\",
+      "id": "contains:php:Acme\\Ledger\\Formats\\->php:Acme\\Ledger\\Formats\\JsonWriter",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Formats\\JsonWriter"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Formats\\",
+      "id": "contains:php:Acme\\Ledger\\Formats\\->php:Acme\\Ledger\\Formats\\Writer",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Formats\\Writer"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Formats\\CsvWriter",
+      "id": "contains:php:Acme\\Ledger\\Formats\\CsvWriter->php:Acme\\Ledger\\Formats\\CsvWriter::__construct()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Formats\\CsvWriter::__construct()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Formats\\CsvWriter",
+      "id": "contains:php:Acme\\Ledger\\Formats\\CsvWriter->php:Acme\\Ledger\\Formats\\CsvWriter::write()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Formats\\CsvWriter::write()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Formats\\JsonWriter",
+      "id": "contains:php:Acme\\Ledger\\Formats\\JsonWriter->php:Acme\\Ledger\\Formats\\JsonWriter::$flags",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Formats\\JsonWriter::$flags"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Formats\\JsonWriter",
+      "id": "contains:php:Acme\\Ledger\\Formats\\JsonWriter->php:Acme\\Ledger\\Formats\\JsonWriter::__construct()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Formats\\JsonWriter::__construct()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Formats\\JsonWriter",
+      "id": "contains:php:Acme\\Ledger\\Formats\\JsonWriter->php:Acme\\Ledger\\Formats\\JsonWriter::write()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Formats\\JsonWriter::write()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Formats\\Writer",
+      "id": "contains:php:Acme\\Ledger\\Formats\\Writer->php:Acme\\Ledger\\Formats\\Writer::header()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Formats\\Writer::header()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Formats\\Writer",
+      "id": "contains:php:Acme\\Ledger\\Formats\\Writer->php:Acme\\Ledger\\Formats\\Writer::write()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Formats\\Writer::write()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\HasLabel",
+      "id": "contains:php:Acme\\Ledger\\HasLabel->php:Acme\\Ledger\\HasLabel::label()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\HasLabel::label()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Kind",
+      "id": "contains:php:Acme\\Ledger\\Kind->php:Acme\\Ledger\\Kind::Credit",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Kind::Credit"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Kind",
+      "id": "contains:php:Acme\\Ledger\\Kind->php:Acme\\Ledger\\Kind::DEFAULT",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Kind::DEFAULT"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Kind",
+      "id": "contains:php:Acme\\Ledger\\Kind->php:Acme\\Ledger\\Kind::Debit",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Kind::Debit"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Kind",
+      "id": "contains:php:Acme\\Ledger\\Kind->php:Acme\\Ledger\\Kind::Transfer",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Kind::Transfer"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Kind",
+      "id": "contains:php:Acme\\Ledger\\Kind->php:Acme\\Ledger\\Kind::label()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Kind::label()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Ledger",
+      "id": "contains:php:Acme\\Ledger\\Ledger->php:Acme\\Ledger\\Ledger::$default",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Ledger::$default"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Ledger",
+      "id": "contains:php:Acme\\Ledger\\Ledger->php:Acme\\Ledger\\Ledger::$entries",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Ledger::$entries"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Ledger",
+      "id": "contains:php:Acme\\Ledger\\Ledger->php:Acme\\Ledger\\Ledger::$kind",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Ledger::$kind"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Ledger",
+      "id": "contains:php:Acme\\Ledger\\Ledger->php:Acme\\Ledger\\Ledger::$name",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Ledger::$name"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Ledger",
+      "id": "contains:php:Acme\\Ledger\\Ledger->php:Acme\\Ledger\\Ledger::$version",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Ledger::$version"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Ledger",
+      "id": "contains:php:Acme\\Ledger\\Ledger->php:Acme\\Ledger\\Ledger::CURRENCIES",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Ledger::CURRENCIES"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Ledger",
+      "id": "contains:php:Acme\\Ledger\\Ledger->php:Acme\\Ledger\\Ledger::MAX_ENTRIES",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Ledger::MAX_ENTRIES"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Ledger",
+      "id": "contains:php:Acme\\Ledger\\Ledger->php:Acme\\Ledger\\Ledger::ROUNDING",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Ledger::ROUNDING"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Ledger",
+      "id": "contains:php:Acme\\Ledger\\Ledger->php:Acme\\Ledger\\Ledger::__construct()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Ledger::__construct()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Ledger",
+      "id": "contains:php:Acme\\Ledger\\Ledger->php:Acme\\Ledger\\Ledger::balance()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Ledger::balance()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Ledger",
+      "id": "contains:php:Acme\\Ledger\\Ledger->php:Acme\\Ledger\\Ledger::count()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Ledger::count()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Ledger",
+      "id": "contains:php:Acme\\Ledger\\Ledger->php:Acme\\Ledger\\Ledger::find()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Ledger::find()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Ledger",
+      "id": "contains:php:Acme\\Ledger\\Ledger->php:Acme\\Ledger\\Ledger::getIterator()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Ledger::getIterator()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Ledger",
+      "id": "contains:php:Acme\\Ledger\\Ledger->php:Acme\\Ledger\\Ledger::open()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Ledger::open()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Ledger",
+      "id": "contains:php:Acme\\Ledger\\Ledger->php:Acme\\Ledger\\Ledger::post()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Ledger::post()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Ledger",
+      "id": "contains:php:Acme\\Ledger\\Ledger->php:Acme\\Ledger\\Ledger::reverse()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Ledger::reverse()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Ledger",
+      "id": "contains:php:Acme\\Ledger\\Ledger->php:Acme\\Ledger\\Ledger::totals()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Ledger::totals()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Store",
+      "id": "contains:php:Acme\\Ledger\\Store->php:Acme\\Ledger\\Store::VERSION",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Store::VERSION"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Store",
+      "id": "contains:php:Acme\\Ledger\\Store->php:Acme\\Ledger\\Store::delete()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Store::delete()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Store",
+      "id": "contains:php:Acme\\Ledger\\Store->php:Acme\\Ledger\\Store::load()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Store::load()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "from": "php:Acme\\Ledger\\Store",
+      "id": "contains:php:Acme\\Ledger\\Store->php:Acme\\Ledger\\Store::save()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Store::save()"
+    }
+  ],
+  "schema": "api/v0"
+}

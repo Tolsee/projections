@@ -12,6 +12,12 @@ Bundler, no network, so it needs no `--trust` and reads any history revision.
 The user guide is
 [its page](../../../docs/builtins/extractors/bundler-dependencies.md).
 
+The built-in is composable: it is the default composition of the public
+[`bundler`](../bundler/README.md) library's passes, and this crate only
+describes it. A team's own gem conventions (its private gem server, who owns
+each gem) are passes it adds in a small custom extractor; see
+[Extending](#extending).
+
 ## Inputs
 
 <!-- prettier-ignore -->
@@ -26,7 +32,7 @@ revision without either is
 
 ## Reading the lockfile
 
-`src/lockfile.rs` reads the sections Bundler writes, as
+The library's `src/lockfile.rs` reads the sections Bundler writes, as
 `Bundler::LockfileParser` does:
 
 - `GEM`, `GIT`, `PATH` and `PLUGIN SOURCE`: each source's `remote:` lines and
@@ -41,7 +47,7 @@ revision without either is
 
 ## Reading a gemspec
 
-`src/gemspec.rs` reads a gemspec line by line, without Ruby, as
+The library's `src/gemspec.rs` reads a gemspec line by line, without Ruby, as
 `mix-dependencies` reads `mix.exs`: each `add_dependency`,
 `add_runtime_dependency` and `add_development_dependency` call whose arguments
 are string literals (`"…"`, `'…'`, `%q<…>`, with or without parentheses or
@@ -86,6 +92,56 @@ project's summary rather than counting as direct. `metadata` names the
 Bundler itself, which no lockfile locks, is left out) and `limitations`.
 Entities and relationships are sorted by ID; evidence names the lockfile line.
 
+## Extending
+
+A team's gems follow conventions Bundler knows nothing about: the private gem
+server it publishes its own gems on, which team owns each one, the gems it
+allows. Add them as a pass of your own after `graph`, which can read the spec
+and source each gem is drawn from (`database.locked(id)`), or before it, to
+change what was read. The extension is a custom extractor: a small Rust program
+that runs the library's `main` with the default composition and your pass. It
+draws every gem and relationship the built-in draws, under the same IDs:
+
+```rust
+use projections_extractor_bundler::{PASS_GRAPH, Pass, defaults};
+use serde_json::json;
+
+fn main() -> std::process::ExitCode {
+    let internal = Pass::new("internal-gems", |database| {
+        // Gems locked from the company's own gem server are its own.
+        let internal: Vec<String> = database
+            .entities
+            .iter()
+            .filter_map(|entity| entity["id"].as_str())
+            .filter(|id| database.locked(id).is_some_and(|(_, source)| source.remotes.iter().any(|remote| remote.contains("gems.example.com"))))
+            .map(str::to_owned)
+            .collect();
+        for entity in &mut database.entities {
+            if entity["id"].as_str().is_some_and(|id| internal.iter().any(|known| known == id)) {
+                entity["data"]["internal"] = json!(true);
+            }
+        }
+        Ok(())
+    });
+    projections_extractor_bundler::main(defaults().after(PASS_GRAPH, [internal]))
+}
+```
+
+```json
+{
+  "id": "gems",
+  "extractor": {
+    "command": ["cargo", "run", "--quiet", "--manifest-path", "tools/gems/Cargo.toml"],
+    "sources": ["tools/gems"]
+  },
+  "renderer": "dependencies"
+}
+```
+
+The [`bundler` README](../bundler/README.md) describes the core (the lockfile
+and gemspec readers and the graph), the passes, and the complete example its
+extension conformance test runs, which also names each gem's owner.
+
 ## Tests
 
 `tests/fixtures/rails-app/v1` and `v2` are one Rails application's lockfile a
@@ -98,5 +154,11 @@ dependencies, Git and path sources, an upgrade across the two revisions, a gem
 library's `gems.locked`, and a revision without the lockfile. A gem without a
 lockfile is read from its gemspec (literal and computed declarations,
 development dependencies, a lockfile taking over once tracked), a named gemspec
-reads its own directory, and several beside the lockfile need a name;
-`src/gemspec.rs` tests every literal form it reads.
+reads its own directory, and several beside the lockfile need a name; the
+library's `src/gemspec.rs` tests every literal form it reads.
+
+`tests/output.rs` pins the extraction (or failure) the built-in writes for each
+fixture and input in `tests/fixtures/goldens`, byte for byte: both Rails
+revisions, a gem library's `gems.locked`, every kind of source and option, an
+Appraisal gemfile's lockfile, absent revisions, lockfiles Bundler can't have
+written, and gemspecs.

@@ -11,15 +11,17 @@ import {scenarios} from './scenarios.js'
  */
 const perScenario = 14
 
+/** `id` as a CSS string's contents: its backslashes (PHP's namespace separator) and quotes escaped. */
+function quoted(id: string): string {
+  return id.replaceAll('\\', '\\\\').replaceAll('"', '\\"')
+}
+
 async function check(stage: StageHandle, label: string) {
   const ids = await stage.measure<string[]>('entities')
   for (const id of ids.slice(0, perScenario)) {
     await stage.hover(id)
     await expect
-      .poll(
-        () => stage.frame.locator(`[data-entity-id="${id.replaceAll('"', '\\"')}"][data-projections-hovered]`).count(),
-        `${label}: hover ${id}`,
-      )
+      .poll(() => stage.frame.locator(`[data-entity-id="${quoted(id)}"][data-projections-hovered]`).count(), `${label}: hover ${id}`)
       .toBeGreaterThan(0)
     expect(await stage.measure('affordances'), `${label}: hover ${id}`).toEqual([])
     await stage.hover(null)

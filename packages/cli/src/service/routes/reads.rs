@@ -108,6 +108,16 @@ pub(super) async fn route(state: &Arc<ServiceState>, path: &str, query: Option<&
             let files = blocking_runner(state, |runner| crate::comparator_tests::list(&runner)).await?;
             json_response(StatusCode::OK, files)
         }
+        "/api/rule-tests" => {
+            if state.document.is_some() {
+                return Err(HttpError::new(
+                    StatusCode::FORBIDDEN,
+                    "Offline review has no repository, so no rule tests",
+                ));
+            }
+            let files = blocking_runner(state, |runner| crate::rules_api::list(&runner)).await?;
+            json_response(StatusCode::OK, files)
+        }
         "/api/renderers" => assets::renderers(state).await?,
         _ => return Ok(None),
     };

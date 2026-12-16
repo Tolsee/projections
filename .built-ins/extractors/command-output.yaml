@@ -1,2 +1,7 @@
-decomposed: {}
-pending: [extractors/command-output]
+decomposed:
+  extractors/command-output:
+    library: [packages/extractors/command-results]
+    entry: [packages/extractors/command-output/src/lib.rs]
+    composition: defaults
+    conformance: packages/extractors/command-results/tests/extend.rs
+pending: []

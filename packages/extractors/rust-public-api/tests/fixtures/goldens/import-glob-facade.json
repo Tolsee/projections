@@ -1,0 +1,141 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "package",
+          "term": "crate",
+          "visibility": "public"
+        },
+        "signature": "crate facade"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 1
+          },
+          "source": "facade/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade",
+      "kind": "crate",
+      "label": "facade"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "re-export",
+          "source": "inner::*",
+          "term": "re-export",
+          "visibility": "public"
+        },
+        "signature": "pub use inner::*;"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 3
+          },
+          "source": "facade/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade::*",
+      "kind": "re-export",
+      "label": "*"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "re-export",
+          "source": "inner::Command",
+          "term": "re-export",
+          "visibility": "public"
+        },
+        "signature": "pub use inner::Command;"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 5
+          },
+          "source": "facade/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade::Command",
+      "kind": "re-export",
+      "label": "Command"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "function",
+          "signatures": [
+            {
+              "parameters": [],
+              "returns": {
+                "text": "Command"
+              }
+            }
+          ],
+          "term": "function",
+          "visibility": "public"
+        },
+        "signature": "pub fn parse() -> Command"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 8
+          },
+          "source": "facade/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade::parse",
+      "kind": "function",
+      "label": "parse"
+    }
+  ],
+  "metadata": {
+    "crate": "facade",
+    "crateVersion": "0.1.0",
+    "ecosystem": "rust",
+    "limitations": [
+      "`pub use inner::*` in `facade` is not expanded: no rustdoc JSON for crate `facade_inner`"
+    ],
+    "rustdocFormat": 61
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade",
+      "id": "contains:rust%3Afacade:rust%3Afacade%3A%3A*",
+      "kind": "contains",
+      "to": "rust:facade::*"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade",
+      "id": "contains:rust%3Afacade:rust%3Afacade%3A%3ACommand",
+      "kind": "contains",
+      "to": "rust:facade::Command"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade",
+      "id": "contains:rust%3Afacade:rust%3Afacade%3A%3Aparse",
+      "kind": "contains",
+      "to": "rust:facade::parse"
+    }
+  ],
+  "schema": "api/v0"
+}

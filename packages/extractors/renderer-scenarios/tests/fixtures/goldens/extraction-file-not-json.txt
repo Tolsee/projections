@@ -1,0 +1,1 @@
+a/scenarios.json: scenario a: extraction a/broken.json is not valid JSON: Engine rejected input: [{"code":"invalid-json","message":"EOF while parsing a value at line 1 column 10","path":"/schema","severity":"error"}]

@@ -1,0 +1,429 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "path": "a/scenarios.json",
+        "renderer": "graph",
+        "scenarios": [
+          "scenario:a%2Fscenarios.json:inline",
+          "scenario:a%2Fscenarios.json:raw",
+          "scenario:a%2Fscenarios.json:saved",
+          "scenario:a%2Fscenarios.json:shared",
+          "scenario:a%2Fscenarios.json:dotted",
+          "scenario:a%2Fscenarios.json:inline-pair"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "a/scenarios.json"
+        }
+      ],
+      "id": "scenarios:a%2Fscenarios.json",
+      "kind": "scenarios",
+      "label": "a/scenarios.json"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "extraction": {
+          "entities": [
+            {
+              "data": {},
+              "id": "y",
+              "kind": "service",
+              "label": "Y"
+            },
+            {
+              "data": {},
+              "id": "z",
+              "kind": "service",
+              "label": "Z"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "group": "a/scenarios.json",
+        "mode": "extraction",
+        "renderer": "graph"
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "a/scenarios.json"
+        }
+      ],
+      "id": "scenario:a%2Fscenarios.json:inline",
+      "kind": "scenario",
+      "label": "Inline"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "extraction": {
+          "entities": [
+            {
+              "data": {},
+              "id": "a",
+              "kind": "service",
+              "label": "A"
+            },
+            {
+              "data": {},
+              "id": "b",
+              "kind": "service",
+              "label": "B"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "group": "a/scenarios.json",
+        "mode": "extraction",
+        "renderer": "graph"
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "a/scenarios.json"
+        }
+      ],
+      "id": "scenario:a%2Fscenarios.json:raw",
+      "kind": "scenario",
+      "label": "Raw"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "extraction": {
+          "entities": [
+            {
+              "data": {},
+              "id": "c",
+              "kind": "service",
+              "label": "C"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "group": "a/scenarios.json",
+        "mode": "extraction",
+        "renderer": "graph"
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "a/scenarios.json"
+        }
+      ],
+      "id": "scenario:a%2Fscenarios.json:saved",
+      "kind": "scenario",
+      "label": "Saved"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "extraction": {
+          "entities": [
+            {
+              "data": {},
+              "id": "shared",
+              "kind": "service",
+              "label": "SHARED"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "group": "a/scenarios.json",
+        "mode": "extraction",
+        "renderer": "graph"
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "a/scenarios.json"
+        }
+      ],
+      "id": "scenario:a%2Fscenarios.json:shared",
+      "kind": "scenario",
+      "label": "Shared"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "after": {
+          "entities": [
+            {
+              "data": {},
+              "id": "orders",
+              "kind": "service",
+              "label": "ORDERS"
+            },
+            {
+              "data": {},
+              "id": "payments",
+              "kind": "service",
+              "label": "PAYMENTS"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "before": {
+          "entities": [
+            {
+              "data": {},
+              "id": "billing",
+              "kind": "service",
+              "label": "BILLING"
+            },
+            {
+              "data": {},
+              "id": "orders",
+              "kind": "service",
+              "label": "ORDERS"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "comparator": "default",
+        "comparison": {
+          "changes": [
+            {
+              "after": [],
+              "before": [
+                "billing"
+              ],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "billing",
+              "status": "removed",
+              "varied": []
+            },
+            {
+              "after": [
+                "orders"
+              ],
+              "before": [
+                "orders"
+              ],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "orders",
+              "status": "unchanged",
+              "varied": []
+            },
+            {
+              "after": [
+                "payments"
+              ],
+              "before": [],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "payments",
+              "status": "added",
+              "varied": []
+            }
+          ],
+          "comparator": "default",
+          "options": {},
+          "protocolVersion": 0,
+          "steps": []
+        },
+        "group": "a/scenarios.json",
+        "mode": "comparison",
+        "renderer": "graph",
+        "review": {
+          "content": 2,
+          "identity": 0,
+          "reviewable": 2,
+          "status": "changed",
+          "variation": 0
+        }
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "a/scenarios.json"
+        }
+      ],
+      "id": "scenario:a%2Fscenarios.json:dotted",
+      "kind": "scenario",
+      "label": "Dotted"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "after": {
+          "entities": [
+            {
+              "data": {},
+              "id": "b",
+              "kind": "service",
+              "label": "B"
+            },
+            {
+              "data": {},
+              "id": "c",
+              "kind": "service",
+              "label": "C"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "before": {
+          "entities": [
+            {
+              "data": {},
+              "id": "a",
+              "kind": "service",
+              "label": "A"
+            },
+            {
+              "data": {},
+              "id": "b",
+              "kind": "service",
+              "label": "B"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "comparator": "default",
+        "comparison": {
+          "changes": [
+            {
+              "after": [],
+              "before": [
+                "a"
+              ],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "a",
+              "status": "removed",
+              "varied": []
+            },
+            {
+              "after": [
+                "b"
+              ],
+              "before": [
+                "b"
+              ],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "b",
+              "status": "unchanged",
+              "varied": []
+            },
+            {
+              "after": [
+                "c"
+              ],
+              "before": [],
+              "collection": "entities",
+              "correspondence": "exact",
+              "id": "c",
+              "status": "added",
+              "varied": []
+            }
+          ],
+          "comparator": "default",
+          "options": {},
+          "protocolVersion": 0,
+          "steps": []
+        },
+        "group": "a/scenarios.json",
+        "mode": "comparison",
+        "renderer": "graph",
+        "review": {
+          "content": 2,
+          "identity": 0,
+          "reviewable": 2,
+          "status": "changed",
+          "variation": 0
+        }
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "a/scenarios.json"
+        }
+      ],
+      "id": "scenario:a%2Fscenarios.json:inline-pair",
+      "kind": "scenario",
+      "label": "Inline pair"
+    }
+  ],
+  "metadata": {
+    "documents": 1,
+    "limitations": [
+      "Custom renderer bundles are named, not run: only built-in renderers draw nested."
+    ],
+    "source": "projections.scenarios documents and the fixtures they name"
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "scenarios:a%2Fscenarios.json",
+      "id": "contains:scenarios%3Aa%252Fscenarios.json:scenario%3Aa%252Fscenarios.json%3Ainline",
+      "kind": "contains",
+      "to": "scenario:a%2Fscenarios.json:inline"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "scenarios:a%2Fscenarios.json",
+      "id": "contains:scenarios%3Aa%252Fscenarios.json:scenario%3Aa%252Fscenarios.json%3Araw",
+      "kind": "contains",
+      "to": "scenario:a%2Fscenarios.json:raw"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "scenarios:a%2Fscenarios.json",
+      "id": "contains:scenarios%3Aa%252Fscenarios.json:scenario%3Aa%252Fscenarios.json%3Asaved",
+      "kind": "contains",
+      "to": "scenario:a%2Fscenarios.json:saved"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "scenarios:a%2Fscenarios.json",
+      "id": "contains:scenarios%3Aa%252Fscenarios.json:scenario%3Aa%252Fscenarios.json%3Ashared",
+      "kind": "contains",
+      "to": "scenario:a%2Fscenarios.json:shared"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "scenarios:a%2Fscenarios.json",
+      "id": "contains:scenarios%3Aa%252Fscenarios.json:scenario%3Aa%252Fscenarios.json%3Adotted",
+      "kind": "contains",
+      "to": "scenario:a%2Fscenarios.json:dotted"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "scenarios:a%2Fscenarios.json",
+      "id": "contains:scenarios%3Aa%252Fscenarios.json:scenario%3Aa%252Fscenarios.json%3Ainline-pair",
+      "kind": "contains",
+      "to": "scenario:a%2Fscenarios.json:inline-pair"
+    }
+  ],
+  "schema": "graph/v0",
+  "vocabularies": [
+    "scenarios/v0"
+  ]
+}

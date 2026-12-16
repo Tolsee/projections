@@ -96,6 +96,18 @@ or the code/comment/blank breakdown), **Chart** (`chart`: `bars`, `share`, or
 `table`, along with **Sort by** via `sort` and **Changes first** via
 `sortChangesFirst`), and **Files** (`scope`: `all`, `tests`, or `other`).
 
+## Extending it with your conventions
+
+The built-in is composable: it is composed from the public
+[`code-counts`](../../../packages/extractors/code-counts/README.md) library.
+When your organisation has conventions of its own, such as leaving out the
+third-party sources it copies in or counting the code its generators write
+separately, add them as a pass over the files the built-in selects or the counts
+it adds up. You write this in a small typed program, run as a custom extractor,
+without forking the built-in; it keeps every language the built-in draws, under
+the same IDs. See
+[Extending](../../../packages/extractors/code-statistics/README.md#extending).
+
 ## What a comparison shows
 
 - **Added or removed languages** appear when the first file in a language is

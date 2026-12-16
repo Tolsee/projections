@@ -494,10 +494,7 @@ fn generated_messages_escape_ids_and_name_values_as_code() {
         vec![relationship("a`b", "c\\d", "uses")],
     );
     let found = verify(&rule("never: {select: {from: {kind: package}}, reach: direct}"), &extraction);
-    assert_eq!(
-        messages(only(&found)),
-        vec!["`a\\`b` uses `c\\\\d`: the rule's `from` never reaches anything (r)."]
-    );
+    assert_eq!(messages(only(&found)), vec!["`a\\`b` uses `c\\\\d` directly (r). d."]);
 }
 
 #[test]
@@ -558,7 +555,7 @@ fn only_skips_sources_without_a_row_when_told_to() {
     );
     assert_eq!(
         messages(found)[0],
-        "`app` production `nopath`, a form no `allow` entry of layered permits."
+        "`app` is related to `nopath` by `production`, a form no `allow` entry of layered permits. d."
     );
     assert_eq!(found["selected"], 4);
 }

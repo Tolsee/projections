@@ -1,0 +1,1 @@
+a/scenarios.json: scenario a: before must be a relative path, never absolute or a URL: /etc/x.json

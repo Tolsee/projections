@@ -32,7 +32,7 @@ export function linkHead(link: FrameLink, outset = 0) {
  * gutter lane or a loop back to its own table, quarter-circle corners. Either
  * way it ends with a straight lead-in along the arrowhead's axis.
  */
-export function linkRoute(link: FrameLink): Spline {
+export function linkRoute(link: Pick<FrameLink, 'points' | 'sides' | 'shape' | 'tracks'>): Spline {
   const points = link.points
   const end = points.at(-1)!
   const into = {x: link.sides[1] === 'left' ? 1 : -1, y: 0}

@@ -39,6 +39,7 @@ Built-in extractors that use it by default:
 | [`jpa-schema`](../extractors/jpa-schema.md)               | `database`             |
 | [`rails-schema`](../extractors/rails-schema.md)           | `database`             |
 | [`ecto-schema`](../extractors/ecto-schema.md)             | `database`             |
+| [`laravel-schema`](../extractors/laravel-schema.md)       | `database`             |
 | [`go-orm-schema`](../extractors/go-orm-schema.md)         | `database`             |
 
 <!-- end generated: extractors -->

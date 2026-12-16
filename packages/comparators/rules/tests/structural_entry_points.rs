@@ -168,7 +168,7 @@ fn record_returns_the_rewritten_file_what_it_did_and_what_it_left_to_a_person() 
         record_call(&input),
         json!({"recording": {"text": expected, "removed": 1, "moved": 0, "lowered": 0, "added": 1, "undecided": [{
             "rule": "layers",
-            "message": "`s` depends `t`: the rule's `from` never reaches anything (layers).",
+            "message": "`s` depends on `t` directly (layers). Layers.",
             "exception": "/rules/0/exceptions/1",
             "why": "a relationship of the violation is outside the entry's `via`",
         }]}})

@@ -248,6 +248,19 @@ pub fn painted_enforce(document: &Value, paint: Paint) -> String {
     text
 }
 
+/// The overall enforcement of several: `fail`, then `warn`, else `pass`.
+pub fn overall(levels: &[&str]) -> &'static str {
+    let mut overall = "pass";
+    for level in levels {
+        match *level {
+            "fail" => return "fail",
+            "warn" => overall = "warn",
+            _ => {}
+        }
+    }
+    overall
+}
+
 pub mod locations;
 pub mod sarif;
 

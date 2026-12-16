@@ -61,6 +61,13 @@
       "after": "fixtures/ecto-storefront-after.json"
     },
     {
+      "id": "laravel-helpdesk",
+      "title": "Laravel migrations: categories and ticket events",
+      "description": "A Laravel 11 helpdesk's schema, applied by laravel-schema from its migrations without PHP: categories arrive with a team foreign key and a unique name per team, and tickets gain a nullable category key placed after team_id; the ticket status enum gains on_hold through ->change() and tickets gain first_response_at; tags are renamed labels, keeping their index's name, and the pivot's key follows them; comments' internal becomes is_internal; attachments swap mime_type for a nullable content_type; users gain an indexed last_seen_at and teams soft deletes; and a ticket_events table arrives with a ULID key and nullable actor morphs.",
+      "before": "fixtures/laravel-helpdesk-before.json",
+      "after": "fixtures/laravel-helpdesk-after.json"
+    },
+    {
       "id": "go-orm-forge",
       "title": "Go ORM: runner groups join a forge's xorm models",
       "description": "A synthetic forge's xorm models (the shape of Gitea's) read by go-orm-schema from their struct tags: runner groups arrive with a composite unique owner and name, runners gain the group they belong to, and a TableName() method names the table that grants repositories a group. xorm declares no foreign keys, so the links come from <table>_id column names and are marked inferred.",

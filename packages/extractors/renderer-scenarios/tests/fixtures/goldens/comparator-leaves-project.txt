@@ -1,0 +1,1 @@
+a/scenarios.json: scenario a: comparator ../../x.comparator.yaml leaves the project

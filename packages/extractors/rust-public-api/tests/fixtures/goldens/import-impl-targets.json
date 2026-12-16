@@ -1,0 +1,915 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "package",
+          "term": "crate",
+          "visibility": "public"
+        },
+        "signature": "crate routes"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 1
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:routes",
+      "kind": "crate",
+      "label": "routes"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "interface",
+          "native": {
+            "dynCompatible": true
+          },
+          "term": "trait",
+          "typeParameters": [
+            {
+              "constraints": [],
+              "name": "T"
+            }
+          ],
+          "visibility": "public"
+        },
+        "signature": "pub trait Mount<T>"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 27
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:routes::Mount",
+      "kind": "trait",
+      "label": "Mount"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "abstract": true,
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "self",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "&Self"
+                  },
+                  "variadic": false
+                },
+                {
+                  "name": "target",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "&T"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "bool"
+              }
+            }
+          ],
+          "term": "trait-method",
+          "visibility": "public"
+        },
+        "signature": "fn mount(&self, target: &T) -> bool;"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 28
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:routes::Mount::mount",
+      "kind": "method",
+      "label": "mount"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "struct",
+          "hiddenMembers": true,
+          "native": {
+            "shape": "plain"
+          },
+          "term": "struct",
+          "typeParameters": [
+            {
+              "constraints": [],
+              "name": "S"
+            }
+          ],
+          "visibility": "public"
+        },
+        "signature": "pub struct Nested<S> { .. }"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 10
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:routes::Nested",
+      "kind": "struct",
+      "label": "Nested"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "From<Router<S>>"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Nested<S>"
+          },
+          "typeParameters": [
+            {
+              "constraints": [],
+              "name": "S"
+            }
+          ],
+          "visibility": "public"
+        },
+        "signature": "impl<S> From<Router<S>> for Nested<S>"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 21
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:routes::Nested: From<Router<S>>",
+      "kind": "impl",
+      "label": "impl From<Router<S>>"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true,
+            "where": [
+              "Router<S>: RefUnwindSafe"
+            ]
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "RefUnwindSafe"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Nested<S>"
+          },
+          "typeParameters": [
+            {
+              "constraints": [],
+              "name": "S"
+            }
+          ],
+          "visibility": "public"
+        },
+        "signature": "impl<S> RefUnwindSafe for Nested<S> where Router<S>: RefUnwindSafe"
+      },
+      "id": "rust:routes::Nested: RefUnwindSafe",
+      "kind": "impl",
+      "label": "impl RefUnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true,
+            "where": [
+              "Router<S>: Send"
+            ]
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Send"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Nested<S>"
+          },
+          "typeParameters": [
+            {
+              "constraints": [],
+              "name": "S"
+            }
+          ],
+          "visibility": "public"
+        },
+        "signature": "impl<S> Send for Nested<S> where Router<S>: Send"
+      },
+      "id": "rust:routes::Nested: Send",
+      "kind": "impl",
+      "label": "impl Send"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true,
+            "where": [
+              "Router<S>: Sync"
+            ]
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Sync"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Nested<S>"
+          },
+          "typeParameters": [
+            {
+              "constraints": [],
+              "name": "S"
+            }
+          ],
+          "visibility": "public"
+        },
+        "signature": "impl<S> Sync for Nested<S> where Router<S>: Sync"
+      },
+      "id": "rust:routes::Nested: Sync",
+      "kind": "impl",
+      "label": "impl Sync"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true,
+            "where": [
+              "Router<S>: Unpin"
+            ]
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Unpin"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Nested<S>"
+          },
+          "typeParameters": [
+            {
+              "constraints": [],
+              "name": "S"
+            }
+          ],
+          "visibility": "public"
+        },
+        "signature": "impl<S> Unpin for Nested<S> where Router<S>: Unpin"
+      },
+      "id": "rust:routes::Nested: Unpin",
+      "kind": "impl",
+      "label": "impl Unpin"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true,
+            "where": [
+              "Router<S>: UnwindSafe"
+            ]
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "UnwindSafe"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Nested<S>"
+          },
+          "typeParameters": [
+            {
+              "constraints": [],
+              "name": "S"
+            }
+          ],
+          "visibility": "public"
+        },
+        "signature": "impl<S> UnwindSafe for Nested<S> where Router<S>: UnwindSafe"
+      },
+      "id": "rust:routes::Nested: UnwindSafe",
+      "kind": "impl",
+      "label": "impl UnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "self",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "&Self"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "&Router<S>"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "pub fn router(&self) -> &Router<S>"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 65
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:routes::Nested::router",
+      "kind": "method",
+      "label": "router"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "struct",
+          "hiddenMembers": true,
+          "native": {
+            "shape": "plain"
+          },
+          "term": "struct",
+          "typeParameters": [
+            {
+              "constraints": [],
+              "name": "S"
+            }
+          ],
+          "visibility": "public"
+        },
+        "signature": "pub struct Router<S> { .. }"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 6
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:routes::Router",
+      "kind": "struct",
+      "label": "Router"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "From<Router<S>>"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "String"
+          },
+          "typeParameters": [
+            {
+              "constraints": [],
+              "name": "S"
+            }
+          ],
+          "visibility": "public"
+        },
+        "signature": "impl<S> From<Router<S>> for String"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 40
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:routes::Router: From<Router<S>> for String",
+      "kind": "impl",
+      "label": "impl From<Router<S>> for String"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "IntoIterator"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "&'a Router<S>"
+          },
+          "typeParameters": [
+            {
+              "constraints": [],
+              "name": "'a"
+            },
+            {
+              "constraints": [],
+              "name": "S"
+            }
+          ],
+          "visibility": "public"
+        },
+        "signature": "impl<'a, S> IntoIterator for &'a Router<S>"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 47
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:routes::Router: IntoIterator for &'a Router<S>",
+      "kind": "impl",
+      "label": "impl IntoIterator for &'a Router<S>"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Mount<Nested<S>>"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Box<Router<S>>"
+          },
+          "typeParameters": [
+            {
+              "constraints": [],
+              "name": "S"
+            }
+          ],
+          "visibility": "public"
+        },
+        "signature": "impl<S> Mount<Nested<S>> for Box<Router<S>>"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 57
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:routes::Router: Mount<Nested<S>> for Box<Router<S>>",
+      "kind": "impl",
+      "label": "impl Mount<Nested<S>> for Box<Router<S>>"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true,
+            "where": [
+              "S: RefUnwindSafe"
+            ]
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "RefUnwindSafe"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Router<S>"
+          },
+          "typeParameters": [
+            {
+              "constraints": [],
+              "name": "S"
+            }
+          ],
+          "visibility": "public"
+        },
+        "signature": "impl<S> RefUnwindSafe for Router<S> where S: RefUnwindSafe"
+      },
+      "id": "rust:routes::Router: RefUnwindSafe",
+      "kind": "impl",
+      "label": "impl RefUnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true,
+            "where": [
+              "S: Send"
+            ]
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Send"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Router<S>"
+          },
+          "typeParameters": [
+            {
+              "constraints": [],
+              "name": "S"
+            }
+          ],
+          "visibility": "public"
+        },
+        "signature": "impl<S> Send for Router<S> where S: Send"
+      },
+      "id": "rust:routes::Router: Send",
+      "kind": "impl",
+      "label": "impl Send"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true,
+            "where": [
+              "S: Sync"
+            ]
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Sync"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Router<S>"
+          },
+          "typeParameters": [
+            {
+              "constraints": [],
+              "name": "S"
+            }
+          ],
+          "visibility": "public"
+        },
+        "signature": "impl<S> Sync for Router<S> where S: Sync"
+      },
+      "id": "rust:routes::Router: Sync",
+      "kind": "impl",
+      "label": "impl Sync"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true,
+            "where": [
+              "S: Unpin"
+            ]
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Unpin"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Router<S>"
+          },
+          "typeParameters": [
+            {
+              "constraints": [],
+              "name": "S"
+            }
+          ],
+          "visibility": "public"
+        },
+        "signature": "impl<S> Unpin for Router<S> where S: Unpin"
+      },
+      "id": "rust:routes::Router: Unpin",
+      "kind": "impl",
+      "label": "impl Unpin"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true,
+            "where": [
+              "S: UnwindSafe"
+            ]
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "UnwindSafe"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Router<S>"
+          },
+          "typeParameters": [
+            {
+              "constraints": [],
+              "name": "S"
+            }
+          ],
+          "visibility": "public"
+        },
+        "signature": "impl<S> UnwindSafe for Router<S> where S: UnwindSafe"
+      },
+      "id": "rust:routes::Router: UnwindSafe",
+      "kind": "impl",
+      "label": "impl UnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "state",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "S"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "Self"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "pub fn new(state: S) -> Self"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 15
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:routes::Router::new",
+      "kind": "method",
+      "label": "new"
+    }
+  ],
+  "metadata": {
+    "crate": "routes",
+    "crateVersion": "0.1.0",
+    "ecosystem": "rust",
+    "rustdocFormat": 61
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "rust:routes::Mount",
+      "id": "contains:rust%3Aroutes%3A%3AMount:rust%3Aroutes%3A%3AMount%3A%3Amount",
+      "kind": "contains",
+      "to": "rust:routes::Mount::mount"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:routes::Nested",
+      "id": "contains:rust%3Aroutes%3A%3ANested:rust%3Aroutes%3A%3ANested%3A%20From%3CRouter%3CS%3E%3E",
+      "kind": "contains",
+      "to": "rust:routes::Nested: From<Router<S>>"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:routes::Nested",
+      "id": "contains:rust%3Aroutes%3A%3ANested:rust%3Aroutes%3A%3ANested%3A%20RefUnwindSafe",
+      "kind": "contains",
+      "to": "rust:routes::Nested: RefUnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:routes::Nested",
+      "id": "contains:rust%3Aroutes%3A%3ANested:rust%3Aroutes%3A%3ANested%3A%20Send",
+      "kind": "contains",
+      "to": "rust:routes::Nested: Send"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:routes::Nested",
+      "id": "contains:rust%3Aroutes%3A%3ANested:rust%3Aroutes%3A%3ANested%3A%20Sync",
+      "kind": "contains",
+      "to": "rust:routes::Nested: Sync"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:routes::Nested",
+      "id": "contains:rust%3Aroutes%3A%3ANested:rust%3Aroutes%3A%3ANested%3A%20Unpin",
+      "kind": "contains",
+      "to": "rust:routes::Nested: Unpin"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:routes::Nested",
+      "id": "contains:rust%3Aroutes%3A%3ANested:rust%3Aroutes%3A%3ANested%3A%20UnwindSafe",
+      "kind": "contains",
+      "to": "rust:routes::Nested: UnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:routes::Nested",
+      "id": "contains:rust%3Aroutes%3A%3ANested:rust%3Aroutes%3A%3ANested%3A%3Arouter",
+      "kind": "contains",
+      "to": "rust:routes::Nested::router"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:routes::Router",
+      "id": "contains:rust%3Aroutes%3A%3ARouter:rust%3Aroutes%3A%3ARouter%3A%20From%3CRouter%3CS%3E%3E%20for%20String",
+      "kind": "contains",
+      "to": "rust:routes::Router: From<Router<S>> for String"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:routes::Router",
+      "id": "contains:rust%3Aroutes%3A%3ARouter:rust%3Aroutes%3A%3ARouter%3A%20IntoIterator%20for%20%26'a%20Router%3CS%3E",
+      "kind": "contains",
+      "to": "rust:routes::Router: IntoIterator for &'a Router<S>"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:routes::Router",
+      "id": "contains:rust%3Aroutes%3A%3ARouter:rust%3Aroutes%3A%3ARouter%3A%20Mount%3CNested%3CS%3E%3E%20for%20Box%3CRouter%3CS%3E%3E",
+      "kind": "contains",
+      "to": "rust:routes::Router: Mount<Nested<S>> for Box<Router<S>>"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:routes::Router",
+      "id": "contains:rust%3Aroutes%3A%3ARouter:rust%3Aroutes%3A%3ARouter%3A%20RefUnwindSafe",
+      "kind": "contains",
+      "to": "rust:routes::Router: RefUnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:routes::Router",
+      "id": "contains:rust%3Aroutes%3A%3ARouter:rust%3Aroutes%3A%3ARouter%3A%20Send",
+      "kind": "contains",
+      "to": "rust:routes::Router: Send"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:routes::Router",
+      "id": "contains:rust%3Aroutes%3A%3ARouter:rust%3Aroutes%3A%3ARouter%3A%20Sync",
+      "kind": "contains",
+      "to": "rust:routes::Router: Sync"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:routes::Router",
+      "id": "contains:rust%3Aroutes%3A%3ARouter:rust%3Aroutes%3A%3ARouter%3A%20Unpin",
+      "kind": "contains",
+      "to": "rust:routes::Router: Unpin"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:routes::Router",
+      "id": "contains:rust%3Aroutes%3A%3ARouter:rust%3Aroutes%3A%3ARouter%3A%20UnwindSafe",
+      "kind": "contains",
+      "to": "rust:routes::Router: UnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:routes::Router",
+      "id": "contains:rust%3Aroutes%3A%3ARouter:rust%3Aroutes%3A%3ARouter%3A%3Anew",
+      "kind": "contains",
+      "to": "rust:routes::Router::new"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:routes",
+      "id": "contains:rust%3Aroutes:rust%3Aroutes%3A%3AMount",
+      "kind": "contains",
+      "to": "rust:routes::Mount"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:routes",
+      "id": "contains:rust%3Aroutes:rust%3Aroutes%3A%3ANested",
+      "kind": "contains",
+      "to": "rust:routes::Nested"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:routes",
+      "id": "contains:rust%3Aroutes:rust%3Aroutes%3A%3ARouter",
+      "kind": "contains",
+      "to": "rust:routes::Router"
+    }
+  ],
+  "schema": "api/v0"
+}

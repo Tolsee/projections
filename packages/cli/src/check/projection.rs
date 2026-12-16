@@ -50,7 +50,7 @@ impl Checker<'_> {
             steps.push(step("extract", self.source(), "skip", NARROWED));
             None
         } else {
-            self.extract(&id, &mut steps)
+            self.extract(&id, &mut steps)?
         };
         if let (Some(document), None) = (&extraction, &options.from) {
             steps.push(determinism_step(self.runner, &id, definition, document, options.strict_determinism));
@@ -122,14 +122,16 @@ impl Checker<'_> {
         }))
     }
 
-    /// The extraction step: the working tree's extraction, or the supplied one.
-    fn extract(&self, id: &str, steps: &mut Vec<Value>) -> Option<Value> {
+    /// The extraction step: the working tree's extraction, or the supplied one. A supplied file the check can't use
+    /// fails the command, as an input error, rather than the step.
+    fn extract(&self, id: &str, steps: &mut Vec<Value>) -> Result<Option<Value>> {
         let source = self.source();
         let extracted = match &self.options.from {
-            Some(file) => self.runner.supplied(id, file),
+            Some(file) => self.runner.extraction_input(file, Some(id), crate::runtime::Accepted::EXTRACTION),
             None => self.runner.show(id, "working-tree", None),
         };
-        match extracted {
+        Ok(match extracted {
+            Err(error) if error.is::<crate::runtime::InvalidInput>() => return Err(error),
             // At the checked revision a declared input that doesn't exist is a misconfiguration,
             // even though another revision of a comparison may lack it.
             Ok(document) if !crate::artifact::missing_inputs(&document).is_empty() => {
@@ -144,7 +146,7 @@ impl Checker<'_> {
                 steps.push(failed("extract", source, &error));
                 None
             }
-        }
+        })
     }
 
     fn source(&self) -> &'static str {

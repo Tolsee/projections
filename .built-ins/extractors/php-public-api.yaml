@@ -1,0 +1,7 @@
+decomposed:
+  extractors/php-public-api:
+    library: [packages/extractors/php-api]
+    entry: [packages/extractors/php-public-api/src/lib.rs]
+    composition: defaults
+    conformance: packages/extractors/php-api/tests/extend.rs
+pending: []

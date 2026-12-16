@@ -55,6 +55,8 @@ export interface InspectorBodyProps {
   viewer: boolean
   /** No workbench around the view (`chrome` `none` or `viewer`). */
   bare: boolean
+  /** The selection's details dock beside the view (`detailsPanel`), so the view draws no card. */
+  docked?: boolean
   invalid: readonly InspectorInvalidDefinition[]
   failures: FailureCardsProps
   pair: ComparisonPair
@@ -85,7 +87,7 @@ function Problems({error, onDismissError, viewer, bare, invalid, failures, pair}
 
 /** The Inspector's stage: what went wrong, then the presented pair, the comparison computing, or the empty state. */
 export function InspectorBody(props: InspectorBodyProps) {
-  const {viewer, bare, failures, pair, chosen, Loading, presented, empty} = props
+  const {viewer, bare, docked = false, failures, pair, chosen, Loading, presented, empty} = props
   const document = pair.document
   const status = pair.outcome.status
   const viewShown = Boolean(status !== 'failed' && pair.subject && document)
@@ -111,7 +113,7 @@ export function InspectorBody(props: InspectorBodyProps) {
           document={document}
           bare={bare}
           banner={banner}
-          details={selectionDetails(bare)}
+          details={selectionDetails(bare, docked)}
           // The viewer's page names no files (`mentionsPath`): its card leaves where in the code to the agent.
           evidence={!viewer}
         />

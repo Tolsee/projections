@@ -1,0 +1,1 @@
+inputs.classes.guardrail must be an array

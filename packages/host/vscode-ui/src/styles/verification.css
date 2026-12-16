@@ -1,0 +1,94 @@
+/* A projection's structural rules, as the Inspector shows them: the summary bar's figure, the verification's panel in
+   an editor widget, and the rules an item breaks in its details. Each violation's standing is in words and as
+   Problems draws its severity: a required rule's the error codicon, an advisory rule's the warning, an excepted one
+   muted with the slashed circle. */
+.phv-verification-popover {
+  width: 22rem;
+  max-width: calc(100vw - 16px);
+  overflow-y: auto;
+}
+.phv-verification {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.phv-verification-heading {
+  display: grid;
+  gap: 2px;
+}
+.phv-verification-heading p {
+  margin: 0;
+}
+.phv-verification .phv-widget-section h4 {
+  margin: 0;
+}
+.phv-rule-violations {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.phv-rule-violation {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.phv-rule-violation[data-excepted] {
+  color: var(--phv-muted);
+}
+.phv-rule-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  min-width: 0;
+}
+.phv-rule-line > .codicon {
+  flex: none;
+  font-size: 14px;
+}
+.phv-rule-violation[data-level='required']:not([data-excepted]) .phv-rule-line > .codicon {
+  color: var(--vscode-problemsErrorIcon-foreground, var(--vscode-editorError-foreground, #f14c4c));
+}
+.phv-rule-violation[data-level='advisory']:not([data-excepted]) .phv-rule-line > .codicon {
+  color: var(--vscode-problemsWarningIcon-foreground, var(--vscode-editorWarning-foreground, #cca700));
+}
+.phv-rule-line > .phv-code {
+  overflow-wrap: anywhere;
+}
+.phv-rule-standing {
+  color: var(--phv-muted);
+  font-size: 11px;
+}
+.phv-rule-text {
+  overflow-wrap: anywhere;
+}
+.phv-violation-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+.phv-violation-item {
+  max-width: 100%;
+  overflow: hidden;
+  padding: 1px 6px;
+  border: 1px solid var(--phv-border);
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.phv-violation-item:hover {
+  background: var(--vscode-list-hoverBackground, #2a2d2e);
+}
+.phv-violation-item:focus-visible {
+  outline: 1px solid var(--phv-focus);
+  outline-offset: -1px;
+}

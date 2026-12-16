@@ -1,0 +1,1 @@
+package.json: dependencies.my-a uses the workspace: protocol, but no workspace package is named @repro/a

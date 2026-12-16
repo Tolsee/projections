@@ -1,0 +1,428 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 6
+          },
+          "source": "src/Foundation/Queue/composer.json"
+        }
+      ],
+      "id": "package:acme%2Fhttp",
+      "kind": "package",
+      "label": "acme/http"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 7
+          },
+          "source": "src/Foundation/Http/composer.json"
+        }
+      ],
+      "id": "package:acme%2Fsupport",
+      "kind": "package",
+      "label": "acme/support"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 10
+          },
+          "source": "src/Foundation/Queue/composer.json"
+        }
+      ],
+      "id": "package:acme%2Ftesting",
+      "kind": "package",
+      "label": "acme/testing"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 12
+          },
+          "source": "composer.json"
+        }
+      ],
+      "id": "package:phpunit%2Fphpunit",
+      "kind": "package",
+      "label": "phpunit/phpunit"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 8
+          },
+          "source": "composer.json"
+        }
+      ],
+      "id": "package:psr%2Fcontainer",
+      "kind": "package",
+      "label": "psr/container"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 9
+          },
+          "source": "composer.json"
+        }
+      ],
+      "id": "package:symfony%2Fconsole",
+      "kind": "package",
+      "label": "symfony/console"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 8
+          },
+          "source": "src/Foundation/Http/composer.json"
+        }
+      ],
+      "id": "package:symfony%2Fhttp-foundation",
+      "kind": "package",
+      "label": "symfony/http-foundation"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 7
+          },
+          "source": "src/Foundation/Support/composer.json"
+        }
+      ],
+      "id": "package:symfony%2Fpolyfill-mbstring",
+      "kind": "package",
+      "label": "symfony/polyfill-mbstring"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "acme/framework",
+        "path": ".",
+        "php": "^8.2",
+        "platform": [
+          "ext-mbstring *"
+        ],
+        "provide": [
+          "psr/container-implementation 1.1|2.0"
+        ],
+        "type": "library"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "composer.json"
+        }
+      ],
+      "id": "project:.",
+      "kind": "project",
+      "label": "acme/framework"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "acme/http",
+        "path": "src/Foundation/Http",
+        "php": "^8.2",
+        "platform": [
+          "ext-filter *"
+        ],
+        "type": "library"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "src/Foundation/Http/composer.json"
+        }
+      ],
+      "id": "project:src%2FFoundation%2FHttp",
+      "kind": "project",
+      "label": "acme/http"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "acme/queue",
+        "path": "src/Foundation/Queue",
+        "php": "^8.2",
+        "type": "library"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "src/Foundation/Queue/composer.json"
+        }
+      ],
+      "id": "project:src%2FFoundation%2FQueue",
+      "kind": "project",
+      "label": "acme/queue"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "acme/support",
+        "path": "src/Foundation/Support",
+        "php": "^8.2",
+        "type": "library"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "src/Foundation/Support/composer.json"
+        }
+      ],
+      "id": "project:src%2FFoundation%2FSupport",
+      "kind": "project",
+      "label": "acme/support"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "Every composer.json is a project, outside vendor, node_modules and test fixture directories. Each is resolved with the composer.lock beside it, else with the lockfile of a project that installs it from a path repository; without either, its requirements are constraints with no versions and no packages of their own.",
+      "A required name is the repository's own project when a lockfile installs it from a path repository, when some project's path repository installs from a project of that name, or when some project replaces it. Composer reads repositories from the root package only; any project's path repositories count here.",
+      "Platform requirements (php, ext-*, lib-*, composer-plugin-api) aren't packages: a project's are its php, platform and platformDev data, and a locked package's aren't drawn.",
+      "Only the files are read: neither repositories other than path ones (VCS, Satis, private Packagist) nor Composer's resolution is consulted, so a project without a lockfile shows what it requires, not what Composer would install."
+    ],
+    "lockfiles": [],
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "^2.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 8
+          },
+          "source": "composer.json"
+        }
+      ],
+      "from": "project:.",
+      "id": "depends-on:project%3A.:package%3Apsr%252Fcontainer",
+      "kind": "depends-on",
+      "label": "^2.0",
+      "to": "package:psr%2Fcontainer"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "^7.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 9
+          },
+          "source": "composer.json"
+        }
+      ],
+      "from": "project:.",
+      "id": "depends-on:project%3A.:package%3Asymfony%252Fconsole",
+      "kind": "depends-on",
+      "label": "^7.0",
+      "to": "package:symfony%2Fconsole"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "^2.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 7
+          },
+          "source": "src/Foundation/Http/composer.json"
+        }
+      ],
+      "from": "project:src%2FFoundation%2FHttp",
+      "id": "depends-on:project%3Asrc%252FFoundation%252FHttp:package%3Aacme%252Fsupport",
+      "kind": "depends-on",
+      "label": "^2.0",
+      "to": "package:acme%2Fsupport"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "^7.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 8
+          },
+          "source": "src/Foundation/Http/composer.json"
+        }
+      ],
+      "from": "project:src%2FFoundation%2FHttp",
+      "id": "depends-on:project%3Asrc%252FFoundation%252FHttp:package%3Asymfony%252Fhttp-foundation",
+      "kind": "depends-on",
+      "label": "^7.0",
+      "to": "package:symfony%2Fhttp-foundation"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "^2.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 6
+          },
+          "source": "src/Foundation/Queue/composer.json"
+        }
+      ],
+      "from": "project:src%2FFoundation%2FQueue",
+      "id": "depends-on:project%3Asrc%252FFoundation%252FQueue:package%3Aacme%252Fhttp",
+      "kind": "depends-on",
+      "label": "^2.0",
+      "to": "package:acme%2Fhttp"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "^2.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 7
+          },
+          "source": "src/Foundation/Queue/composer.json"
+        }
+      ],
+      "from": "project:src%2FFoundation%2FQueue",
+      "id": "depends-on:project%3Asrc%252FFoundation%252FQueue:package%3Aacme%252Fsupport",
+      "kind": "depends-on",
+      "label": "^2.0",
+      "to": "package:acme%2Fsupport"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "^2.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 6
+          },
+          "source": "src/Foundation/Support/composer.json"
+        }
+      ],
+      "from": "project:src%2FFoundation%2FSupport",
+      "id": "depends-on:project%3Asrc%252FFoundation%252FSupport:package%3Apsr%252Fcontainer",
+      "kind": "depends-on",
+      "label": "^2.0",
+      "to": "package:psr%2Fcontainer"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "^1.31"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 7
+          },
+          "source": "src/Foundation/Support/composer.json"
+        }
+      ],
+      "from": "project:src%2FFoundation%2FSupport",
+      "id": "depends-on:project%3Asrc%252FFoundation%252FSupport:package%3Asymfony%252Fpolyfill-mbstring",
+      "kind": "depends-on",
+      "label": "^1.31",
+      "to": "package:symfony%2Fpolyfill-mbstring"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "^11.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 12
+          },
+          "source": "composer.json"
+        }
+      ],
+      "from": "project:.",
+      "id": "devDependencies:project%3A.:package%3Aphpunit%252Fphpunit",
+      "kind": "devDependencies",
+      "label": "^11.0",
+      "to": "package:phpunit%2Fphpunit"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "^2.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 10
+          },
+          "source": "src/Foundation/Queue/composer.json"
+        }
+      ],
+      "from": "project:src%2FFoundation%2FQueue",
+      "id": "devDependencies:project%3Asrc%252FFoundation%252FQueue:package%3Aacme%252Ftesting",
+      "kind": "devDependencies",
+      "label": "^2.0",
+      "to": "package:acme%2Ftesting"
+    }
+  ],
+  "schema": "graph/v0"
+}

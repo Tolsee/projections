@@ -1,0 +1,27 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "path": "."
+      },
+      "id": "project-root",
+      "kind": "project",
+      "label": "(project root)"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "Every extra and dependency group a project declares is included; a package's extras are followed only where a dependency in the graph requests them.",
+      "Environment markers are recorded on relationships as `marker` but not evaluated: the graph covers every platform and Python version at once."
+    ],
+    "lockfile": "lock-only/poetry.lock",
+    "lockfileVersion": "2.1",
+    "manager": "poetry",
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "graph/v0"
+}

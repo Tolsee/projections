@@ -1,0 +1,1574 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "findings": [
+          {
+            "kind": "invalid",
+            "message": "Its front matter can't be read, so gh-aw can't compile it: Invalid YAML in front matter: while parsing a flow sequence, expected ',' or ']' at line 2 column 1"
+          }
+        ],
+        "path": ".github/workflows/bad-yaml.md"
+      },
+      "evidence": [
+        {
+          "kind": "gh-aw-workflow",
+          "source": ".github/workflows/bad-yaml.md"
+        }
+      ],
+      "id": "workflow:.github/workflows/bad-yaml.md",
+      "kind": "workflow",
+      "label": "bad-yaml"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "activation": {
+          "roles": [
+            "admin",
+            "maintainer",
+            "write"
+          ],
+          "rolesDeclared": false,
+          "settings": {}
+        },
+        "bash": null,
+        "concurrency": null,
+        "custom": {
+          "jobs": [],
+          "steps": {}
+        },
+        "deprecated": [],
+        "description": null,
+        "engine": {
+          "declared": false,
+          "id": "copilot"
+        },
+        "findings": [],
+        "github": {
+          "repos": null,
+          "settings": {},
+          "toolsets": []
+        },
+        "imports": [],
+        "limits": {
+          "maxAiCredits": {
+            "declared": false,
+            "value": 1000
+          },
+          "maxDailyAiCredits": {
+            "declared": false,
+            "value": "unlimited"
+          },
+          "timeoutMinutes": {
+            "declared": false,
+            "value": 20
+          }
+        },
+        "lock": {
+          "compiler": "v1.3.0",
+          "path": ".github/workflows/current.lock.yml",
+          "status": "current"
+        },
+        "mcpServers": [],
+        "name": null,
+        "network": {
+          "allowed": [
+            "defaults"
+          ],
+          "blocked": [],
+          "declared": false
+        },
+        "path": ".github/workflows/current.md",
+        "permissions": null,
+        "safeOutputs": {
+          "allowedDomains": null,
+          "handlers": [],
+          "jobs": [],
+          "sources": {},
+          "staged": false
+        },
+        "secrets": [],
+        "skills": [],
+        "sources": {},
+        "strict": true,
+        "tools": [],
+        "triggers": [
+          {
+            "event": "push"
+          }
+        ],
+        "unrecognized": [],
+        "unrecognizedValues": []
+      },
+      "evidence": [
+        {
+          "kind": "gh-aw-workflow",
+          "source": ".github/workflows/current.md"
+        },
+        {
+          "kind": "gh-aw-lock",
+          "source": ".github/workflows/current.lock.yml"
+        }
+      ],
+      "id": "workflow:.github/workflows/current.md",
+      "kind": "workflow",
+      "label": "current"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "activation": {
+          "roles": [
+            "admin",
+            "maintainer",
+            "write"
+          ],
+          "rolesDeclared": false,
+          "settings": {}
+        },
+        "bash": null,
+        "concurrency": null,
+        "custom": {
+          "jobs": [],
+          "steps": {}
+        },
+        "deprecated": [
+          {
+            "codemod": "permissions-read-to-read-all",
+            "field": "permissions: read",
+            "now": "permissions: read-all"
+          },
+          {
+            "codemod": "playwright-allowed-domains-migration",
+            "field": "tools.playwright.allowed_domains",
+            "now": "network.allowed"
+          }
+        ],
+        "description": null,
+        "engine": {
+          "declared": true,
+          "id": "codex",
+          "model": "o4",
+          "version": "1"
+        },
+        "findings": [
+          {
+            "kind": "lock-missing",
+            "message": "`daily.lock.yml` is missing: compile the workflow with `gh aw compile`."
+          },
+          {
+            "kind": "deprecated",
+            "message": "`permissions: read` is now `permissions: read-all`; `gh aw fix` moves it (`permissions-read-to-read-all`)."
+          },
+          {
+            "kind": "deprecated",
+            "message": "`tools.playwright.allowed_domains` is now `network.allowed`; `gh aw fix` moves it (`playwright-allowed-domains-migration`)."
+          }
+        ],
+        "github": {
+          "repos": null,
+          "settings": {},
+          "toolsets": [
+            "default"
+          ]
+        },
+        "imports": [],
+        "limits": {
+          "maxAiCredits": {
+            "declared": false,
+            "value": 1000
+          },
+          "maxDailyAiCredits": {
+            "declared": false,
+            "value": "unlimited"
+          },
+          "timeoutMinutes": {
+            "declared": false,
+            "value": 20
+          }
+        },
+        "lock": {
+          "path": ".github/workflows/daily.lock.yml",
+          "status": "missing"
+        },
+        "mcpServers": [],
+        "name": null,
+        "network": {
+          "allowed": [
+            "defaults",
+            "example.org"
+          ],
+          "blocked": [],
+          "declared": true
+        },
+        "path": ".github/workflows/daily.md",
+        "permissions": {
+          "all": "read"
+        },
+        "safeOutputs": {
+          "allowedDomains": null,
+          "handlers": [],
+          "jobs": [],
+          "sources": {},
+          "staged": false
+        },
+        "secrets": [],
+        "skills": [],
+        "sources": {},
+        "strict": true,
+        "tools": [
+          "github",
+          "playwright"
+        ],
+        "triggers": [
+          {
+            "event": "daily"
+          }
+        ],
+        "unrecognized": [],
+        "unrecognizedValues": []
+      },
+      "evidence": [
+        {
+          "kind": "gh-aw-workflow",
+          "source": ".github/workflows/daily.md"
+        }
+      ],
+      "id": "workflow:.github/workflows/daily.md",
+      "kind": "workflow",
+      "label": "daily"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "activation": {
+          "roles": [
+            "admin",
+            "maintainer",
+            "write"
+          ],
+          "rolesDeclared": false,
+          "settings": {}
+        },
+        "bash": null,
+        "concurrency": null,
+        "custom": {
+          "jobs": [],
+          "steps": {}
+        },
+        "deprecated": [],
+        "description": null,
+        "engine": {
+          "declared": false,
+          "id": "copilot"
+        },
+        "findings": [],
+        "github": {
+          "repos": null,
+          "settings": {},
+          "toolsets": []
+        },
+        "imports": [],
+        "limits": {
+          "maxAiCredits": {
+            "declared": false,
+            "value": 1000
+          },
+          "maxDailyAiCredits": {
+            "declared": false,
+            "value": "unlimited"
+          },
+          "timeoutMinutes": {
+            "declared": false,
+            "value": 20
+          }
+        },
+        "lock": {
+          "compiler": "dev",
+          "path": ".github/workflows/dev.lock.yml",
+          "status": "current"
+        },
+        "mcpServers": [],
+        "name": null,
+        "network": {
+          "allowed": [
+            "defaults"
+          ],
+          "blocked": [],
+          "declared": false
+        },
+        "path": ".github/workflows/dev.md",
+        "permissions": null,
+        "safeOutputs": {
+          "allowedDomains": null,
+          "handlers": [],
+          "jobs": [],
+          "sources": {},
+          "staged": false
+        },
+        "secrets": [],
+        "skills": [],
+        "sources": {},
+        "strict": true,
+        "tools": [],
+        "triggers": [
+          {
+            "event": "push"
+          }
+        ],
+        "unrecognized": [],
+        "unrecognizedValues": []
+      },
+      "evidence": [
+        {
+          "kind": "gh-aw-workflow",
+          "source": ".github/workflows/dev.md"
+        },
+        {
+          "kind": "gh-aw-lock",
+          "source": ".github/workflows/dev.lock.yml"
+        }
+      ],
+      "id": "workflow:.github/workflows/dev.md",
+      "kind": "workflow",
+      "label": "dev"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "activation": {
+          "roles": [
+            "maintainer"
+          ],
+          "rolesDeclared": true,
+          "settings": {
+            "reaction": "eyes",
+            "roles": "maintainer",
+            "stop-after": "+30d"
+          }
+        },
+        "bash": [
+          "*",
+          "ls"
+        ],
+        "concurrency": "everything-${{ github.ref }}",
+        "custom": {
+          "jobs": [
+            "setup"
+          ],
+          "steps": {
+            "postSteps": 1,
+            "preSteps": 2,
+            "steps": 1
+          }
+        },
+        "deprecated": [],
+        "description": "Reads every field",
+        "engine": {
+          "declared": true,
+          "id": "claude",
+          "model": "sonnet"
+        },
+        "findings": [
+          {
+            "kind": "lock-missing",
+            "message": "`everything.lock.yml` is missing: compile the workflow with `gh aw compile`."
+          },
+          {
+            "kind": "unrecognized",
+            "message": "gh-aw `v1.3.0` doesn't know `secret` in `shared/component.md`: a newer gh-aw's field, or one it rejects."
+          },
+          {
+            "kind": "unrecognized",
+            "message": "gh-aw `v1.3.0` doesn't know `unknown-nested` in `nested.md`: a newer gh-aw's field, or one it rejects."
+          }
+        ],
+        "github": {
+          "repos": [
+            "octo/a",
+            "octo/b"
+          ],
+          "settings": {
+            "allowed": [
+              "get_issue",
+              "list_issues"
+            ],
+            "lockdown": true,
+            "readOnly": true
+          },
+          "toolsets": [
+            "actions",
+            "issues"
+          ]
+        },
+        "imports": [
+          {
+            "classes": [],
+            "found": true,
+            "path": "shared/component.md",
+            "resolved": ".github/workflows/shared/component.md"
+          },
+          {
+            "classes": [],
+            "found": true,
+            "path": "nested.md",
+            "resolved": ".github/workflows/shared/nested.md",
+            "via": "shared/component.md"
+          },
+          {
+            "classes": [],
+            "found": true,
+            "path": "./shared/section.md#Tools",
+            "resolved": ".github/workflows/shared/section.md"
+          },
+          {
+            "classes": [],
+            "found": false,
+            "path": "shared/optional.md",
+            "resolved": ".github/workflows/shared/optional.md"
+          },
+          {
+            "agent": true,
+            "classes": [],
+            "found": true,
+            "path": ".github/agents/helper.md",
+            "resolved": ".github/agents/helper.md"
+          },
+          {
+            "classes": [],
+            "found": false,
+            "path": "owner/repo/remote.md@v1",
+            "resolved": ".github/workflows/owner/repo/remote.md@v1"
+          },
+          {
+            "classes": [],
+            "found": false,
+            "path": "../../outside.md"
+          }
+        ],
+        "limits": {
+          "maxAiCredits": {
+            "declared": true,
+            "value": 1000000
+          },
+          "maxDailyAiCredits": {
+            "declared": true,
+            "value": "unlimited"
+          },
+          "maxToolCalls": {
+            "declared": true,
+            "value": 80
+          },
+          "maxTurns": {
+            "declared": true,
+            "value": 12
+          },
+          "timeoutMinutes": {
+            "declared": true,
+            "value": 45
+          }
+        },
+        "lock": {
+          "path": ".github/workflows/everything.lock.yml",
+          "status": "missing"
+        },
+        "mcpServers": [
+          "docs",
+          "nested"
+        ],
+        "name": "Everything",
+        "network": {
+          "allowed": [
+            "*.example.com",
+            "defaults",
+            "node",
+            "python"
+          ],
+          "blocked": [
+            "tracker.example.com"
+          ],
+          "declared": true
+        },
+        "path": ".github/workflows/everything.md",
+        "permissions": {
+          "all": "write"
+        },
+        "safeOutputs": {
+          "allowedDomains": [
+            "example.com"
+          ],
+          "handlers": [
+            {
+              "kind": "add-comment",
+              "max": 1,
+              "maxDeclared": false
+            },
+            {
+              "allowed": [
+                "bug"
+              ],
+              "kind": "add-labels",
+              "max": 5,
+              "maxDeclared": false,
+              "maxLabels": 2
+            },
+            {
+              "kind": "call-workflow",
+              "max": 1,
+              "maxDeclared": false,
+              "workflows": "unverified.lock.yml"
+            },
+            {
+              "kind": "create-discussion",
+              "max": 1,
+              "maxDeclared": false
+            },
+            {
+              "kind": "create-issue",
+              "max": 3,
+              "targetRepo": "octo/tracker"
+            },
+            {
+              "kind": "dispatch-workflow",
+              "max": 1,
+              "maxDeclared": false,
+              "workflows": [
+                "current",
+                "legacy.md"
+              ]
+            },
+            {
+              "kind": "jira-add-comment"
+            }
+          ],
+          "jobs": [
+            "notify"
+          ],
+          "sources": {
+            "create-discussion": [
+              "shared/component.md"
+            ]
+          },
+          "staged": true
+        },
+        "secrets": [
+          "DOCS_TOKEN",
+          "QUOTED_KEY",
+          "SHARED"
+        ],
+        "skills": [
+          {
+            "classes": [],
+            "name": "skills/check-style",
+            "ref": "skills/check-style"
+          },
+          {
+            "classes": [],
+            "name": "octo/skills/lint",
+            "ref": "octo/skills/lint@abc"
+          }
+        ],
+        "sources": {
+          "bash:ls": [
+            "shared/component.md"
+          ],
+          "mcp:nested": [
+            "nested.md"
+          ],
+          "network:node": [
+            "shared/component.md"
+          ],
+          "toolsets:actions": [
+            "./shared/section.md#Tools"
+          ]
+        },
+        "strict": false,
+        "tools": [
+          "bash",
+          "edit",
+          "github"
+        ],
+        "triggers": [
+          {
+            "detail": "types: opened, labeled",
+            "event": "pull_request",
+            "filters": {
+              "types": [
+                "opened",
+                "labeled"
+              ]
+            }
+          },
+          {
+            "detail": "branches: main; paths-ignore: docs/**",
+            "event": "push",
+            "filters": {
+              "branches": [
+                "main"
+              ],
+              "paths-ignore": [
+                "docs/**"
+              ]
+            }
+          },
+          {
+            "detail": "0 9 * * 1",
+            "event": "schedule"
+          },
+          {
+            "detail": "ask",
+            "event": "slash_command"
+          },
+          {
+            "event": "workflow_dispatch"
+          }
+        ],
+        "unrecognized": [
+          "shared/component.md: secret",
+          "nested.md: unknown-nested"
+        ],
+        "unrecognizedValues": [
+          {
+            "field": "secret",
+            "value": "${{ secrets.SHARED }}",
+            "via": "shared/component.md"
+          },
+          {
+            "field": "unknown-nested",
+            "value": 1,
+            "via": "nested.md"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "gh-aw-workflow",
+          "source": ".github/workflows/everything.md"
+        },
+        {
+          "kind": "gh-aw-import",
+          "source": ".github/workflows/shared/component.md"
+        },
+        {
+          "kind": "gh-aw-import",
+          "source": ".github/workflows/shared/nested.md"
+        },
+        {
+          "kind": "gh-aw-import",
+          "source": ".github/workflows/shared/section.md"
+        },
+        {
+          "kind": "gh-aw-import",
+          "source": ".github/agents/helper.md"
+        }
+      ],
+      "id": "workflow:.github/workflows/everything.md",
+      "kind": "workflow",
+      "label": "everything"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "activation": {
+          "roles": [
+            "admin",
+            "maintainer",
+            "write"
+          ],
+          "rolesDeclared": false,
+          "settings": {}
+        },
+        "bash": [
+          "ls"
+        ],
+        "concurrency": null,
+        "custom": {
+          "jobs": [],
+          "steps": {}
+        },
+        "deprecated": [],
+        "description": null,
+        "engine": {
+          "declared": false,
+          "id": "copilot"
+        },
+        "findings": [
+          {
+            "kind": "lock-stale",
+            "message": "`inlined.lock.yml` is stale: its front matter or imports changed since it was compiled; run `gh aw compile`."
+          },
+          {
+            "kind": "unrecognized",
+            "message": "gh-aw `v1.3.0` doesn't know `secret` in `shared/component.md`: a newer gh-aw's field, or one it rejects."
+          },
+          {
+            "kind": "unrecognized",
+            "message": "gh-aw `v1.3.0` doesn't know `unknown-nested` in `nested.md`: a newer gh-aw's field, or one it rejects."
+          }
+        ],
+        "github": {
+          "repos": null,
+          "settings": {},
+          "toolsets": []
+        },
+        "imports": [
+          {
+            "classes": [],
+            "found": true,
+            "path": "shared/component.md",
+            "resolved": ".github/workflows/shared/component.md"
+          },
+          {
+            "classes": [],
+            "found": true,
+            "path": "nested.md",
+            "resolved": ".github/workflows/shared/nested.md",
+            "via": "shared/component.md"
+          }
+        ],
+        "limits": {
+          "maxAiCredits": {
+            "declared": false,
+            "value": 1000
+          },
+          "maxDailyAiCredits": {
+            "declared": false,
+            "value": "unlimited"
+          },
+          "timeoutMinutes": {
+            "declared": false,
+            "value": 20
+          }
+        },
+        "lock": {
+          "body": "changed",
+          "compiler": "v1.3.0",
+          "path": ".github/workflows/inlined.lock.yml",
+          "status": "stale"
+        },
+        "mcpServers": [
+          "nested"
+        ],
+        "name": null,
+        "network": {
+          "allowed": [
+            "defaults",
+            "node"
+          ],
+          "blocked": [],
+          "declared": false
+        },
+        "path": ".github/workflows/inlined.md",
+        "permissions": null,
+        "safeOutputs": {
+          "allowedDomains": null,
+          "handlers": [
+            {
+              "kind": "add-comment",
+              "max": 9
+            },
+            {
+              "kind": "create-discussion",
+              "max": 1,
+              "maxDeclared": false
+            }
+          ],
+          "jobs": [],
+          "sources": {
+            "add-comment": [
+              "shared/component.md"
+            ],
+            "create-discussion": [
+              "shared/component.md"
+            ]
+          },
+          "staged": false
+        },
+        "secrets": [
+          "SHARED"
+        ],
+        "skills": [],
+        "sources": {
+          "bash:ls": [
+            "shared/component.md"
+          ],
+          "mcp:nested": [
+            "nested.md"
+          ],
+          "network:node": [
+            "shared/component.md"
+          ],
+          "tools:bash": [
+            "shared/component.md"
+          ]
+        },
+        "strict": true,
+        "tools": [
+          "bash"
+        ],
+        "triggers": [
+          {
+            "event": "push"
+          }
+        ],
+        "unrecognized": [
+          "shared/component.md: secret",
+          "nested.md: unknown-nested"
+        ],
+        "unrecognizedValues": [
+          {
+            "field": "secret",
+            "value": "${{ secrets.SHARED }}",
+            "via": "shared/component.md"
+          },
+          {
+            "field": "unknown-nested",
+            "value": 1,
+            "via": "nested.md"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "gh-aw-workflow",
+          "source": ".github/workflows/inlined.md"
+        },
+        {
+          "kind": "gh-aw-import",
+          "source": ".github/workflows/shared/component.md"
+        },
+        {
+          "kind": "gh-aw-import",
+          "source": ".github/workflows/shared/nested.md"
+        },
+        {
+          "kind": "gh-aw-lock",
+          "source": ".github/workflows/inlined.lock.yml"
+        }
+      ],
+      "id": "workflow:.github/workflows/inlined.md",
+      "kind": "workflow",
+      "label": "inlined"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "activation": {
+          "roles": [
+            "admin",
+            "maintainer",
+            "write"
+          ],
+          "rolesDeclared": false,
+          "settings": {}
+        },
+        "bash": null,
+        "concurrency": null,
+        "custom": {
+          "jobs": [],
+          "steps": {}
+        },
+        "deprecated": [],
+        "description": null,
+        "engine": {
+          "declared": false,
+          "id": "copilot"
+        },
+        "findings": [
+          {
+            "kind": "lock-stale",
+            "message": "`legacy.lock.yml` is stale: its front matter or imports changed since it was compiled; run `gh aw compile`."
+          }
+        ],
+        "github": {
+          "repos": null,
+          "settings": {},
+          "toolsets": []
+        },
+        "imports": [],
+        "limits": {
+          "maxAiCredits": {
+            "declared": false,
+            "value": 1000
+          },
+          "maxDailyAiCredits": {
+            "declared": false,
+            "value": "unlimited"
+          },
+          "timeoutMinutes": {
+            "declared": false,
+            "value": 20
+          }
+        },
+        "lock": {
+          "compiler": "v0.50.0",
+          "path": ".github/workflows/legacy.lock.yml",
+          "status": "stale"
+        },
+        "mcpServers": [],
+        "name": null,
+        "network": {
+          "allowed": [
+            "defaults"
+          ],
+          "blocked": [],
+          "declared": false
+        },
+        "path": ".github/workflows/legacy.md",
+        "permissions": null,
+        "safeOutputs": {
+          "allowedDomains": null,
+          "handlers": [],
+          "jobs": [],
+          "sources": {},
+          "staged": false
+        },
+        "secrets": [],
+        "skills": [],
+        "sources": {},
+        "strict": true,
+        "tools": [],
+        "triggers": [
+          {
+            "event": "issues"
+          }
+        ],
+        "unrecognized": [],
+        "unrecognizedValues": []
+      },
+      "evidence": [
+        {
+          "kind": "gh-aw-workflow",
+          "source": ".github/workflows/legacy.md"
+        },
+        {
+          "kind": "gh-aw-lock",
+          "source": ".github/workflows/legacy.lock.yml"
+        }
+      ],
+      "id": "workflow:.github/workflows/legacy.md",
+      "kind": "workflow",
+      "label": "legacy"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "activation": {
+          "roles": [
+            "admin",
+            "maintainer",
+            "write"
+          ],
+          "rolesDeclared": false,
+          "settings": {}
+        },
+        "bash": null,
+        "concurrency": null,
+        "custom": {
+          "jobs": [],
+          "steps": {}
+        },
+        "deprecated": [],
+        "description": null,
+        "engine": {
+          "declared": false,
+          "id": "copilot"
+        },
+        "findings": [
+          {
+            "kind": "newer-compiler",
+            "message": "Compiled by gh-aw `v9.0.0`, newer than `v1.3.0`, the release whose front matter this extractor knows: fields it doesn't know are listed as unrecognized."
+          }
+        ],
+        "github": {
+          "repos": null,
+          "settings": {},
+          "toolsets": []
+        },
+        "imports": [],
+        "limits": {
+          "maxAiCredits": {
+            "declared": false,
+            "value": 1000
+          },
+          "maxDailyAiCredits": {
+            "declared": false,
+            "value": "unlimited"
+          },
+          "timeoutMinutes": {
+            "declared": false,
+            "value": 20
+          }
+        },
+        "lock": {
+          "compiler": "v9.0.0",
+          "path": ".github/workflows/newer.lock.yml",
+          "status": "current"
+        },
+        "mcpServers": [],
+        "name": null,
+        "network": {
+          "allowed": [
+            "defaults"
+          ],
+          "blocked": [],
+          "declared": false
+        },
+        "path": ".github/workflows/newer.md",
+        "permissions": null,
+        "safeOutputs": {
+          "allowedDomains": null,
+          "handlers": [],
+          "jobs": [],
+          "sources": {},
+          "staged": false
+        },
+        "secrets": [],
+        "skills": [],
+        "sources": {},
+        "strict": true,
+        "tools": [],
+        "triggers": [
+          {
+            "event": "push"
+          }
+        ],
+        "unrecognized": [],
+        "unrecognizedValues": []
+      },
+      "evidence": [
+        {
+          "kind": "gh-aw-workflow",
+          "source": ".github/workflows/newer.md"
+        },
+        {
+          "kind": "gh-aw-lock",
+          "source": ".github/workflows/newer.lock.yml"
+        }
+      ],
+      "id": "workflow:.github/workflows/newer.md",
+      "kind": "workflow",
+      "label": "newer"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "findings": [
+          {
+            "kind": "invalid",
+            "message": "Its front matter can't be read, so gh-aw can't compile it: front matter must be a mapping"
+          }
+        ],
+        "path": ".github/workflows/not-a-mapping.md"
+      },
+      "evidence": [
+        {
+          "kind": "gh-aw-workflow",
+          "source": ".github/workflows/not-a-mapping.md"
+        }
+      ],
+      "id": "workflow:.github/workflows/not-a-mapping.md",
+      "kind": "workflow",
+      "label": "not-a-mapping"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "activation": {
+          "roles": [
+            "admin",
+            "maintainer",
+            "write"
+          ],
+          "rolesDeclared": false,
+          "settings": {
+            "stale-check": "full"
+          }
+        },
+        "bash": null,
+        "concurrency": null,
+        "custom": {
+          "jobs": [],
+          "steps": {}
+        },
+        "deprecated": [],
+        "description": null,
+        "engine": {
+          "declared": false,
+          "id": "copilot"
+        },
+        "findings": [
+          {
+            "kind": "lock-stale",
+            "message": "`prompt-full.lock.yml` is stale: its prompt changed since it was compiled; run `gh aw compile`."
+          }
+        ],
+        "github": {
+          "repos": null,
+          "settings": {},
+          "toolsets": []
+        },
+        "group": "prompt",
+        "imports": [],
+        "limits": {
+          "maxAiCredits": {
+            "declared": false,
+            "value": 1000
+          },
+          "maxDailyAiCredits": {
+            "declared": false,
+            "value": "unlimited"
+          },
+          "timeoutMinutes": {
+            "declared": false,
+            "value": 20
+          }
+        },
+        "lock": {
+          "body": "changed",
+          "compiler": "v1.3.0",
+          "path": ".github/workflows/prompt-full.lock.yml",
+          "status": "stale"
+        },
+        "mcpServers": [],
+        "name": null,
+        "network": {
+          "allowed": [
+            "defaults"
+          ],
+          "blocked": [],
+          "declared": false
+        },
+        "path": ".github/workflows/prompt-full.md",
+        "permissions": null,
+        "safeOutputs": {
+          "allowedDomains": null,
+          "handlers": [],
+          "jobs": [],
+          "sources": {},
+          "staged": false
+        },
+        "secrets": [],
+        "skills": [],
+        "sources": {},
+        "strict": true,
+        "tools": [],
+        "triggers": [
+          {
+            "event": "push"
+          }
+        ],
+        "unrecognized": [],
+        "unrecognizedValues": []
+      },
+      "evidence": [
+        {
+          "kind": "gh-aw-workflow",
+          "source": ".github/workflows/prompt-full.md"
+        },
+        {
+          "kind": "gh-aw-lock",
+          "source": ".github/workflows/prompt-full.lock.yml"
+        }
+      ],
+      "id": "workflow:.github/workflows/prompt-full.md",
+      "kind": "workflow",
+      "label": "prompt-full"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "activation": {
+          "roles": [
+            "admin",
+            "maintainer",
+            "write"
+          ],
+          "rolesDeclared": false,
+          "settings": {}
+        },
+        "bash": null,
+        "concurrency": null,
+        "custom": {
+          "jobs": [],
+          "steps": {}
+        },
+        "deprecated": [],
+        "description": null,
+        "engine": {
+          "declared": false,
+          "id": "copilot"
+        },
+        "findings": [],
+        "github": {
+          "repos": null,
+          "settings": {},
+          "toolsets": []
+        },
+        "group": "prompt",
+        "imports": [],
+        "limits": {
+          "maxAiCredits": {
+            "declared": false,
+            "value": 1000
+          },
+          "maxDailyAiCredits": {
+            "declared": false,
+            "value": "unlimited"
+          },
+          "timeoutMinutes": {
+            "declared": false,
+            "value": 20
+          }
+        },
+        "lock": {
+          "body": "changed",
+          "compiler": "v1.3.0",
+          "path": ".github/workflows/prompt.lock.yml",
+          "status": "current"
+        },
+        "mcpServers": [],
+        "name": null,
+        "network": {
+          "allowed": [
+            "defaults"
+          ],
+          "blocked": [],
+          "declared": false
+        },
+        "path": ".github/workflows/prompt.md",
+        "permissions": null,
+        "safeOutputs": {
+          "allowedDomains": null,
+          "handlers": [],
+          "jobs": [],
+          "sources": {},
+          "staged": false
+        },
+        "secrets": [],
+        "skills": [],
+        "sources": {},
+        "strict": true,
+        "tools": [],
+        "triggers": [
+          {
+            "event": "push"
+          }
+        ],
+        "unrecognized": [],
+        "unrecognizedValues": []
+      },
+      "evidence": [
+        {
+          "kind": "gh-aw-workflow",
+          "source": ".github/workflows/prompt.md"
+        },
+        {
+          "kind": "gh-aw-lock",
+          "source": ".github/workflows/prompt.lock.yml"
+        }
+      ],
+      "id": "workflow:.github/workflows/prompt.md",
+      "kind": "workflow",
+      "label": "prompt"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "activation": {
+          "roles": [
+            "admin",
+            "maintainer",
+            "write"
+          ],
+          "rolesDeclared": false,
+          "settings": {}
+        },
+        "bash": null,
+        "concurrency": null,
+        "custom": {
+          "jobs": [],
+          "steps": {}
+        },
+        "deprecated": [],
+        "description": null,
+        "engine": {
+          "declared": false,
+          "id": "copilot"
+        },
+        "findings": [
+          {
+            "kind": "lock-stale",
+            "message": "`runtime.lock.yml` is stale: its front matter or imports changed since it was compiled; run `gh aw compile`."
+          }
+        ],
+        "github": {
+          "repos": null,
+          "settings": {},
+          "toolsets": []
+        },
+        "imports": [],
+        "limits": {
+          "maxAiCredits": {
+            "declared": false,
+            "value": 1000
+          },
+          "maxDailyAiCredits": {
+            "declared": false,
+            "value": "unlimited"
+          },
+          "timeoutMinutes": {
+            "declared": false,
+            "value": 20
+          }
+        },
+        "lock": {
+          "body": "changed",
+          "compiler": "v1.3.0",
+          "path": ".github/workflows/runtime.lock.yml",
+          "status": "stale"
+        },
+        "mcpServers": [],
+        "name": null,
+        "network": {
+          "allowed": [
+            "defaults"
+          ],
+          "blocked": [],
+          "declared": false
+        },
+        "path": ".github/workflows/runtime.md",
+        "permissions": null,
+        "safeOutputs": {
+          "allowedDomains": null,
+          "handlers": [],
+          "jobs": [],
+          "sources": {},
+          "staged": false
+        },
+        "secrets": [],
+        "skills": [],
+        "sources": {},
+        "strict": true,
+        "tools": [],
+        "triggers": [
+          {
+            "event": "push"
+          }
+        ],
+        "unrecognized": [],
+        "unrecognizedValues": []
+      },
+      "evidence": [
+        {
+          "kind": "gh-aw-workflow",
+          "source": ".github/workflows/runtime.md"
+        },
+        {
+          "kind": "gh-aw-lock",
+          "source": ".github/workflows/runtime.lock.yml"
+        }
+      ],
+      "id": "workflow:.github/workflows/runtime.md",
+      "kind": "workflow",
+      "label": "runtime"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "findings": [
+          {
+            "kind": "invalid",
+            "message": "Its front matter can't be read, so gh-aw can't compile it: its front matter has no closing '---' line"
+          }
+        ],
+        "path": ".github/workflows/unclosed.md"
+      },
+      "evidence": [
+        {
+          "kind": "gh-aw-workflow",
+          "source": ".github/workflows/unclosed.md"
+        }
+      ],
+      "id": "workflow:.github/workflows/unclosed.md",
+      "kind": "workflow",
+      "label": "unclosed"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "activation": {
+          "roles": [
+            "admin",
+            "maintainer",
+            "write"
+          ],
+          "rolesDeclared": false,
+          "settings": {}
+        },
+        "bash": null,
+        "concurrency": null,
+        "custom": {
+          "jobs": [],
+          "steps": {}
+        },
+        "deprecated": [],
+        "description": null,
+        "engine": {
+          "declared": false,
+          "id": "copilot"
+        },
+        "findings": [
+          {
+            "kind": "lock-unverified",
+            "message": "Whether `unverified.lock.yml` is current can't be told: it records no source hash."
+          }
+        ],
+        "github": {
+          "repos": null,
+          "settings": {},
+          "toolsets": []
+        },
+        "imports": [],
+        "limits": {
+          "maxAiCredits": {
+            "declared": false,
+            "value": 1000
+          },
+          "maxDailyAiCredits": {
+            "declared": false,
+            "value": "unlimited"
+          },
+          "timeoutMinutes": {
+            "declared": false,
+            "value": 20
+          }
+        },
+        "lock": {
+          "path": ".github/workflows/unverified.lock.yml",
+          "reason": "its header records no front matter hash",
+          "status": "unverified"
+        },
+        "mcpServers": [],
+        "name": null,
+        "network": {
+          "allowed": [
+            "defaults"
+          ],
+          "blocked": [],
+          "declared": false
+        },
+        "path": ".github/workflows/unverified.md",
+        "permissions": null,
+        "safeOutputs": {
+          "allowedDomains": null,
+          "handlers": [],
+          "jobs": [],
+          "sources": {},
+          "staged": false
+        },
+        "secrets": [],
+        "skills": [],
+        "sources": {},
+        "strict": true,
+        "tools": [],
+        "triggers": [
+          {
+            "event": "issues"
+          }
+        ],
+        "unrecognized": [],
+        "unrecognizedValues": []
+      },
+      "evidence": [
+        {
+          "kind": "gh-aw-workflow",
+          "source": ".github/workflows/unverified.md"
+        },
+        {
+          "kind": "gh-aw-lock",
+          "source": ".github/workflows/unverified.lock.yml"
+        }
+      ],
+      "id": "workflow:.github/workflows/unverified.md",
+      "kind": "workflow",
+      "label": "unverified"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "workflows": [
+          "prompt",
+          "prompt-full"
+        ]
+      },
+      "id": "group:prompt",
+      "kind": "group",
+      "label": "prompt"
+    }
+  ],
+  "metadata": {
+    "compilers": [
+      "dev",
+      "v0.50.0",
+      "v1.3.0",
+      "v9.0.0"
+    ],
+    "engine": "gh-aw",
+    "ghAw": {
+      "commit": "789cc9c2da60fca3b4e0396591c7179be3b5d9eb",
+      "release": "v1.3.0",
+      "schema": "https://github.com/github/gh-aw/blob/v1.3.0/pkg/parser/schemas/main_workflow_schema.json"
+    },
+    "limitations": [
+      "The front matter as declared, merged with local imports: gh-aw's compiler isn't run, so natural-language triggers stay as written and defaults gh-aw fills in are shown only where noted.",
+      "Imports from other repositories are listed but not read; gh-aw fetches them when it compiles."
+    ],
+    "workflows": 14
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "workflow:.github/workflows/everything.md",
+      "id": "dispatches:workflow%3A.github%2Fworkflows%2Feverything.md:workflow%3A.github%2Fworkflows%2Fcurrent.md",
+      "kind": "dispatches",
+      "to": "workflow:.github/workflows/current.md"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "workflow:.github/workflows/everything.md",
+      "id": "dispatches:workflow%3A.github%2Fworkflows%2Feverything.md:workflow%3A.github%2Fworkflows%2Flegacy.md",
+      "kind": "dispatches",
+      "to": "workflow:.github/workflows/legacy.md"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "workflow:.github/workflows/everything.md",
+      "id": "dispatches:workflow%3A.github%2Fworkflows%2Feverything.md:workflow%3A.github%2Fworkflows%2Funverified.md",
+      "kind": "dispatches",
+      "to": "workflow:.github/workflows/unverified.md"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "group:prompt",
+      "id": "contains:group%3Aprompt:workflow%3A.github%2Fworkflows%2Fprompt-full.md",
+      "kind": "contains",
+      "to": "workflow:.github/workflows/prompt-full.md"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "group:prompt",
+      "id": "contains:group%3Aprompt:workflow%3A.github%2Fworkflows%2Fprompt.md",
+      "kind": "contains",
+      "to": "workflow:.github/workflows/prompt.md"
+    }
+  ],
+  "schema": "architecture/v0",
+  "vocabularies": [
+    "agentic-workflows/v0"
+  ]
+}

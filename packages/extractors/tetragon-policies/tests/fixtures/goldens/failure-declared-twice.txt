@@ -1,0 +1,1 @@
+In policy.yaml: TracingPolicy p is declared more than once (first in policy.yaml, again in policy.yaml)

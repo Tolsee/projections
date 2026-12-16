@@ -2636,9 +2636,9 @@ test('annotations and the summary say to record a moved exception, not remove it
   const annotations = verificationAnnotations(manifest, verifications)
   const rule = id => annotations.filter(line => line.includes(`title=Rule ${id} (services)`)).map(line => line.split('::').at(-1))
   assert.deepEqual(rule('ui-never-uses-db'), [
-    "\x60ui-dashboard\x60 depends \x60db\x60: the rule's \x60from\x60 never reaches the rule's \x60to\x60 (ui-never-uses-db).",
-    "\x60ui-reports\x60 depends \x60db\x60: the rule's \x60from\x60 never reaches the rule's \x60to\x60 (ui-never-uses-db). The entry at /rules/0/exceptions/1 matches but doesn't accept it: a relationship of the violation is outside the entry's \x60via\x60.",
-    "\x60ui-settings\x60 depends \x60db\x60: the rule's \x60from\x60 never reaches the rule's \x60to\x60 (ui-never-uses-db).",
+    '\x60ui-dashboard\x60 depends on \x60db\x60 directly (ui-never-uses-db). The UI reaches the database only through the API.',
+    "\x60ui-reports\x60 depends on \x60db\x60 directly (ui-never-uses-db). The UI reaches the database only through the API. The entry at /rules/0/exceptions/1 matches but doesn't accept it: a relationship of the violation is outside the entry's \x60via\x60.",
+    '\x60ui-settings\x60 depends on \x60db\x60 directly (ui-never-uses-db). The UI reaches the database only through the API.',
     'The exception at /rules/0/exceptions/2 matches no violation: the debt it recorded is gone, so remove it (projections enforce --record).',
     'The exception at /rules/0/exceptions/3 names items the extraction declares renamed (ui-old → ui-dashboard); projections enforce --record moves it, keeping its reason.',
   ])

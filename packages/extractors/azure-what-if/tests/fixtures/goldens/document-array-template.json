@@ -1,0 +1,109 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "provider": "Microsoft.Resources",
+        "type": "Microsoft.Resources/resourceGroups"
+      },
+      "id": "/subscriptions/4f6c2b1e-9a3d-4c57-8e21-6b0d9f3a7c45/resourcegroups/rg-shop-prod",
+      "kind": "resource-group",
+      "label": "rg-shop-prod"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "address": "/subscriptions/4f6c2b1e-9a3d-4c57-8e21-6b0d9f3a7c45/resourceGroups/rg-shop-prod/providers/Microsoft.Web/serverfarms/plan",
+        "managed": false,
+        "provider": "Microsoft.Web",
+        "type": "Microsoft.Web/serverfarms",
+        "values": {
+          "properties": {},
+          "sku": {
+            "name": "P1v3"
+          }
+        }
+      },
+      "id": "/subscriptions/4f6c2b1e-9a3d-4c57-8e21-6b0d9f3a7c45/resourcegroups/rg-shop-prod/providers/microsoft.web/serverfarms/plan",
+      "kind": "resource",
+      "label": "plan"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "address": "/subscriptions/4f6c2b1e-9a3d-4c57-8e21-6b0d9f3a7c45/resourceGroups/rg-shop-prod/providers/Microsoft.Web/sites/app",
+        "provider": "Microsoft.Web",
+        "type": "Microsoft.Web/sites",
+        "unsupportedReason": "Nested template",
+        "values": {
+          "location": "westeurope",
+          "properties": {
+            "keyVaultReferenceIdentity": "(sensitive value)",
+            "serverFarmId": "/subscriptions/4f6c2b1e-9a3d-4c57-8e21-6b0d9f3a7c45/resourceGroups/rg-shop-prod/providers/Microsoft.Web/serverfarms/plan",
+            "siteConfig": {
+              "appSettings": [
+                {
+                  "name": "Password",
+                  "value": "(known after deployment)"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "id": "/subscriptions/4f6c2b1e-9a3d-4c57-8e21-6b0d9f3a7c45/resourcegroups/rg-shop-prod/providers/microsoft.web/sites/app",
+      "kind": "resource",
+      "label": "app"
+    }
+  ],
+  "metadata": {
+    "destroyed": [
+      "/subscriptions/4f6c2b1e-9a3d-4c57-8e21-6b0d9f3a7c45/resourceGroups/rg-shop-prod/providers/Microsoft.Web/sites/old"
+    ],
+    "externalReferences": 0,
+    "limitations": [
+      "References are resource IDs found in resource properties, attached to the nearest listed resource.",
+      "ARM marks no values sensitive: properties whose names say they hold secrets are replaced, other secrets cannot be detected.",
+      "Template expressions ARM cannot evaluate before deployment are shown as (known after deployment).",
+      "ARM does not predict replacement; Deploy means ARM cannot tell whether properties change."
+    ],
+    "source": "Azure Resource Manager what-if",
+    "sourceConfidence": "authoritative",
+    "unmatchedTemplateDependencies": 2
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "/subscriptions/4f6c2b1e-9a3d-4c57-8e21-6b0d9f3a7c45/resourcegroups/rg-shop-prod",
+      "id": "contains:%2Fsubscriptions%2F4f6c2b1e-9a3d-4c57-8e21-6b0d9f3a7c45%2Fresourcegroups%2Frg-shop-prod:%2Fsubscriptions%2F4f6c2b1e-9a3d-4c57-8e21-6b0d9f3a7c45%2Fresourcegroups%2Frg-shop-prod%2Fproviders%2Fmicrosoft.web%2Fserverfarms%2Fplan",
+      "kind": "contains",
+      "to": "/subscriptions/4f6c2b1e-9a3d-4c57-8e21-6b0d9f3a7c45/resourcegroups/rg-shop-prod/providers/microsoft.web/serverfarms/plan"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "/subscriptions/4f6c2b1e-9a3d-4c57-8e21-6b0d9f3a7c45/resourcegroups/rg-shop-prod",
+      "id": "contains:%2Fsubscriptions%2F4f6c2b1e-9a3d-4c57-8e21-6b0d9f3a7c45%2Fresourcegroups%2Frg-shop-prod:%2Fsubscriptions%2F4f6c2b1e-9a3d-4c57-8e21-6b0d9f3a7c45%2Fresourcegroups%2Frg-shop-prod%2Fproviders%2Fmicrosoft.web%2Fsites%2Fapp",
+      "kind": "contains",
+      "to": "/subscriptions/4f6c2b1e-9a3d-4c57-8e21-6b0d9f3a7c45/resourcegroups/rg-shop-prod/providers/microsoft.web/sites/app"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "attributes": [
+          "serverFarmId"
+        ],
+        "dependsOn": true
+      },
+      "from": "/subscriptions/4f6c2b1e-9a3d-4c57-8e21-6b0d9f3a7c45/resourcegroups/rg-shop-prod/providers/microsoft.web/sites/app",
+      "id": "references:%2Fsubscriptions%2F4f6c2b1e-9a3d-4c57-8e21-6b0d9f3a7c45%2Fresourcegroups%2Frg-shop-prod%2Fproviders%2Fmicrosoft.web%2Fsites%2Fapp:%2Fsubscriptions%2F4f6c2b1e-9a3d-4c57-8e21-6b0d9f3a7c45%2Fresourcegroups%2Frg-shop-prod%2Fproviders%2Fmicrosoft.web%2Fserverfarms%2Fplan",
+      "kind": "references",
+      "to": "/subscriptions/4f6c2b1e-9a3d-4c57-8e21-6b0d9f3a7c45/resourcegroups/rg-shop-prod/providers/microsoft.web/serverfarms/plan"
+    }
+  ],
+  "schema": "architecture/v0",
+  "vocabularies": [
+    "infrastructure/v0"
+  ]
+}

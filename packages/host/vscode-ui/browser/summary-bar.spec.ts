@@ -224,3 +224,43 @@ test("a tab's job spins", async ({page}) => {
   // Leaves the spinning page, so a traced run doesn't keep capturing it.
   await page.goto('about:blank')
 })
+
+for (const theme of ['dark-modern', 'light-modern'] as const) {
+  test(`${theme}: structural rules as the Inspector shows them, required and advisory apart, in VS Code's controls`, async ({page}) => {
+    await open(page, 'structural-rules', theme)
+    await expect(bar(page).locator('[data-verification]')).toHaveAttribute('data-verification', 'fail')
+    const toggle = bar(page).locator('.phv-violations-toggle')
+    await expect(toggle).toHaveText(/^\d+ rule violations?$/u)
+    await toggle.click()
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+    await toggle.click()
+    await bar(page).getByRole('button', {name: 'Structural rules', exact: true}).click()
+    const panel = page.getByRole('dialog', {name: 'Structural rules'})
+    await expect(panel).toContainText('Structural rules: Fails')
+    await expect(panel).toContainText('Across several items')
+    await expect(panel).toContainText('Not declared complete: data.docs')
+    // Each violation's standing in words, and as Problems draws it: required the error, advisory the warning.
+    const standing = (level: string) => panel.locator(`.phv-rule-violation[data-level="${level}"]:not([data-excepted])`).first()
+    await expect(standing('required')).toContainText('Required')
+    await expect(standing('required').locator('.codicon-error')).toBeVisible()
+    await expect(standing('advisory')).toContainText('Advisory')
+    await expect(standing('advisory').locator('.codicon-warning')).toBeVisible()
+    const colors = await panel.evaluate(element => {
+      const color = (selector: string) => {
+        const found = element.querySelector(selector)
+        return found ? getComputedStyle(found).color : ''
+      }
+      return [
+        color('.phv-rule-violation[data-level="required"]:not([data-excepted]) .codicon'),
+        color('.phv-rule-violation[data-level="advisory"]:not([data-excepted]) .codicon'),
+      ]
+    })
+    expect(colors[0]).not.toBe(colors[1])
+    // An excepted violation is muted, with its exception's reason.
+    await expect(panel.locator('.phv-rule-violation[data-excepted]')).toContainText('Reason: Shared by every team.')
+    // Showing an item from the panel selects it and opens its details, which list the rules it breaks.
+    await panel.locator('[data-violation-item]').first().click()
+    await expect(panel).toBeHidden()
+    await expect(page.locator('[data-detail-card] .phv-details-rules')).toContainText('Structural rules it breaks')
+  })
+}

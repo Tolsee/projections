@@ -8,6 +8,7 @@ mod must;
 mod never;
 mod only;
 mod reads;
+mod relations;
 mod select;
 mod values;
 
@@ -268,20 +269,15 @@ impl Subject<'_> {
         pairs
     }
 
-    pub(super) fn kinds_of(&self, indexes: &[usize]) -> String {
+    /// What relates `source` to `target` through the relationships at `indexes`, as a clause: `` `a` depends on `b` ``,
+    /// with `suffix` after the target (`relations::clause`).
+    pub(super) fn relation(&self, source: usize, target: usize, indexes: &[usize], suffix: &str) -> String {
         let kinds: BTreeSet<&str> = indexes
             .iter()
             .map(|&index| self.relationships[index]["kind"].as_str().unwrap_or_default())
             .collect();
-        and_list(&kinds.into_iter().map(str::to_owned).collect::<Vec<_>>())
-    }
-
-    pub(super) fn selector_name(selector: &Option<Ref<EntitySelector>>, fallback: &str) -> String {
-        match selector {
-            Some(Ref::Named(name)) => code(name),
-            Some(Ref::Inline(_)) => format!("the rule's `{fallback}`"),
-            None => "anything".into(),
-        }
+        let kinds: Vec<&str> = kinds.into_iter().collect();
+        relations::clause(&code(self.entity_name(source)), &code(self.entity_name(target)), &kinds, suffix)
     }
 
     /// One violation between a pair of entities. `path` is the entities from `source` to `target` a `never` rule

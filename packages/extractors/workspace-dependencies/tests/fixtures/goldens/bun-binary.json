@@ -1,0 +1,67 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "app",
+        "path": ".",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "package.json"
+        }
+      ],
+      "id": "workspace-root",
+      "kind": "package",
+      "label": "app"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "left-pad"
+      },
+      "id": "package:left-pad",
+      "kind": "external-package",
+      "label": "left-pad"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "bun.lockb is Bun's binary lockfile, which isn't read, so dependencies show their declared ranges without resolved versions. Bun 1.2 and newer write the text lockfile bun.lock: run `bun install --save-text-lockfile` once to switch."
+    ],
+    "lockfile": null,
+    "packageManager": "bun",
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": "^1.3.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "package.json"
+        }
+      ],
+      "from": "workspace-root",
+      "id": "dependency:[\".\",\"dependencies\",\"left-pad\"]",
+      "kind": "dependencies",
+      "label": "^1.3.0",
+      "to": "package:left-pad"
+    }
+  ],
+  "schema": "graph/v0"
+}

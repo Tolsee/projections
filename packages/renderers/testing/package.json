@@ -1,6 +1,6 @@
 {
   "name": "@githubnext/projections-renderer-testing",
-  "version": "0.7.0-rc.4",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -30,8 +30,8 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@githubnext/projections-renderer-sdk": "0.7.0-rc.4",
-    "@githubnext/projections-schemas": "0.7.0-rc.4"
+    "@githubnext/projections-renderer-sdk": "0.7.0",
+    "@githubnext/projections-schemas": "0.7.0"
   },
   "peerDependencies": {
     "@playwright/test": "^1.55.0"

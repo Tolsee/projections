@@ -1,0 +1,193 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "replace": "../local",
+        "version": "v0.0.0-00010101000000-000000000000"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 9
+          },
+          "source": "go.mod"
+        }
+      ],
+      "id": "package:example.com%2Flocal",
+      "kind": "package",
+      "label": "example.com/local"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "replace": "example.com/fork v1.2.1",
+        "version": "v1.2.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 10
+          },
+          "source": "go.mod"
+        }
+      ],
+      "id": "package:example.com%2Fpinned",
+      "kind": "package",
+      "label": "example.com/pinned"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v0.9.1"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 6
+          },
+          "source": "go.mod"
+        }
+      ],
+      "id": "package:github.com%2Fpkg%2Ferrors",
+      "kind": "package",
+      "label": "github.com/pkg/errors"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v0.3.7"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 7
+          },
+          "source": "go.mod"
+        }
+      ],
+      "id": "package:golang.org%2Fx%2Ftext",
+      "kind": "package",
+      "label": "golang.org/x/text"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "exclude": [
+          "github.com/pkg/errors@v0.9.0",
+          "golang.org/x/text@v0.3.6"
+        ],
+        "go": "1.16",
+        "path": ".",
+        "tools": [
+          "example.com/gen",
+          "golang.org/x/tools/cmd/stringer"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "go.mod"
+        }
+      ],
+      "id": "project-root",
+      "kind": "project",
+      "label": "example.com/legacy"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "go.mod records which modules the main module requires, not which module requires which: requirements marked `// indirect` are drawn from the module and marked indirect.",
+      "Versions are the ones go.mod requires, which the go command selects; go.sum, go.work and vendor/modules.txt aren't read.",
+      "This go.mod predates Go 1.17, so it may leave out indirect requirements that the modules it requires bring in."
+    ],
+    "manifest": "go.mod",
+    "module": "example.com/legacy"
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v0.0.0-00010101000000-000000000000"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 9
+          },
+          "source": "go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Aexample.com%252Flocal",
+      "kind": "depends-on",
+      "to": "package:example.com%2Flocal"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v1.2.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 10
+          },
+          "source": "go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Aexample.com%252Fpinned",
+      "kind": "depends-on",
+      "to": "package:example.com%2Fpinned"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v0.9.1"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 6
+          },
+          "source": "go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Fpkg%252Ferrors",
+      "kind": "depends-on",
+      "to": "package:github.com%2Fpkg%2Ferrors"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v0.3.7"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 7
+          },
+          "source": "go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agolang.org%252Fx%252Ftext",
+      "kind": "depends-on",
+      "to": "package:golang.org%2Fx%2Ftext"
+    }
+  ],
+  "schema": "graph/v0"
+}

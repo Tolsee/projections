@@ -1,0 +1,1 @@
+package.json: dependencies.my-a uses the workspace: protocol, but no workspace package is named my-a. workspace:@repro/a@* installs @repro/a under the name my-a, an alias pnpm and Bun accept but yarn-classic doesn't

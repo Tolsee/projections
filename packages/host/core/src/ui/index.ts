@@ -1,6 +1,7 @@
 export {ProjectionView} from './view.js'
 export {RawDetails} from './view/raw-details.js'
 export {DetailCard} from './detail-card.js'
+export {DetailPanel, type DetailPanelProps} from './detail-panel.js'
 export {RendererDetailSections} from './detail-card/renderer-details.js'
 export {GeneratedList, GeneratedValue} from './detail-card/generated.js'
 export {ValueChange, VariedList} from './detail-card/values.js'

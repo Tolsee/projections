@@ -38,6 +38,11 @@ pub fn rules_paths(id: &str) -> Vec<String> {
     candidates(id).into_iter().filter(|path| !layout::is_rule_tests(path)).collect()
 }
 
+/// Whether `path` is one of the files a projection's rules or rule tests may be.
+pub fn may_hold_rules(id: &str, path: &str) -> bool {
+    candidates(id).iter().any(|candidate| candidate == path)
+}
+
 fn candidates(id: &str) -> Vec<String> {
     definition_directories()
         .into_iter()
@@ -53,6 +58,50 @@ impl Runner {
         let paths = candidates(id);
         let revision = self.capture_paths(reference, Some(&paths))?;
         self.rules_source_in(&revision, id)
+    }
+
+    /// The rules each of `ids` has at `reference`, as [`Runner::rules_source`] reads them, from one capture of
+    /// every one's candidate paths (one working-tree scan, however many projections), or why each can't be read.
+    pub fn rules_sources(&self, reference: &str, ids: &[String]) -> Result<Vec<(String, Result<Option<RulesSource>>)>> {
+        if ids.is_empty() {
+            return Ok(Vec::new());
+        }
+        let paths: Vec<String> = ids.iter().flat_map(|id| candidates(id)).collect();
+        let revision = self.capture_paths(reference, Some(&paths))?;
+        Ok(ids.iter().map(|id| (id.clone(), self.rules_source_in(&revision, id))).collect())
+    }
+
+    /// The rules each selected projection has, or why they can't be read: a
+    /// projection whose rules file can't be read fails on its own, and the others
+    /// are still enforced.
+    pub fn rules_selected(&self, reference: &str, ids: Vec<String>) -> Result<Vec<(String, Result<RulesSource>)>> {
+        let read = |read: Result<Option<RulesSource>>| match read {
+            Ok(source) => Ok(source.map(Ok)),
+            Err(error) if UnreadableRules::path(&error).is_some() => Ok(Some(Err(error))),
+            Err(error) => Err(error),
+        };
+        if ids.is_empty() {
+            let mut all = Vec::new();
+            for definition in self.discover(reference)? {
+                all.push(definition["id"].as_str().context("Missing ID")?.to_owned());
+            }
+            let mut found = Vec::new();
+            for (id, source) in self.rules_sources(reference, &all)? {
+                if let Some(source) = read(source)? {
+                    found.push((id, source));
+                }
+            }
+            return Ok(found);
+        }
+        self.rules_sources(reference, &ids)?
+            .into_iter()
+            .map(|(id, source)| {
+                let source = read(source)?.with_context(|| {
+                    format!("Projection {id} has no rules: write them in .github/projections/{id}/rules.yaml, beside its definition")
+                })?;
+                Ok((id, source))
+            })
+            .collect()
     }
 
     /// Extracts one revision as [`Runner::show`] does, and reads the rules
@@ -163,21 +212,62 @@ impl std::fmt::Display for UnreadableRules {
 
 impl std::error::Error for UnreadableRules {}
 
-/// Calls one of the interpreter's structural rules entry points.
-fn call(export: &'static str, input: &Value, path: &str) -> Result<Map<String, Value>> {
-    let done = if export == RULES_RECORD_EXPORT { "recorded" } else { "evaluated" };
-    let mut output = artifact::rules_interpreter()?
-        .structural(export, input, &Limits::rules())
-        .map_err(|error| anyhow::anyhow!("{path} couldn't be {done} ({}): {error}", error.code()))?;
-    if let Some(Value::Array(diagnostics)) = output.remove("diagnostics") {
-        let lines: Vec<String> = diagnostics
+/// A rules or rule tests file that doesn't load: which file, and the interpreter's diagnostics, each its message
+/// (which begins `Line N, column M: ` when it has a place) and the JSON pointer it is about.
+#[derive(Debug)]
+pub struct InvalidRules {
+    pub path: String,
+    pub diagnostics: Vec<(String, String)>,
+}
+
+impl InvalidRules {
+    /// The file and diagnostics `error` is about, when it is an [`InvalidRules`].
+    pub fn of(error: &anyhow::Error) -> Option<&Self> {
+        error.downcast_ref::<Self>()
+    }
+}
+
+impl std::fmt::Display for InvalidRules {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let lines: Vec<String> = self
+            .diagnostics
             .iter()
-            .map(|diagnostic| match diagnostic["path"].as_str().unwrap_or_default() {
-                "" => diagnostic["message"].as_str().unwrap_or_default().to_owned(),
-                pointer => format!("{} ({pointer})", diagnostic["message"].as_str().unwrap_or_default()),
+            .map(|(message, pointer)| {
+                if pointer.is_empty() {
+                    message.clone()
+                } else {
+                    format!("{message} ({pointer})")
+                }
             })
             .collect();
-        bail!("{path} is invalid:\n  {}", lines.join("\n  "));
+        write!(formatter, "{} is invalid:\n  {}", self.path, lines.join("\n  "))
+    }
+}
+
+impl std::error::Error for InvalidRules {}
+
+/// Calls one of the interpreter's structural rules entry points on the rules file at `path` (and, for its tests, the
+/// tests file at `tests`): a file that doesn't load is an [`InvalidRules`] naming it.
+fn call(export: &'static str, input: &Value, path: &str, tests: Option<&str>) -> Result<Map<String, Value>> {
+    let done = if export == RULES_RECORD_EXPORT { "recorded" } else { "evaluated" };
+    let named = tests.unwrap_or(path);
+    let mut output = artifact::rules_interpreter()?
+        .structural(export, input, &Limits::rules())
+        .map_err(|error| anyhow::anyhow!("{named} couldn't be {done} ({}): {error}", error.code()))?;
+    if let Some(Value::Array(diagnostics)) = output.remove("diagnostics") {
+        let file = match (output.get("file").and_then(Value::as_str), tests) {
+            (Some("tests"), Some(tests)) => tests,
+            (Some("rules"), _) => path,
+            _ => named,
+        };
+        let text = |diagnostic: &Value, key: &str| diagnostic[key].as_str().unwrap_or_default().to_owned();
+        return Err(anyhow::Error::new(InvalidRules {
+            path: file.to_owned(),
+            diagnostics: diagnostics
+                .iter()
+                .map(|diagnostic| (text(diagnostic, "message"), text(diagnostic, "path")))
+                .collect(),
+        }));
     }
     Ok(output)
 }
@@ -203,7 +293,7 @@ pub fn verify(id: &str, source: &RulesSource, document: &Value, options: Verify)
     if !options.recording && extractor["version"] != "unversioned" {
         input["extractor"] = json!({"id": extractor["id"], "version": extractor["version"]});
     }
-    let mut output = call(RULES_ENFORCE_EXPORT, &input, &source.path)?;
+    let mut output = call(RULES_ENFORCE_EXPORT, &input, &source.path, None)?;
     let mut evaluated = output
         .remove("verification")
         .context("The rules interpreter returned no verification")?;
@@ -247,18 +337,22 @@ pub fn record(source: &RulesSource, document: &Value, add: bool) -> Result<Value
     if extractor["id"].is_string() && extractor["version"].is_string() && extractor["version"] != "unversioned" {
         input["extractor"] = json!({"id": extractor["id"], "version": extractor["version"]});
     }
-    call(RULES_RECORD_EXPORT, &input, &source.path)?
+    call(RULES_RECORD_EXPORT, &input, &source.path, None)?
         .remove("recording")
         .context("The rules interpreter returned no recording")
 }
 
 /// Runs a projection's rule tests: a `projections.rule-test-report`.
-pub fn test(source: &RulesSource) -> Result<Option<Value>> {
+pub fn test(source: &RulesSource, only: Option<&[usize]>) -> Result<Option<Value>> {
     let Some((path, tests)) = &source.tests else {
         return Ok(None);
     };
-    let input = json!({"protocolVersion": 0, "rules": source.text, "tests": tests});
-    let mut output = call(RULES_TEST_EXPORT, &input, path)?;
+    let mut input = json!({"protocolVersion": 0, "rules": source.text, "tests": tests});
+    // Only these cases, by index: the interpreter runs no others, and says nothing of coverage.
+    if let Some(only) = only {
+        input["cases"] = json!(only);
+    }
+    let mut output = call(RULES_TEST_EXPORT, &input, &source.path, Some(path))?;
     output
         .remove("report")
         .context("The rules interpreter returned no report")

@@ -1,2 +1,7 @@
-decomposed: {}
-pending: [extractors/python-dependencies]
+decomposed:
+  extractors/python-dependencies:
+    library: [packages/extractors/python-packages]
+    entry: [packages/extractors/python-dependencies/src/lib.rs]
+    composition: defaults
+    conformance: packages/extractors/python-packages/tests/extend.rs
+pending: []

@@ -141,6 +141,8 @@ export interface MountInspectorOptions {
   banner?: InspectorAppProps['banner']
   /** The viewer's pane beside the projection (see `InspectorAppProps.aside`): its pinned projections pane. */
   aside?: InspectorAppProps['aside']
+  /** Detail the selection in a docked panel (see `InspectorAppProps.detailsPanel`). */
+  detailsPanel?: boolean
   /** What a one-revision view shows, at its toolbar's start (see `InspectorAppProps.toolbarStart`), such as the viewer's. */
   toolbarStart?: InspectorAppProps['toolbarStart']
   /** The stage's utility area in a bare view (see `InspectorAppProps.utilityArea`), such as the viewer's. */
@@ -343,6 +345,7 @@ export function mountInspector(element: HTMLElement, options: MountInspectorOpti
           {...(options.chrome ? {chrome: options.chrome} : {})}
           {...(options.banner !== undefined ? {banner: options.banner} : {})}
           {...(options.aside !== undefined ? {aside: options.aside} : {})}
+          {...(options.detailsPanel ? {detailsPanel: true} : {})}
           {...(options.toolbarStart !== undefined ? {toolbarStart: options.toolbarStart} : {})}
           {...(options.utilityArea ? {utilityArea: options.utilityArea} : {})}
           {...(options.refresh ? {refresh: options.refresh} : {})}

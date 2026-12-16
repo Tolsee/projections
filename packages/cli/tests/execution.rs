@@ -3,7 +3,7 @@
 
 #![cfg(unix)]
 
-use projections_cli::runtime::Runner;
+use projections_cli::runtime::{Accepted, Runner};
 use serde_json::{Value, json};
 use std::{collections::BTreeMap, fs, path::Path, process::Command};
 
@@ -2406,7 +2406,10 @@ fn an_extraction_over_its_limits_says_which_setting_to_raise_and_to_what() {
     let supplied = |id: &str| {
         format!(
             "{:#}",
-            repository.runner().supplied(id, &repository.path().join("small.json")).unwrap_err()
+            repository
+                .runner()
+                .extraction_input(&repository.path().join("small.json"), Some(id), Accepted::JUDGED)
+                .unwrap_err()
         )
     };
     let message = supplied("bytes");

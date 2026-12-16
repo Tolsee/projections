@@ -21,6 +21,7 @@ import {
 } from './cli-explore.js'
 import {
   type CheckStepSchema,
+  type RulesProblemSchema,
   CliCachePruneSchema,
   CliCheckSchema,
   CliDoctorSchema,
@@ -324,6 +325,8 @@ export type CliSweepLine = Static<typeof CliSweepLineSchema>
 export type CliAdopt = Static<typeof CliAdoptSchema>
 /** One step of a projection's check: its status and message, and any error, details or renderer checks. */
 export type CheckStep = Static<typeof CheckStepSchema>
+/** A structural verification's finding as an editor's problem: its rule, SARIF level, message and place. */
+export type RulesProblem = Static<typeof RulesProblemSchema>
 /** The `projections.check` document `projections check --json` prints. */
 export type CliCheck = Static<typeof CliCheckSchema>
 /** A workspace Projections keeps for the repository, as `projections workspace list --json` lists it. */

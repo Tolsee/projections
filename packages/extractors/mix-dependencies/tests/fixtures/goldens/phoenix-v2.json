@@ -1,0 +1,2730 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "1.6.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 2
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:bandit",
+      "kind": "package",
+      "label": "bandit"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "1.0.8"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 3
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:castore",
+      "kind": "package",
+      "label": "castore"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "2.7.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 4
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:db_connection",
+      "kind": "package",
+      "label": "db_connection"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "2.1.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 5
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:decimal",
+      "kind": "package",
+      "label": "decimal"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "3.11.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 6
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:ecto",
+      "kind": "package",
+      "label": "ecto"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "3.11.3"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 7
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:ecto_sql",
+      "kind": "package",
+      "label": "ecto_sql"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "0.8.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 8
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:esbuild",
+      "kind": "package",
+      "label": "esbuild"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "0.5.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 9
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:expo",
+      "kind": "package",
+      "label": "expo"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "1.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 10
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:file_system",
+      "kind": "package",
+      "label": "file_system"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "0.18.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 11
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:finch",
+      "kind": "package",
+      "label": "finch"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "0.36.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 12
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:floki",
+      "kind": "package",
+      "label": "floki"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "0.24.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 13
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:gettext",
+      "kind": "package",
+      "label": "gettext"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "revision": "0435d4ca364a608cc75e2f8683d374e55abbae26",
+        "source": "git+https://github.com/tailwindlabs/heroicons.git",
+        "tag": "v2.2.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 14
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:heroicons",
+      "kind": "package",
+      "label": "heroicons"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "1.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 15
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:hpax",
+      "kind": "package",
+      "label": "hpax"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "1.4.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 16
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:jason",
+      "kind": "package",
+      "label": "jason"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "2.0.6"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 17
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:mime",
+      "kind": "package",
+      "label": "mime"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "1.6.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 18
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:mint",
+      "kind": "package",
+      "label": "mint"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "1.1.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 19
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:nimble_options",
+      "kind": "package",
+      "label": "nimble_options"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "1.1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 20
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:nimble_pool",
+      "kind": "package",
+      "label": "nimble_pool"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "2.18.3"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 21
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:oban",
+      "kind": "package",
+      "label": "oban"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "1.7.18"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 22
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:phoenix",
+      "kind": "package",
+      "label": "phoenix"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "4.6.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 23
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:phoenix_ecto",
+      "kind": "package",
+      "label": "phoenix_ecto"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "4.1.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 24
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:phoenix_html",
+      "kind": "package",
+      "label": "phoenix_html"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "0.8.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 25
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:phoenix_live_dashboard",
+      "kind": "package",
+      "label": "phoenix_live_dashboard"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "1.5.3"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 26
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:phoenix_live_reload",
+      "kind": "package",
+      "label": "phoenix_live_reload"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "1.0.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 27
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:phoenix_live_view",
+      "kind": "package",
+      "label": "phoenix_live_view"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "2.1.3"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 28
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:phoenix_pubsub",
+      "kind": "package",
+      "label": "phoenix_pubsub"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "1.0.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 29
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:phoenix_template",
+      "kind": "package",
+      "label": "phoenix_template"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "1.16.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 30
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:plug",
+      "kind": "package",
+      "label": "plug"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "2.1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 31
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:plug_crypto",
+      "kind": "package",
+      "label": "plug_crypto"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "0.18.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 32
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:postgrex",
+      "kind": "package",
+      "label": "postgrex"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "1.16.9"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 33
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:swoosh",
+      "kind": "package",
+      "label": "swoosh"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "0.2.3"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 34
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:tailwind",
+      "kind": "package",
+      "label": "tailwind"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "rebar3"
+        ],
+        "source": "hexpm",
+        "version": "1.2.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 35
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:telemetry",
+      "kind": "package",
+      "label": "telemetry"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "1.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 36
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:telemetry_metrics",
+      "kind": "package",
+      "label": "telemetry_metrics"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "rebar3"
+        ],
+        "source": "hexpm",
+        "version": "1.1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 37
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:telemetry_poller",
+      "kind": "package",
+      "label": "telemetry_poller"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "1.3.7"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 38
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:thousand_island",
+      "kind": "package",
+      "label": "thousand_island"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "0.5.3"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 39
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:websock",
+      "kind": "package",
+      "label": "websock"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "0.5.6"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 40
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "id": "package:websock_adapter",
+      "kind": "package",
+      "label": "websock_adapter"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "path": ".",
+        "version": "0.2.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "phoenix-app/v2/mix.exs"
+        }
+      ],
+      "id": "project-root",
+      "kind": "project",
+      "label": "shop"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "mix.lock doesn't record what a Git dependency depends on, so the packages only it needs are reached from nothing.",
+      "Every dependency is included whatever its environment (`only: :test`, recorded as `only`) or target; mix.exs is read, never run."
+    ],
+    "lockfile": "phoenix-app/v2/mix.lock",
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 2
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:bandit",
+      "id": "depends-on:package%3Abandit:package%3Ahpax",
+      "kind": "depends-on",
+      "label": "~> 1.0.0",
+      "to": "package:hpax"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.14"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 2
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:bandit",
+      "id": "depends-on:package%3Abandit:package%3Aplug",
+      "kind": "depends-on",
+      "label": "~> 1.14",
+      "to": "package:plug"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.4 or ~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 2
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:bandit",
+      "id": "depends-on:package%3Abandit:package%3Atelemetry",
+      "kind": "depends-on",
+      "label": "~> 0.4 or ~> 1.0",
+      "to": "package:telemetry"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 2
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:bandit",
+      "id": "depends-on:package%3Abandit:package%3Athousand_island",
+      "kind": "depends-on",
+      "label": "~> 1.0",
+      "to": "package:thousand_island"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.5"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 2
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:bandit",
+      "id": "depends-on:package%3Abandit:package%3Awebsock",
+      "kind": "depends-on",
+      "label": "~> 0.5",
+      "to": "package:websock"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.4 or ~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 4
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:db_connection",
+      "id": "depends-on:package%3Adb_connection:package%3Atelemetry",
+      "kind": "depends-on",
+      "label": "~> 0.4 or ~> 1.0",
+      "to": "package:telemetry"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 2.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 6
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:ecto",
+      "id": "depends-on:package%3Aecto:package%3Adecimal",
+      "kind": "depends-on",
+      "label": "~> 2.0",
+      "to": "package:decimal"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "optional": true,
+        "version": "~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 6
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:ecto",
+      "id": "depends-on:package%3Aecto:package%3Ajason",
+      "kind": "depends-on",
+      "label": "~> 1.0",
+      "to": "package:jason"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.4 or ~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 6
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:ecto",
+      "id": "depends-on:package%3Aecto:package%3Atelemetry",
+      "kind": "depends-on",
+      "label": "~> 0.4 or ~> 1.0",
+      "to": "package:telemetry"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 2.4.1 or ~> 2.5"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 7
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:ecto_sql",
+      "id": "depends-on:package%3Aecto_sql:package%3Adb_connection",
+      "kind": "depends-on",
+      "label": "~> 2.4.1 or ~> 2.5",
+      "to": "package:db_connection"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 3.11.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 7
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:ecto_sql",
+      "id": "depends-on:package%3Aecto_sql:package%3Aecto",
+      "kind": "depends-on",
+      "label": "~> 3.11.0",
+      "to": "package:ecto"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "optional": true,
+        "version": "~> 0.16 or ~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 7
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:ecto_sql",
+      "id": "depends-on:package%3Aecto_sql:package%3Apostgrex",
+      "kind": "depends-on",
+      "label": "~> 0.16 or ~> 1.0",
+      "to": "package:postgrex"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.4.0 or ~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 7
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:ecto_sql",
+      "id": "depends-on:package%3Aecto_sql:package%3Atelemetry",
+      "kind": "depends-on",
+      "label": "~> 0.4.0 or ~> 1.0",
+      "to": "package:telemetry"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 0.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 8
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:esbuild",
+      "id": "depends-on:package%3Aesbuild:package%3Acastore",
+      "kind": "depends-on",
+      "label": ">= 0.0.0",
+      "to": "package:castore"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 8
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:esbuild",
+      "id": "depends-on:package%3Aesbuild:package%3Ajason",
+      "kind": "depends-on",
+      "label": "~> 1.4",
+      "to": "package:jason"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "optional": true,
+        "version": "~> 0.1 or ~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 11
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:finch",
+      "id": "depends-on:package%3Afinch:package%3Acastore",
+      "kind": "depends-on",
+      "label": "~> 0.1 or ~> 1.0",
+      "to": "package:castore"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.0 or ~> 2.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 11
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:finch",
+      "id": "depends-on:package%3Afinch:package%3Amime",
+      "kind": "depends-on",
+      "label": "~> 1.0 or ~> 2.0",
+      "to": "package:mime"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.3"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 11
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:finch",
+      "id": "depends-on:package%3Afinch:package%3Amint",
+      "kind": "depends-on",
+      "label": "~> 1.3",
+      "to": "package:mint"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.4 or ~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 11
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:finch",
+      "id": "depends-on:package%3Afinch:package%3Animble_options",
+      "kind": "depends-on",
+      "label": "~> 0.4 or ~> 1.0",
+      "to": "package:nimble_options"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.2.6 or ~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 11
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:finch",
+      "id": "depends-on:package%3Afinch:package%3Animble_pool",
+      "kind": "depends-on",
+      "label": "~> 0.2.6 or ~> 1.0",
+      "to": "package:nimble_pool"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.4 or ~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 11
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:finch",
+      "id": "depends-on:package%3Afinch:package%3Atelemetry",
+      "kind": "depends-on",
+      "label": "~> 0.4 or ~> 1.0",
+      "to": "package:telemetry"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.5.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 13
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:gettext",
+      "id": "depends-on:package%3Agettext:package%3Aexpo",
+      "kind": "depends-on",
+      "label": "~> 0.5.1",
+      "to": "package:expo"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "optional": true,
+        "version": "~> 1.0 or ~> 2.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 16
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:jason",
+      "id": "depends-on:package%3Ajason:package%3Adecimal",
+      "kind": "depends-on",
+      "label": "~> 1.0 or ~> 2.0",
+      "to": "package:decimal"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "optional": true,
+        "version": "~> 0.1.0 or ~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 18
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:mint",
+      "id": "depends-on:package%3Amint:package%3Acastore",
+      "kind": "depends-on",
+      "label": "~> 0.1.0 or ~> 1.0",
+      "to": "package:castore"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.1.1 or ~> 0.2.0 or ~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 18
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:mint",
+      "id": "depends-on:package%3Amint:package%3Ahpax",
+      "kind": "depends-on",
+      "label": "~> 0.1.1 or ~> 0.2.0 or ~> 1.0",
+      "to": "package:hpax"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 3.10"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 21
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:oban",
+      "id": "depends-on:package%3Aoban:package%3Aecto_sql",
+      "kind": "depends-on",
+      "label": "~> 3.10",
+      "to": "package:ecto_sql"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 21
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:oban",
+      "id": "depends-on:package%3Aoban:package%3Ajason",
+      "kind": "depends-on",
+      "label": "~> 1.1",
+      "to": "package:jason"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "optional": true,
+        "version": "~> 0.16"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 21
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:oban",
+      "id": "depends-on:package%3Aoban:package%3Apostgrex",
+      "kind": "depends-on",
+      "label": "~> 0.16",
+      "to": "package:postgrex"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.4 or ~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 21
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:oban",
+      "id": "depends-on:package%3Aoban:package%3Atelemetry",
+      "kind": "depends-on",
+      "label": "~> 0.4 or ~> 1.0",
+      "to": "package:telemetry"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 0.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 22
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix",
+      "id": "depends-on:package%3Aphoenix:package%3Acastore",
+      "kind": "depends-on",
+      "label": ">= 0.0.0",
+      "to": "package:castore"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "optional": true,
+        "version": "~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 22
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix",
+      "id": "depends-on:package%3Aphoenix:package%3Ajason",
+      "kind": "depends-on",
+      "label": "~> 1.0",
+      "to": "package:jason"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 2.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 22
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix",
+      "id": "depends-on:package%3Aphoenix:package%3Aphoenix_pubsub",
+      "kind": "depends-on",
+      "label": "~> 2.1",
+      "to": "package:phoenix_pubsub"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 22
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix",
+      "id": "depends-on:package%3Aphoenix:package%3Aphoenix_template",
+      "kind": "depends-on",
+      "label": "~> 1.0",
+      "to": "package:phoenix_template"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.14"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 22
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix",
+      "id": "depends-on:package%3Aphoenix:package%3Aplug",
+      "kind": "depends-on",
+      "label": "~> 1.14",
+      "to": "package:plug"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.2 or ~> 2.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 22
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix",
+      "id": "depends-on:package%3Aphoenix:package%3Aplug_crypto",
+      "kind": "depends-on",
+      "label": "~> 1.2 or ~> 2.0",
+      "to": "package:plug_crypto"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.4 or ~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 22
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix",
+      "id": "depends-on:package%3Aphoenix:package%3Atelemetry",
+      "kind": "depends-on",
+      "label": "~> 0.4 or ~> 1.0",
+      "to": "package:telemetry"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.5.3"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 22
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix",
+      "id": "depends-on:package%3Aphoenix:package%3Awebsock_adapter",
+      "kind": "depends-on",
+      "label": "~> 0.5.3",
+      "to": "package:websock_adapter"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 3.5"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 23
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix_ecto",
+      "id": "depends-on:package%3Aphoenix_ecto:package%3Aecto",
+      "kind": "depends-on",
+      "label": "~> 3.5",
+      "to": "package:ecto"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "optional": true,
+        "version": "~> 2.14.2 or ~> 3.0 or ~> 4.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 23
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix_ecto",
+      "id": "depends-on:package%3Aphoenix_ecto:package%3Aphoenix_html",
+      "kind": "depends-on",
+      "label": "~> 2.14.2 or ~> 3.0 or ~> 4.1",
+      "to": "package:phoenix_html"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.9"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 23
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix_ecto",
+      "id": "depends-on:package%3Aphoenix_ecto:package%3Aplug",
+      "kind": "depends-on",
+      "label": "~> 1.9",
+      "to": "package:plug"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "optional": true,
+        "version": "~> 0.16 or ~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 23
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix_ecto",
+      "id": "depends-on:package%3Aphoenix_ecto:package%3Apostgrex",
+      "kind": "depends-on",
+      "label": "~> 0.16 or ~> 1.0",
+      "to": "package:postgrex"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "optional": true,
+        "version": "~> 3.6.2 or ~> 3.7"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 25
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix_live_dashboard",
+      "id": "depends-on:package%3Aphoenix_live_dashboard:package%3Aecto",
+      "kind": "depends-on",
+      "label": "~> 3.6.2 or ~> 3.7",
+      "to": "package:ecto"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.6 or ~> 2.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 25
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix_live_dashboard",
+      "id": "depends-on:package%3Aphoenix_live_dashboard:package%3Amime",
+      "kind": "depends-on",
+      "label": "~> 1.6 or ~> 2.0",
+      "to": "package:mime"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.19 or ~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 25
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix_live_dashboard",
+      "id": "depends-on:package%3Aphoenix_live_dashboard:package%3Aphoenix_live_view",
+      "kind": "depends-on",
+      "label": "~> 0.19 or ~> 1.0",
+      "to": "package:phoenix_live_view"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.6 or ~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 25
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix_live_dashboard",
+      "id": "depends-on:package%3Aphoenix_live_dashboard:package%3Atelemetry_metrics",
+      "kind": "depends-on",
+      "label": "~> 0.6 or ~> 1.0",
+      "to": "package:telemetry_metrics"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.2.10 or ~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 26
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix_live_reload",
+      "id": "depends-on:package%3Aphoenix_live_reload:package%3Afile_system",
+      "kind": "depends-on",
+      "label": "~> 0.2.10 or ~> 1.0",
+      "to": "package:file_system"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 26
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix_live_reload",
+      "id": "depends-on:package%3Aphoenix_live_reload:package%3Aphoenix",
+      "kind": "depends-on",
+      "label": "~> 1.4",
+      "to": "package:phoenix"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "optional": true,
+        "version": "~> 0.36"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 27
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix_live_view",
+      "id": "depends-on:package%3Aphoenix_live_view:package%3Afloki",
+      "kind": "depends-on",
+      "label": "~> 0.36",
+      "to": "package:floki"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "optional": true,
+        "version": "~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 27
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix_live_view",
+      "id": "depends-on:package%3Aphoenix_live_view:package%3Ajason",
+      "kind": "depends-on",
+      "label": "~> 1.0",
+      "to": "package:jason"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.6.15 or ~> 1.7.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 27
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix_live_view",
+      "id": "depends-on:package%3Aphoenix_live_view:package%3Aphoenix",
+      "kind": "depends-on",
+      "label": "~> 1.6.15 or ~> 1.7.0",
+      "to": "package:phoenix"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 3.3 or ~> 4.0 or ~> 4.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 27
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix_live_view",
+      "id": "depends-on:package%3Aphoenix_live_view:package%3Aphoenix_html",
+      "kind": "depends-on",
+      "label": "~> 3.3 or ~> 4.0 or ~> 4.1",
+      "to": "package:phoenix_html"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 27
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix_live_view",
+      "id": "depends-on:package%3Aphoenix_live_view:package%3Aphoenix_template",
+      "kind": "depends-on",
+      "label": "~> 1.0",
+      "to": "package:phoenix_template"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.15"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 27
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix_live_view",
+      "id": "depends-on:package%3Aphoenix_live_view:package%3Aplug",
+      "kind": "depends-on",
+      "label": "~> 1.15",
+      "to": "package:plug"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.4.2 or ~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 27
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix_live_view",
+      "id": "depends-on:package%3Aphoenix_live_view:package%3Atelemetry",
+      "kind": "depends-on",
+      "label": "~> 0.4.2 or ~> 1.0",
+      "to": "package:telemetry"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "optional": true,
+        "version": "~> 2.14.2 or ~> 3.0 or ~> 4.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 29
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:phoenix_template",
+      "id": "depends-on:package%3Aphoenix_template:package%3Aphoenix_html",
+      "kind": "depends-on",
+      "label": "~> 2.14.2 or ~> 3.0 or ~> 4.0",
+      "to": "package:phoenix_html"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.0 or ~> 2.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 30
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:plug",
+      "id": "depends-on:package%3Aplug:package%3Amime",
+      "kind": "depends-on",
+      "label": "~> 1.0 or ~> 2.0",
+      "to": "package:mime"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.1.1 or ~> 1.2 or ~> 2.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 30
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:plug",
+      "id": "depends-on:package%3Aplug:package%3Aplug_crypto",
+      "kind": "depends-on",
+      "label": "~> 1.1.1 or ~> 1.2 or ~> 2.0",
+      "to": "package:plug_crypto"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.4.3 or ~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 30
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:plug",
+      "id": "depends-on:package%3Aplug:package%3Atelemetry",
+      "kind": "depends-on",
+      "label": "~> 0.4.3 or ~> 1.0",
+      "to": "package:telemetry"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 2.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 32
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:postgrex",
+      "id": "depends-on:package%3Apostgrex:package%3Adb_connection",
+      "kind": "depends-on",
+      "label": "~> 2.1",
+      "to": "package:db_connection"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.5 or ~> 2.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 32
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:postgrex",
+      "id": "depends-on:package%3Apostgrex:package%3Adecimal",
+      "kind": "depends-on",
+      "label": "~> 1.5 or ~> 2.0",
+      "to": "package:decimal"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "optional": true,
+        "version": "~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 32
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:postgrex",
+      "id": "depends-on:package%3Apostgrex:package%3Ajason",
+      "kind": "depends-on",
+      "label": "~> 1.0",
+      "to": "package:jason"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "optional": true,
+        "version": ">= 1.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 33
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:swoosh",
+      "id": "depends-on:package%3Aswoosh:package%3Abandit",
+      "kind": "depends-on",
+      "label": ">= 1.0.0",
+      "to": "package:bandit"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "optional": true,
+        "version": "~> 0.6"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 33
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:swoosh",
+      "id": "depends-on:package%3Aswoosh:package%3Afinch",
+      "kind": "depends-on",
+      "label": "~> 0.6",
+      "to": "package:finch"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 33
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:swoosh",
+      "id": "depends-on:package%3Aswoosh:package%3Ajason",
+      "kind": "depends-on",
+      "label": "~> 1.0",
+      "to": "package:jason"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.1 or ~> 2.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 33
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:swoosh",
+      "id": "depends-on:package%3Aswoosh:package%3Amime",
+      "kind": "depends-on",
+      "label": "~> 1.1 or ~> 2.0",
+      "to": "package:mime"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "optional": true,
+        "version": "~> 1.9"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 33
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:swoosh",
+      "id": "depends-on:package%3Aswoosh:package%3Aplug",
+      "kind": "depends-on",
+      "label": "~> 1.9",
+      "to": "package:plug"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.4.2 or ~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 33
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:swoosh",
+      "id": "depends-on:package%3Aswoosh:package%3Atelemetry",
+      "kind": "depends-on",
+      "label": "~> 0.4.2 or ~> 1.0",
+      "to": "package:telemetry"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 0.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 34
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:tailwind",
+      "id": "depends-on:package%3Atailwind:package%3Acastore",
+      "kind": "depends-on",
+      "label": ">= 0.0.0",
+      "to": "package:castore"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.4 or ~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 36
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:telemetry_metrics",
+      "id": "depends-on:package%3Atelemetry_metrics:package%3Atelemetry",
+      "kind": "depends-on",
+      "label": "~> 0.4 or ~> 1.0",
+      "to": "package:telemetry"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 37
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:telemetry_poller",
+      "id": "depends-on:package%3Atelemetry_poller:package%3Atelemetry",
+      "kind": "depends-on",
+      "label": "~> 1.0",
+      "to": "package:telemetry"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.4 or ~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 38
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:thousand_island",
+      "id": "depends-on:package%3Athousand_island:package%3Atelemetry",
+      "kind": "depends-on",
+      "label": "~> 0.4 or ~> 1.0",
+      "to": "package:telemetry"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "optional": true,
+        "version": ">= 0.6.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 40
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:websock_adapter",
+      "id": "depends-on:package%3Awebsock_adapter:package%3Abandit",
+      "kind": "depends-on",
+      "label": ">= 0.6.0",
+      "to": "package:bandit"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.14"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 40
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:websock_adapter",
+      "id": "depends-on:package%3Awebsock_adapter:package%3Aplug",
+      "kind": "depends-on",
+      "label": "~> 1.14",
+      "to": "package:plug"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.5"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 40
+          },
+          "source": "phoenix-app/v2/mix.lock"
+        }
+      ],
+      "from": "package:websock_adapter",
+      "id": "depends-on:package%3Awebsock_adapter:package%3Awebsock",
+      "kind": "depends-on",
+      "label": "~> 0.5",
+      "to": "package:websock"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.5"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "phoenix-app/v2/mix.exs"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Abandit",
+      "kind": "depends-on",
+      "label": "~> 1.5",
+      "to": "package:bandit"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 3.10"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "phoenix-app/v2/mix.exs"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Aecto_sql",
+      "kind": "depends-on",
+      "label": "~> 3.10",
+      "to": "package:ecto_sql"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.8"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "phoenix-app/v2/mix.exs"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Aesbuild",
+      "kind": "depends-on",
+      "label": "~> 0.8",
+      "to": "package:esbuild"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.13"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "phoenix-app/v2/mix.exs"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Afinch",
+      "kind": "depends-on",
+      "label": "~> 0.13",
+      "to": "package:finch"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "only": [
+          "test"
+        ],
+        "version": ">= 0.30.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "phoenix-app/v2/mix.exs"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Afloki",
+      "kind": "depends-on",
+      "label": ">= 0.30.0",
+      "to": "package:floki"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.20"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "phoenix-app/v2/mix.exs"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agettext",
+      "kind": "depends-on",
+      "label": "~> 0.20",
+      "to": "package:gettext"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "phoenix-app/v2/mix.exs"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Aheroicons",
+      "kind": "depends-on",
+      "to": "package:heroicons"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.2"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "phoenix-app/v2/mix.exs"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Ajason",
+      "kind": "depends-on",
+      "label": "~> 1.2",
+      "to": "package:jason"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 2.18"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "phoenix-app/v2/mix.exs"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Aoban",
+      "kind": "depends-on",
+      "label": "~> 2.18",
+      "to": "package:oban"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.7.18"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "phoenix-app/v2/mix.exs"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Aphoenix",
+      "kind": "depends-on",
+      "label": "~> 1.7.18",
+      "to": "package:phoenix"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 4.5"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "phoenix-app/v2/mix.exs"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Aphoenix_ecto",
+      "kind": "depends-on",
+      "label": "~> 4.5",
+      "to": "package:phoenix_ecto"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 4.1"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "phoenix-app/v2/mix.exs"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Aphoenix_html",
+      "kind": "depends-on",
+      "label": "~> 4.1",
+      "to": "package:phoenix_html"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.8.3"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "phoenix-app/v2/mix.exs"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Aphoenix_live_dashboard",
+      "kind": "depends-on",
+      "label": "~> 0.8.3",
+      "to": "package:phoenix_live_dashboard"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "only": [
+          "dev"
+        ],
+        "version": "~> 1.2"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "phoenix-app/v2/mix.exs"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Aphoenix_live_reload",
+      "kind": "depends-on",
+      "label": "~> 1.2",
+      "to": "package:phoenix_live_reload"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "phoenix-app/v2/mix.exs"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Aphoenix_live_view",
+      "kind": "depends-on",
+      "label": "~> 1.0.0",
+      "to": "package:phoenix_live_view"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 0.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "phoenix-app/v2/mix.exs"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Apostgrex",
+      "kind": "depends-on",
+      "label": ">= 0.0.0",
+      "to": "package:postgrex"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.5"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "phoenix-app/v2/mix.exs"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Aswoosh",
+      "kind": "depends-on",
+      "label": "~> 1.5",
+      "to": "package:swoosh"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.2"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "phoenix-app/v2/mix.exs"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Atailwind",
+      "kind": "depends-on",
+      "label": "~> 0.2",
+      "to": "package:tailwind"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "phoenix-app/v2/mix.exs"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Atelemetry_metrics",
+      "kind": "depends-on",
+      "label": "~> 1.0",
+      "to": "package:telemetry_metrics"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "phoenix-app/v2/mix.exs"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Atelemetry_poller",
+      "kind": "depends-on",
+      "label": "~> 1.0",
+      "to": "package:telemetry_poller"
+    }
+  ],
+  "schema": "graph/v0"
+}

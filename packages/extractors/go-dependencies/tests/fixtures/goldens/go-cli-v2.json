@@ -1,0 +1,1327 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v2.0.1"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 17
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Faymanbagabas%2Fgo-osc52%2Fv2",
+      "kind": "package",
+      "label": "github.com/aymanbagabas/go-osc52/v2"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v0.2.3-0.20250311203215-f60798e515dc"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 18
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Fcharmbracelet%2Fcolorprofile",
+      "kind": "package",
+      "label": "github.com/charmbracelet/colorprofile"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v1.1.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 8
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Fcharmbracelet%2Flipgloss",
+      "kind": "package",
+      "label": "github.com/charmbracelet/lipgloss"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v0.8.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 19
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Fcharmbracelet%2Fx%2Fansi",
+      "kind": "package",
+      "label": "github.com/charmbracelet/x/ansi"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v0.0.13-0.20250311204145-2c3ea96c31dd"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 20
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Fcharmbracelet%2Fx%2Fcellbuf",
+      "kind": "package",
+      "label": "github.com/charmbracelet/x/cellbuf"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v0.2.1"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 21
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Fcharmbracelet%2Fx%2Fterm",
+      "kind": "package",
+      "label": "github.com/charmbracelet/x/term"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "replace": "./internal/schema",
+        "version": "v0.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 9
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Fexample%2Fledger%2Finternal%2Fschema",
+      "kind": "package",
+      "label": "github.com/example/ledger/internal/schema"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v1.8.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 22
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Ffsnotify%2Ffsnotify",
+      "kind": "package",
+      "label": "github.com/fsnotify/fsnotify"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v2.2.1"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 23
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Fgo-viper%2Fmapstructure%2Fv2",
+      "kind": "package",
+      "label": "github.com/go-viper/mapstructure/v2"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v72.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 10
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Fgoogle%2Fgo-github%2Fv72",
+      "kind": "package",
+      "label": "github.com/google/go-github/v72"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v1.1.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 24
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Fgoogle%2Fgo-querystring",
+      "kind": "package",
+      "label": "github.com/google/go-querystring"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v1.1.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 25
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Finconshreveable%2Fmousetrap",
+      "kind": "package",
+      "label": "github.com/inconshreveable/mousetrap"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v1.2.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 26
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Flucasb-eyer%2Fgo-colorful",
+      "kind": "package",
+      "label": "github.com/lucasb-eyer/go-colorful"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v0.0.20"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 27
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Fmattn%2Fgo-isatty",
+      "kind": "package",
+      "label": "github.com/mattn/go-isatty"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v0.0.16"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 28
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Fmattn%2Fgo-runewidth",
+      "kind": "package",
+      "label": "github.com/mattn/go-runewidth"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v0.16.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 29
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Fmuesli%2Ftermenv",
+      "kind": "package",
+      "label": "github.com/muesli/termenv"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v2.2.3"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 30
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Fpelletier%2Fgo-toml%2Fv2",
+      "kind": "package",
+      "label": "github.com/pelletier/go-toml/v2"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v0.4.7"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 31
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Frivo%2Funiseg",
+      "kind": "package",
+      "label": "github.com/rivo/uniseg"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v0.7.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 32
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Fsagikazarmark%2Flocafero",
+      "kind": "package",
+      "label": "github.com/sagikazarmark/locafero"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v0.3.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 33
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Fsourcegraph%2Fconc",
+      "kind": "package",
+      "label": "github.com/sourcegraph/conc"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v1.12.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 34
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Fspf13%2Fafero",
+      "kind": "package",
+      "label": "github.com/spf13/afero"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v1.7.1"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 35
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Fspf13%2Fcast",
+      "kind": "package",
+      "label": "github.com/spf13/cast"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v1.9.1"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 11
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Fspf13%2Fcobra",
+      "kind": "package",
+      "label": "github.com/spf13/cobra"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v1.0.6"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 36
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Fspf13%2Fpflag",
+      "kind": "package",
+      "label": "github.com/spf13/pflag"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v1.20.1"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 12
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Fspf13%2Fviper",
+      "kind": "package",
+      "label": "github.com/spf13/viper"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v1.6.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 37
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Fsubosito%2Fgotenv",
+      "kind": "package",
+      "label": "github.com/subosito/gotenv"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v0.0.0-20220910002029-abceb7e1c41e"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 38
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:github.com%2Fxo%2Fterminfo",
+      "kind": "package",
+      "label": "github.com/xo/terminfo"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v1.9.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 39
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:go.uber.org%2Fatomic",
+      "kind": "package",
+      "label": "go.uber.org/atomic"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v1.9.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 40
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:go.uber.org%2Fmultierr",
+      "kind": "package",
+      "label": "go.uber.org/multierr"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v0.30.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 13
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:golang.org%2Fx%2Foauth2",
+      "kind": "package",
+      "label": "golang.org/x/oauth2"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v0.31.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 41
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:golang.org%2Fx%2Fsys",
+      "kind": "package",
+      "label": "golang.org/x/sys"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v0.21.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 42
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:golang.org%2Fx%2Ftext",
+      "kind": "package",
+      "label": "golang.org/x/text"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v0.33.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 43
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:golang.org%2Fx%2Ftools",
+      "kind": "package",
+      "label": "golang.org/x/tools"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v3.0.1"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 44
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "package:gopkg.in%2Fyaml.v3",
+      "kind": "package",
+      "label": "gopkg.in/yaml.v3"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "exclude": [
+          "github.com/spf13/viper@v1.20.0"
+        ],
+        "go": "1.24.0",
+        "path": "go-cli/v2",
+        "toolchain": "go1.24.4",
+        "tools": [
+          "golang.org/x/tools/cmd/stringer"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "id": "project-root",
+      "kind": "project",
+      "label": "github.com/example/ledger"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "go.mod records which modules the main module requires, not which module requires which: requirements marked `// indirect` are drawn from the module and marked indirect.",
+      "Versions are the ones go.mod requires, which the go command selects; go.sum, go.work and vendor/modules.txt aren't read."
+    ],
+    "manifest": "go-cli/v2/go.mod",
+    "module": "github.com/example/ledger"
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v2.0.1"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 17
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Faymanbagabas%252Fgo-osc52%252Fv2",
+      "kind": "depends-on",
+      "to": "package:github.com%2Faymanbagabas%2Fgo-osc52%2Fv2"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v0.2.3-0.20250311203215-f60798e515dc"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 18
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Fcharmbracelet%252Fcolorprofile",
+      "kind": "depends-on",
+      "to": "package:github.com%2Fcharmbracelet%2Fcolorprofile"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v1.1.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 8
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Fcharmbracelet%252Flipgloss",
+      "kind": "depends-on",
+      "to": "package:github.com%2Fcharmbracelet%2Flipgloss"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v0.8.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 19
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Fcharmbracelet%252Fx%252Fansi",
+      "kind": "depends-on",
+      "to": "package:github.com%2Fcharmbracelet%2Fx%2Fansi"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v0.0.13-0.20250311204145-2c3ea96c31dd"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 20
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Fcharmbracelet%252Fx%252Fcellbuf",
+      "kind": "depends-on",
+      "to": "package:github.com%2Fcharmbracelet%2Fx%2Fcellbuf"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v0.2.1"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 21
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Fcharmbracelet%252Fx%252Fterm",
+      "kind": "depends-on",
+      "to": "package:github.com%2Fcharmbracelet%2Fx%2Fterm"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v0.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 9
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Fexample%252Fledger%252Finternal%252Fschema",
+      "kind": "depends-on",
+      "to": "package:github.com%2Fexample%2Fledger%2Finternal%2Fschema"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v1.8.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 22
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Ffsnotify%252Ffsnotify",
+      "kind": "depends-on",
+      "to": "package:github.com%2Ffsnotify%2Ffsnotify"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v2.2.1"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 23
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Fgo-viper%252Fmapstructure%252Fv2",
+      "kind": "depends-on",
+      "to": "package:github.com%2Fgo-viper%2Fmapstructure%2Fv2"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v72.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 10
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Fgoogle%252Fgo-github%252Fv72",
+      "kind": "depends-on",
+      "to": "package:github.com%2Fgoogle%2Fgo-github%2Fv72"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v1.1.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 24
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Fgoogle%252Fgo-querystring",
+      "kind": "depends-on",
+      "to": "package:github.com%2Fgoogle%2Fgo-querystring"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v1.1.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 25
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Finconshreveable%252Fmousetrap",
+      "kind": "depends-on",
+      "to": "package:github.com%2Finconshreveable%2Fmousetrap"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v1.2.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 26
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Flucasb-eyer%252Fgo-colorful",
+      "kind": "depends-on",
+      "to": "package:github.com%2Flucasb-eyer%2Fgo-colorful"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v0.0.20"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 27
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Fmattn%252Fgo-isatty",
+      "kind": "depends-on",
+      "to": "package:github.com%2Fmattn%2Fgo-isatty"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v0.0.16"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 28
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Fmattn%252Fgo-runewidth",
+      "kind": "depends-on",
+      "to": "package:github.com%2Fmattn%2Fgo-runewidth"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v0.16.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 29
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Fmuesli%252Ftermenv",
+      "kind": "depends-on",
+      "to": "package:github.com%2Fmuesli%2Ftermenv"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v2.2.3"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 30
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Fpelletier%252Fgo-toml%252Fv2",
+      "kind": "depends-on",
+      "to": "package:github.com%2Fpelletier%2Fgo-toml%2Fv2"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v0.4.7"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 31
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Frivo%252Funiseg",
+      "kind": "depends-on",
+      "to": "package:github.com%2Frivo%2Funiseg"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v0.7.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 32
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Fsagikazarmark%252Flocafero",
+      "kind": "depends-on",
+      "to": "package:github.com%2Fsagikazarmark%2Flocafero"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v0.3.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 33
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Fsourcegraph%252Fconc",
+      "kind": "depends-on",
+      "to": "package:github.com%2Fsourcegraph%2Fconc"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v1.12.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 34
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Fspf13%252Fafero",
+      "kind": "depends-on",
+      "to": "package:github.com%2Fspf13%2Fafero"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v1.7.1"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 35
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Fspf13%252Fcast",
+      "kind": "depends-on",
+      "to": "package:github.com%2Fspf13%2Fcast"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v1.9.1"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 11
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Fspf13%252Fcobra",
+      "kind": "depends-on",
+      "to": "package:github.com%2Fspf13%2Fcobra"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v1.0.6"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 36
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Fspf13%252Fpflag",
+      "kind": "depends-on",
+      "to": "package:github.com%2Fspf13%2Fpflag"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v1.20.1"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 12
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Fspf13%252Fviper",
+      "kind": "depends-on",
+      "to": "package:github.com%2Fspf13%2Fviper"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v1.6.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 37
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Fsubosito%252Fgotenv",
+      "kind": "depends-on",
+      "to": "package:github.com%2Fsubosito%2Fgotenv"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v0.0.0-20220910002029-abceb7e1c41e"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 38
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agithub.com%252Fxo%252Fterminfo",
+      "kind": "depends-on",
+      "to": "package:github.com%2Fxo%2Fterminfo"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v1.9.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 39
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Ago.uber.org%252Fatomic",
+      "kind": "depends-on",
+      "to": "package:go.uber.org%2Fatomic"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v1.9.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 40
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Ago.uber.org%252Fmultierr",
+      "kind": "depends-on",
+      "to": "package:go.uber.org%2Fmultierr"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "v0.30.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 13
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agolang.org%252Fx%252Foauth2",
+      "kind": "depends-on",
+      "to": "package:golang.org%2Fx%2Foauth2"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v0.31.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 41
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agolang.org%252Fx%252Fsys",
+      "kind": "depends-on",
+      "to": "package:golang.org%2Fx%2Fsys"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v0.21.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 42
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agolang.org%252Fx%252Ftext",
+      "kind": "depends-on",
+      "to": "package:golang.org%2Fx%2Ftext"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v0.33.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 43
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agolang.org%252Fx%252Ftools",
+      "kind": "depends-on",
+      "to": "package:golang.org%2Fx%2Ftools"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "indirect": true,
+        "version": "v3.0.1"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 44
+          },
+          "source": "go-cli/v2/go.mod"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Agopkg.in%252Fyaml.v3",
+      "kind": "depends-on",
+      "to": "package:gopkg.in%2Fyaml.v3"
+    }
+  ],
+  "schema": "graph/v0"
+}

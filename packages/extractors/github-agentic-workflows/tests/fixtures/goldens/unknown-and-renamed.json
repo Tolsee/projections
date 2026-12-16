@@ -1,0 +1,243 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "findings": [
+          {
+            "kind": "invalid",
+            "message": "Its front matter can't be read, so gh-aw can't compile it: Invalid YAML in front matter: while parsing a flow sequence, expected ',' or ']' at line 2 column 1"
+          }
+        ],
+        "path": ".github/workflows/broken.md"
+      },
+      "evidence": [
+        {
+          "kind": "gh-aw-workflow",
+          "source": ".github/workflows/broken.md"
+        }
+      ],
+      "id": "workflow:.github/workflows/broken.md",
+      "kind": "workflow",
+      "label": "broken"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "activation": {
+          "roles": [
+            "admin",
+            "maintainer",
+            "write"
+          ],
+          "rolesDeclared": false,
+          "settings": {}
+        },
+        "bash": null,
+        "concurrency": null,
+        "custom": {
+          "jobs": [],
+          "steps": {}
+        },
+        "deprecated": [
+          {
+            "codemod": "command-to-slash-command-migration",
+            "field": "on.command",
+            "now": "on.slash_command"
+          },
+          {
+            "codemod": "timeout-minutes-migration",
+            "field": "timeout_minutes",
+            "now": "timeout-minutes"
+          },
+          {
+            "codemod": "toolset-singular-to-toolsets",
+            "field": "tools.github.toolset",
+            "now": "tools.github.toolsets"
+          },
+          {
+            "codemod": "safe-inputs-to-mcp-scripts",
+            "field": "safe-inputs",
+            "now": "mcp-scripts",
+            "via": "shared/extra.md"
+          },
+          {
+            "codemod": "github-repos-to-allowed-repos",
+            "field": "tools.github.repos",
+            "now": "tools.github.allowed-repos",
+            "via": "shared/extra.md"
+          }
+        ],
+        "description": null,
+        "engine": {
+          "declared": false,
+          "id": "copilot"
+        },
+        "findings": [
+          {
+            "kind": "lock-missing",
+            "message": "`future.lock.yml` is missing: compile the workflow with `gh aw compile`."
+          },
+          {
+            "kind": "unrecognized",
+            "message": "gh-aw `v1.3.0` doesn't know `hologram`, `tools.github.telepathy`: a newer gh-aw's field, or one it rejects."
+          },
+          {
+            "kind": "deprecated",
+            "message": "`on.command` is now `on.slash_command`; `gh aw fix` moves it (`command-to-slash-command-migration`)."
+          },
+          {
+            "kind": "deprecated",
+            "message": "`timeout_minutes` is now `timeout-minutes`; `gh aw fix` moves it (`timeout-minutes-migration`)."
+          },
+          {
+            "kind": "deprecated",
+            "message": "`tools.github.toolset` is now `tools.github.toolsets`; `gh aw fix` moves it (`toolset-singular-to-toolsets`)."
+          },
+          {
+            "kind": "unrecognized",
+            "message": "gh-aw `v1.3.0` doesn't know `tools.github.telepathy` in `shared/extra.md`: a newer gh-aw's field, or one it rejects."
+          },
+          {
+            "kind": "deprecated",
+            "message": "`safe-inputs` in `shared/extra.md` is now `mcp-scripts`; `gh aw fix` moves it (`safe-inputs-to-mcp-scripts`)."
+          },
+          {
+            "kind": "deprecated",
+            "message": "`tools.github.repos` in `shared/extra.md` is now `tools.github.allowed-repos`; `gh aw fix` moves it (`github-repos-to-allowed-repos`)."
+          }
+        ],
+        "github": {
+          "repos": [
+            "octo/a"
+          ],
+          "settings": {},
+          "toolsets": [
+            "default",
+            "issues"
+          ]
+        },
+        "imports": [
+          {
+            "classes": [],
+            "found": true,
+            "path": "shared/extra.md",
+            "resolved": ".github/workflows/shared/extra.md"
+          }
+        ],
+        "limits": {
+          "maxAiCredits": {
+            "declared": false,
+            "value": 1000
+          },
+          "maxDailyAiCredits": {
+            "declared": false,
+            "value": "unlimited"
+          },
+          "timeoutMinutes": {
+            "declared": true,
+            "value": 9
+          }
+        },
+        "lock": {
+          "path": ".github/workflows/future.lock.yml",
+          "status": "missing"
+        },
+        "mcpServers": [],
+        "name": null,
+        "network": {
+          "allowed": [
+            "defaults"
+          ],
+          "blocked": [],
+          "declared": false
+        },
+        "path": ".github/workflows/future.md",
+        "permissions": null,
+        "safeOutputs": {
+          "allowedDomains": null,
+          "handlers": [],
+          "jobs": [],
+          "sources": {},
+          "staged": false
+        },
+        "secrets": [],
+        "skills": [],
+        "sources": {
+          "repos:octo/a": [
+            "shared/extra.md"
+          ],
+          "toolsets:default": [
+            "shared/extra.md"
+          ]
+        },
+        "strict": true,
+        "tools": [
+          "github"
+        ],
+        "triggers": [
+          {
+            "detail": "ask",
+            "event": "slash_command"
+          }
+        ],
+        "unrecognized": [
+          "hologram",
+          "tools.github.telepathy",
+          "shared/extra.md: tools.github.telepathy"
+        ],
+        "unrecognizedValues": [
+          {
+            "field": "hologram",
+            "value": {
+              "limit": 1
+            }
+          },
+          {
+            "field": "tools.github.telepathy",
+            "value": true
+          },
+          {
+            "field": "tools.github.telepathy",
+            "value": 2,
+            "via": "shared/extra.md"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "gh-aw-workflow",
+          "source": ".github/workflows/future.md"
+        },
+        {
+          "kind": "gh-aw-import",
+          "source": ".github/workflows/shared/extra.md"
+        }
+      ],
+      "id": "workflow:.github/workflows/future.md",
+      "kind": "workflow",
+      "label": "future"
+    }
+  ],
+  "metadata": {
+    "compilers": [],
+    "engine": "gh-aw",
+    "ghAw": {
+      "commit": "789cc9c2da60fca3b4e0396591c7179be3b5d9eb",
+      "release": "v1.3.0",
+      "schema": "https://github.com/github/gh-aw/blob/v1.3.0/pkg/parser/schemas/main_workflow_schema.json"
+    },
+    "limitations": [
+      "The front matter as declared, merged with local imports: gh-aw's compiler isn't run, so natural-language triggers stay as written and defaults gh-aw fills in are shown only where noted.",
+      "Imports from other repositories are listed but not read; gh-aw fetches them when it compiles."
+    ],
+    "workflows": 2
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "architecture/v0",
+  "vocabularies": [
+    "agentic-workflows/v0"
+  ]
+}

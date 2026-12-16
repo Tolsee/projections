@@ -1,0 +1,34 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "path": "a/scenarios.json",
+        "scenarios": []
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "a/scenarios.json"
+        }
+      ],
+      "id": "scenarios:a%2Fscenarios.json",
+      "kind": "scenarios",
+      "label": "Nothing yet"
+    }
+  ],
+  "metadata": {
+    "documents": 1,
+    "limitations": [
+      "Custom renderer bundles are named, not run: only built-in renderers draw nested."
+    ],
+    "source": "projections.scenarios documents and the fixtures they name"
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "graph/v0",
+  "vocabularies": [
+    "scenarios/v0"
+  ]
+}

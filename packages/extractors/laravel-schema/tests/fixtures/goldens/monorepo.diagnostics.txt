@@ -1,0 +1,2 @@
+apps/helpdesk/database/migrations/2024_03_20_000000_add_search_to_tickets_table.php:16: not applied (runs SQL, which Projections doesn't interpret): DB::statement('ALTER TABLE tickets ADD CONSTRAINT tickets_priority_check CHECK (priority BETWEEN 1 AND 5)')
+apps/squashed/database/schema/mysql-schema.sql:35: not applied (a statement of the schema dump Projections doesn't read): CREATE TRIGGER tickets_touch BEFORE UPDATE ON tickets FOR EACH ROW SET NEW

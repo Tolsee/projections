@@ -1,0 +1,224 @@
+{
+  "entities": [
+    {
+      "id": "directory:.",
+      "kind": "directory",
+      "label": "."
+    },
+    {
+      "data": {
+        "path": "binary.bin",
+        "size": 4
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "binary.bin"
+        }
+      ],
+      "id": "file:binary.bin",
+      "kind": "file",
+      "label": "binary.bin"
+    },
+    {
+      "data": {
+        "path": "blank-lines.txt",
+        "size": 2
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "blank-lines.txt"
+        }
+      ],
+      "id": "file:blank-lines.txt",
+      "kind": "file",
+      "label": "blank-lines.txt"
+    },
+    {
+      "data": {
+        "path": "carriage-returns.txt",
+        "size": 8
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "carriage-returns.txt"
+        }
+      ],
+      "id": "file:carriage-returns.txt",
+      "kind": "file",
+      "label": "carriage-returns.txt"
+    },
+    {
+      "data": {
+        "path": "crlf.txt",
+        "size": 10
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "crlf.txt"
+        }
+      ],
+      "id": "file:crlf.txt",
+      "kind": "file",
+      "label": "crlf.txt"
+    },
+    {
+      "data": {
+        "path": "empty.txt",
+        "size": 0
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "empty.txt"
+        }
+      ],
+      "id": "file:empty.txt",
+      "kind": "file",
+      "label": "empty.txt"
+    },
+    {
+      "data": {
+        "path": "nul-at-limit.dat",
+        "size": 8000
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "nul-at-limit.dat"
+        }
+      ],
+      "id": "file:nul-at-limit.dat",
+      "kind": "file",
+      "label": "nul-at-limit.dat"
+    },
+    {
+      "data": {
+        "path": "nul-past-limit.dat",
+        "size": 8006
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "nul-past-limit.dat"
+        }
+      ],
+      "id": "file:nul-past-limit.dat",
+      "kind": "file",
+      "label": "nul-past-limit.dat"
+    },
+    {
+      "data": {
+        "path": "terminated.txt",
+        "size": 8
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "terminated.txt"
+        }
+      ],
+      "id": "file:terminated.txt",
+      "kind": "file",
+      "label": "terminated.txt"
+    },
+    {
+      "data": {
+        "path": "unterminated.txt",
+        "size": 7
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "unterminated.txt"
+        }
+      ],
+      "id": "file:unterminated.txt",
+      "kind": "file",
+      "label": "unterminated.txt"
+    },
+    {
+      "data": {
+        "path": "utf8.txt",
+        "size": 11
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "utf8.txt"
+        }
+      ],
+      "id": "file:utf8.txt",
+      "kind": "file",
+      "label": "utf8.txt"
+    }
+  ],
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "from": "directory:.",
+      "id": "contains:file:binary.bin",
+      "kind": "contains",
+      "to": "file:binary.bin"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:file:blank-lines.txt",
+      "kind": "contains",
+      "to": "file:blank-lines.txt"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:file:carriage-returns.txt",
+      "kind": "contains",
+      "to": "file:carriage-returns.txt"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:file:crlf.txt",
+      "kind": "contains",
+      "to": "file:crlf.txt"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:file:empty.txt",
+      "kind": "contains",
+      "to": "file:empty.txt"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:file:nul-at-limit.dat",
+      "kind": "contains",
+      "to": "file:nul-at-limit.dat"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:file:nul-past-limit.dat",
+      "kind": "contains",
+      "to": "file:nul-past-limit.dat"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:file:terminated.txt",
+      "kind": "contains",
+      "to": "file:terminated.txt"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:file:unterminated.txt",
+      "kind": "contains",
+      "to": "file:unterminated.txt"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:file:utf8.txt",
+      "kind": "contains",
+      "to": "file:utf8.txt"
+    }
+  ],
+  "schema": "graph/v0"
+}

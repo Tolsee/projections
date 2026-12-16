@@ -11,6 +11,12 @@ runs: no Elixir, no Mix, no network, so it needs no `--trust` and reads any
 history revision. The user guide is
 [its page](../../../docs/builtins/extractors/mix-dependencies.md).
 
+The built-in is composable: it is the default composition of the public
+[`mix`](../mix/README.md) library's passes, and this crate only describes it. A
+team's own package conventions (its Hex organization's packages, the owner each
+umbrella application records in `mix.exs`) are passes it adds in a small custom
+extractor; see [Extending](#extending).
+
 ## Inputs
 
 <!-- prettier-ignore -->
@@ -24,13 +30,13 @@ neither is [absent](../../../docs/contracts/extractions.md#presence); one with a
 
 ## Reading the files
 
-`src/term.rs` reads Elixir literals: maps (`"name": …` and `key => …`), tuples,
-lists, keyword lists (a tuple's trailing `key: value` pairs are one, as in
-Elixir), atoms, strings and numbers. Anything else, a function call or an
-operator (`runtime: Mix.env() == :dev`), is read past as an expression, so one
-dynamic option doesn't hide the rest.
+The library's `src/term.rs` reads Elixir literals: maps (`"name": …` and
+`key => …`), tuples, lists, keyword lists (a tuple's trailing `key: value` pairs
+are one, as in Elixir), atoms, strings and numbers. Anything else, a function
+call or an operator (`runtime: Mix.env() == :dev`), is read past as an
+expression, so one dynamic option doesn't hide the rest.
 
-- `mix.lock` (`src/mix.rs`): each entry's SCM. A Hex entry
+- `mix.lock` (the library's `src/read.rs`): each entry's SCM. A Hex entry
   (`{:hex, package, version, checksum, managers, dependencies, repository, checksum}`,
   or the shorter tuples older Mix wrote) gives its version, Hex package,
   repository, build managers and dependencies with their requirements and
@@ -82,6 +88,60 @@ names the `lockfile`, the dependencies that resolve to nothing (`unresolved`,
 `[from ID, name]`) and `limitations`. Entities and relationships are sorted by
 ID.
 
+## Extending
+
+A team's packages follow conventions Mix knows nothing about: the Hex
+organization its own packages are published in, the team that owns each umbrella
+application, recorded in `mix.exs`'s `project/0` under a key of its own. Add
+them as a pass of your own after `graph`, which can read the project each
+project entity is drawn from (`database.project(id)`, with `project/0`'s keyword
+list as `definition`) and the locked package behind each package
+(`database.locked(id)`), or before it, to change what was read. The extension is
+a custom extractor: a small Rust program that runs the library's `main` with the
+default composition and your pass. It draws every project, package and
+relationship the built-in draws, under the same IDs:
+
+```rust
+use projections_extractor_mix::{PASS_GRAPH, Pass, defaults};
+use serde_json::json;
+
+fn main() -> std::process::ExitCode {
+    // Packages from the company's own Hex organization are its own.
+    let internal = Pass::new("internal-packages", |database| {
+        let internal: Vec<String> = database
+            .entities
+            .iter()
+            .filter_map(|entity| entity["id"].as_str())
+            .filter(|id| database.locked(id).is_some_and(|package| package.source.as_deref() == Some("hexpm:acme")))
+            .map(str::to_owned)
+            .collect();
+        for entity in &mut database.entities {
+            if entity["id"].as_str().is_some_and(|id| internal.iter().any(|known| known == id)) {
+                entity["data"]["internal"] = json!(true);
+            }
+        }
+        Ok(())
+    });
+    projections_extractor_mix::main(defaults().after(PASS_GRAPH, [internal]))
+}
+```
+
+```json
+{
+  "id": "mix",
+  "extractor": {
+    "command": ["cargo", "run", "--quiet", "--manifest-path", "tools/mix/Cargo.toml"],
+    "sources": ["tools/mix"]
+  },
+  "renderer": "dependencies"
+}
+```
+
+The [`mix` README](../mix/README.md) describes the core (the literal reader, the
+`mix.exs` and `mix.lock` readers and the graph), the passes, and the complete
+example its extension conformance test runs, which also draws each umbrella
+application's owner.
+
 ## Tests
 
 `tests/fixtures/phoenix-app/v1` and `v2` are a Phoenix 1.7 application's
@@ -93,3 +153,9 @@ compares `phoenix-app/v2` with `phoenix-app.expected.json`
 dependencies, optional ones, a Git dependency's commit and tag, upgrades across
 the two revisions, the umbrella's applications and a revision without the
 project.
+
+`tests/output.rs` pins the extraction (or failure) the built-in writes for each
+fixture and input in `tests/fixtures/goldens`, byte for byte: both Phoenix
+revisions and the umbrella, every kind of locked package, stale and unreferenced
+entries, a lockfile alone, `deps` reading can't follow, umbrella applications,
+and lockfiles Mix can't have written.

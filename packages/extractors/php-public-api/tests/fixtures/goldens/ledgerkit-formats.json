@@ -1,0 +1,493 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "module",
+          "term": "namespace",
+          "visibility": "public"
+        },
+        "signature": "namespace Acme\\Ledger\\Formats"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 7
+          },
+          "source": "src/Formats/CsvWriter.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Formats\\",
+      "kind": "module",
+      "label": "Acme\\Ledger\\Formats"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "class",
+          "supertypes": [
+            {
+              "relation": "extends",
+              "type": "Writer"
+            }
+          ],
+          "term": "class",
+          "visibility": "public"
+        },
+        "signature": "class CsvWriter extends Writer"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 7
+          },
+          "source": "src/Formats/CsvWriter.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Formats\\CsvWriter",
+      "kind": "class",
+      "label": "Acme\\Ledger\\Formats\\CsvWriter"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "constructor",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "default": "','",
+                  "name": "separator",
+                  "optional": true,
+                  "passing": "value",
+                  "type": {
+                    "text": "string"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "void"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function __construct(private string $separator = ',')"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 9
+          },
+          "source": "src/Formats/CsvWriter.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Formats\\CsvWriter::__construct()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Formats\\CsvWriter::__construct()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "ledger",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "Ledger"
+                  },
+                  "variadic": false
+                },
+                {
+                  "name": "stream",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": ""
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "int"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function write(Ledger $ledger, $stream): int"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 13
+          },
+          "source": "src/Formats/CsvWriter.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Formats\\CsvWriter::write()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Formats\\CsvWriter::write()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "class",
+          "sealed": true,
+          "supertypes": [
+            {
+              "relation": "extends",
+              "type": "Writer"
+            }
+          ],
+          "term": "class",
+          "visibility": "public"
+        },
+        "signature": "final class JsonWriter extends Writer"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 7
+          },
+          "source": "src/Formats/JsonWriter.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Formats\\JsonWriter",
+      "kind": "class",
+      "label": "Acme\\Ledger\\Formats\\JsonWriter"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "access": {
+            "read": "public",
+            "write": "public"
+          },
+          "declaration": "property",
+          "native": {
+            "promoted": true
+          },
+          "term": "property",
+          "type": {
+            "text": "int"
+          },
+          "visibility": "public"
+        },
+        "signature": "public int $flags"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 9
+          },
+          "source": "src/Formats/JsonWriter.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Formats\\JsonWriter::$flags",
+      "kind": "property",
+      "label": "Acme\\Ledger\\Formats\\JsonWriter::$flags"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "constructor",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "default": "JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR",
+                  "name": "flags",
+                  "optional": true,
+                  "passing": "value",
+                  "type": {
+                    "text": "int"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "void"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function __construct(public int $flags = JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR)"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 9
+          },
+          "source": "src/Formats/JsonWriter.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Formats\\JsonWriter::__construct()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Formats\\JsonWriter::__construct()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "ledger",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "Ledger"
+                  },
+                  "variadic": false
+                },
+                {
+                  "name": "stream",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": ""
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "int"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function write(Ledger $ledger, $stream): int"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 13
+          },
+          "source": "src/Formats/JsonWriter.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Formats\\JsonWriter::write()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Formats\\JsonWriter::write()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "abstract": true,
+          "declaration": "class",
+          "term": "class",
+          "visibility": "public"
+        },
+        "signature": "abstract class Writer"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 7
+          },
+          "source": "src/Formats/Writer.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Formats\\Writer",
+      "kind": "class",
+      "label": "Acme\\Ledger\\Formats\\Writer"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [],
+              "returns": {
+                "text": "string"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "protected"
+        },
+        "signature": "protected function header(): string"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 11
+          },
+          "source": "src/Formats/Writer.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Formats\\Writer::header()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Formats\\Writer::header()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "abstract": true,
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "ledger",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "Ledger"
+                  },
+                  "variadic": false
+                },
+                {
+                  "name": "stream",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": ""
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "int"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "abstract public function write(Ledger $ledger, $stream): int"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 9
+          },
+          "source": "src/Formats/Writer.php"
+        }
+      ],
+      "id": "php:Acme\\Ledger\\Formats\\Writer::write()",
+      "kind": "method",
+      "label": "Acme\\Ledger\\Formats\\Writer::write()"
+    }
+  ],
+  "metadata": {
+    "analysis": "PHP source read statically, never run: the files composer.json autoloads, their public declarations and the protected members of classes that can be extended, leaving out @internal ones",
+    "ecosystem": "php",
+    "files": 11,
+    "package": "acme/ledgerkit",
+    "sources": [
+      "src"
+    ]
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Ledger\\Formats\\",
+      "id": "contains:php:Acme\\Ledger\\Formats\\->php:Acme\\Ledger\\Formats\\CsvWriter",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Formats\\CsvWriter"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Ledger\\Formats\\",
+      "id": "contains:php:Acme\\Ledger\\Formats\\->php:Acme\\Ledger\\Formats\\JsonWriter",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Formats\\JsonWriter"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Ledger\\Formats\\",
+      "id": "contains:php:Acme\\Ledger\\Formats\\->php:Acme\\Ledger\\Formats\\Writer",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Formats\\Writer"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Ledger\\Formats\\CsvWriter",
+      "id": "contains:php:Acme\\Ledger\\Formats\\CsvWriter->php:Acme\\Ledger\\Formats\\CsvWriter::__construct()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Formats\\CsvWriter::__construct()"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Ledger\\Formats\\CsvWriter",
+      "id": "contains:php:Acme\\Ledger\\Formats\\CsvWriter->php:Acme\\Ledger\\Formats\\CsvWriter::write()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Formats\\CsvWriter::write()"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Ledger\\Formats\\JsonWriter",
+      "id": "contains:php:Acme\\Ledger\\Formats\\JsonWriter->php:Acme\\Ledger\\Formats\\JsonWriter::$flags",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Formats\\JsonWriter::$flags"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Ledger\\Formats\\JsonWriter",
+      "id": "contains:php:Acme\\Ledger\\Formats\\JsonWriter->php:Acme\\Ledger\\Formats\\JsonWriter::__construct()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Formats\\JsonWriter::__construct()"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Ledger\\Formats\\JsonWriter",
+      "id": "contains:php:Acme\\Ledger\\Formats\\JsonWriter->php:Acme\\Ledger\\Formats\\JsonWriter::write()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Formats\\JsonWriter::write()"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Ledger\\Formats\\Writer",
+      "id": "contains:php:Acme\\Ledger\\Formats\\Writer->php:Acme\\Ledger\\Formats\\Writer::header()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Formats\\Writer::header()"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Ledger\\Formats\\Writer",
+      "id": "contains:php:Acme\\Ledger\\Formats\\Writer->php:Acme\\Ledger\\Formats\\Writer::write()",
+      "kind": "contains",
+      "to": "php:Acme\\Ledger\\Formats\\Writer::write()"
+    }
+  ],
+  "schema": "api/v0"
+}

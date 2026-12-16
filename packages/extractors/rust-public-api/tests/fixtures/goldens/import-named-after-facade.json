@@ -1,0 +1,199 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "package",
+          "term": "crate",
+          "visibility": "public"
+        },
+        "signature": "crate facade"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 1
+          },
+          "source": "facade/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade",
+      "kind": "crate",
+      "label": "facade"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "module",
+          "term": "module",
+          "visibility": "public"
+        },
+        "signature": "pub mod serve"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 3
+          },
+          "source": "facade/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade::serve",
+      "kind": "module",
+      "label": "serve"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "re-export",
+          "source": "serve::Limiter",
+          "term": "re-export",
+          "visibility": "public"
+        },
+        "signature": "pub use serve::Limiter;"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 4
+          },
+          "source": "facade/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade::serve::Limiter",
+      "kind": "re-export",
+      "label": "Limiter"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "re-export",
+          "source": "serve::Listener",
+          "term": "re-export",
+          "visibility": "public"
+        },
+        "signature": "pub use serve::Listener;"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 4
+          },
+          "source": "facade/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade::serve::Listener",
+      "kind": "re-export",
+      "label": "Listener"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "re-export",
+          "source": "serve::serve",
+          "term": "re-export",
+          "visibility": "public"
+        },
+        "signature": "pub use serve::serve;"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 4
+          },
+          "source": "facade/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade::serve::serve",
+      "kind": "re-export",
+      "label": "serve"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "function",
+          "signatures": [
+            {
+              "parameters": [],
+              "returns": {
+                "text": "&'static str"
+              }
+            }
+          ],
+          "term": "function",
+          "visibility": "public"
+        },
+        "signature": "pub fn version() -> &'static str"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 8
+          },
+          "source": "facade/src/lib.rs"
+        }
+      ],
+      "id": "rust:facade::version",
+      "kind": "function",
+      "label": "version"
+    }
+  ],
+  "metadata": {
+    "crate": "facade",
+    "crateVersion": "0.1.0",
+    "ecosystem": "rust",
+    "rustdocFormat": 61
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::serve",
+      "id": "contains:rust%3Afacade%3A%3Aserve:rust%3Afacade%3A%3Aserve%3A%3ALimiter",
+      "kind": "contains",
+      "to": "rust:facade::serve::Limiter"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::serve",
+      "id": "contains:rust%3Afacade%3A%3Aserve:rust%3Afacade%3A%3Aserve%3A%3AListener",
+      "kind": "contains",
+      "to": "rust:facade::serve::Listener"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade::serve",
+      "id": "contains:rust%3Afacade%3A%3Aserve:rust%3Afacade%3A%3Aserve%3A%3Aserve",
+      "kind": "contains",
+      "to": "rust:facade::serve::serve"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade",
+      "id": "contains:rust%3Afacade:rust%3Afacade%3A%3Aserve",
+      "kind": "contains",
+      "to": "rust:facade::serve"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:facade",
+      "id": "contains:rust%3Afacade:rust%3Afacade%3A%3Aversion",
+      "kind": "contains",
+      "to": "rust:facade::version"
+    }
+  ],
+  "schema": "api/v0"
+}

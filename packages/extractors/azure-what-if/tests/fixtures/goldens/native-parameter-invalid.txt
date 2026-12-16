@@ -1,0 +1,1 @@
+inputs.parameters entries are repository-relative .json/.bicepparam files or name=value pairs

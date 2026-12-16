@@ -48,6 +48,13 @@
       "after": "fixtures/python-after.json"
     },
     {
+      "id": "php-ledgerkit-release",
+      "title": "Ledger kit 2.0 (PHP)",
+      "description": "The php-public-api extraction of a Composer library, read without running PHP: Ledger's post gains a required strict flag, find's return becomes nullable, merge is removed and reverse arrives; open is deprecated with #[\\Deprecated], a private(set) version property and a typed constant appear, and balance gains a DNF-typed parameter; MAX_ENTRIES doubles and the long CURRENCIES list gains a currency; the Store interface gains delete, Kind gains a case, Entry gains a promoted memo and deprecates withNote, open_ledger gains an optional kind, and the Formats namespace gains a final JsonWriter.",
+      "before": "fixtures/php-before.json",
+      "after": "fixtures/php-after.json"
+    },
+    {
       "id": "typescript-payments-compatibility",
       "title": "Payments gateway (TypeScript)",
       "group": "Compatibility",
@@ -178,6 +185,13 @@
       "description": "The phoenix-routes extraction of a Phoenix storefront's router: the catalog moves from a controller to a LiveView in a new live session, the account live session gains a layout, admin routes also pipe through :require_customer, admin orders gain nested refunds and gift cards arrive behind a feature macro, the API's orders gain update, OPTIONS and HEAD routes, webhooks gain inventory and shipment routes, and the api and staff pipelines each gain a plug. A pipeline's plugs are recorded once, on it, so adding one modifies the pipeline, not its routes.",
       "before": "fixtures/phoenix-before.json",
       "after": "fixtures/phoenix-after.json"
+    },
+    {
+      "id": "laravel-helpdesk",
+      "title": "Helpdesk routes (Laravel)",
+      "description": "The laravel-routes extraction of a Laravel 11 helpdesk, read from bootstrap/app.php's withRouting and its route files: tickets gain destroy behind a can:delete,ticket middleware and a close route, admin routes also require password.confirm, a v2 API arrives behind an ability middleware with only index and show, login gains a throttle, webhooks gain an SES route from a loop over providers, the web middleware group gains a member and the ability alias arrives. A group's members are recorded once, on it, so adding one modifies the group, not its routes.",
+      "before": "fixtures/laravel-before.json",
+      "after": "fixtures/laravel-after.json"
     },
     {
       "id": "long-type-one-property",

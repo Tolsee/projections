@@ -1,0 +1,1 @@
+Cannot read composer.lock: composer.lock is not JSON: Engine rejected input: [{"code":"invalid-json","message":"EOF while parsing a list at line 1 column 14","path":"/packages","severity":"error"}]

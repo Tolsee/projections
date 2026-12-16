@@ -1,0 +1,253 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "catalog-demo",
+        "path": ".",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 2
+          },
+          "source": "package.json"
+        }
+      ],
+      "id": "workspace-root",
+      "kind": "package",
+      "label": "catalog-demo"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "@demo/app",
+        "path": "packages/app",
+        "version": "1.0.0",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/app/package.json"
+        }
+      ],
+      "id": "workspace:./packages/app",
+      "kind": "package",
+      "label": "@demo/app"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "@demo/lib",
+        "path": "packages/lib",
+        "version": "1.0.0",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/lib/package.json"
+        }
+      ],
+      "id": "workspace:./packages/lib",
+      "kind": "package",
+      "label": "@demo/lib"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "integrity": {
+          "algorithm": "sha512",
+          "fingerprint": "bac3073daad13e58"
+        },
+        "name": "is-number",
+        "source": {
+          "host": "https://registry.npmjs.org",
+          "kind": "registry"
+        },
+        "version": "7.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "pnpm-lock.yaml"
+        }
+      ],
+      "id": "package:is-number",
+      "kind": "external-package",
+      "label": "is-number"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "integrity": {
+          "algorithm": "sha512",
+          "fingerprint": "135a77817ddd36f3"
+        },
+        "name": "is-number",
+        "source": {
+          "host": "https://registry.npmjs.org",
+          "kind": "registry"
+        },
+        "version": "6.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "pnpm-lock.yaml"
+        }
+      ],
+      "id": "package:is-number@6",
+      "kind": "external-package",
+      "label": "is-number"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "integrity": {
+          "algorithm": "sha512",
+          "fingerprint": "1e57644866a9ffd4"
+        },
+        "name": "is-odd",
+        "source": {
+          "host": "https://registry.npmjs.org",
+          "kind": "registry"
+        },
+        "version": "3.0.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "pnpm-lock.yaml"
+        }
+      ],
+      "id": "package:is-odd",
+      "kind": "external-package",
+      "label": "is-odd"
+    }
+  ],
+  "metadata": {
+    "lockfile": "pnpm-lock.yaml",
+    "lockfileVersion": "9.0",
+    "packageManager": "pnpm",
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "1.0.0",
+        "type": "dependencies",
+        "version": "workspace:*"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/app/package.json"
+        }
+      ],
+      "from": "workspace:./packages/app",
+      "id": "dependency:[\"./packages/app\",\"dependencies\",\"@demo/lib\"]",
+      "kind": "dependencies",
+      "label": "workspace:*",
+      "to": "workspace:./packages/lib"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "7.0.0",
+        "type": "dependencies",
+        "version": "catalog:"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/app/package.json"
+        }
+      ],
+      "from": "workspace:./packages/app",
+      "id": "dependency:[\"./packages/app\",\"dependencies\",\"is-number\"]",
+      "kind": "dependencies",
+      "label": "catalog:",
+      "to": "package:is-number"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "3.0.1",
+        "type": "dependencies",
+        "version": "catalog:legacy"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/app/package.json"
+        }
+      ],
+      "from": "workspace:./packages/app",
+      "id": "dependency:[\"./packages/app\",\"dependencies\",\"is-odd\"]",
+      "kind": "dependencies",
+      "label": "catalog:legacy",
+      "to": "package:is-odd"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "7.0.0",
+        "type": "dependencies",
+        "version": "catalog:default"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/lib/package.json"
+        }
+      ],
+      "from": "workspace:./packages/lib",
+      "id": "dependency:[\"./packages/lib\",\"dependencies\",\"is-number\"]",
+      "kind": "dependencies",
+      "label": "catalog:default",
+      "to": "package:is-number"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "pnpm-lock.yaml"
+        }
+      ],
+      "from": "package:is-odd",
+      "id": "dependency:[\"package:is-odd\",\"dependencies\",\"is-number\"]",
+      "kind": "dependencies",
+      "to": "package:is-number@6"
+    }
+  ],
+  "schema": "graph/v0"
+}

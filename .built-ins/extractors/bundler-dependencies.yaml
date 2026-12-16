@@ -1,2 +1,7 @@
-decomposed: {}
-pending: [extractors/bundler-dependencies]
+decomposed:
+  extractors/bundler-dependencies:
+    library: [packages/extractors/bundler]
+    entry: [packages/extractors/bundler-dependencies/src/lib.rs]
+    composition: defaults
+    conformance: packages/extractors/bundler/tests/extend.rs
+pending: []

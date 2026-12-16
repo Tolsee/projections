@@ -1,0 +1,117 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "24.2.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "pins-only/requirements.txt"
+        }
+      ],
+      "id": "package:attrs",
+      "kind": "package",
+      "label": "attrs"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "2.2.3"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "pins-only/requirements.txt"
+        }
+      ],
+      "id": "package:urllib3",
+      "kind": "package",
+      "label": "urllib3"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "path": "."
+      },
+      "id": "project-root",
+      "kind": "project",
+      "label": "(project root)"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "Requirements files record no dependency graph: each pinned requirement is a direct dependency of the project, unless `# via` annotations from pip-compile or uv pip compile say what pulls it in. Packages the files don't pin aren't in the graph.",
+      "Requirement lines that don't pin one version with `==` (ranges, URLs, editable installs) aren't in the graph; metadata.skipped lists them.",
+      "Environment markers are recorded on relationships as `marker` but not evaluated: the graph covers every platform and Python version at once."
+    ],
+    "lockfile": null,
+    "manager": "requirements",
+    "requirements": [
+      "pins-only/requirements.txt"
+    ],
+    "skipped": [
+      [
+        "pins-only/requirements.txt",
+        "requests>=2"
+      ],
+      [
+        "pins-only/requirements.txt",
+        "-e ./local"
+      ]
+    ],
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "file": "pins-only/requirements.txt",
+        "resolved": "24.2.0",
+        "type": "dependencies",
+        "version": "==24.2.0"
+      },
+      "evidence": [
+        {
+          "kind": "requirements",
+          "location": {
+            "line": 1
+          },
+          "source": "pins-only/requirements.txt"
+        }
+      ],
+      "from": "project-root",
+      "id": "dependency:[\".\",\"dependencies\",\"pins-only/requirements.txt\",\"attrs\"]",
+      "kind": "dependencies",
+      "label": "==24.2.0",
+      "to": "package:attrs"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "file": "pins-only/requirements.txt",
+        "resolved": "2.2.3",
+        "type": "dependencies",
+        "version": "==2.2.3"
+      },
+      "evidence": [
+        {
+          "kind": "requirements",
+          "location": {
+            "line": 4
+          },
+          "source": "pins-only/requirements.txt"
+        }
+      ],
+      "from": "project-root",
+      "id": "dependency:[\".\",\"dependencies\",\"pins-only/requirements.txt\",\"urllib3\"]",
+      "kind": "dependencies",
+      "label": "==2.2.3",
+      "to": "package:urllib3"
+    }
+  ],
+  "schema": "graph/v0"
+}

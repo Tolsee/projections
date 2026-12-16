@@ -1,2 +1,7 @@
-decomposed: {}
-pending: [extractors/rust-public-api]
+decomposed:
+  extractors/rust-public-api:
+    library: [packages/extractors/rust-api]
+    entry: [packages/extractors/rust-public-api/src/lib.rs]
+    composition: defaults
+    conformance: packages/extractors/rust-api/tests/extend.rs
+pending: []

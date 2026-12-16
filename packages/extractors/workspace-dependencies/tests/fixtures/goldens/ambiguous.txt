@@ -1,0 +1,1 @@
+Lockfiles for several package managers are present (package-lock.json, yarn.lock); set package.json packageManager or inputs.packageManager

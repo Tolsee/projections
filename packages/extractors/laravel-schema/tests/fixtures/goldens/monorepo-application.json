@@ -1,0 +1,781 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "application": "apps/squashed",
+        "database": null
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 11
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "table:apps%2Fsquashed/teams",
+      "kind": "table",
+      "label": "teams"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": true,
+        "blueprintType": "bigInteger",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": true,
+        "table": "table:apps%2Fsquashed/teams",
+        "type": "unsignedBigInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 12
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/teams/id",
+      "kind": "column",
+      "label": "id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "string",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fsquashed/teams",
+        "type": "string(120)",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/teams/name",
+      "kind": "column",
+      "label": "name"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "string",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fsquashed/teams",
+        "type": "string(255)",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/teams/slug",
+      "kind": "column",
+      "label": "slug"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fsquashed/teams",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/teams/created_at",
+      "kind": "column",
+      "label": "created_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fsquashed/teams",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 16
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/teams/updated_at",
+      "kind": "column",
+      "label": "updated_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "slug"
+        ],
+        "databaseName": "teams_slug_unique",
+        "table": "table:apps%2Fsquashed/teams",
+        "type": "unique"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 18
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "constraint:apps%2Fsquashed/teams/unique/teams_slug_unique",
+      "kind": "constraint",
+      "label": "teams_slug_unique"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "application": "apps/squashed",
+        "database": null
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 21
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "table:apps%2Fsquashed/tickets",
+      "kind": "table",
+      "label": "tickets"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": true,
+        "blueprintType": "bigInteger",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": true,
+        "table": "table:apps%2Fsquashed/tickets",
+        "type": "unsignedBigInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 22
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/tickets/id",
+      "kind": "column",
+      "label": "id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "bigInteger",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fsquashed/tickets",
+        "type": "unsignedBigInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 23
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/tickets/team_id",
+      "kind": "column",
+      "label": "team_id"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "string",
+        "default": null,
+        "hasDefault": false,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fsquashed/tickets",
+        "type": "string(255)",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 24
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/tickets/title",
+      "kind": "column",
+      "label": "title"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "enum",
+        "default": "open",
+        "hasDefault": true,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fsquashed/tickets",
+        "type": "enum('open', 'pending', 'closed')",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 25
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/tickets/status",
+      "kind": "column",
+      "label": "status"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fsquashed/tickets",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 12
+          },
+          "source": "apps/squashed/database/migrations/2024_06_01_000000_add_closed_at_to_tickets_table.php"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/tickets/closed_at",
+      "kind": "column",
+      "label": "closed_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "tinyInteger",
+        "default": 3,
+        "hasDefault": true,
+        "nullable": false,
+        "primaryKey": false,
+        "table": "table:apps%2Fsquashed/tickets",
+        "type": "unsignedTinyInteger",
+        "unsigned": true
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 26
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/tickets/priority",
+      "kind": "column",
+      "label": "priority"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fsquashed/tickets",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 27
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/tickets/created_at",
+      "kind": "column",
+      "label": "created_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "autoIncrement": false,
+        "blueprintType": "timestamp",
+        "default": null,
+        "hasDefault": false,
+        "nullable": true,
+        "primaryKey": false,
+        "table": "table:apps%2Fsquashed/tickets",
+        "type": "timestamp",
+        "unsigned": false
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 28
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "column:apps%2Fsquashed/tickets/updated_at",
+      "kind": "column",
+      "label": "updated_at"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "columns": [
+          "team_id"
+        ],
+        "databaseName": "tickets_team_id_foreign",
+        "onDelete": "cascade",
+        "onUpdate": null,
+        "references": [
+          "id"
+        ],
+        "table": "table:apps%2Fsquashed/tickets",
+        "target": "table:apps%2Fsquashed/teams",
+        "type": "foreign-key"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 32
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "id": "constraint:apps%2Fsquashed/tickets/foreign-key/tickets_team_id_foreign",
+      "kind": "constraint",
+      "label": "tickets_team_id_foreign"
+    }
+  ],
+  "metadata": {
+    "applications": [
+      {
+        "dump": "apps/squashed/database/schema/mysql-schema.sql",
+        "migrations": [
+          {
+            "applied": false,
+            "migration": "2024_02_01_100100_create_tickets_table",
+            "source": "apps/squashed/database/migrations/2024_02_01_100100_create_tickets_table.php"
+          },
+          {
+            "applied": true,
+            "migration": "2024_06_01_000000_add_closed_at_to_tickets_table",
+            "source": "apps/squashed/database/migrations/2024_06_01_000000_add_closed_at_to_tickets_table.php"
+          }
+        ],
+        "path": "apps/squashed"
+      }
+    ],
+    "authority": "Laravel schema dump and migrations, applied by Projections",
+    "framework": "laravel",
+    "limitations": [
+      "The schema a new database has after the migrations in database/migrations (and inputs.paths), applied in file-name order without PHP or a database; migrations a package or a service provider's loadMigrationsFrom adds are read only when inputs.paths names their directory.",
+      "Types are Laravel's Blueprint types with the arguments Laravel gives them (string(255), decimal(8, 2)), not a database's SQL types; Schema::defaultStringLength set in a service provider isn't read, and a schema dump's SQL types are mapped back to Blueprint types.",
+      "Conditions on what the schema has (Schema::hasTable, hasColumn, hasColumns, hasIndex) are evaluated; any other condition, a loop, raw SQL (DB::statement), a computed name and a method Projections doesn't know are listed in metadata.unresolved, and statements that change rows rather than the schema in metadata.skipped.",
+      "foreignId()->constrained() references the table its column names, pluralized with English rules; foreignIdFor() a model's default table and key, not a $table or $primaryKey the model overrides.",
+      "A table no migration read creates (a package's) is shown with only the changes the migrations read make to it, marked external.",
+      "Migrations run against another connection (Schema::connection, $connection) are shown with that connection in their tables' IDs.",
+      "1 statement was not applied; metadata.unresolved lists each."
+    ],
+    "skipped": [],
+    "unresolved": [
+      {
+        "line": 35,
+        "reason": "a statement of the schema dump Projections doesn't read",
+        "source": "apps/squashed/database/schema/mysql-schema.sql",
+        "text": "CREATE TRIGGER tickets_touch BEFORE UPDATE ON tickets FOR EACH ROW SET NEW"
+      }
+    ]
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 12
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/teams",
+      "id": "contains:table:apps%2Fsquashed/teams->column:apps%2Fsquashed/teams/id",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/teams/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 13
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/teams",
+      "id": "contains:table:apps%2Fsquashed/teams->column:apps%2Fsquashed/teams/name",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/teams/name"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 14
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/teams",
+      "id": "contains:table:apps%2Fsquashed/teams->column:apps%2Fsquashed/teams/slug",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/teams/slug"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 15
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/teams",
+      "id": "contains:table:apps%2Fsquashed/teams->column:apps%2Fsquashed/teams/created_at",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/teams/created_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 16
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/teams",
+      "id": "contains:table:apps%2Fsquashed/teams->column:apps%2Fsquashed/teams/updated_at",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/teams/updated_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 18
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/teams",
+      "id": "contains:table:apps%2Fsquashed/teams->constraint:apps%2Fsquashed/teams/unique/teams_slug_unique",
+      "kind": "contains",
+      "to": "constraint:apps%2Fsquashed/teams/unique/teams_slug_unique"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 18
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "constraint:apps%2Fsquashed/teams/unique/teams_slug_unique",
+      "id": "constrains:constraint:apps%2Fsquashed/teams/unique/teams_slug_unique->column:apps%2Fsquashed/teams/slug",
+      "kind": "constrains",
+      "to": "column:apps%2Fsquashed/teams/slug"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 22
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/tickets",
+      "id": "contains:table:apps%2Fsquashed/tickets->column:apps%2Fsquashed/tickets/id",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/tickets/id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 23
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/tickets",
+      "id": "contains:table:apps%2Fsquashed/tickets->column:apps%2Fsquashed/tickets/team_id",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/tickets/team_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 24
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/tickets",
+      "id": "contains:table:apps%2Fsquashed/tickets->column:apps%2Fsquashed/tickets/title",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/tickets/title"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 25
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/tickets",
+      "id": "contains:table:apps%2Fsquashed/tickets->column:apps%2Fsquashed/tickets/status",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/tickets/status"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 12
+          },
+          "source": "apps/squashed/database/migrations/2024_06_01_000000_add_closed_at_to_tickets_table.php"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/tickets",
+      "id": "contains:table:apps%2Fsquashed/tickets->column:apps%2Fsquashed/tickets/closed_at",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/tickets/closed_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 26
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/tickets",
+      "id": "contains:table:apps%2Fsquashed/tickets->column:apps%2Fsquashed/tickets/priority",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/tickets/priority"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 27
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/tickets",
+      "id": "contains:table:apps%2Fsquashed/tickets->column:apps%2Fsquashed/tickets/created_at",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/tickets/created_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 28
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/tickets",
+      "id": "contains:table:apps%2Fsquashed/tickets->column:apps%2Fsquashed/tickets/updated_at",
+      "kind": "contains",
+      "to": "column:apps%2Fsquashed/tickets/updated_at"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 32
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "table:apps%2Fsquashed/tickets",
+      "id": "contains:table:apps%2Fsquashed/tickets->constraint:apps%2Fsquashed/tickets/foreign-key/tickets_team_id_foreign",
+      "kind": "contains",
+      "to": "constraint:apps%2Fsquashed/tickets/foreign-key/tickets_team_id_foreign"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 32
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "constraint:apps%2Fsquashed/tickets/foreign-key/tickets_team_id_foreign",
+      "id": "references:constraint:apps%2Fsquashed/tickets/foreign-key/tickets_team_id_foreign->table:apps%2Fsquashed/teams",
+      "kind": "references",
+      "to": "table:apps%2Fsquashed/teams"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 32
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "constraint:apps%2Fsquashed/tickets/foreign-key/tickets_team_id_foreign",
+      "id": "constrains:constraint:apps%2Fsquashed/tickets/foreign-key/tickets_team_id_foreign->column:apps%2Fsquashed/tickets/team_id",
+      "kind": "constrains",
+      "to": "column:apps%2Fsquashed/tickets/team_id"
+    },
+    {
+      "confidence": "authoritative",
+      "evidence": [
+        {
+          "kind": "laravel-schema",
+          "location": {
+            "line": 32
+          },
+          "source": "apps/squashed/database/schema/mysql-schema.sql"
+        }
+      ],
+      "from": "column:apps%2Fsquashed/tickets/team_id",
+      "id": "foreign-key:column:apps%2Fsquashed/tickets/team_id->column:apps%2Fsquashed/teams/id",
+      "kind": "foreign-key",
+      "to": "column:apps%2Fsquashed/teams/id"
+    }
+  ],
+  "schema": "database/v0"
+}

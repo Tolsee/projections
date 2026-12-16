@@ -323,7 +323,10 @@ test("a single-column foreign key's change is said under its column, never as th
   const model = comparisonModel(before, after, await engine.compare(before, after))
   const {union, lines} = analyse(model)
   const [markerColumn] = [...union.markers].find(([, marker]) => marker.key === row(model, key.id).id)
-  assert.deepEqual(lines.get(markerColumn), [{key: 'on-delete', word: 'On delete changed', before: 'default', after: 'Cascade'}])
+  // The line names the key it speaks for, so the key, which has no row of its own, shows what changed in it.
+  assert.deepEqual(lines.get(markerColumn), [
+    {key: 'on-delete', word: 'On delete changed', before: 'default', after: 'Cascade', of: [row(model, key.id).id]},
+  ])
   const {frame} = createDatabaseDiff(model, {available: 1300})
   assert.ok(JSON.stringify(frame).includes('On delete changed'), 'the diff draws the line under the column')
   assert.deepEqual(
@@ -452,6 +455,8 @@ test('a foreign key changed beside its changed column keeps its own mark', async
   assert.deepEqual([row(model, columnId).status, row(model, keyId).status], ['modified', 'modified'])
   const html = render(model, true)
   assert.match(html, new RegExp(`class="database-key database-marker"[^>]*data-entity-id="${keyId}"[^>]*data-change="modified"`, 'u'))
+  // The key's line under the column names the key, not the column, whose own line says it was made optional.
+  assert.ok(html.includes(`data-projections-changed-value="[&quot;${keyId}&quot;]"`), 'the on-delete line names its key')
 })
 
 test('a composite primary key over existing columns: each is part of it, each role its own line, in the animation too', async () => {

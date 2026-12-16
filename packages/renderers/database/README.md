@@ -205,4 +205,7 @@ of its own `tests/fixtures/storefront/{v1,v2}`; its tests check them and
 regenerates them. `fixtures/go-orm-forge-{before,after}.json` are
 `go-orm-schema`'s extractions of its `tests/fixtures/forge/{v1,v2}`, regenerated
 the same way with `-p projections-extractor-go-orm-schema`.
-`fixtures/invoicing-*.json` are EF Core–shaped synthetic extractions.
+`fixtures/laravel-helpdesk-{before,after}.json` are `laravel-schema`'s
+extractions of its `tests/fixtures/helpdesk/{v1,v2}`, regenerated the same way
+with `-p projections-extractor-laravel-schema`. `fixtures/invoicing-*.json` are
+EF Core–shaped synthetic extractions.

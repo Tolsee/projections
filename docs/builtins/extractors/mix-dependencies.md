@@ -52,6 +52,19 @@ that depends on another (`in_umbrella: true`) points at its card.
 
 <!-- end generated: inputs -->
 
+## Extending it with your conventions
+
+The built-in is composable: it is composed from the public
+[`mix`](../../../packages/extractors/mix/README.md) library. When your packages
+follow conventions Mix knows nothing about, such as the Hex organization your
+own packages are published in, or the team that owns each umbrella application,
+recorded in `mix.exs`'s `project/0`, add them as a pass after the graph is
+drawn: it can read each project's `project/0` keyword list and the locked
+package behind each package. You write this in a small typed program, run as a
+custom extractor, without forking the built-in; it keeps every project, package
+and relationship the built-in draws, under the same IDs. See
+[Extending](../../../packages/extractors/mix-dependencies/README.md#extending).
+
 ## What a comparison shows
 
 - **Added or removed packages**: a new dependency with everything it pulls in,
@@ -132,11 +145,13 @@ the reading rules and the extraction model.
 
 ## Build your own
 
-Consider a custom extractor when you need what reading can't follow: a `deps`
-list built by code, one environment's dependencies, or the applications a
-release starts. Running `mix deps.tree` in an extractor that declares `--trust`
-gives Mix's own view. To draw the same graph differently, keep this extractor
-and write a custom renderer.
+To add your conventions to this graph, extend the built-in (see
+[above](#extending-it-with-your-conventions)). Consider a custom extractor of
+your own when you need what reading can't follow: a `deps` list built by code,
+one environment's dependencies, or the applications a release starts. Running
+`mix deps.tree` in an extractor that declares `--trust` gives Mix's own view. To
+draw the same graph differently, keep this extractor and write a custom
+renderer.
 
 [Write your first extractor](../../guides/first-extractor.md) walks through a
 complete example, and

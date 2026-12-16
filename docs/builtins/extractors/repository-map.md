@@ -77,6 +77,17 @@ them in the data and toggle visibility in the UI, use the
 can preset those in `presentation.rendererOptions`, for example
 `{"hideLockfiles": true, "hideDependencies": true, "measure": "lines"}`.
 
+## Extending it with your conventions
+
+The built-in is composable: it is composed from the public
+[`repository-layout`](../../../packages/extractors/repository-layout/README.md)
+library. When your organisation has conventions of its own, such as leaving out
+the code its generators write or showing the team that owns each file, add them
+as a pass over the files the built-in selects. You write this in a small typed
+program, run as a custom extractor, without forking the built-in; it keeps every
+directory and file the built-in draws, under the same IDs. See
+[Extending](../../../packages/extractors/repository-map/README.md#extending).
+
 ## What a comparison shows
 
 - **Added or removed files**, marked with a colored ring (dashed for removals)

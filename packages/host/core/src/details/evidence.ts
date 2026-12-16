@@ -10,6 +10,8 @@ export interface EvidenceLocation {
 /** Evidence for a detail card: a location and the side whose revision it is in. */
 export interface DetailEvidence extends EvidenceLocation {
   side: Side
+  /** The analysis that found the item there, such as `typescript` (`Evidence.kind`). */
+  kind?: string
 }
 
 /**
@@ -30,7 +32,12 @@ export function rowEvidence(items: ReturnType<typeof rowItems>): DetailEvidence[
         const key = `${side}:${entry.source}:${entry.location?.line ?? ''}`
         if (seen.has(key)) continue
         seen.add(key)
-        evidence.push({side, path: entry.source, ...(entry.location ? {line: entry.location.line} : {})})
+        evidence.push({
+          side,
+          path: entry.source,
+          ...(entry.location ? {line: entry.location.line} : {}),
+          ...(entry.kind ? {kind: entry.kind} : {}),
+        })
       }
     }
   }

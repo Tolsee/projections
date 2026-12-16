@@ -116,6 +116,10 @@ pub(super) async fn check(service: &Service, input: &Value) -> Answer {
                     if let Some(rerun) = step.get("rerun") {
                         value["rerun"] = rerun.clone();
                     }
+                    // A structural rules step's findings at their places, for an editor's problems.
+                    if let Some(problems) = step.get("problems") {
+                        value["problems"] = problems.clone();
+                    }
                     value
                 })
                 .collect();

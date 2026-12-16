@@ -1,0 +1,1 @@
+inputs.manager must be uv, poetry, pdm or requirements, not pip

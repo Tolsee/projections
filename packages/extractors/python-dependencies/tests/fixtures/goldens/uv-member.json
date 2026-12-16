@@ -1,0 +1,116 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "id": "package:harbor-core",
+      "kind": "package",
+      "label": "harbor-core"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "id": "package:httpx",
+      "kind": "package",
+      "label": "httpx"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "id": "package:rich",
+      "kind": "package",
+      "label": "rich"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "buildBackend": "hatchling.build",
+        "buildRequires": [
+          "hatchling"
+        ],
+        "path": ".",
+        "requiresPython": ">=3.10",
+        "version": "0.3.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "uv-workspace/packages/api/pyproject.toml"
+        }
+      ],
+      "id": "project:harbor-api",
+      "kind": "project",
+      "label": "harbor-api"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "No lockfile was read, so dependencies show their declared ranges without resolved versions or the packages they pull in.",
+      "Environment markers are recorded on relationships as `marker` but not evaluated: the graph covers every platform and Python version at once."
+    ],
+    "lockfile": null,
+    "manager": "uv",
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "uv-workspace/packages/api/pyproject.toml"
+        }
+      ],
+      "from": "project:harbor-api",
+      "id": "dependency:[\"harbor-api\",\"dependencies\",\"harbor-core\"]",
+      "kind": "dependencies",
+      "to": "package:harbor-core"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "extras": [
+          "http2"
+        ],
+        "type": "dependencies",
+        "version": ">=0.27,<1"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "uv-workspace/packages/api/pyproject.toml"
+        }
+      ],
+      "from": "project:harbor-api",
+      "id": "dependency:[\"harbor-api\",\"dependencies\",\"httpx\"]",
+      "kind": "dependencies",
+      "label": ">=0.27,<1",
+      "to": "package:httpx"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "extra": "cli",
+        "type": "optionalDependencies",
+        "version": ">=13"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "uv-workspace/packages/api/pyproject.toml"
+        }
+      ],
+      "from": "project:harbor-api",
+      "id": "dependency:[\"harbor-api\",\"optionalDependencies\",\"cli\",\"rich\"]",
+      "kind": "optionalDependencies",
+      "label": ">=13",
+      "to": "package:rich"
+    }
+  ],
+  "schema": "graph/v0"
+}

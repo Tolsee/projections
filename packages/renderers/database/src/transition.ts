@@ -77,7 +77,7 @@ export function createDatabaseTransition(
       ),
     ]),
   )
-  const staged: Staged = {...faded, timeline, rows, states, models, layouts, owner, last, mode, shapes, tagIds, tagFade}
+  const staged: Staged = {...faded, timeline, rows, states, models, layouts, owner, last, mode, shapes, morphs: new Map(), tagIds, tagFade}
 
   const selfLinks = faded.linkKeys.some(key => {
     const link = models.map(stage => stage.links.find(item => item.key === key)).find(Boolean)!

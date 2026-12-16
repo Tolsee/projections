@@ -1,0 +1,1 @@
+database/migrations/2024_03_20_000000_add_search_to_tickets_table.php:16: not applied (runs SQL, which Projections doesn't interpret): DB::statement('ALTER TABLE tickets ADD CONSTRAINT tickets_priority_check CHECK (priority BETWEEN 1 AND 5)')

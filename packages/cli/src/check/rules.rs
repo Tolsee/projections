@@ -13,16 +13,21 @@ pub(super) fn steps(runner: &Runner, id: &str, extraction: Option<&Value>, narro
     let source = match runner.rules_source("working-tree", id) {
         Ok(Some(source)) => source,
         Ok(None) => return Vec::new(),
-        Err(error) => return vec![failed(RULES.0, RULES.1, &error)],
+        Err(error) => {
+            let mut value = failed(RULES.0, RULES.1, &error);
+            let path = runtime::UnreadableRules::path(&error).unwrap_or_default().to_owned();
+            value["problems"] = json!(crate::rules_api::unenforceable(&error, &path, &[]));
+            return vec![value];
+        }
     };
     if let Some(reason) = narrowed {
         return vec![step(TESTS.0, TESTS.1, "skip", reason), step(RULES.0, RULES.1, "skip", reason)];
     }
-    vec![tests(&source), enforce(id, &source, extraction)]
+    vec![tests(&source), enforce(runner, id, &source, extraction)]
 }
 
 fn tests(source: &runtime::RulesSource) -> Value {
-    let report = match runtime::test_rules(source) {
+    let report = match runtime::test_rules(source, None) {
         Ok(Some(report)) => report,
         Ok(None) => {
             let path = crate::layout::tests_for_rules(&source.path);
@@ -35,7 +40,18 @@ fn tests(source: &runtime::RulesSource) -> Value {
             value["file"] = json!(path);
             return value;
         }
-        Err(error) => return failed(TESTS.0, TESTS.1, &error),
+        Err(error) => {
+            let mut value = failed(TESTS.0, TESTS.1, &error);
+            // A rules file that doesn't load is the rules step's problem; a tests file that doesn't is this one's.
+            if let Some((path, text)) = source
+                .tests
+                .as_ref()
+                .filter(|(path, _)| runtime::InvalidRules::of(&error).is_some_and(|invalid| &invalid.path == path))
+            {
+                value["problems"] = json!(crate::rules_api::unenforceable(&error, path, &[(path.as_str(), text.as_str())]));
+            }
+            return value;
+        }
     };
     let cases = report["cases"].as_array().map_or(0, Vec::len);
     let mut details: Vec<String> = Vec::new();
@@ -66,14 +82,24 @@ fn tests(source: &runtime::RulesSource) -> Value {
     value
 }
 
-fn enforce(id: &str, source: &runtime::RulesSource, extraction: Option<&Value>) -> Value {
+fn enforce(runner: &Runner, id: &str, source: &runtime::RulesSource, extraction: Option<&Value>) -> Value {
     let Some(document) = extraction else {
         return step(RULES.0, RULES.1, "skip", "Nothing extracted to judge");
     };
-    let verification = match runtime::verify(id, source, document, Verify::default()) {
+    let mut verification = match runtime::verify(id, source, document, Verify::default()) {
         Ok(verification) => verification,
-        Err(error) => return failed(RULES.0, RULES.1, &error),
+        Err(error) => {
+            let mut value = failed(RULES.0, RULES.1, &error);
+            value["problems"] = json!(crate::rules_api::unenforceable(
+                &error,
+                &source.path,
+                &[(source.path.as_str(), source.text.as_str())]
+            ));
+            return value;
+        }
     };
+    // Each violation at the code its evidence cites, for an editor's problems; a file that can't be read leaves none.
+    let _ = runner.locate(document, &mut verification);
     let results = verification["results"].as_array().map(Vec::as_slice).unwrap_or_default();
     let count = |enforcement: &str| results.iter().filter(|result| result["enforcement"] == enforcement).count();
     let enforcement = verification["enforcement"].as_str().unwrap_or("fail");
@@ -94,6 +120,7 @@ fn enforce(id: &str, source: &runtime::RulesSource, extraction: Option<&Value>) 
     if !details.is_empty() {
         value["details"] = json!(details);
     }
+    value["problems"] = json!(crate::verification::sarif::problems(&verification, &source.text));
     value["verification"] = verification;
     value
 }

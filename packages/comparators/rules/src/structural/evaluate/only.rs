@@ -1,5 +1,6 @@
 //! `only`: every relationship in scope matches an allowed form.
 
+use super::relations::explanation;
 use super::{Evaluation, Subject, Violation, code};
 use crate::structural::model::*;
 use projections_engine::utf16_cmp;
@@ -94,11 +95,10 @@ impl Subject<'_> {
         }
         for ((source, target), indexes) in self.pairs(&disallowed) {
             let message = format!(
-                "{} {} {}, a form no `allow` entry of {} permits.",
-                code(self.entity_name(source)),
-                self.kinds_of(&indexes),
-                code(self.entity_name(target)),
-                rule.id
+                "{}, a form no `allow` entry of {} permits. {}",
+                self.relation(source, target, &indexes, ""),
+                rule.id,
+                explanation(&rule.description)
             );
             evaluation
                 .violations

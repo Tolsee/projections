@@ -1,0 +1,1 @@
+a/scenarios.json is not valid JSON: Engine rejected input: [{"code":"invalid-json","message":"EOF while parsing a value at line 1 column 11","path":"/format","severity":"error"}]

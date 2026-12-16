@@ -106,6 +106,20 @@ changes to them still show up as modifications.
 
 <!-- end generated: inputs -->
 
+## Extending it with your conventions
+
+The built-in is composable: it is composed from the public
+[`tetragon`](../../../packages/extractors/tetragon/README.md) library. Teams
+record what Tetragon doesn't know about, such as the team that owns a policy in
+an annotation. Their platforms often run services as resources of their own
+rather than as `Deployment`s. Read the annotations your team relies on beside
+each policy, and teach the built-in your workload resources and where their pod
+templates are, so a review shows who owns a changed policy and which of your
+services it covers. You write this in a small typed program, run as a custom
+extractor, without forking the built-in; it keeps every policy, hook and
+workload the built-in draws, under the same IDs. See
+[Extending](../../../packages/extractors/tetragon-policies/README.md#extending).
+
 ## What a comparison shows
 
 The [`runtime-policy`](../renderers/runtime-policy.md) renderer lists policies
@@ -249,8 +263,9 @@ review:
   seccomp, or AppArmor profiles. Emit the same
   [runtime policy model](../../models/runtime-policy-model.md) and both the
   `runtime-policy` renderer and comparator file work unchanged.
-- **Runtime telemetry or ownership**, like which rules actually fire and how
-  often, alert routing, or team ownership per policy.
+- **Runtime telemetry**, like which rules actually fire and how often, or alert
+  routing. Team ownership declared in the repository is a pass on top of the
+  built-in instead (see [Extending](#extending-it-with-your-conventions)).
 - **External policy sources**, such as policies loaded via `tetra` or an
   operator from a database, or generated outside the repository.
 

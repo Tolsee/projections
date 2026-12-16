@@ -1,2 +1,7 @@
-decomposed: {}
-pending: [extractors/repository-map]
+decomposed:
+  extractors/repository-map:
+    library: [packages/extractors/repository-layout]
+    entry: [packages/extractors/repository-map/src/lib.rs]
+    composition: defaults
+    conformance: packages/extractors/repository-layout/tests/extend.rs
+pending: []

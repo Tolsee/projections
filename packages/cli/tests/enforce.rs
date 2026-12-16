@@ -144,7 +144,7 @@ fn a_required_rule_fails_until_its_violation_is_fixed_or_excepted() {
     assert_eq!(verification["results"][0]["violations"][0]["from"], "ui");
     let text = String::from_utf8(cli(root, &["enforce", "--trust"]).stdout).unwrap();
     assert!(
-        text.contains("✗ `ui` depends-on `db`: `ui` never reaches the rule's `to` (ui-never-uses-db)."),
+        text.contains("✗ `ui` depends on `db` directly (ui-never-uses-db). The UI never depends on the database directly."),
         "{text}"
     );
     assert!(text.ends_with("Structural verification: fail (1 projection)\n"), "{text}");
@@ -347,7 +347,7 @@ fn record_leaves_violations_an_entry_matches_but_rejects_for_a_person_to_decide(
     );
     for to in ["db", "reports"] {
         let line = format!(
-            "  ui-never-uses-db: `ui` depends-on `{to}`: `ui` never reaches the rule's `to` (ui-never-uses-db). An entry matches it but doesn't accept it: /rules/0/exceptions/0 (2 violations on `ui`, more than the budget of 1). Decide by hand.\n"
+            "  ui-never-uses-db: `ui` depends on `{to}` directly (ui-never-uses-db). The UI never depends on the database directly. An entry matches it but doesn't accept it: /rules/0/exceptions/0 (2 violations on `ui`, more than the budget of 1). Decide by hand.\n"
         );
         assert!(stderr.contains(&line), "{line}{stderr}");
     }
@@ -599,5 +599,155 @@ fn a_parent_after_a_missing_directory_a_file_or_a_dangling_link_locates_nothing(
                 "{source} at {revision}"
             );
         }
+    }
+}
+
+/// `enforce` with an input file, its exit status and its JSON document.
+fn enforce_from(root: &Path, file: &str) -> (Option<i32>, Value, String) {
+    let output = cli(root, &["enforce", "-p", "deps", "--from", file, "--json"]);
+    let document = serde_json::from_slice(&output.stdout).unwrap_or(Value::Null);
+    (output.status.code(), document, String::from_utf8_lossy(&output.stderr).into_owned())
+}
+
+#[test]
+fn from_takes_a_saved_extraction_or_extractor_output_and_any_other_file_is_an_input_error() {
+    let directory = repository(&[("ui", "api")]);
+    let root = directory.path();
+    fs::write(
+        root.join(".github/projections/other.json"),
+        json!({"id": "other", "renderer": "graph", "extractor": {"command": ["node", "extract.mjs"]}}).to_string(),
+    )
+    .unwrap();
+    git(root, &["add", "-A"]);
+    git(root, &["commit", "--quiet", "-m", "Another projection"]);
+    let head = String::from_utf8(
+        Command::new("git")
+            .args(["rev-parse", "HEAD"])
+            .current_dir(root)
+            .output()
+            .unwrap()
+            .stdout,
+    )
+    .unwrap();
+    for (id, file) in [("deps", "saved.json"), ("other", "other.json")] {
+        let output = cli(root, &["show", "HEAD", "-p", id, "--trust", "--output", file]);
+        assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+    }
+
+    // A saved extraction, as show --output writes it, is judged as it was saved: its revision's, with its digest.
+    let (status, report, stderr) = enforce_from(root, "saved.json");
+    assert_eq!(status, Some(0), "{report:#}{stderr}");
+    let saved: Value = serde_json::from_str(&fs::read_to_string(root.join("saved.json")).unwrap()).unwrap();
+    let verification = &report["projections"][0];
+    assert_eq!(verification["enforcement"], "pass");
+    assert_eq!(verification["revision"], head.trim());
+    assert_eq!(verification["extraction"]["digest"], saved["digest"]);
+    assert_eq!(verification["extraction"]["canonicalInputs"], true);
+    // show and check take it too, without running the extractor.
+    let shown: Value =
+        serde_json::from_str(&String::from_utf8(cli(root, &["show", "-p", "deps", "--from", "saved.json", "--json"]).stdout).unwrap())
+            .unwrap();
+    assert_eq!(shown["digest"], saved["digest"]);
+    let output = cli(root, &["check", "-p", "deps", "--from", "saved.json", "--no-render", "--json"]);
+    let checked: Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(checked["projections"][0]["steps"][1]["status"], "pass", "{checked:#}");
+
+    // Extractor output still works, and a real violation in it fails enforcement with status 1.
+    fs::write(root.join("raw.json"), extraction(&[("ui", "db")]).to_string()).unwrap();
+    let (status, report, _) = enforce_from(root, "raw.json");
+    assert_eq!(status, Some(1), "{report:#}");
+    assert_eq!(report["format"], "projections.enforce");
+    assert_eq!(report["enforcement"], "fail");
+    assert_eq!(report["projections"][0]["extraction"]["canonicalInputs"], false);
+
+    // The saved extraction is judged by its commit's rules, not the working tree's; extractor output by the working
+    // tree's.
+    let forbidding_api = RULES.replace("to: {name: db}", "to: {name: api}");
+    fs::write(root.join(".github/projections/deps.rules.yaml"), &forbidding_api).unwrap();
+    let (status, report, stderr) = enforce_from(root, "saved.json");
+    assert_eq!(status, Some(0), "{report:#}{stderr}");
+    fs::write(root.join("raw.json"), extraction(&[("ui", "api")]).to_string()).unwrap();
+    assert_eq!(enforce_from(root, "raw.json").0, Some(1));
+    fs::write(root.join(".github/projections/deps.rules.yaml"), RULES).unwrap();
+    // A commit this clone doesn't have has no rules to read, and says so.
+    let mut elsewhere = saved.clone();
+    for field in ["commit", "ref"] {
+        elsewhere["provenance"]["revision"][field] = json!("0".repeat(40));
+    }
+    fs::write(root.join("elsewhere.json"), elsewhere.to_string()).unwrap();
+    let output = cli(root, &["enforce", "-p", "deps", "--from", "elsewhere.json"]);
+    assert_eq!(output.status.code(), Some(1));
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(stderr.contains("Read the rules of commit 0000000000"), "{stderr}");
+
+    // show takes a saved comparison of the projection -p names, and no other's.
+    let output = cli(
+        root,
+        &["compare", "HEAD~1..HEAD", "-p", "deps", "--trust", "--output", "compared.json"],
+    );
+    assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+    assert!(cli(root, &["show", "-p", "deps", "--from", "compared.json"]).status.success());
+    assert_eq!(
+        cli(root, &["show", "-p", "other", "--from", "compared.json"]).status.code(),
+        Some(2)
+    );
+
+    // Every file enforce can't judge is an input error: status 2 and a projections.error document, never an
+    // enforcement that fails; its message names what --from takes.
+    let mut edited = saved.clone();
+    edited["extraction"]["entities"][0]["label"] = json!("edited");
+    fs::write(root.join("edited.json"), edited.to_string()).unwrap();
+    fs::write(root.join("garbage.json"), "not an extraction\n").unwrap();
+    fs::write(root.join("unknown.json"), r#"{"format": "projections.unknown"}"#).unwrap();
+    for (file, reason) in [
+        ("edited.json", "Extraction digest mismatch"),
+        ("other.json", "it is projection other's, not deps's"),
+        ("garbage.json", "it is not JSON"),
+        ("unknown.json", "its format, projections.unknown, is none of those"),
+        ("missing.json", "missing.json"),
+    ] {
+        let (status, document, stderr) = enforce_from(root, file);
+        assert_eq!(status, Some(2), "{file}: {document:#}{stderr}");
+        assert_eq!(document["format"], "projections.error", "{file}");
+        assert_eq!(document["error"]["code"], "INVALID_INPUT", "{file}");
+        let message = document["error"]["message"].as_str().unwrap();
+        assert!(message.contains(reason), "{file}: {message}");
+        assert!(
+            message.contains("a projections.extraction document, as projections show --output writes it, or extractor output"),
+            "{message}"
+        );
+        assert!(stderr.contains(reason), "{file}: {stderr}");
+        let output = cli(root, &["check", "-p", "deps", "--from", file, "--no-render", "--json"]);
+        if file != "edited.json" {
+            assert_eq!(
+                output.status.code(),
+                Some(2),
+                "check {file}: {}",
+                String::from_utf8_lossy(&output.stdout)
+            );
+        }
+    }
+    // Presenting and comparing take a hand-edited extraction with its projection named, as extractor output.
+    let shown: Value =
+        serde_json::from_str(&String::from_utf8(cli(root, &["show", "-p", "deps", "--from", "edited.json", "--json"]).stdout).unwrap())
+            .unwrap();
+    assert_eq!(shown["extraction"]["entities"][0]["label"], "edited");
+    assert_eq!(shown["provenance"]["reproducibility"], "unknown");
+    // And with the wrong projection named, show and compare fail as enforce does.
+    for args in [
+        &["show", "-p", "deps", "--from", "other.json"][..],
+        &[
+            "compare",
+            "-p",
+            "deps",
+            "--before-extraction",
+            "saved.json",
+            "--after-extraction",
+            "other.json",
+        ],
+    ] {
+        let output = cli(root, args);
+        assert_eq!(output.status.code(), Some(2), "{args:?}");
+        assert!(String::from_utf8_lossy(&output.stderr).contains("not deps's"), "{args:?}");
     }
 }

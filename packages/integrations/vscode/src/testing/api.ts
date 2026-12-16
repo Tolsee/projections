@@ -59,7 +59,12 @@ function included(state: TestState, {projection, checks, path, cases}: RunOption
   }
   if (path === undefined) return undefined
   const [file] = find(state, node => node.kind === 'file' && node.path === path)
-  if (!file) throw new Error(`No test file ${path}`)
+  if (!file) {
+    // A projection's rule tests (or comparator tests) are under it: their cases, and with every case the coverage check.
+    const own = find(state, node => (node.kind === 'case' || node.kind === 'coverage') && node.path === path)
+    if (!own.length) throw new Error(`No test file ${path}`)
+    return cases ? own.filter(item => cases.includes(state.data.get(item)?.node.case ?? '')) : own
+  }
   return cases ? cases.flatMap(id => (file.children.get(`case:${path}#${id}`) ? [file.children.get(`case:${path}#${id}`)!] : [])) : [file]
 }
 
@@ -80,7 +85,7 @@ export function testsApi(
     },
     /**
      * Runs as the Testing view does: everything, a projection (its checks and cases), a projection's checks, or a
-     * test file (or some of its cases) used by no projection.
+     * test file (or some of its cases): one used by no projection, or a projection's own.
      */
     run: async (options: RunOptions = {}) => {
       const profile = options.update ? profiles().update : profiles().run

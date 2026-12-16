@@ -1,0 +1,49 @@
+{
+  "entities": [
+    {
+      "id": "directory:.",
+      "kind": "directory",
+      "label": "."
+    },
+    {
+      "data": {
+        "path": "src"
+      },
+      "id": "directory:src",
+      "kind": "directory",
+      "label": "src"
+    },
+    {
+      "data": {
+        "path": "src/main.rs",
+        "size": 13
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "src/main.rs"
+        }
+      ],
+      "id": "file:src/main.rs",
+      "kind": "file",
+      "label": "main.rs"
+    }
+  ],
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "from": "directory:.",
+      "id": "contains:directory:src",
+      "kind": "contains",
+      "to": "directory:src"
+    },
+    {
+      "from": "directory:src",
+      "id": "contains:file:src/main.rs",
+      "kind": "contains",
+      "to": "file:src/main.rs"
+    }
+  ],
+  "schema": "graph/v0"
+}

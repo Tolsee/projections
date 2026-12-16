@@ -1,0 +1,1 @@
+a/scenarios.json: scenarios[0].id must be filename-safe: letters, digits, `.`, `_` and `-`

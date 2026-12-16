@@ -1,0 +1,80 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "app",
+        "path": ".",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "package.json"
+        }
+      ],
+      "id": "workspace-root",
+      "kind": "package",
+      "label": "app"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "a",
+        "path": "packages/a",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/a/package.json"
+        }
+      ],
+      "id": "workspace:./packages/a",
+      "kind": "package",
+      "label": "a"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "legacy",
+        "path": "packages/legacy",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/legacy/package.json"
+        }
+      ],
+      "id": "workspace:./packages/legacy",
+      "kind": "package",
+      "label": "legacy"
+    }
+  ],
+  "metadata": {
+    "ignoredPatterns": [
+      "!packages/legacy"
+    ],
+    "limitations": [
+      "Yarn classic ignores negated workspace patterns, so the packages they name remain workspaces."
+    ],
+    "lockfile": "yarn.lock",
+    "lockfileVersion": "1",
+    "packageManager": "yarn-classic",
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "graph/v0"
+}

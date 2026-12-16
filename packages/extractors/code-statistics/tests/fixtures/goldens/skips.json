@@ -1,0 +1,114 @@
+{
+  "entities": [
+    {
+      "confidence": "derived",
+      "data": {
+        "blank": 0,
+        "bytes": 13,
+        "code": 1,
+        "comment": 0,
+        "files": 1,
+        "language": "Dockerfile",
+        "lines": 1,
+        "testBlank": 0,
+        "testCode": 0,
+        "testComment": 0,
+        "testFiles": 0,
+        "testLines": 0,
+        "unit": "lines of code",
+        "value": 1
+      },
+      "evidence": [
+        {
+          "kind": "counted-file",
+          "source": "Dockerfile"
+        }
+      ],
+      "id": "language:Dockerfile",
+      "kind": "language",
+      "label": "Dockerfile"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "blank": 0,
+        "bytes": 0,
+        "code": 0,
+        "comment": 0,
+        "files": 1,
+        "language": "Python",
+        "lines": 0,
+        "testBlank": 0,
+        "testCode": 0,
+        "testComment": 0,
+        "testFiles": 0,
+        "testLines": 0,
+        "unit": "lines of code",
+        "value": 0
+      },
+      "evidence": [
+        {
+          "kind": "counted-file",
+          "source": "empty.py"
+        }
+      ],
+      "id": "language:Python",
+      "kind": "language",
+      "label": "Python"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "blank": 0,
+        "bytes": 8396633,
+        "code": 4194306,
+        "comment": 728,
+        "files": 3,
+        "language": "Rust",
+        "lines": 4195034,
+        "testBlank": 0,
+        "testCode": 0,
+        "testComment": 0,
+        "testFiles": 0,
+        "testLines": 0,
+        "unit": "lines of code",
+        "value": 4194306
+      },
+      "evidence": [
+        {
+          "kind": "counted-file",
+          "source": "late-nul.rs"
+        },
+        {
+          "kind": "counted-file",
+          "source": "limit.rs"
+        },
+        {
+          "kind": "counted-file",
+          "source": "src/real.rs"
+        }
+      ],
+      "id": "language:Rust",
+      "kind": "language",
+      "label": "Rust"
+    }
+  ],
+  "metadata": {
+    "counter": "tokei 15.0.0",
+    "counting": "Physical lines per file, classified by tokei. A line holding both code and a comment counts as code; documentation strings count as comments; code embedded in another language counts as its host file's language.",
+    "limitations": [
+      "Only files tokei recognizes by filename or extension are counted; every other file, including an extensionless script recognizable only by its shebang, is ignored rather than guessed at.",
+      "Test files are classified by path globs, not by their contents."
+    ],
+    "skipped": {
+      "binary": 1,
+      "oversize": 1,
+      "unreadable": 0,
+      "unrecognized": 2
+    }
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "metrics/v0"
+}

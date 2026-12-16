@@ -1,2 +1,7 @@
-decomposed: {}
-pending: [extractors/tetragon-policies]
+decomposed:
+  extractors/tetragon-policies:
+    library: [packages/extractors/tetragon]
+    entry: [packages/extractors/tetragon-policies/src/lib.rs]
+    composition: defaults
+    conformance: packages/extractors/tetragon/tests/extend.rs
+pending: []

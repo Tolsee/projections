@@ -92,6 +92,20 @@ another's.
 
 <!-- end generated: inputs -->
 
+## Extending it with your conventions
+
+The built-in is composable: it is composed from the public
+[`composer`](../../../packages/extractors/composer/README.md) library. When your
+packages follow conventions Composer knows nothing about, usually recorded in
+each `composer.json` under `extra` (the layer a package belongs to, the team
+that owns it), add them as a pass after the graph is drawn: it can read each
+project's whole manifest and the locked package behind each package. To check a
+monorepo's layering, mark the requirements that reach up a layer. You write this
+in a small typed program, run as a custom extractor, without forking the
+built-in; it keeps every project, package and relationship the built-in draws,
+under the same IDs. See
+[Extending](../../../packages/extractors/composer-dependencies/README.md#extending).
+
 ## What a comparison shows
 
 - **Added or removed packages**: a new dependency with everything it pulls in,
@@ -173,12 +187,13 @@ for the reading rules and the extraction model.
 
 ## Build your own
 
-Consider a custom extractor when you need what the files don't say: what
-Composer would resolve for a project without a lockfile, the packages a private
-repository serves, or which classes a package autoloads. Running
-`composer show --tree` in an extractor that declares `--trust` gives Composer's
-own view. To draw the same graph differently, keep this extractor and write a
-custom renderer.
+To add your conventions to this graph, extend the built-in (see
+[above](#extending-it-with-your-conventions)). Consider a custom extractor of
+your own when you need what the files don't say: what Composer would resolve for
+a project without a lockfile, the packages a private repository serves, or which
+classes a package autoloads. Running `composer show --tree` in an extractor that
+declares `--trust` gives Composer's own view. To draw the same graph
+differently, keep this extractor and write a custom renderer.
 
 [Write your first extractor](../../guides/first-extractor.md) walks through a
 complete example, and

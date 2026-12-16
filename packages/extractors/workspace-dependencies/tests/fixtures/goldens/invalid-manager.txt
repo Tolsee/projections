@@ -1,0 +1,1 @@
+Unsupported package manager deno; expected npm, pnpm, yarn or bun

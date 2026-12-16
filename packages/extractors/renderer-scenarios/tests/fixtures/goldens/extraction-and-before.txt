@@ -1,0 +1,1 @@
+a/scenarios.json: scenario a: has either extraction or before and after, not both

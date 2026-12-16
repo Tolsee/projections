@@ -1,0 +1,1 @@
+inputs.tables must name at least one directory or .csv file

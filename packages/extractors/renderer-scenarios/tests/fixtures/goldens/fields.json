@@ -1,0 +1,119 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "path": "a/scenarios.json",
+        "renderer": "graph",
+        "scenarios": [
+          "scenario:a%2Fscenarios.json:grouped",
+          "scenario:a%2Fscenarios.json:plain"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "a/scenarios.json"
+        }
+      ],
+      "id": "scenarios:a%2Fscenarios.json",
+      "kind": "scenarios",
+      "label": "Fields"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "description": "Described.",
+        "extraction": {
+          "entities": [
+            {
+              "data": {},
+              "id": "a",
+              "kind": "service",
+              "label": "A"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "group": "Group",
+        "mode": "extraction",
+        "presentation": {
+          "height": 400,
+          "mode": "side-by-side"
+        },
+        "renderer": "graph"
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "a/scenarios.json"
+        }
+      ],
+      "id": "scenario:a%2Fscenarios.json:grouped",
+      "kind": "scenario",
+      "label": "Grouped"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "extraction": {
+          "entities": [
+            {
+              "data": {},
+              "id": "a",
+              "kind": "service",
+              "label": "A"
+            }
+          ],
+          "protocolVersion": 0,
+          "relationships": [],
+          "schema": "graph/v0"
+        },
+        "group": "Fields",
+        "mode": "extraction",
+        "presentation": {},
+        "renderer": "graph"
+      },
+      "evidence": [
+        {
+          "kind": "projections-scenarios",
+          "source": "a/scenarios.json"
+        }
+      ],
+      "id": "scenario:a%2Fscenarios.json:plain",
+      "kind": "scenario",
+      "label": "Plain"
+    }
+  ],
+  "metadata": {
+    "documents": 1,
+    "limitations": [
+      "Custom renderer bundles are named, not run: only built-in renderers draw nested."
+    ],
+    "source": "projections.scenarios documents and the fixtures they name"
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "scenarios:a%2Fscenarios.json",
+      "id": "contains:scenarios%3Aa%252Fscenarios.json:scenario%3Aa%252Fscenarios.json%3Agrouped",
+      "kind": "contains",
+      "to": "scenario:a%2Fscenarios.json:grouped"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "scenarios:a%2Fscenarios.json",
+      "id": "contains:scenarios%3Aa%252Fscenarios.json:scenario%3Aa%252Fscenarios.json%3Aplain",
+      "kind": "contains",
+      "to": "scenario:a%2Fscenarios.json:plain"
+    }
+  ],
+  "schema": "graph/v0",
+  "vocabularies": [
+    "scenarios/v0"
+  ]
+}

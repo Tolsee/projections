@@ -1,0 +1,1 @@
+The revision's file list names ../outside.txt, which isn't a normalized repository-relative path

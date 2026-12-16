@@ -1,0 +1,4159 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 23
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:actioncable",
+      "kind": "package",
+      "label": "actioncable"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 29
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:actionmailbox",
+      "kind": "package",
+      "label": "actionmailbox"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 39
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:actionmailer",
+      "kind": "package",
+      "label": "actionmailer"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 49
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:actionpack",
+      "kind": "package",
+      "label": "actionpack"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 59
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:actiontext",
+      "kind": "package",
+      "label": "actiontext"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 66
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:actionview",
+      "kind": "package",
+      "label": "actionview"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 72
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:activejob",
+      "kind": "package",
+      "label": "activejob"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 75
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:activemodel",
+      "kind": "package",
+      "label": "activemodel"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 77
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:activerecord",
+      "kind": "package",
+      "label": "activerecord"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 81
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:activestorage",
+      "kind": "package",
+      "label": "activestorage"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 87
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:activesupport",
+      "kind": "package",
+      "label": "activesupport"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "0.2.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 97
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:base64",
+      "kind": "package",
+      "label": "base64"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "3.1.20"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 98
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:bcrypt",
+      "kind": "package",
+      "label": "bcrypt"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "3.1.8"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 99
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:bigdecimal",
+      "kind": "package",
+      "label": "bigdecimal"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "engines/billing",
+        "version": "0.1.0",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 16
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:billing",
+      "kind": "package",
+      "label": "billing"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "3.3.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 100
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:builder",
+      "kind": "package",
+      "label": "builder"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "1.3.3"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 101
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:concurrent-ruby",
+      "kind": "package",
+      "label": "concurrent-ruby"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "2.4.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 102
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:connection_pool",
+      "kind": "package",
+      "label": "connection_pool"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "1.0.6"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 103
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:crass",
+      "kind": "package",
+      "label": "crass"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "3.3.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 104
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:date",
+      "kind": "package",
+      "label": "date"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "1.9.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 105
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:debug",
+      "kind": "package",
+      "label": "debug"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "branch": "main",
+        "revision": "9f0c3a1e5d7b2c4a6e8f0b1d3c5e7a9b2d4f6a8c",
+        "source": "git+https://github.com/heartcombo/devise.git",
+        "version": "4.9.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 6
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:devise",
+      "kind": "package",
+      "label": "devise"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "2.2.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 108
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:drb",
+      "kind": "package",
+      "label": "drb"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "1.13.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 109
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:erubi",
+      "kind": "package",
+      "label": "erubi"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "1.2.11"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 110
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:et-orbi",
+      "kind": "package",
+      "label": "et-orbi"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "1.11.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 112
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:fugit",
+      "kind": "package",
+      "label": "fugit"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "1.2.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 115
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:globalid",
+      "kind": "package",
+      "label": "globalid"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "1.14.5"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 117
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:i18n",
+      "kind": "package",
+      "label": "i18n"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "0.7.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 119
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:io-console",
+      "kind": "package",
+      "label": "io-console"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "1.13.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 120
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:irb",
+      "kind": "package",
+      "label": "irb"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "2.22.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 123
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:loofah",
+      "kind": "package",
+      "label": "loofah"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "2.8.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 126
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:mail",
+      "kind": "package",
+      "label": "mail"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "1.0.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 131
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:marcel",
+      "kind": "package",
+      "label": "marcel"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "1.1.5"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 132
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:mini_mime",
+      "kind": "package",
+      "label": "mini_mime"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "5.24.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 133
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:minitest",
+      "kind": "package",
+      "label": "minitest"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "6.19.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 134
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:money",
+      "kind": "package",
+      "label": "money"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "0.2.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 136
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:mutex_m",
+      "kind": "package",
+      "label": "mutex_m"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "0.4.14"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 137
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:net-imap",
+      "kind": "package",
+      "label": "net-imap"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "0.1.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 140
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:net-pop",
+      "kind": "package",
+      "label": "net-pop"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "0.2.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 142
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:net-protocol",
+      "kind": "package",
+      "label": "net-protocol"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "0.5.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 144
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:net-smtp",
+      "kind": "package",
+      "label": "net-smtp"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "2.7.3"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 146
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:nio4r",
+      "kind": "package",
+      "label": "nio4r"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "1.16.7"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 147
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:nokogiri",
+      "kind": "package",
+      "label": "nokogiri"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "0.5.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 153
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:orm_adapter",
+      "kind": "package",
+      "label": "orm_adapter"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "1.5.6"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 154
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:pg",
+      "kind": "package",
+      "label": "pg"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "5.1.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 155
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:psych",
+      "kind": "package",
+      "label": "psych"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "6.4.3"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 157
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:puma",
+      "kind": "package",
+      "label": "puma"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "1.4.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 159
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:raabro",
+      "kind": "package",
+      "label": "raabro"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "1.8.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 160
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:racc",
+      "kind": "package",
+      "label": "racc"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "3.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 161
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:rack",
+      "kind": "package",
+      "label": "rack"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "2.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 162
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:rack-session",
+      "kind": "package",
+      "label": "rack-session"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "2.1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 164
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:rack-test",
+      "kind": "package",
+      "label": "rack-test"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "2.1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 166
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:rackup",
+      "kind": "package",
+      "label": "rackup"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 169
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:rails",
+      "kind": "package",
+      "label": "rails"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "2.2.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 183
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:rails-dom-testing",
+      "kind": "package",
+      "label": "rails-dom-testing"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "1.6.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 187
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:rails-html-sanitizer",
+      "kind": "package",
+      "label": "rails-html-sanitizer"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 190
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:railties",
+      "kind": "package",
+      "label": "railties"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "13.2.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 198
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:rake",
+      "kind": "package",
+      "label": "rake"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "6.7.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 199
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:rdoc",
+      "kind": "package",
+      "label": "rdoc"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "0.5.9"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 201
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:reline",
+      "kind": "package",
+      "label": "reline"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "3.1.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 203
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:responders",
+      "kind": "package",
+      "label": "responders"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "0.6.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 206
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:solid_queue",
+      "kind": "package",
+      "label": "solid_queue"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "3.1.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 212
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:stringio",
+      "kind": "package",
+      "label": "stringio"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "1.3.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 213
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:thor",
+      "kind": "package",
+      "label": "thor"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "0.4.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 214
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:timeout",
+      "kind": "package",
+      "label": "timeout"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "2.0.6"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 215
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:tzinfo",
+      "kind": "package",
+      "label": "tzinfo"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "id": "package:tzinfo-data",
+      "kind": "package",
+      "label": "tzinfo-data"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "1.2.9"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 217
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:warden",
+      "kind": "package",
+      "label": "warden"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "1.8.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 219
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:webrick",
+      "kind": "package",
+      "label": "webrick"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "0.7.6"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 220
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:websocket-driver",
+      "kind": "package",
+      "label": "websocket-driver"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "0.1.5"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 222
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:websocket-extensions",
+      "kind": "package",
+      "label": "websocket-extensions"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "https://rubygems.org/",
+        "version": "2.6.16"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 223
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "package:zeitwerk",
+      "kind": "package",
+      "label": "zeitwerk"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "bundler": "2.5.18",
+        "path": "rails-app/v2",
+        "platforms": [
+          "aarch64-linux",
+          "arm64-darwin",
+          "x86_64-linux"
+        ],
+        "ruby": "3.3.4p94"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "id": "project-root",
+      "kind": "project",
+      "label": "Gemfile"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "Gemfile.lock records neither Gemfile groups (development, test) nor platform conditions, so every declared gem is drawn as a dependency of the project; the Gemfile itself, Ruby code, isn't read.",
+      "A gem locked for several platforms (nokogiri for x86_64-linux and arm64-darwin) is one package, with the dependencies of every platform."
+    ],
+    "lockfile": "rails-app/v2/Gemfile.lock",
+    "unresolved": [
+      [
+        "project-root",
+        "tzinfo-data"
+      ]
+    ]
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 24
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actioncable",
+      "id": "depends-on:package%3Aactioncable:package%3Aactionpack",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:actionpack"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 25
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actioncable",
+      "id": "depends-on:package%3Aactioncable:package%3Aactivesupport",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:activesupport"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 2.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 26
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actioncable",
+      "id": "depends-on:package%3Aactioncable:package%3Anio4r",
+      "kind": "depends-on",
+      "label": "~> 2.0",
+      "to": "package:nio4r"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 0.6.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 27
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actioncable",
+      "id": "depends-on:package%3Aactioncable:package%3Awebsocket-driver",
+      "kind": "depends-on",
+      "label": ">= 0.6.1",
+      "to": "package:websocket-driver"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 2.6"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 28
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actioncable",
+      "id": "depends-on:package%3Aactioncable:package%3Azeitwerk",
+      "kind": "depends-on",
+      "label": "~> 2.6",
+      "to": "package:zeitwerk"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 30
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionmailbox",
+      "id": "depends-on:package%3Aactionmailbox:package%3Aactionpack",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:actionpack"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 31
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionmailbox",
+      "id": "depends-on:package%3Aactionmailbox:package%3Aactivejob",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:activejob"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 32
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionmailbox",
+      "id": "depends-on:package%3Aactionmailbox:package%3Aactiverecord",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:activerecord"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 33
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionmailbox",
+      "id": "depends-on:package%3Aactionmailbox:package%3Aactivestorage",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:activestorage"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 34
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionmailbox",
+      "id": "depends-on:package%3Aactionmailbox:package%3Aactivesupport",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:activesupport"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 2.7.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 35
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionmailbox",
+      "id": "depends-on:package%3Aactionmailbox:package%3Amail",
+      "kind": "depends-on",
+      "label": ">= 2.7.1",
+      "to": "package:mail"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 36
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionmailbox",
+      "id": "depends-on:package%3Aactionmailbox:package%3Anet-imap",
+      "kind": "depends-on",
+      "to": "package:net-imap"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 37
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionmailbox",
+      "id": "depends-on:package%3Aactionmailbox:package%3Anet-pop",
+      "kind": "depends-on",
+      "to": "package:net-pop"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 38
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionmailbox",
+      "id": "depends-on:package%3Aactionmailbox:package%3Anet-smtp",
+      "kind": "depends-on",
+      "to": "package:net-smtp"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 40
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionmailer",
+      "id": "depends-on:package%3Aactionmailer:package%3Aactionpack",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:actionpack"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 41
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionmailer",
+      "id": "depends-on:package%3Aactionmailer:package%3Aactionview",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:actionview"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 42
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionmailer",
+      "id": "depends-on:package%3Aactionmailer:package%3Aactivejob",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:activejob"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 43
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionmailer",
+      "id": "depends-on:package%3Aactionmailer:package%3Aactivesupport",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:activesupport"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 2.5, >= 2.5.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 44
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionmailer",
+      "id": "depends-on:package%3Aactionmailer:package%3Amail",
+      "kind": "depends-on",
+      "label": "~> 2.5, >= 2.5.4",
+      "to": "package:mail"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 45
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionmailer",
+      "id": "depends-on:package%3Aactionmailer:package%3Anet-imap",
+      "kind": "depends-on",
+      "to": "package:net-imap"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 46
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionmailer",
+      "id": "depends-on:package%3Aactionmailer:package%3Anet-pop",
+      "kind": "depends-on",
+      "to": "package:net-pop"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 47
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionmailer",
+      "id": "depends-on:package%3Aactionmailer:package%3Anet-smtp",
+      "kind": "depends-on",
+      "to": "package:net-smtp"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 2.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 48
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionmailer",
+      "id": "depends-on:package%3Aactionmailer:package%3Arails-dom-testing",
+      "kind": "depends-on",
+      "label": "~> 2.2",
+      "to": "package:rails-dom-testing"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 50
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionpack",
+      "id": "depends-on:package%3Aactionpack:package%3Aactionview",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:actionview"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 51
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionpack",
+      "id": "depends-on:package%3Aactionpack:package%3Aactivesupport",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:activesupport"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 1.8.5"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 52
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionpack",
+      "id": "depends-on:package%3Aactionpack:package%3Anokogiri",
+      "kind": "depends-on",
+      "label": ">= 1.8.5",
+      "to": "package:nokogiri"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 53
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionpack",
+      "id": "depends-on:package%3Aactionpack:package%3Aracc",
+      "kind": "depends-on",
+      "to": "package:racc"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 2.2.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 54
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionpack",
+      "id": "depends-on:package%3Aactionpack:package%3Arack",
+      "kind": "depends-on",
+      "label": ">= 2.2.4",
+      "to": "package:rack"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 1.0.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 55
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionpack",
+      "id": "depends-on:package%3Aactionpack:package%3Arack-session",
+      "kind": "depends-on",
+      "label": ">= 1.0.1",
+      "to": "package:rack-session"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 0.6.3"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 56
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionpack",
+      "id": "depends-on:package%3Aactionpack:package%3Arack-test",
+      "kind": "depends-on",
+      "label": ">= 0.6.3",
+      "to": "package:rack-test"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 2.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 57
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionpack",
+      "id": "depends-on:package%3Aactionpack:package%3Arails-dom-testing",
+      "kind": "depends-on",
+      "label": "~> 2.2",
+      "to": "package:rails-dom-testing"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.6"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 58
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionpack",
+      "id": "depends-on:package%3Aactionpack:package%3Arails-html-sanitizer",
+      "kind": "depends-on",
+      "label": "~> 1.6",
+      "to": "package:rails-html-sanitizer"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 60
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actiontext",
+      "id": "depends-on:package%3Aactiontext:package%3Aactionpack",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:actionpack"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 61
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actiontext",
+      "id": "depends-on:package%3Aactiontext:package%3Aactiverecord",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:activerecord"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 62
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actiontext",
+      "id": "depends-on:package%3Aactiontext:package%3Aactivestorage",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:activestorage"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 63
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actiontext",
+      "id": "depends-on:package%3Aactiontext:package%3Aactivesupport",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:activesupport"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 0.6.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 64
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actiontext",
+      "id": "depends-on:package%3Aactiontext:package%3Aglobalid",
+      "kind": "depends-on",
+      "label": ">= 0.6.0",
+      "to": "package:globalid"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 1.8.5"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 65
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actiontext",
+      "id": "depends-on:package%3Aactiontext:package%3Anokogiri",
+      "kind": "depends-on",
+      "label": ">= 1.8.5",
+      "to": "package:nokogiri"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 67
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionview",
+      "id": "depends-on:package%3Aactionview:package%3Aactivesupport",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:activesupport"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 3.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 68
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionview",
+      "id": "depends-on:package%3Aactionview:package%3Abuilder",
+      "kind": "depends-on",
+      "label": "~> 3.1",
+      "to": "package:builder"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.11"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 69
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionview",
+      "id": "depends-on:package%3Aactionview:package%3Aerubi",
+      "kind": "depends-on",
+      "label": "~> 1.11",
+      "to": "package:erubi"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 2.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 70
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionview",
+      "id": "depends-on:package%3Aactionview:package%3Arails-dom-testing",
+      "kind": "depends-on",
+      "label": "~> 2.2",
+      "to": "package:rails-dom-testing"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.6"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 71
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:actionview",
+      "id": "depends-on:package%3Aactionview:package%3Arails-html-sanitizer",
+      "kind": "depends-on",
+      "label": "~> 1.6",
+      "to": "package:rails-html-sanitizer"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 73
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:activejob",
+      "id": "depends-on:package%3Aactivejob:package%3Aactivesupport",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:activesupport"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 0.3.6"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 74
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:activejob",
+      "id": "depends-on:package%3Aactivejob:package%3Aglobalid",
+      "kind": "depends-on",
+      "label": ">= 0.3.6",
+      "to": "package:globalid"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 76
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:activemodel",
+      "id": "depends-on:package%3Aactivemodel:package%3Aactivesupport",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:activesupport"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 78
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:activerecord",
+      "id": "depends-on:package%3Aactiverecord:package%3Aactivemodel",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:activemodel"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 79
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:activerecord",
+      "id": "depends-on:package%3Aactiverecord:package%3Aactivesupport",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:activesupport"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 0.4.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 80
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:activerecord",
+      "id": "depends-on:package%3Aactiverecord:package%3Atimeout",
+      "kind": "depends-on",
+      "label": ">= 0.4.0",
+      "to": "package:timeout"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 82
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:activestorage",
+      "id": "depends-on:package%3Aactivestorage:package%3Aactionpack",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:actionpack"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 83
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:activestorage",
+      "id": "depends-on:package%3Aactivestorage:package%3Aactivejob",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:activejob"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 84
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:activestorage",
+      "id": "depends-on:package%3Aactivestorage:package%3Aactiverecord",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:activerecord"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 85
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:activestorage",
+      "id": "depends-on:package%3Aactivestorage:package%3Aactivesupport",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:activesupport"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 86
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:activestorage",
+      "id": "depends-on:package%3Aactivestorage:package%3Amarcel",
+      "kind": "depends-on",
+      "label": "~> 1.0",
+      "to": "package:marcel"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 88
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:activesupport",
+      "id": "depends-on:package%3Aactivesupport:package%3Abase64",
+      "kind": "depends-on",
+      "to": "package:base64"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 89
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:activesupport",
+      "id": "depends-on:package%3Aactivesupport:package%3Abigdecimal",
+      "kind": "depends-on",
+      "to": "package:bigdecimal"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.0, >= 1.0.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 90
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:activesupport",
+      "id": "depends-on:package%3Aactivesupport:package%3Aconcurrent-ruby",
+      "kind": "depends-on",
+      "label": "~> 1.0, >= 1.0.2",
+      "to": "package:concurrent-ruby"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 2.2.5"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 91
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:activesupport",
+      "id": "depends-on:package%3Aactivesupport:package%3Aconnection_pool",
+      "kind": "depends-on",
+      "label": ">= 2.2.5",
+      "to": "package:connection_pool"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 92
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:activesupport",
+      "id": "depends-on:package%3Aactivesupport:package%3Adrb",
+      "kind": "depends-on",
+      "to": "package:drb"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 1.6, < 2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 93
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:activesupport",
+      "id": "depends-on:package%3Aactivesupport:package%3Ai18n",
+      "kind": "depends-on",
+      "label": ">= 1.6, < 2",
+      "to": "package:i18n"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 5.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 94
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:activesupport",
+      "id": "depends-on:package%3Aactivesupport:package%3Aminitest",
+      "kind": "depends-on",
+      "label": ">= 5.1",
+      "to": "package:minitest"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 95
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:activesupport",
+      "id": "depends-on:package%3Aactivesupport:package%3Amutex_m",
+      "kind": "depends-on",
+      "to": "package:mutex_m"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 2.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 96
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:activesupport",
+      "id": "depends-on:package%3Aactivesupport:package%3Atzinfo",
+      "kind": "depends-on",
+      "label": "~> 2.0",
+      "to": "package:tzinfo"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 6.19"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 17
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:billing",
+      "id": "depends-on:package%3Abilling:package%3Amoney",
+      "kind": "depends-on",
+      "label": "~> 6.19",
+      "to": "package:money"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 7.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 18
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:billing",
+      "id": "depends-on:package%3Abilling:package%3Arails",
+      "kind": "depends-on",
+      "label": ">= 7.1",
+      "to": "package:rails"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.10"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 106
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:debug",
+      "id": "depends-on:package%3Adebug:package%3Airb",
+      "kind": "depends-on",
+      "label": "~> 1.10",
+      "to": "package:irb"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 0.3.8"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 107
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:debug",
+      "id": "depends-on:package%3Adebug:package%3Areline",
+      "kind": "depends-on",
+      "label": ">= 0.3.8",
+      "to": "package:reline"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 3.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 7
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:devise",
+      "id": "depends-on:package%3Adevise:package%3Abcrypt",
+      "kind": "depends-on",
+      "label": "~> 3.0",
+      "to": "package:bcrypt"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 8
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:devise",
+      "id": "depends-on:package%3Adevise:package%3Aorm_adapter",
+      "kind": "depends-on",
+      "label": "~> 0.1",
+      "to": "package:orm_adapter"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 4.1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 9
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:devise",
+      "id": "depends-on:package%3Adevise:package%3Arailties",
+      "kind": "depends-on",
+      "label": ">= 4.1.0",
+      "to": "package:railties"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 10
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:devise",
+      "id": "depends-on:package%3Adevise:package%3Aresponders",
+      "kind": "depends-on",
+      "to": "package:responders"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.2.3"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 11
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:devise",
+      "id": "depends-on:package%3Adevise:package%3Awarden",
+      "kind": "depends-on",
+      "label": "~> 1.2.3",
+      "to": "package:warden"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 111
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:et-orbi",
+      "id": "depends-on:package%3Aet-orbi:package%3Atzinfo",
+      "kind": "depends-on",
+      "to": "package:tzinfo"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1, >= 1.2.11"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 113
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:fugit",
+      "id": "depends-on:package%3Afugit:package%3Aet-orbi",
+      "kind": "depends-on",
+      "label": "~> 1, >= 1.2.11",
+      "to": "package:et-orbi"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 114
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:fugit",
+      "id": "depends-on:package%3Afugit:package%3Araabro",
+      "kind": "depends-on",
+      "label": "~> 1.4",
+      "to": "package:raabro"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 6.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 116
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:globalid",
+      "id": "depends-on:package%3Aglobalid:package%3Aactivesupport",
+      "kind": "depends-on",
+      "label": ">= 6.1",
+      "to": "package:activesupport"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 118
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:i18n",
+      "id": "depends-on:package%3Ai18n:package%3Aconcurrent-ruby",
+      "kind": "depends-on",
+      "label": "~> 1.0",
+      "to": "package:concurrent-ruby"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 4.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 121
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:irb",
+      "id": "depends-on:package%3Airb:package%3Ardoc",
+      "kind": "depends-on",
+      "label": ">= 4.0.0",
+      "to": "package:rdoc"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 0.4.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 122
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:irb",
+      "id": "depends-on:package%3Airb:package%3Areline",
+      "kind": "depends-on",
+      "label": ">= 0.4.2",
+      "to": "package:reline"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.0.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 124
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:loofah",
+      "id": "depends-on:package%3Aloofah:package%3Acrass",
+      "kind": "depends-on",
+      "label": "~> 1.0.2",
+      "to": "package:crass"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 1.12.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 125
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:loofah",
+      "id": "depends-on:package%3Aloofah:package%3Anokogiri",
+      "kind": "depends-on",
+      "label": ">= 1.12.0",
+      "to": "package:nokogiri"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 0.1.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 127
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:mail",
+      "id": "depends-on:package%3Amail:package%3Amini_mime",
+      "kind": "depends-on",
+      "label": ">= 0.1.1",
+      "to": "package:mini_mime"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 128
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:mail",
+      "id": "depends-on:package%3Amail:package%3Anet-imap",
+      "kind": "depends-on",
+      "to": "package:net-imap"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 129
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:mail",
+      "id": "depends-on:package%3Amail:package%3Anet-pop",
+      "kind": "depends-on",
+      "to": "package:net-pop"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 130
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:mail",
+      "id": "depends-on:package%3Amail:package%3Anet-smtp",
+      "kind": "depends-on",
+      "to": "package:net-smtp"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 0.6.4, <= 2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 135
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:money",
+      "id": "depends-on:package%3Amoney:package%3Ai18n",
+      "kind": "depends-on",
+      "label": ">= 0.6.4, <= 2",
+      "to": "package:i18n"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 138
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:net-imap",
+      "id": "depends-on:package%3Anet-imap:package%3Adate",
+      "kind": "depends-on",
+      "to": "package:date"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 139
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:net-imap",
+      "id": "depends-on:package%3Anet-imap:package%3Anet-protocol",
+      "kind": "depends-on",
+      "to": "package:net-protocol"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 141
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:net-pop",
+      "id": "depends-on:package%3Anet-pop:package%3Anet-protocol",
+      "kind": "depends-on",
+      "to": "package:net-protocol"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 143
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:net-protocol",
+      "id": "depends-on:package%3Anet-protocol:package%3Atimeout",
+      "kind": "depends-on",
+      "to": "package:timeout"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 145
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:net-smtp",
+      "id": "depends-on:package%3Anet-smtp:package%3Anet-protocol",
+      "kind": "depends-on",
+      "to": "package:net-protocol"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 148
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:nokogiri",
+      "id": "depends-on:package%3Anokogiri:package%3Aracc",
+      "kind": "depends-on",
+      "label": "~> 1.4",
+      "to": "package:racc"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 156
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:psych",
+      "id": "depends-on:package%3Apsych:package%3Astringio",
+      "kind": "depends-on",
+      "to": "package:stringio"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 2.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 158
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:puma",
+      "id": "depends-on:package%3Apuma:package%3Anio4r",
+      "kind": "depends-on",
+      "label": "~> 2.0",
+      "to": "package:nio4r"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 3.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 163
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:rack-session",
+      "id": "depends-on:package%3Arack-session:package%3Arack",
+      "kind": "depends-on",
+      "label": ">= 3.0.0",
+      "to": "package:rack"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 1.3"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 165
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:rack-test",
+      "id": "depends-on:package%3Arack-test:package%3Arack",
+      "kind": "depends-on",
+      "label": ">= 1.3",
+      "to": "package:rack"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 3"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 167
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:rackup",
+      "id": "depends-on:package%3Arackup:package%3Arack",
+      "kind": "depends-on",
+      "label": ">= 3",
+      "to": "package:rack"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.8"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 168
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:rackup",
+      "id": "depends-on:package%3Arackup:package%3Awebrick",
+      "kind": "depends-on",
+      "label": "~> 1.8",
+      "to": "package:webrick"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 5.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 184
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:rails-dom-testing",
+      "id": "depends-on:package%3Arails-dom-testing:package%3Aactivesupport",
+      "kind": "depends-on",
+      "label": ">= 5.0.0",
+      "to": "package:activesupport"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 185
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:rails-dom-testing",
+      "id": "depends-on:package%3Arails-dom-testing:package%3Aminitest",
+      "kind": "depends-on",
+      "to": "package:minitest"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 1.6"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 186
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:rails-dom-testing",
+      "id": "depends-on:package%3Arails-dom-testing:package%3Anokogiri",
+      "kind": "depends-on",
+      "label": ">= 1.6",
+      "to": "package:nokogiri"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 2.21"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 188
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:rails-html-sanitizer",
+      "id": "depends-on:package%3Arails-html-sanitizer:package%3Aloofah",
+      "kind": "depends-on",
+      "label": "~> 2.21",
+      "to": "package:loofah"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.14"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 189
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:rails-html-sanitizer",
+      "id": "depends-on:package%3Arails-html-sanitizer:package%3Anokogiri",
+      "kind": "depends-on",
+      "label": "~> 1.14",
+      "to": "package:nokogiri"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 170
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:rails",
+      "id": "depends-on:package%3Arails:package%3Aactioncable",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:actioncable"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 171
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:rails",
+      "id": "depends-on:package%3Arails:package%3Aactionmailbox",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:actionmailbox"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 172
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:rails",
+      "id": "depends-on:package%3Arails:package%3Aactionmailer",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:actionmailer"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 173
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:rails",
+      "id": "depends-on:package%3Arails:package%3Aactionpack",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:actionpack"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 174
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:rails",
+      "id": "depends-on:package%3Arails:package%3Aactiontext",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:actiontext"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 175
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:rails",
+      "id": "depends-on:package%3Arails:package%3Aactionview",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:actionview"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 176
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:rails",
+      "id": "depends-on:package%3Arails:package%3Aactivejob",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:activejob"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 177
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:rails",
+      "id": "depends-on:package%3Arails:package%3Aactivemodel",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:activemodel"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 178
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:rails",
+      "id": "depends-on:package%3Arails:package%3Aactiverecord",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:activerecord"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 179
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:rails",
+      "id": "depends-on:package%3Arails:package%3Aactivestorage",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:activestorage"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 180
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:rails",
+      "id": "depends-on:package%3Arails:package%3Aactivesupport",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:activesupport"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 182
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:rails",
+      "id": "depends-on:package%3Arails:package%3Arailties",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:railties"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 191
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:railties",
+      "id": "depends-on:package%3Arailties:package%3Aactionpack",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:actionpack"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "= 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 192
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:railties",
+      "id": "depends-on:package%3Arailties:package%3Aactivesupport",
+      "kind": "depends-on",
+      "label": "= 7.1.4",
+      "to": "package:activesupport"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 193
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:railties",
+      "id": "depends-on:package%3Arailties:package%3Airb",
+      "kind": "depends-on",
+      "to": "package:irb"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 1.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 194
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:railties",
+      "id": "depends-on:package%3Arailties:package%3Arackup",
+      "kind": "depends-on",
+      "label": ">= 1.0.0",
+      "to": "package:rackup"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 12.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 195
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:railties",
+      "id": "depends-on:package%3Arailties:package%3Arake",
+      "kind": "depends-on",
+      "label": ">= 12.2",
+      "to": "package:rake"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.0, >= 1.2.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 196
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:railties",
+      "id": "depends-on:package%3Arailties:package%3Athor",
+      "kind": "depends-on",
+      "label": "~> 1.0, >= 1.2.2",
+      "to": "package:thor"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 2.6"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 197
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:railties",
+      "id": "depends-on:package%3Arailties:package%3Azeitwerk",
+      "kind": "depends-on",
+      "label": "~> 2.6",
+      "to": "package:zeitwerk"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 4.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 200
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:rdoc",
+      "id": "depends-on:package%3Ardoc:package%3Apsych",
+      "kind": "depends-on",
+      "label": ">= 4.0.0",
+      "to": "package:psych"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.5"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 202
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:reline",
+      "id": "depends-on:package%3Areline:package%3Aio-console",
+      "kind": "depends-on",
+      "label": "~> 0.5",
+      "to": "package:io-console"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 5.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 204
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:responders",
+      "id": "depends-on:package%3Aresponders:package%3Aactionpack",
+      "kind": "depends-on",
+      "label": ">= 5.2",
+      "to": "package:actionpack"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 5.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 205
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:responders",
+      "id": "depends-on:package%3Aresponders:package%3Arailties",
+      "kind": "depends-on",
+      "label": ">= 5.2",
+      "to": "package:railties"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 7.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 207
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:solid_queue",
+      "id": "depends-on:package%3Asolid_queue:package%3Aactivejob",
+      "kind": "depends-on",
+      "label": ">= 7.1",
+      "to": "package:activejob"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 7.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 208
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:solid_queue",
+      "id": "depends-on:package%3Asolid_queue:package%3Aactiverecord",
+      "kind": "depends-on",
+      "label": ">= 7.1",
+      "to": "package:activerecord"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 1.3.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 209
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:solid_queue",
+      "id": "depends-on:package%3Asolid_queue:package%3Aconcurrent-ruby",
+      "kind": "depends-on",
+      "label": ">= 1.3.1",
+      "to": "package:concurrent-ruby"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.11.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 210
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:solid_queue",
+      "id": "depends-on:package%3Asolid_queue:package%3Afugit",
+      "kind": "depends-on",
+      "label": "~> 1.11.0",
+      "to": "package:fugit"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 7.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 211
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:solid_queue",
+      "id": "depends-on:package%3Asolid_queue:package%3Arailties",
+      "kind": "depends-on",
+      "label": ">= 7.1",
+      "to": "package:railties"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 216
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:tzinfo",
+      "id": "depends-on:package%3Atzinfo:package%3Aconcurrent-ruby",
+      "kind": "depends-on",
+      "label": "~> 1.0",
+      "to": "package:concurrent-ruby"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 2.0.9"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 218
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:warden",
+      "id": "depends-on:package%3Awarden:package%3Arack",
+      "kind": "depends-on",
+      "label": ">= 2.0.9",
+      "to": "package:rack"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 0.1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 221
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "package:websocket-driver",
+      "id": "depends-on:package%3Awebsocket-driver:package%3Awebsocket-extensions",
+      "kind": "depends-on",
+      "label": ">= 0.1.0",
+      "to": "package:websocket-extensions"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 231
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Abilling",
+      "kind": "depends-on",
+      "to": "package:billing"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 232
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Adebug",
+      "kind": "depends-on",
+      "to": "package:debug"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 233
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Adevise",
+      "kind": "depends-on",
+      "to": "package:devise"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 1.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 234
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Apg",
+      "kind": "depends-on",
+      "label": "~> 1.1",
+      "to": "package:pg"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 5.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 235
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Apuma",
+      "kind": "depends-on",
+      "label": ">= 5.0",
+      "to": "package:puma"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 7.1.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 236
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Arails",
+      "kind": "depends-on",
+      "label": "~> 7.1.4",
+      "to": "package:rails"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.6"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 237
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Asolid_queue",
+      "kind": "depends-on",
+      "label": "~> 0.6",
+      "to": "package:solid_queue"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 238
+          },
+          "source": "rails-app/v2/Gemfile.lock"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Atzinfo-data",
+      "kind": "depends-on",
+      "to": "package:tzinfo-data"
+    }
+  ],
+  "schema": "graph/v0"
+}

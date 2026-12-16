@@ -1,0 +1,1 @@
+NuGet assets contain restore errors: Web/obj/failed.assets.json

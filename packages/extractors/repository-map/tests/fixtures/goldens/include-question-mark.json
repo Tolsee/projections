@@ -1,0 +1,49 @@
+{
+  "entities": [
+    {
+      "id": "directory:.",
+      "kind": "directory",
+      "label": "."
+    },
+    {
+      "data": {
+        "path": "web"
+      },
+      "id": "directory:web",
+      "kind": "directory",
+      "label": "web"
+    },
+    {
+      "data": {
+        "path": "web/app.ts",
+        "size": 22
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "web/app.ts"
+        }
+      ],
+      "id": "file:web/app.ts",
+      "kind": "file",
+      "label": "app.ts"
+    }
+  ],
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "from": "directory:.",
+      "id": "contains:directory:web",
+      "kind": "contains",
+      "to": "directory:web"
+    },
+    {
+      "from": "directory:web",
+      "id": "contains:file:web/app.ts",
+      "kind": "contains",
+      "to": "file:web/app.ts"
+    }
+  ],
+  "schema": "graph/v0"
+}

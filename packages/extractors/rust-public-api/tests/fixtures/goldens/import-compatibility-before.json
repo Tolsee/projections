@@ -1,0 +1,1514 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "package",
+          "term": "crate",
+          "visibility": "public"
+        },
+        "signature": "crate throttle"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 1
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle",
+      "kind": "crate",
+      "label": "throttle"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "interface",
+          "native": {
+            "dynCompatible": true
+          },
+          "term": "trait",
+          "visibility": "public"
+        },
+        "signature": "pub trait Clock"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 54
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle::Clock",
+      "kind": "trait",
+      "label": "Clock"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "abstract": true,
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "self",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "&Self"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "Duration"
+              }
+            }
+          ],
+          "term": "trait-method",
+          "visibility": "public"
+        },
+        "signature": "fn now(&self) -> Duration;"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 55
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle::Clock::now",
+      "kind": "method",
+      "label": "now"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "struct",
+          "native": {
+            "shape": "plain"
+          },
+          "term": "struct",
+          "visibility": "public"
+        },
+        "signature": "pub struct Config { .. }"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 17
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle::Config",
+      "kind": "struct",
+      "label": "Config"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "field",
+          "term": "field",
+          "type": {
+            "text": "u32"
+          },
+          "visibility": "public"
+        },
+        "signature": "pub burst: u32"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 19
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle::Config.burst",
+      "kind": "field",
+      "label": "burst"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "field",
+          "term": "field",
+          "type": {
+            "text": "u32"
+          },
+          "visibility": "public"
+        },
+        "signature": "pub rate: u32"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 18
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle::Config.rate",
+      "kind": "field",
+      "label": "rate"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Clone"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Config"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Clone for Config"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 16
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle::Config: Clone",
+      "kind": "impl",
+      "label": "impl Clone"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Debug"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Config"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Debug for Config"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 16
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle::Config: Debug",
+      "kind": "impl",
+      "label": "impl Debug"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "RefUnwindSafe"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Config"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl RefUnwindSafe for Config"
+      },
+      "id": "rust:throttle::Config: RefUnwindSafe",
+      "kind": "impl",
+      "label": "impl RefUnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Send"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Config"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Send for Config"
+      },
+      "id": "rust:throttle::Config: Send",
+      "kind": "impl",
+      "label": "impl Send"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Sync"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Config"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Sync for Config"
+      },
+      "id": "rust:throttle::Config: Sync",
+      "kind": "impl",
+      "label": "impl Sync"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Unpin"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Config"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Unpin for Config"
+      },
+      "id": "rust:throttle::Config: Unpin",
+      "kind": "impl",
+      "label": "impl Unpin"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "UnwindSafe"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Config"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl UnwindSafe for Config"
+      },
+      "id": "rust:throttle::Config: UnwindSafe",
+      "kind": "impl",
+      "label": "impl UnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "constant",
+          "term": "constant",
+          "type": {
+            "text": "u32"
+          },
+          "value": "10u32",
+          "visibility": "public"
+        },
+        "signature": "pub const DEFAULT_BURST: u32 = 10"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 6
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle::DEFAULT_BURST",
+      "kind": "constant",
+      "label": "DEFAULT_BURST"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "enum",
+          "term": "enum",
+          "visibility": "public"
+        },
+        "signature": "pub enum Decision"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 10
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle::Decision",
+      "kind": "enum",
+      "label": "Decision"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Clone"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Decision"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Clone for Decision"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 9
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle::Decision: Clone",
+      "kind": "impl",
+      "label": "impl Clone"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Debug"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Decision"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Debug for Decision"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 9
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle::Decision: Debug",
+      "kind": "impl",
+      "label": "impl Debug"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Eq"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Decision"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Eq for Decision"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 9
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle::Decision: Eq",
+      "kind": "impl",
+      "label": "impl Eq"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "PartialEq"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Decision"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl PartialEq for Decision"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 9
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle::Decision: PartialEq",
+      "kind": "impl",
+      "label": "impl PartialEq"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "RefUnwindSafe"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Decision"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl RefUnwindSafe for Decision"
+      },
+      "id": "rust:throttle::Decision: RefUnwindSafe",
+      "kind": "impl",
+      "label": "impl RefUnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Send"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Decision"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Send for Decision"
+      },
+      "id": "rust:throttle::Decision: Send",
+      "kind": "impl",
+      "label": "impl Send"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Sync"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Decision"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Sync for Decision"
+      },
+      "id": "rust:throttle::Decision: Sync",
+      "kind": "impl",
+      "label": "impl Sync"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Unpin"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Decision"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Unpin for Decision"
+      },
+      "id": "rust:throttle::Decision: Unpin",
+      "kind": "impl",
+      "label": "impl Unpin"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "UnwindSafe"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Decision"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl UnwindSafe for Decision"
+      },
+      "id": "rust:throttle::Decision: UnwindSafe",
+      "kind": "impl",
+      "label": "impl UnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "variant",
+          "native": {
+            "shape": "unit"
+          },
+          "term": "variant",
+          "visibility": "public"
+        },
+        "signature": "Allow"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 11
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle::Decision::Allow",
+      "kind": "variant",
+      "label": "Allow"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "variant",
+          "native": {
+            "shape": "plain"
+          },
+          "term": "variant",
+          "visibility": "public"
+        },
+        "signature": "Deny { retry_after: Duration }"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 12
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle::Decision::Deny",
+      "kind": "variant",
+      "label": "Deny"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "field",
+          "term": "field",
+          "type": {
+            "text": "Duration"
+          },
+          "visibility": "public"
+        },
+        "signature": "pub retry_after: Duration"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 12
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle::Decision::Deny.retry_after",
+      "kind": "field",
+      "label": "retry_after"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "struct",
+          "hiddenMembers": true,
+          "native": {
+            "shape": "plain"
+          },
+          "term": "struct",
+          "visibility": "public"
+        },
+        "signature": "pub struct Limiter { .. }"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 24
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle::Limiter",
+      "kind": "struct",
+      "label": "Limiter"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Debug"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Limiter"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Debug for Limiter"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 23
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle::Limiter: Debug",
+      "kind": "impl",
+      "label": "impl Debug"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "RefUnwindSafe"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Limiter"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl RefUnwindSafe for Limiter"
+      },
+      "id": "rust:throttle::Limiter: RefUnwindSafe",
+      "kind": "impl",
+      "label": "impl RefUnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Send"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Limiter"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Send for Limiter"
+      },
+      "id": "rust:throttle::Limiter: Send",
+      "kind": "impl",
+      "label": "impl Send"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Sync"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Limiter"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Sync for Limiter"
+      },
+      "id": "rust:throttle::Limiter: Sync",
+      "kind": "impl",
+      "label": "impl Sync"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Unpin"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Limiter"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl Unpin for Limiter"
+      },
+      "id": "rust:throttle::Limiter: Unpin",
+      "kind": "impl",
+      "label": "impl Unpin"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "implementation",
+          "native": {
+            "synthetic": true
+          },
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "UnwindSafe"
+            }
+          ],
+          "term": "impl",
+          "type": {
+            "text": "Limiter"
+          },
+          "visibility": "public"
+        },
+        "signature": "impl UnwindSafe for Limiter"
+      },
+      "id": "rust:throttle::Limiter: UnwindSafe",
+      "kind": "impl",
+      "label": "impl UnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "native": {
+            "const": true
+          },
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "self",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "&Self"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "u32"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "pub const fn capacity(&self) -> u32"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 48
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle::Limiter::capacity",
+      "kind": "method",
+      "label": "capacity"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "self",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "&mut Self"
+                  },
+                  "variadic": false
+                },
+                {
+                  "name": "cost",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "u32"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "Decision"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "pub fn check(&mut self, cost: u32) -> Decision"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 35
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle::Limiter::check",
+      "kind": "method",
+      "label": "check"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "config",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "Config"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "Self"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "pub fn new(config: Config) -> Self"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 30
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle::Limiter::new",
+      "kind": "method",
+      "label": "new"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "self",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "&mut Self"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "()"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "pub fn reset(&mut self)"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 44
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle::Limiter::reset",
+      "kind": "method",
+      "label": "reset"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "function",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "rate",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "u32"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "Limiter"
+              }
+            }
+          ],
+          "term": "function",
+          "visibility": "public"
+        },
+        "signature": "pub fn limiter(rate: u32) -> Limiter"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 59
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle::limiter",
+      "kind": "function",
+      "label": "limiter"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "module",
+          "term": "module",
+          "visibility": "public"
+        },
+        "signature": "pub mod metrics"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 63
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle::metrics",
+      "kind": "module",
+      "label": "metrics"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "function",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "limiter",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "&Limiter"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "u32"
+              }
+            }
+          ],
+          "term": "function",
+          "visibility": "public"
+        },
+        "signature": "pub fn snapshot(limiter: &Limiter) -> u32"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 65
+          },
+          "source": "src/lib.rs"
+        }
+      ],
+      "id": "rust:throttle::metrics::snapshot",
+      "kind": "function",
+      "label": "snapshot"
+    }
+  ],
+  "metadata": {
+    "crate": "throttle",
+    "crateVersion": "1.4.0",
+    "ecosystem": "rust",
+    "rustdocFormat": 61
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Clock",
+      "id": "contains:rust%3Athrottle%3A%3AClock:rust%3Athrottle%3A%3AClock%3A%3Anow",
+      "kind": "contains",
+      "to": "rust:throttle::Clock::now"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Config",
+      "id": "contains:rust%3Athrottle%3A%3AConfig:rust%3Athrottle%3A%3AConfig%3A%20Clone",
+      "kind": "contains",
+      "to": "rust:throttle::Config: Clone"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Config",
+      "id": "contains:rust%3Athrottle%3A%3AConfig:rust%3Athrottle%3A%3AConfig%3A%20Debug",
+      "kind": "contains",
+      "to": "rust:throttle::Config: Debug"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Config",
+      "id": "contains:rust%3Athrottle%3A%3AConfig:rust%3Athrottle%3A%3AConfig%3A%20RefUnwindSafe",
+      "kind": "contains",
+      "to": "rust:throttle::Config: RefUnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Config",
+      "id": "contains:rust%3Athrottle%3A%3AConfig:rust%3Athrottle%3A%3AConfig%3A%20Send",
+      "kind": "contains",
+      "to": "rust:throttle::Config: Send"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Config",
+      "id": "contains:rust%3Athrottle%3A%3AConfig:rust%3Athrottle%3A%3AConfig%3A%20Sync",
+      "kind": "contains",
+      "to": "rust:throttle::Config: Sync"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Config",
+      "id": "contains:rust%3Athrottle%3A%3AConfig:rust%3Athrottle%3A%3AConfig%3A%20Unpin",
+      "kind": "contains",
+      "to": "rust:throttle::Config: Unpin"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Config",
+      "id": "contains:rust%3Athrottle%3A%3AConfig:rust%3Athrottle%3A%3AConfig%3A%20UnwindSafe",
+      "kind": "contains",
+      "to": "rust:throttle::Config: UnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Config",
+      "id": "contains:rust%3Athrottle%3A%3AConfig:rust%3Athrottle%3A%3AConfig.burst",
+      "kind": "contains",
+      "to": "rust:throttle::Config.burst"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Config",
+      "id": "contains:rust%3Athrottle%3A%3AConfig:rust%3Athrottle%3A%3AConfig.rate",
+      "kind": "contains",
+      "to": "rust:throttle::Config.rate"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Decision::Deny",
+      "id": "contains:rust%3Athrottle%3A%3ADecision%3A%3ADeny:rust%3Athrottle%3A%3ADecision%3A%3ADeny.retry_after",
+      "kind": "contains",
+      "to": "rust:throttle::Decision::Deny.retry_after"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Decision",
+      "id": "contains:rust%3Athrottle%3A%3ADecision:rust%3Athrottle%3A%3ADecision%3A%20Clone",
+      "kind": "contains",
+      "to": "rust:throttle::Decision: Clone"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Decision",
+      "id": "contains:rust%3Athrottle%3A%3ADecision:rust%3Athrottle%3A%3ADecision%3A%20Debug",
+      "kind": "contains",
+      "to": "rust:throttle::Decision: Debug"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Decision",
+      "id": "contains:rust%3Athrottle%3A%3ADecision:rust%3Athrottle%3A%3ADecision%3A%20Eq",
+      "kind": "contains",
+      "to": "rust:throttle::Decision: Eq"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Decision",
+      "id": "contains:rust%3Athrottle%3A%3ADecision:rust%3Athrottle%3A%3ADecision%3A%20PartialEq",
+      "kind": "contains",
+      "to": "rust:throttle::Decision: PartialEq"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Decision",
+      "id": "contains:rust%3Athrottle%3A%3ADecision:rust%3Athrottle%3A%3ADecision%3A%20RefUnwindSafe",
+      "kind": "contains",
+      "to": "rust:throttle::Decision: RefUnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Decision",
+      "id": "contains:rust%3Athrottle%3A%3ADecision:rust%3Athrottle%3A%3ADecision%3A%20Send",
+      "kind": "contains",
+      "to": "rust:throttle::Decision: Send"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Decision",
+      "id": "contains:rust%3Athrottle%3A%3ADecision:rust%3Athrottle%3A%3ADecision%3A%20Sync",
+      "kind": "contains",
+      "to": "rust:throttle::Decision: Sync"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Decision",
+      "id": "contains:rust%3Athrottle%3A%3ADecision:rust%3Athrottle%3A%3ADecision%3A%20Unpin",
+      "kind": "contains",
+      "to": "rust:throttle::Decision: Unpin"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Decision",
+      "id": "contains:rust%3Athrottle%3A%3ADecision:rust%3Athrottle%3A%3ADecision%3A%20UnwindSafe",
+      "kind": "contains",
+      "to": "rust:throttle::Decision: UnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Decision",
+      "id": "contains:rust%3Athrottle%3A%3ADecision:rust%3Athrottle%3A%3ADecision%3A%3AAllow",
+      "kind": "contains",
+      "to": "rust:throttle::Decision::Allow"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Decision",
+      "id": "contains:rust%3Athrottle%3A%3ADecision:rust%3Athrottle%3A%3ADecision%3A%3ADeny",
+      "kind": "contains",
+      "to": "rust:throttle::Decision::Deny"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Limiter",
+      "id": "contains:rust%3Athrottle%3A%3ALimiter:rust%3Athrottle%3A%3ALimiter%3A%20Debug",
+      "kind": "contains",
+      "to": "rust:throttle::Limiter: Debug"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Limiter",
+      "id": "contains:rust%3Athrottle%3A%3ALimiter:rust%3Athrottle%3A%3ALimiter%3A%20RefUnwindSafe",
+      "kind": "contains",
+      "to": "rust:throttle::Limiter: RefUnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Limiter",
+      "id": "contains:rust%3Athrottle%3A%3ALimiter:rust%3Athrottle%3A%3ALimiter%3A%20Send",
+      "kind": "contains",
+      "to": "rust:throttle::Limiter: Send"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Limiter",
+      "id": "contains:rust%3Athrottle%3A%3ALimiter:rust%3Athrottle%3A%3ALimiter%3A%20Sync",
+      "kind": "contains",
+      "to": "rust:throttle::Limiter: Sync"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Limiter",
+      "id": "contains:rust%3Athrottle%3A%3ALimiter:rust%3Athrottle%3A%3ALimiter%3A%20Unpin",
+      "kind": "contains",
+      "to": "rust:throttle::Limiter: Unpin"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Limiter",
+      "id": "contains:rust%3Athrottle%3A%3ALimiter:rust%3Athrottle%3A%3ALimiter%3A%20UnwindSafe",
+      "kind": "contains",
+      "to": "rust:throttle::Limiter: UnwindSafe"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Limiter",
+      "id": "contains:rust%3Athrottle%3A%3ALimiter:rust%3Athrottle%3A%3ALimiter%3A%3Acapacity",
+      "kind": "contains",
+      "to": "rust:throttle::Limiter::capacity"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Limiter",
+      "id": "contains:rust%3Athrottle%3A%3ALimiter:rust%3Athrottle%3A%3ALimiter%3A%3Acheck",
+      "kind": "contains",
+      "to": "rust:throttle::Limiter::check"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Limiter",
+      "id": "contains:rust%3Athrottle%3A%3ALimiter:rust%3Athrottle%3A%3ALimiter%3A%3Anew",
+      "kind": "contains",
+      "to": "rust:throttle::Limiter::new"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::Limiter",
+      "id": "contains:rust%3Athrottle%3A%3ALimiter:rust%3Athrottle%3A%3ALimiter%3A%3Areset",
+      "kind": "contains",
+      "to": "rust:throttle::Limiter::reset"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle::metrics",
+      "id": "contains:rust%3Athrottle%3A%3Ametrics:rust%3Athrottle%3A%3Ametrics%3A%3Asnapshot",
+      "kind": "contains",
+      "to": "rust:throttle::metrics::snapshot"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle",
+      "id": "contains:rust%3Athrottle:rust%3Athrottle%3A%3AClock",
+      "kind": "contains",
+      "to": "rust:throttle::Clock"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle",
+      "id": "contains:rust%3Athrottle:rust%3Athrottle%3A%3AConfig",
+      "kind": "contains",
+      "to": "rust:throttle::Config"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle",
+      "id": "contains:rust%3Athrottle:rust%3Athrottle%3A%3ADEFAULT_BURST",
+      "kind": "contains",
+      "to": "rust:throttle::DEFAULT_BURST"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle",
+      "id": "contains:rust%3Athrottle:rust%3Athrottle%3A%3ADecision",
+      "kind": "contains",
+      "to": "rust:throttle::Decision"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle",
+      "id": "contains:rust%3Athrottle:rust%3Athrottle%3A%3ALimiter",
+      "kind": "contains",
+      "to": "rust:throttle::Limiter"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle",
+      "id": "contains:rust%3Athrottle:rust%3Athrottle%3A%3Alimiter",
+      "kind": "contains",
+      "to": "rust:throttle::limiter"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "rust:throttle",
+      "id": "contains:rust%3Athrottle:rust%3Athrottle%3A%3Ametrics",
+      "kind": "contains",
+      "to": "rust:throttle::metrics"
+    }
+  ],
+  "schema": "api/v0"
+}

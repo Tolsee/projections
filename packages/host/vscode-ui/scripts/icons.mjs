@@ -58,6 +58,7 @@ const map = {
   extractor: 'part:extractor',
   comparator: 'part:comparator',
   renderer: 'part:renderer',
+  rules: 'part:rules',
 }
 /** Codicons drawn here: the sparkle codicon's own drawing exceeds an icon token's length, so its single four-point star, in outline, at codicon weight. */
 const custom = {

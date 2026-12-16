@@ -1,4 +1,4 @@
-//! Extraction and comparison jobs: queued, run one at a time, and cancelled.
+//! Extraction, comparison and enforcement jobs: queued, run one at a time, and cancelled.
 
 use std::{
     path::Path,
@@ -26,9 +26,9 @@ pub(super) struct Job {
     pub(super) finished: Notify,
 }
 
-/// What a job collected: its document (`extraction` or `comparison`), an
-/// extraction's verification (or why its rules couldn't be enforced) and its
-/// notices.
+/// What a job collected: its document (`extraction`, `comparison` or an
+/// enforcement's `enforcement`), an extraction's verification (or why its
+/// rules couldn't be enforced) and its notices.
 pub(super) struct Collected {
     pub(super) kind: &'static str,
     pub(super) document: Value,
@@ -203,6 +203,48 @@ pub(super) async fn start(state: &Arc<ServiceState>, request: Request) -> Result
         return Err(HttpError::new(StatusCode::FORBIDDEN, "Offline review never executes extractors"));
     }
     let input = run_request(request_body(request).await?)?;
+    let root = state.repo.clone();
+    let kind = if input.after.is_some() { "comparison" } else { "extraction" };
+    spawn(state, move |runner| {
+        let (document, notices, rules) = collect(runner, &root, &input)?;
+        let verification = match rules {
+            Some(rules) if !runner.cancel.load(Ordering::SeqCst) => verified(&input, rules, &document),
+            _ => Verification::None,
+        };
+        Ok(Collected {
+            kind,
+            document,
+            verification,
+            notices,
+        })
+    })
+}
+
+/// `POST /api/enforce`: a job that extracts the working tree as trust allows (a repository extractor runs only with
+/// `--trust`) and enforces the selected projections' rules on it, its result the job's `enforcement`. As a job, it
+/// takes as long as the extractions do and can be cancelled.
+pub(super) async fn enforce(state: &Arc<ServiceState>, request: Request) -> Result<Response, HttpError> {
+    if state.document.is_some() {
+        return Err(HttpError::new(
+            StatusCode::FORBIDDEN,
+            "Offline review has no repository, so nothing to enforce rules on",
+        ));
+    }
+    let body = request_body(request).await?;
+    let input =
+        crate::rules_api::EnforceRequest::parse(&body).map_err(|error| HttpError::new(StatusCode::BAD_REQUEST, format!("{error:#}")))?;
+    spawn(state, move |runner| {
+        Ok(Collected {
+            kind: "enforcement",
+            document: crate::rules_api::enforce(runner, &input)?,
+            verification: Verification::None,
+            notices: Vec::new(),
+        })
+    })
+}
+
+/// Queues a job that runs `work` in its turn, answering `202` with the job.
+fn spawn(state: &Arc<ServiceState>, work: impl FnOnce(&Runner) -> Result<Collected> + Send + 'static) -> Result<Response, HttpError> {
     let job = {
         let mut jobs = state.jobs.lock().unwrap_or_else(|e| e.into_inner());
         if state.closing.load(Ordering::SeqCst) {
@@ -233,7 +275,6 @@ pub(super) async fn start(state: &Arc<ServiceState>, request: Request) -> Result
         job
     };
     let created = job.value();
-    let root = state.repo.clone();
     let queue = state.clone();
     tokio::spawn(async move {
         let _turn = queue.collecting.lock().await;
@@ -245,31 +286,11 @@ pub(super) async fn start(state: &Arc<ServiceState>, request: Request) -> Result
         }
         job.set(JobState::Running);
         let runner = job.runner.clone();
-        let kind = if input.after.is_some() { "comparison" } else { "extraction" };
-        let collected = tokio::task::spawn_blocking(move || {
-            let (document, notices, rules) = collect(&runner, &root, &input)?;
-            let verification = match rules {
-                Some(rules) if !runner.cancel.load(Ordering::SeqCst) => verified(&input, rules, &document),
-                _ => Verification::None,
-            };
-            Ok::<_, anyhow::Error>((document, verification, notices))
-        })
-        .await;
+        let collected = tokio::task::spawn_blocking(move || work(&runner)).await;
         let cancelled = job.runner.cancel.load(Ordering::SeqCst);
         job.set(match collected {
-            Ok(Ok((document, verification, notices))) => {
-                let collected = Collected {
-                    kind,
-                    document,
-                    verification,
-                    notices,
-                };
-                if cancelled {
-                    JobState::Cancelled(Some(collected))
-                } else {
-                    JobState::Completed(collected)
-                }
-            }
+            Ok(Ok(collected)) if cancelled => JobState::Cancelled(Some(collected)),
+            Ok(Ok(collected)) => JobState::Completed(collected),
             _ if cancelled => JobState::Cancelled(None),
             Ok(Err(error)) => JobState::Failed {
                 diagnostics: error_diagnostics(&error),

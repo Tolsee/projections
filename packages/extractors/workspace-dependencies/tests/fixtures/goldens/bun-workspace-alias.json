@@ -1,0 +1,327 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "root",
+        "path": ".",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 2
+          },
+          "source": "package.json"
+        }
+      ],
+      "id": "workspace-root",
+      "kind": "package",
+      "label": "root"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "@scope/app",
+        "path": "packages/app",
+        "version": "1.0.0",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/app/package.json"
+        }
+      ],
+      "id": "workspace:./packages/app",
+      "kind": "package",
+      "label": "@scope/app"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "plain",
+        "path": "packages/plain",
+        "version": "2.0.0",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/plain/package.json"
+        }
+      ],
+      "id": "workspace:./packages/plain",
+      "kind": "package",
+      "label": "plain"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "web",
+        "path": "packages/web",
+        "version": "1.0.0",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 2
+          },
+          "source": "packages/web/package.json"
+        }
+      ],
+      "id": "workspace:./packages/web",
+      "kind": "package",
+      "label": "web"
+    }
+  ],
+  "metadata": {
+    "lockfile": "bun.lock",
+    "lockfileVersion": "2",
+    "packageManager": "bun",
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "alias": "app",
+        "resolved": "1.0.0",
+        "type": "dependencies",
+        "version": "workspace:@scope/app@*"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 5
+          },
+          "source": "package.json"
+        }
+      ],
+      "from": "workspace-root",
+      "id": "dependency:[\".\",\"dependencies\",\"app\"]",
+      "kind": "dependencies",
+      "label": "workspace:@scope/app@*",
+      "to": "workspace:./packages/app"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "alias": "@other/plain",
+        "resolved": "2.0.0",
+        "type": "dependencies",
+        "version": "workspace:plain@*"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 6
+          },
+          "source": "packages/web/package.json"
+        }
+      ],
+      "from": "workspace:./packages/web",
+      "id": "dependency:[\"./packages/web\",\"dependencies\",\"@other/plain\"]",
+      "kind": "dependencies",
+      "label": "workspace:plain@*",
+      "to": "workspace:./packages/plain"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "alias": "app",
+        "resolved": "1.0.0",
+        "type": "dependencies",
+        "version": "workspace:@scope/app@^1.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 5
+          },
+          "source": "packages/web/package.json"
+        }
+      ],
+      "from": "workspace:./packages/web",
+      "id": "dependency:[\"./packages/web\",\"dependencies\",\"app\"]",
+      "kind": "dependencies",
+      "label": "workspace:@scope/app@^1.0.0",
+      "to": "workspace:./packages/app"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "2.0.0",
+        "type": "dependencies",
+        "version": "workspace:plain"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 7
+          },
+          "source": "packages/web/package.json"
+        }
+      ],
+      "from": "workspace:./packages/web",
+      "id": "dependency:[\"./packages/web\",\"dependencies\",\"plain\"]",
+      "kind": "dependencies",
+      "label": "workspace:plain",
+      "to": "workspace:./packages/plain"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "alias": "@other/app",
+        "resolved": "1.0.0",
+        "type": "devDependencies",
+        "version": "workspace:@scope/app@*"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 10
+          },
+          "source": "packages/web/package.json"
+        }
+      ],
+      "from": "workspace:./packages/web",
+      "id": "dependency:[\"./packages/web\",\"devDependencies\",\"@other/app\"]",
+      "kind": "devDependencies",
+      "label": "workspace:@scope/app@*",
+      "to": "workspace:./packages/app"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "alias": "dev-app",
+        "resolved": "1.0.0",
+        "type": "devDependencies",
+        "version": "workspace:@scope/app@1.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 11
+          },
+          "source": "packages/web/package.json"
+        }
+      ],
+      "from": "workspace:./packages/web",
+      "id": "dependency:[\"./packages/web\",\"devDependencies\",\"dev-app\"]",
+      "kind": "devDependencies",
+      "label": "workspace:@scope/app@1.0.0",
+      "to": "workspace:./packages/app"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "alias": "plain-caret",
+        "resolved": "2.0.0",
+        "type": "devDependencies",
+        "version": "workspace:plain@^"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 12
+          },
+          "source": "packages/web/package.json"
+        }
+      ],
+      "from": "workspace:./packages/web",
+      "id": "dependency:[\"./packages/web\",\"devDependencies\",\"plain-caret\"]",
+      "kind": "devDependencies",
+      "label": "workspace:plain@^",
+      "to": "workspace:./packages/plain"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "alias": "opt-app",
+        "resolved": "1.0.0",
+        "type": "optionalDependencies",
+        "version": "workspace:@scope/app@"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 15
+          },
+          "source": "packages/web/package.json"
+        }
+      ],
+      "from": "workspace:./packages/web",
+      "id": "dependency:[\"./packages/web\",\"optionalDependencies\",\"opt-app\"]",
+      "kind": "optionalDependencies",
+      "label": "workspace:@scope/app@",
+      "to": "workspace:./packages/app"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "alias": "opt-plain",
+        "resolved": "2.0.0",
+        "type": "optionalDependencies",
+        "version": "workspace:plain@~"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 16
+          },
+          "source": "packages/web/package.json"
+        }
+      ],
+      "from": "workspace:./packages/web",
+      "id": "dependency:[\"./packages/web\",\"optionalDependencies\",\"opt-plain\"]",
+      "kind": "optionalDependencies",
+      "label": "workspace:plain@~",
+      "to": "workspace:./packages/plain"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "alias": "peer-plain",
+        "resolved": "2.0.0",
+        "type": "peerDependencies",
+        "version": "workspace:plain@^2.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 19
+          },
+          "source": "packages/web/package.json"
+        }
+      ],
+      "from": "workspace:./packages/web",
+      "id": "dependency:[\"./packages/web\",\"peerDependencies\",\"peer-plain\"]",
+      "kind": "peerDependencies",
+      "label": "workspace:plain@^2.0.0",
+      "to": "workspace:./packages/plain"
+    }
+  ],
+  "schema": "graph/v0"
+}

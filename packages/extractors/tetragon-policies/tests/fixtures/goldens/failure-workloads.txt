@@ -1,0 +1,1 @@
+Deployment api in namespace default is declared more than once (again in apps/api.yaml)

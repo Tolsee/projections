@@ -1,0 +1,174 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "formatted",
+        "text": "0"
+      },
+      "id": "output:c00",
+      "kind": "output",
+      "label": "c00"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "formatted",
+        "text": "1"
+      },
+      "id": "output:c01",
+      "kind": "output",
+      "label": "c01"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "formatted",
+        "text": "2"
+      },
+      "id": "output:c02",
+      "kind": "output",
+      "label": "c02"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "formatted",
+        "text": "3"
+      },
+      "id": "output:c03",
+      "kind": "output",
+      "label": "c03"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "formatted",
+        "text": "4"
+      },
+      "id": "output:c04",
+      "kind": "output",
+      "label": "c04"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "formatted",
+        "text": "5"
+      },
+      "id": "output:c05",
+      "kind": "output",
+      "label": "c05"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "formatted",
+        "text": "6"
+      },
+      "id": "output:c06",
+      "kind": "output",
+      "label": "c06"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "formatted",
+        "text": "7"
+      },
+      "id": "output:c07",
+      "kind": "output",
+      "label": "c07"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "formatted",
+        "text": "8"
+      },
+      "id": "output:c08",
+      "kind": "output",
+      "label": "c08"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "formatted",
+        "text": "9"
+      },
+      "id": "output:c09",
+      "kind": "output",
+      "label": "c09"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "formatted",
+        "text": "10"
+      },
+      "id": "output:c10",
+      "kind": "output",
+      "label": "c10"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "formatted",
+        "text": "11"
+      },
+      "id": "output:c11",
+      "kind": "output",
+      "label": "c11"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "formatted",
+        "text": "12"
+      },
+      "id": "output:c12",
+      "kind": "output",
+      "label": "c12"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "formatted",
+        "text": "13"
+      },
+      "id": "output:c13",
+      "kind": "output",
+      "label": "c13"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "formatted",
+        "text": "14"
+      },
+      "id": "output:c14",
+      "kind": "output",
+      "label": "c14"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "formatted",
+        "text": "15"
+      },
+      "id": "output:c15",
+      "kind": "output",
+      "label": "c15"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "Command output may depend on external state or tool versions; run in a pinned, trusted environment."
+    ],
+    "source": "CLI stdout"
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "graph/v0"
+}

@@ -1,2 +1,7 @@
-decomposed: {}
-pending: [extractors/xcode-modules]
+decomposed:
+  extractors/xcode-modules:
+    library: [packages/extractors/xcode-project]
+    entry: [packages/extractors/xcode-modules/src/lib.rs]
+    composition: defaults
+    conformance: packages/extractors/xcode-project/tests/extend.rs
+pending: []

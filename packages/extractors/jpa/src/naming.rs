@@ -5,7 +5,8 @@
 //! `CamelCaseToUnderscoresNamingStrategy` (`PhysicalNamingStrategySnakeCaseImpl` in Hibernate 7) for every name,
 //! explicit ones included, and `SpringImplicitNamingStrategy`'s join table names. Quoted names are kept as written
 //! either way. A team's own strategy, as a `PhysicalNamingStrategy` of its own applies it, is one of these with the
-//! tables, columns, namespaces or join tables named its way.
+//! tables, columns, namespaces or join tables named its way. As in Hibernate, the table naming applies to every table,
+//! a join table's implicit name included.
 
 use anyhow::{Result, bail};
 use serde_json::Value;
@@ -88,7 +89,7 @@ impl Naming {
             tables: snake.clone(),
             columns: snake.clone(),
             namespaces: snake,
-            join_tables: Rc::new(|owner, attribute, _| physical(&format!("{owner}_{attribute}"), &snake_case)),
+            join_tables: Rc::new(|owner, attribute, _| format!("{owner}_{attribute}")),
         }
     }
 
@@ -131,8 +132,9 @@ impl Naming {
         self
     }
 
-    /// This strategy with a join table's default name by `join_table`, from the owning table's and the other table's
-    /// physical names and the owning attribute's: `(owner, attribute, target)`.
+    /// This strategy with a join table's implicit name by `join_table`, from the owning table's and the other table's
+    /// physical names and the owning attribute's: `(owner, attribute, target)`, as Hibernate's implicit naming strategy
+    /// names it. Its physical name is then the strategy's table name for it ([`Naming::join_table`]).
     pub fn join_tables(mut self, join_table: impl Fn(&str, &str, &str) -> String + 'static) -> Self {
         self.join_tables = Rc::new(join_table);
         self
@@ -153,8 +155,11 @@ impl Naming {
         physical(logical, &*self.namespaces)
     }
 
-    /// A join table's default name.
+    /// A join table's default physical name: the strategy's table name ([`Naming::table`]) for its implicit name, as
+    /// Hibernate applies a physical naming strategy to every table. The implicit name is built from the owning and
+    /// other tables' physical names, so a strategy that prefixes table names prefixes a join table's again
+    /// (`shop_shop_order_shop_product`), as Hibernate does.
     pub fn join_table(&self, owner: &str, attribute: &str, target: &str) -> String {
-        (self.join_tables)(owner, attribute, target)
+        self.table(&(self.join_tables)(owner, attribute, target))
     }
 }

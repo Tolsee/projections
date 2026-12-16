@@ -259,6 +259,57 @@ manifests.
 `lockfileVersion`. Entities and relationships are sorted by ID, so the same
 revision always produces the same extraction.
 
+## Extending
+
+Teams record conventions in their packages' manifests that package managers
+ignore: an architectural layer, an owning team, a deployment unit, under a key
+of their own. The built-in draws each workspace package from what package
+managers read, so those don't show. Add the convention as a pass of your own
+after `graph`, over the [`node-workspace`](../node-workspace/README.md)
+library's default composition: `Dependencies::package` is the workspace package
+an entity is drawn from, its manifest included. The extension is a custom
+extractor: a small Rust program that runs the library's `main` with the default
+composition and your pass. Every package and dependency keeps its ID:
+
+```rust
+use projections_extractor_node_workspace::{PASS_GRAPH, Pass, defaults};
+use serde_json::json;
+
+fn main() -> std::process::ExitCode {
+    let layers = Pass::new("layers", |dependencies| {
+        let mut layers = Vec::new();
+        for entity in &dependencies.entities {
+            let Some(id) = entity["id"].as_str() else { continue };
+            if let Some(layer) = dependencies.package(id).and_then(|package| package.manifest["shop"]["layer"].as_str()) {
+                layers.push((id.to_owned(), layer.to_owned()));
+            }
+        }
+        for (id, layer) in layers {
+            if let Some(entity) = dependencies.entities.iter_mut().find(|entity| entity["id"] == id.as_str()) {
+                entity["data"]["layer"] = json!(layer);
+            }
+        }
+        Ok(())
+    });
+    projections_extractor_node_workspace::main(defaults().after(PASS_GRAPH, [layers]))
+}
+```
+
+```json
+{
+  "id": "dependencies",
+  "extractor": {
+    "command": ["cargo", "run", "--quiet", "--manifest-path", "tools/dependencies/Cargo.toml"],
+    "sources": ["tools/dependencies"]
+  },
+  "renderer": "dependencies"
+}
+```
+
+The [`node-workspace` README](../node-workspace/README.md) describes the core
+(`Dependencies`, its `Workspace` and `Package`s, and `package`), the passes, and
+the example its extension conformance test runs.
+
 ## Tests
 
 `tests/fixtures/{npm,pnpm,yarn-classic,yarn-berry}` hold one workspace — a
@@ -271,6 +322,11 @@ document to the pnpm lockfile, and `tests/fixtures/pnpm-catalog` holds a
 synthetic two-document pnpm 12 lockfile with `catalog:` specifiers and registry
 revisions. `tests/fixtures/{pnpm,bun}-workspace-alias` hold one workspace with
 every workspace alias form in every dependency kind, locked by pnpm 11 and Bun
-1.4; the tests read each with its lockfile and without it. Regenerate the golden
-files with
+1.4; the tests read each with its lockfile and without it. `tests/output.rs`
+pins the extraction, or the failure, for every fixture under each package
+manager, a nested root, a revision without the workspace and the inputs and
+lockfiles that fail, byte for byte, in `tests/fixtures/goldens`. `src/lib.rs` is
+the descriptor and the [`node-workspace`](../node-workspace/README.md) library's
+default composition (`workspace`, `lockfile`, `graph`), whose modules are the
+parts this README describes. Regenerate the golden files with
 `PROJECTIONS_UPDATE_GOLDEN=1 cargo test -p projections-extractor-workspace-dependencies`.

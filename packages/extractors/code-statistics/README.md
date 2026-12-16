@@ -169,6 +169,44 @@ home-grown line classifier. Moving to tokei changes these results:
 - **Classification follows tokei's rules**: for example, a single-line Python
   docstring counts as code, and multi-line strings are tracked across lines.
 
+## Extending
+
+A convention of your own, such as leaving out the third-party sources your team
+copies in or counting the code its generators write separately, is a pass over
+the files the built-in selects or the counts it adds up. The extension is a
+custom extractor: a small Rust program that runs the
+[`code-counts`](../code-counts/README.md) library's `main` with the default
+composition and your pass. It draws every language the built-in draws, under the
+same IDs, with what your pass changes:
+
+```rust
+use projections_extractor_code_counts::{PASS_FILES, Pass, defaults};
+
+fn main() -> std::process::ExitCode {
+    // The team's third-party sources are copied in, not written here, so they aren't counted.
+    let without_third_party = Pass::new("without-third-party", |statistics| {
+        statistics.files.retain(|file| !file.path.starts_with("third_party/"));
+        Ok(())
+    });
+    projections_extractor_code_counts::main(defaults().after(PASS_FILES, [without_third_party]))
+}
+```
+
+```json
+{
+  "id": "code-statistics",
+  "extractor": {
+    "command": ["cargo", "run", "--quiet", "--manifest-path", "tools/code-statistics/Cargo.toml"],
+    "sources": ["tools/code-statistics"]
+  },
+  "renderer": "code-statistics"
+}
+```
+
+The [`code-counts` README](../code-counts/README.md) describes the options,
+readers and counters, the passes and the complete example its extension
+conformance test runs.
+
 ## Tests
 
 `tests/golden.rs` extracts the fixture repositories under `tests/fixtures/`
@@ -177,4 +215,7 @@ script, shell, Make, Docker, a BOM and CRLF file, binary, unrecognized and
 excluded files, and an options case) and compares them with the checked-in
 `expected.json` files. After an intentional change, regenerate them with
 `PROJECTIONS_UPDATE_GOLDEN=1 cargo test -p projections-extractor-code-statistics`
-and review the diff.
+and review the diff. `tests/output.rs` pins the extraction (or failure) for each
+fixture and input, every skip and limit, the default excludes and test
+conventions, evidence order and an empty revision in `tests/fixtures/goldens`,
+byte for byte.

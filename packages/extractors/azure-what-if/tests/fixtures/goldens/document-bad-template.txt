@@ -1,0 +1,1 @@
+template.resources must be an array or an object

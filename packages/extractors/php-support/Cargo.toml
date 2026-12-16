@@ -1,0 +1,12 @@
+[package]
+name = "projections-extractor-php-support"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+anyhow = "1"
+projections-extractor-ruby-support = { path = "../ruby-support" }
+serde_json = { version = "1", features = ["float_roundtrip"] }

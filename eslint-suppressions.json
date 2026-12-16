@@ -1271,11 +1271,6 @@
       "count": 1
     }
   },
-  "packages/integrations/vscode/src/definition/tree-item.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 3
-    }
-  },
   "packages/integrations/vscode/src/develop-model.ts": {
     "@typescript-eslint/no-unsafe-type-assertion": {
       "count": 6

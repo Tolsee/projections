@@ -1,0 +1,1 @@
+composer.json has no autoload (psr-4, psr-0, classmap or files) naming the package's sources, so there is no API to read

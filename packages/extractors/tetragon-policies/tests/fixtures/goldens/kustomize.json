@@ -1,0 +1,305 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "hookType": "kprobe",
+        "return": false,
+        "syscall": true,
+        "target": "sys_ptrace"
+      },
+      "evidence": [
+        {
+          "kind": "tetragon-tracing-policy",
+          "location": {
+            "line": 8
+          },
+          "source": "kustomize build deploy/tetragon"
+        }
+      ],
+      "id": "probe:tetragon:TracingPolicy:rendered/kprobe:sys_ptrace",
+      "kind": "probe",
+      "label": "sys_ptrace"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "actions": [],
+        "binaries": [],
+        "conditions": [],
+        "effect": "observe",
+        "enforcement": "none",
+        "implicit": true,
+        "ordinal": 1
+      },
+      "evidence": [
+        {
+          "kind": "tetragon-tracing-policy",
+          "source": "kustomize build deploy/tetragon"
+        }
+      ],
+      "id": "selector:tetragon:TracingPolicy:rendered/kprobe:sys_ptrace/*",
+      "kind": "selector",
+      "label": "every call"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "effect": "observe",
+        "enforcing": 0,
+        "engine": "tetragon",
+        "mode": "enforce",
+        "modeSource": "default",
+        "name": "rendered",
+        "namespace": null,
+        "nodeSelector": null,
+        "nodes": "all nodes",
+        "path": "kustomize build deploy/tetragon",
+        "probes": 1,
+        "resource": "TracingPolicy",
+        "scope": "all host and pod workloads",
+        "selectors": 1
+      },
+      "evidence": [
+        {
+          "kind": "tetragon-tracing-policy",
+          "location": {
+            "line": 3
+          },
+          "source": "kustomize build deploy/tetragon"
+        }
+      ],
+      "id": "policy:tetragon:TracingPolicy:rendered",
+      "kind": "policy",
+      "label": "rendered"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "args": [
+          {
+            "index": 0,
+            "type": "sock"
+          }
+        ],
+        "hookType": "kprobe",
+        "message": "Outbound TCP connection",
+        "return": false,
+        "syscall": false,
+        "tags": [
+          "network"
+        ],
+        "target": "tcp_connect"
+      },
+      "evidence": [
+        {
+          "kind": "tetragon-tracing-policy",
+          "location": {
+            "line": 10
+          },
+          "source": "deploy/tetragon/egress-audit.yaml"
+        }
+      ],
+      "id": "probe:tetragon:TracingPolicyNamespaced:checkout:egress-audit/kprobe:tcp_connect",
+      "kind": "probe",
+      "label": "tcp_connect"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "actions": [],
+        "binaries": [],
+        "conditions": [
+          {
+            "display": "`arg0` (`sock`) destination address not in `10.0.0.0/8` or `127.0.0.1`",
+            "filter": "matchArgs",
+            "index": 0,
+            "operator": "NotDAddr",
+            "values": [
+              "10.0.0.0/8",
+              "127.0.0.1"
+            ]
+          }
+        ],
+        "effect": "observe",
+        "enforcement": "none",
+        "label": "leaves-cluster",
+        "ordinal": 1
+      },
+      "evidence": [
+        {
+          "kind": "tetragon-tracing-policy",
+          "location": {
+            "line": 18
+          },
+          "source": "deploy/tetragon/egress-audit.yaml"
+        }
+      ],
+      "id": "selector:tetragon:TracingPolicyNamespaced:checkout:egress-audit/kprobe:tcp_connect/leaves-cluster",
+      "kind": "selector",
+      "label": "leaves-cluster"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "effect": "observe",
+        "enforcing": 0,
+        "engine": "tetragon",
+        "mode": "enforce",
+        "modeSource": "default",
+        "name": "egress-audit",
+        "namespace": "checkout",
+        "nodeSelector": null,
+        "nodes": "all nodes",
+        "path": "deploy/tetragon/egress-audit.yaml",
+        "probes": 1,
+        "resource": "TracingPolicyNamespaced",
+        "scope": "pods in namespace `checkout`",
+        "selectors": 1
+      },
+      "evidence": [
+        {
+          "kind": "tetragon-tracing-policy",
+          "location": {
+            "line": 4
+          },
+          "source": "deploy/tetragon/egress-audit.yaml"
+        }
+      ],
+      "id": "policy:tetragon:TracingPolicyNamespaced:checkout:egress-audit",
+      "kind": "policy",
+      "label": "egress-audit"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "category": "process",
+        "hookType": "kprobe",
+        "stability": "syscall",
+        "target": "sys_ptrace"
+      },
+      "id": "hook:kprobe:sys_ptrace",
+      "kind": "hook",
+      "label": "sys_ptrace"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "category": "network",
+        "hookType": "kprobe",
+        "stability": "kernel-internal",
+        "target": "tcp_connect"
+      },
+      "id": "hook:kprobe:tcp_connect",
+      "kind": "hook",
+      "label": "tcp_connect"
+    },
+    {
+      "data": {
+        "all": true,
+        "containers": null,
+        "display": "all host and pod workloads",
+        "host": true,
+        "namespace": null,
+        "pods": [],
+        "subjectKind": "workloads"
+      },
+      "id": "subject:workloads:all%20host%20and%20pod%20workloads",
+      "kind": "subject",
+      "label": "all host and pod workloads"
+    },
+    {
+      "data": {
+        "all": false,
+        "containers": null,
+        "display": "pods in namespace `checkout`",
+        "host": false,
+        "namespace": "checkout",
+        "pods": [],
+        "subjectKind": "workloads"
+      },
+      "id": "subject:workloads:pods%20in%20namespace%20checkout",
+      "kind": "subject",
+      "label": "pods in namespace checkout"
+    }
+  ],
+  "metadata": {
+    "engine": "tetragon",
+    "limitations": [],
+    "policies": 2,
+    "sources": [
+      "kustomize build deploy/tetragon",
+      "deploy/tetragon/egress-audit.yaml"
+    ]
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "policy:tetragon:TracingPolicy:rendered",
+      "id": "declares:probe:tetragon:TracingPolicy:rendered/kprobe:sys_ptrace",
+      "kind": "declares",
+      "to": "probe:tetragon:TracingPolicy:rendered/kprobe:sys_ptrace"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "probe:tetragon:TracingPolicy:rendered/kprobe:sys_ptrace",
+      "id": "attaches:probe:tetragon:TracingPolicy:rendered/kprobe:sys_ptrace",
+      "kind": "attaches",
+      "to": "hook:kprobe:sys_ptrace"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "ordinal": 1
+      },
+      "from": "probe:tetragon:TracingPolicy:rendered/kprobe:sys_ptrace",
+      "id": "filters:selector:tetragon:TracingPolicy:rendered/kprobe:sys_ptrace/*",
+      "kind": "filters",
+      "to": "selector:tetragon:TracingPolicy:rendered/kprobe:sys_ptrace/*"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "policy:tetragon:TracingPolicy:rendered",
+      "id": "applies-to:policy:tetragon:TracingPolicy:rendered",
+      "kind": "applies-to",
+      "to": "subject:workloads:all%20host%20and%20pod%20workloads"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "policy:tetragon:TracingPolicyNamespaced:checkout:egress-audit",
+      "id": "declares:probe:tetragon:TracingPolicyNamespaced:checkout:egress-audit/kprobe:tcp_connect",
+      "kind": "declares",
+      "to": "probe:tetragon:TracingPolicyNamespaced:checkout:egress-audit/kprobe:tcp_connect"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "probe:tetragon:TracingPolicyNamespaced:checkout:egress-audit/kprobe:tcp_connect",
+      "id": "attaches:probe:tetragon:TracingPolicyNamespaced:checkout:egress-audit/kprobe:tcp_connect",
+      "kind": "attaches",
+      "to": "hook:kprobe:tcp_connect"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "ordinal": 1
+      },
+      "from": "probe:tetragon:TracingPolicyNamespaced:checkout:egress-audit/kprobe:tcp_connect",
+      "id": "filters:selector:tetragon:TracingPolicyNamespaced:checkout:egress-audit/kprobe:tcp_connect/leaves-cluster",
+      "kind": "filters",
+      "to": "selector:tetragon:TracingPolicyNamespaced:checkout:egress-audit/kprobe:tcp_connect/leaves-cluster"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "policy:tetragon:TracingPolicyNamespaced:checkout:egress-audit",
+      "id": "applies-to:policy:tetragon:TracingPolicyNamespaced:checkout:egress-audit",
+      "kind": "applies-to",
+      "to": "subject:workloads:pods%20in%20namespace%20checkout"
+    }
+  ],
+  "schema": "architecture/v0",
+  "vocabularies": [
+    "runtime-policy/v0"
+  ]
+}

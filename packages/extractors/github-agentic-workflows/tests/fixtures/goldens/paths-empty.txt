@@ -1,0 +1,1 @@
+inputs.paths must name at least one glob

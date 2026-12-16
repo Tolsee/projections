@@ -1,0 +1,71 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "gemspec",
+          "location": {
+            "line": 4
+          },
+          "source": "examples/ext/ext.gemspec"
+        }
+      ],
+      "id": "package:rack",
+      "kind": "package",
+      "label": "rack"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "gemspec": "examples/ext/ext.gemspec",
+        "name": "ext",
+        "path": "examples/ext",
+        "version": "0.2.0"
+      },
+      "evidence": [
+        {
+          "kind": "gemspec",
+          "source": "examples/ext/ext.gemspec"
+        }
+      ],
+      "id": "project-root",
+      "kind": "project",
+      "label": "ext.gemspec"
+    }
+  ],
+  "metadata": {
+    "gemspec": "examples/ext/ext.gemspec",
+    "limitations": [
+      "No lockfile is tracked, so this is the gemspec's declarations: each gem with the requirement it declares, no version and no dependencies of its own.",
+      "The gemspec, Ruby code, is read without running it: only literal add_dependency, add_runtime_dependency and add_development_dependency calls and name, version and required_ruby_version assignments; a call with a computed argument is listed in metadata.unresolved."
+    ],
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": ">= 3"
+      },
+      "evidence": [
+        {
+          "kind": "gemspec",
+          "location": {
+            "line": 4
+          },
+          "source": "examples/ext/ext.gemspec"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Arack",
+      "kind": "depends-on",
+      "label": ">= 3",
+      "to": "package:rack"
+    }
+  ],
+  "schema": "graph/v0"
+}

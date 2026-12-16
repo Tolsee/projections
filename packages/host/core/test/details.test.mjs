@@ -79,7 +79,7 @@ test('a modified item lists the fields that changed, old and new, without unset 
     ],
   )
   // The after side's evidence, once per location; the before side's file is the same, so it isn't repeated.
-  assert.deepEqual(details.evidence, [{side: 'after', path: 'src/api.ts', line: 5}])
+  assert.deepEqual(details.evidence, [{side: 'after', path: 'src/api.ts', line: 5, kind: 'source'}])
 })
 
 test('identity changes, additions and removals read as their own fields', () => {
@@ -105,7 +105,7 @@ test('identity changes, additions and removals read as their own fields', () => 
     removed.fields.map(field => [field.name, field.before, field.after, field.side]),
     [['owner', 'ops', undefined, 'before']],
   )
-  assert.deepEqual(removed.evidence, [{side: 'before', path: 'src/legacy.ts'}])
+  assert.deepEqual(removed.evidence, [{side: 'before', path: 'src/legacy.ts', kind: 'source'}])
 })
 
 test('connections are an entity’s relationships, changed first, or a relationship’s endpoints', () => {

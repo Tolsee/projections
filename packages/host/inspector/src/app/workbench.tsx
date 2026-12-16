@@ -1,6 +1,7 @@
 import type {ComponentProps, ReactNode} from 'react'
 import {ScopedRoot, cn} from '@githubnext/projections-host/ui/components'
 import {DetailsDock} from '../details.js'
+import {DockedDetails, type DockedDetailsProps} from './docked-details.js'
 import {shortcutLabel} from '../shell/controls.js'
 import {Shell} from '../shell/shell.js'
 import type {InspectorDefinitionList} from '../types.js'
@@ -10,6 +11,7 @@ import {repositoryKey} from './definitions.js'
 /**
  * A bare view (`chrome` `none` or `viewer`): the host's banner line, then the view, edge to edge: an editor tab's
  * frame is the editor, and the viewer's page lays its flat chrome under its header, after its pane (`aside`) if any.
+ * With `dock`, the selection's details (`details`) dock beside the view (`DockedDetails`).
  */
 export function BareFrame({
   colorMode,
@@ -17,6 +19,8 @@ export function BareFrame({
   mode,
   banner,
   aside,
+  details,
+  dock = false,
   children,
 }: {
   colorMode: 'light' | 'dark'
@@ -24,6 +28,8 @@ export function BareFrame({
   mode: 'repository' | 'offline'
   banner: ReactNode
   aside?: ReactNode
+  details: DockedDetailsProps
+  dock?: boolean
   children: ReactNode
 }) {
   return (
@@ -33,13 +39,39 @@ export function BareFrame({
         {viewer ? (
           <div className="pi-viewer-main pj:flex pj:min-h-0 pj:min-w-0 pj:flex-1">
             {aside}
-            <div className="pi-viewer-body pj:flex pj:min-h-0 pj:min-w-0 pj:flex-1 pj:flex-col">{children}</div>
+            <Docked className="pi-viewer-body" details={details} dock={dock}>
+              {children}
+            </Docked>
           </div>
         ) : (
-          children
+          <Docked className="pi-bare-body" details={details} dock={dock}>
+            {children}
+          </Docked>
         )}
       </div>
     </ScopedRoot>
+  )
+}
+
+/** A bare view's body and, with `dock`, its docked details beside it (under it on a narrow view). */
+function Docked({
+  className,
+  details,
+  dock,
+  children,
+}: {
+  className: string
+  details: DockedDetailsProps
+  dock: boolean
+  children: ReactNode
+}) {
+  const body = <div className={cn(className, 'pj:flex pj:min-h-0 pj:min-w-0 pj:flex-1 pj:flex-col')}>{children}</div>
+  if (!dock) return body
+  return (
+    <div className="pi-bare-main pj:flex pj:min-h-0 pj:min-w-0 pj:flex-1 pj:flex-col pj:sm:flex-row">
+      {body}
+      <DockedDetails {...details} />
+    </div>
   )
 }
 

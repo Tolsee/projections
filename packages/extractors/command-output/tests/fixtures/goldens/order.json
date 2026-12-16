@@ -1,0 +1,44 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "formatted",
+        "text": "z"
+      },
+      "id": "output:zeta",
+      "kind": "output",
+      "label": "zeta"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "formatted",
+        "text": "a"
+      },
+      "id": "output:alpha",
+      "kind": "output",
+      "label": "alpha"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "formatted",
+        "text": "m"
+      },
+      "id": "output:mu",
+      "kind": "output",
+      "label": "mu"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "Command output may depend on external state or tool versions; run in a pinned, trusted environment."
+    ],
+    "source": "CLI stdout"
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "graph/v0"
+}

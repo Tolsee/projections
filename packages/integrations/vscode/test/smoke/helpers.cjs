@@ -67,6 +67,7 @@ async function session() {
   return {
     folder,
     tests: extension.comparatorTests,
+    rulesProblems: extension.rulesProblems,
     api,
     manifest,
     mergeBase,

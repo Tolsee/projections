@@ -1,0 +1,1 @@
+a/scenarios.json: scenario a: presentation must be an object

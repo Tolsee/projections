@@ -1,0 +1,24 @@
+{
+  "entities": [],
+  "metadata": {
+    "externalReferences": 0,
+    "limitations": [
+      "References are resource IDs found in resource properties, attached to the nearest listed resource.",
+      "ARM marks no values sensitive: properties whose names say they hold secrets are replaced, other secrets cannot be detected.",
+      "Template expressions ARM cannot evaluate before deployment are shown as (known after deployment).",
+      "ARM does not predict replacement; Deploy means ARM cannot tell whether properties change."
+    ],
+    "source": "Azure Resource Manager what-if",
+    "sourceConfidence": "authoritative"
+  },
+  "missingInputs": [
+    "missing.json"
+  ],
+  "presence": "absent",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "architecture/v0",
+  "vocabularies": [
+    "infrastructure/v0"
+  ]
+}

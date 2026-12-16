@@ -85,6 +85,18 @@ records its key as `alias`, which the package's card shows:
 
 <!-- end generated: inputs -->
 
+## Extending it with your conventions
+
+The built-in is composable: it is composed from the public
+[`node-workspace`](../../../packages/extractors/node-workspace/README.md)
+library. When your team records conventions in its packages' manifests that
+package managers ignore (an architectural layer, an owning team, a deployment
+unit), add the convention as a pass that reads each workspace package's manifest
+and annotates, groups or relates it. You write this in a small typed program,
+run as a custom extractor, without forking the built-in; every package and
+dependency keeps its ID. See
+[Extending](../../../packages/extractors/workspace-dependencies/README.md#extending).
+
 ## What a comparison shows
 
 - **Added or removed packages** — a new dependency with everything it pulls in,
@@ -147,6 +159,9 @@ workspace member then leads with its direct changes.
   the repository's configured registry, or the package manager's default.
 - Character classes and extended globs in workspace patterns are rejected rather
   than guessed at.
+- Keys your team adds to its manifests (a layer, an owner) aren't drawn, unless
+  you add them as a convention (see
+  [Extending](#extending-it-with-your-conventions)).
 
 ## Related
 

@@ -1,0 +1,147 @@
+{
+  "entities": [
+    {
+      "data": {
+        "versions": [
+          "4.13.1",
+          "4.13.2"
+        ]
+      },
+      "id": "artifact:org.junit:junit",
+      "kind": "artifact",
+      "label": "org.junit:junit"
+    },
+    {
+      "data": {},
+      "id": "artifact:org.x:y",
+      "kind": "artifact",
+      "label": "org.x:y"
+    },
+    {
+      "id": "module:core",
+      "kind": "module",
+      "label": "core"
+    },
+    {
+      "id": "package:org.junit",
+      "kind": "package",
+      "label": "org.junit"
+    },
+    {
+      "id": "project:core",
+      "kind": "project",
+      "label": "core"
+    },
+    {
+      "id": "project:ghost",
+      "kind": "project",
+      "label": "ghost"
+    },
+    {
+      "data": {
+        "sourceSet": "test"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "core/src/test/java/a/T.java"
+        }
+      ],
+      "id": "source:core%2Fsrc%2Ftest%2Fjava%2Fa%2FT.java",
+      "kind": "test-source",
+      "label": "T"
+    },
+    {
+      "data": {
+        "qualifiedName": "org.junit.Test"
+      },
+      "id": "type:org.junit.Test",
+      "kind": "type",
+      "label": "Test"
+    }
+  ],
+  "metadata": {
+    "ignoredFiles": [
+      "mixed/notes.csv"
+    ],
+    "limitations": [
+      "Some build projects matched no module directory, so they are drawn outside the modules: map their names to directories in inputs.projects."
+    ],
+    "missingTables": [
+      "org.openrewrite.java.table.MethodCalls"
+    ],
+    "tables": [
+      {
+        "path": "mixed/DependenciesInUse.csv",
+        "table": "org.openrewrite.maven.table.DependenciesInUse"
+      },
+      {
+        "path": "mixed/TypeUses.csv",
+        "table": "org.openrewrite.java.table.TypeUses"
+      }
+    ],
+    "unattributedTypes": [
+      "Unresolved"
+    ],
+    "unplacedProjects": [
+      "ghost"
+    ]
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "module:core",
+      "id": "contains:module%3Acore:project%3Acore",
+      "kind": "contains",
+      "to": "project:core"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "module:core",
+      "id": "contains:module%3Acore:source%3Acore%252Fsrc%252Ftest%252Fjava%252Fa%252FT.java",
+      "kind": "contains",
+      "to": "source:core%2Fsrc%2Ftest%2Fjava%2Fa%2FT.java"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "package:org.junit",
+      "id": "contains:package%3Aorg.junit:type%3Aorg.junit.Test",
+      "kind": "contains",
+      "to": "type:org.junit.Test"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "scope": "test",
+        "versions": [
+          "4.13.1",
+          "4.13.2"
+        ]
+      },
+      "from": "project:core",
+      "id": "depends-on:project%3Acore:artifact%3Aorg.junit%3Ajunit",
+      "kind": "depends-on",
+      "to": "artifact:org.junit:junit"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "scope": "compile"
+      },
+      "from": "project:ghost",
+      "id": "depends-on:project%3Aghost:artifact%3Aorg.x%3Ay",
+      "kind": "depends-on",
+      "to": "artifact:org.x:y"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "source:core%2Fsrc%2Ftest%2Fjava%2Fa%2FT.java",
+      "id": "uses:source%3Acore%252Fsrc%252Ftest%252Fjava%252Fa%252FT.java:type%3Aorg.junit.Test",
+      "kind": "uses",
+      "to": "type:org.junit.Test"
+    }
+  ],
+  "schema": "graph/v0"
+}

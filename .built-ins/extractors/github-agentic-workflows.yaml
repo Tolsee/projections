@@ -1,2 +1,7 @@
-decomposed: {}
-pending: [extractors/github-agentic-workflows]
+decomposed:
+  extractors/github-agentic-workflows:
+    library: [packages/extractors/agentic-workflows]
+    entry: [packages/extractors/github-agentic-workflows/src/lib.rs]
+    composition: defaults
+    conformance: packages/extractors/agentic-workflows/tests/extend.rs
+pending: []

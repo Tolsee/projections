@@ -18,6 +18,8 @@ exclude = [
   "*.dump.json",
   "packages/extractors/cargo-dependencies/tests/fixtures/cargo-metadata.json",
   "packages/extractors/rust-public-api/tests/fixtures/minimal.json",
+  "packages/extractors/rust-public-api/tests/fixtures/rustdoc/*.json",
+  "packages/extractors/rust-api/tests/fixtures/conventions.json",
   "packages/extractors/nuget-dependencies/tests/fixtures/nuget/project.assets.json",
   "packages/extractors/rails-routes/tests/fixtures/expected/*.json",
   "packages/extractors/go-dependencies/tests/fixtures/**/go.mod.json",
@@ -30,6 +32,13 @@ exclude = [
   "packages/extractors/python-dependencies/tests/fixtures/**/pyproject.toml",
   "packages/extractors/python-public-api/tests/fixtures/**/pyproject.toml",
   "packages/renderers/graph/fixtures/python-workspace/**/pyproject.toml",
+  # Composer packages as the php-public-api extractor tests read them. SchemaStore's catalog points composer.json at
+  # getcomposer.org's schema, outside the allowed domains below; the extractor's tests parse them.
+  "packages/extractors/php-public-api/tests/fixtures/**/composer.json",
+  # Laravel applications' Composer manifests as the laravel-schema and laravel-routes extractor tests read them.
+  # SchemaStore's catalog points composer.json at getcomposer.org, outside the allowed domains below; the extractors
+  # read only whether `require` names laravel/framework.
+  "packages/extractors/laravel-*/tests/fixtures/**/composer.json",
   # Kubernetes manifests (Tetragon TracingPolicies, their CRDs, workloads, Helm values and kernel profiles) as the
   # tetragon-policies extractor and its docs examples read them. Kubernetes schemas are per kind and per cluster
   # version, and none is published for a mixed manifest; the extractor validates the policies against the CRDs.

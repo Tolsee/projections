@@ -1,0 +1,399 @@
+{
+  "entities": [
+    {
+      "id": "directory:.",
+      "kind": "directory",
+      "label": "."
+    },
+    {
+      "data": {
+        "path": ".github"
+      },
+      "id": "directory:.github",
+      "kind": "directory",
+      "label": ".github"
+    },
+    {
+      "data": {
+        "path": ".github/workflows"
+      },
+      "id": "directory:.github/workflows",
+      "kind": "directory",
+      "label": "workflows"
+    },
+    {
+      "data": {
+        "path": ".github/workflows/ci.yml",
+        "size": 9
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": ".github/workflows/ci.yml"
+        }
+      ],
+      "id": "file:.github/workflows/ci.yml",
+      "kind": "file",
+      "label": "ci.yml"
+    },
+    {
+      "data": {
+        "path": ".gitignore",
+        "size": 8
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": ".gitignore"
+        }
+      ],
+      "id": "file:.gitignore",
+      "kind": "file",
+      "label": ".gitignore"
+    },
+    {
+      "data": {
+        "path": "Zed"
+      },
+      "id": "directory:Zed",
+      "kind": "directory",
+      "label": "Zed"
+    },
+    {
+      "data": {
+        "path": "Zed/upper.txt",
+        "size": 6
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "Zed/upper.txt"
+        }
+      ],
+      "id": "file:Zed/upper.txt",
+      "kind": "file",
+      "label": "upper.txt"
+    },
+    {
+      "data": {
+        "path": "a.git"
+      },
+      "id": "directory:a.git",
+      "kind": "directory",
+      "label": "a.git"
+    },
+    {
+      "data": {
+        "path": "a.git/kept.txt",
+        "size": 5
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "a.git/kept.txt"
+        }
+      ],
+      "id": "file:a.git/kept.txt",
+      "kind": "file",
+      "label": "kept.txt"
+    },
+    {
+      "data": {
+        "path": "one"
+      },
+      "id": "directory:one",
+      "kind": "directory",
+      "label": "one"
+    },
+    {
+      "data": {
+        "path": "one/top.txt",
+        "size": 4
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "one/top.txt"
+        }
+      ],
+      "id": "file:one/top.txt",
+      "kind": "file",
+      "label": "top.txt"
+    },
+    {
+      "data": {
+        "path": "one/two"
+      },
+      "id": "directory:one/two",
+      "kind": "directory",
+      "label": "two"
+    },
+    {
+      "data": {
+        "path": "one/two/sibling.txt",
+        "size": 8
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "one/two/sibling.txt"
+        }
+      ],
+      "id": "file:one/two/sibling.txt",
+      "kind": "file",
+      "label": "sibling.txt"
+    },
+    {
+      "data": {
+        "path": "one/two/three"
+      },
+      "id": "directory:one/two/three",
+      "kind": "directory",
+      "label": "three"
+    },
+    {
+      "data": {
+        "path": "one/two/three/four"
+      },
+      "id": "directory:one/two/three/four",
+      "kind": "directory",
+      "label": "four"
+    },
+    {
+      "data": {
+        "path": "one/two/three/four/five"
+      },
+      "id": "directory:one/two/three/four/five",
+      "kind": "directory",
+      "label": "five"
+    },
+    {
+      "data": {
+        "path": "one/two/three/four/five/deep.txt",
+        "size": 5
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "one/two/three/four/five/deep.txt"
+        }
+      ],
+      "id": "file:one/two/three/four/five/deep.txt",
+      "kind": "file",
+      "label": "deep.txt"
+    },
+    {
+      "data": {
+        "path": "root.txt",
+        "size": 5
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "root.txt"
+        }
+      ],
+      "id": "file:root.txt",
+      "kind": "file",
+      "label": "root.txt"
+    },
+    {
+      "data": {
+        "path": "with space"
+      },
+      "id": "directory:with space",
+      "kind": "directory",
+      "label": "with space"
+    },
+    {
+      "data": {
+        "path": "with space/file name.txt",
+        "size": 7
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "with space/file name.txt"
+        }
+      ],
+      "id": "file:with space/file name.txt",
+      "kind": "file",
+      "label": "file name.txt"
+    },
+    {
+      "data": {
+        "path": "x.git",
+        "size": 5
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "x.git"
+        }
+      ],
+      "id": "file:x.git",
+      "kind": "file",
+      "label": "x.git"
+    },
+    {
+      "data": {
+        "path": "été"
+      },
+      "id": "directory:été",
+      "kind": "directory",
+      "label": "été"
+    },
+    {
+      "data": {
+        "path": "été/café.txt",
+        "size": 8
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "été/café.txt"
+        }
+      ],
+      "id": "file:été/café.txt",
+      "kind": "file",
+      "label": "café.txt"
+    }
+  ],
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "from": "directory:.",
+      "id": "contains:directory:.github",
+      "kind": "contains",
+      "to": "directory:.github"
+    },
+    {
+      "from": "directory:.github",
+      "id": "contains:directory:.github/workflows",
+      "kind": "contains",
+      "to": "directory:.github/workflows"
+    },
+    {
+      "from": "directory:.github/workflows",
+      "id": "contains:file:.github/workflows/ci.yml",
+      "kind": "contains",
+      "to": "file:.github/workflows/ci.yml"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:file:.gitignore",
+      "kind": "contains",
+      "to": "file:.gitignore"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:directory:Zed",
+      "kind": "contains",
+      "to": "directory:Zed"
+    },
+    {
+      "from": "directory:Zed",
+      "id": "contains:file:Zed/upper.txt",
+      "kind": "contains",
+      "to": "file:Zed/upper.txt"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:directory:a.git",
+      "kind": "contains",
+      "to": "directory:a.git"
+    },
+    {
+      "from": "directory:a.git",
+      "id": "contains:file:a.git/kept.txt",
+      "kind": "contains",
+      "to": "file:a.git/kept.txt"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:directory:one",
+      "kind": "contains",
+      "to": "directory:one"
+    },
+    {
+      "from": "directory:one",
+      "id": "contains:file:one/top.txt",
+      "kind": "contains",
+      "to": "file:one/top.txt"
+    },
+    {
+      "from": "directory:one",
+      "id": "contains:directory:one/two",
+      "kind": "contains",
+      "to": "directory:one/two"
+    },
+    {
+      "from": "directory:one/two",
+      "id": "contains:file:one/two/sibling.txt",
+      "kind": "contains",
+      "to": "file:one/two/sibling.txt"
+    },
+    {
+      "from": "directory:one/two",
+      "id": "contains:directory:one/two/three",
+      "kind": "contains",
+      "to": "directory:one/two/three"
+    },
+    {
+      "from": "directory:one/two/three",
+      "id": "contains:directory:one/two/three/four",
+      "kind": "contains",
+      "to": "directory:one/two/three/four"
+    },
+    {
+      "from": "directory:one/two/three/four",
+      "id": "contains:directory:one/two/three/four/five",
+      "kind": "contains",
+      "to": "directory:one/two/three/four/five"
+    },
+    {
+      "from": "directory:one/two/three/four/five",
+      "id": "contains:file:one/two/three/four/five/deep.txt",
+      "kind": "contains",
+      "to": "file:one/two/three/four/five/deep.txt"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:file:root.txt",
+      "kind": "contains",
+      "to": "file:root.txt"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:directory:with space",
+      "kind": "contains",
+      "to": "directory:with space"
+    },
+    {
+      "from": "directory:with space",
+      "id": "contains:file:with space/file name.txt",
+      "kind": "contains",
+      "to": "file:with space/file name.txt"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:file:x.git",
+      "kind": "contains",
+      "to": "file:x.git"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:directory:été",
+      "kind": "contains",
+      "to": "directory:été"
+    },
+    {
+      "from": "directory:été",
+      "id": "contains:file:été/café.txt",
+      "kind": "contains",
+      "to": "file:été/café.txt"
+    }
+  ],
+  "schema": "graph/v0"
+}

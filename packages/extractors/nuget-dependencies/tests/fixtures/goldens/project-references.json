@@ -1,0 +1,338 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "Web",
+        "path": "src/Web/obj/project.assets.json"
+      },
+      "id": "nuget-project:src%2FWeb%2Fobj%2Fproject.assets.json",
+      "kind": "project",
+      "label": "Web"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "framework": "net8.0"
+      },
+      "id": "nuget-target:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0",
+      "kind": "target-framework",
+      "label": "net8.0"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "target": "net8.0",
+        "type": "project",
+        "version": "1.0.0"
+      },
+      "id": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0:domain",
+      "kind": "project-reference",
+      "label": "Domain"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "target": "net8.0",
+        "type": "package",
+        "version": "2.1.0"
+      },
+      "id": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0:example.client",
+      "kind": "package",
+      "label": "Example.Client"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "target": "net8.0",
+        "type": "package",
+        "version": "1.4.2"
+      },
+      "id": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0:example.core",
+      "kind": "package",
+      "label": "Example.Core"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "target": "net8.0",
+        "type": "project",
+        "version": "1.0.0"
+      },
+      "id": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0:shared",
+      "kind": "project-reference",
+      "label": "Shared"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "framework": "net8.0"
+      },
+      "id": "nuget-target:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0%2Flinux-x64",
+      "kind": "target-framework",
+      "label": "net8.0/linux-x64"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "target": "net8.0/linux-x64",
+        "type": "project",
+        "version": "1.0.0"
+      },
+      "id": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0%2Flinux-x64:domain",
+      "kind": "project-reference",
+      "label": "Domain"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "target": "net8.0/linux-x64",
+        "type": "package",
+        "version": "2.1.0"
+      },
+      "id": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0%2Flinux-x64:example.client",
+      "kind": "package",
+      "label": "Example.Client"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "target": "net8.0/linux-x64",
+        "type": "package",
+        "version": "1.4.2"
+      },
+      "id": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0%2Flinux-x64:example.core",
+      "kind": "package",
+      "label": "Example.Core"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "target": "net8.0/linux-x64",
+        "type": "project",
+        "version": "1.0.0"
+      },
+      "id": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0%2Flinux-x64:shared",
+      "kind": "project-reference",
+      "label": "Shared"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "framework": "net9.0"
+      },
+      "id": "nuget-target:src%2FWeb%2Fobj%2Fproject.assets.json:net9.0",
+      "kind": "target-framework",
+      "label": "net9.0"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "target": "net9.0",
+        "type": "package",
+        "version": "2.1.0"
+      },
+      "id": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net9.0:example.client",
+      "kind": "package",
+      "label": "Example.Client"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "target": "net9.0",
+        "type": "package",
+        "version": "1.4.2"
+      },
+      "id": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net9.0:example.core",
+      "kind": "package",
+      "label": "Example.Core"
+    }
+  ],
+  "metadata": {
+    "effective": true,
+    "limitations": [
+      "Requires an existing successful restore; no restore is executed."
+    ],
+    "source": "NuGet project.assets.json"
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "nuget-project:src%2FWeb%2Fobj%2Fproject.assets.json",
+      "id": "targets:nuget-project%3Asrc%252FWeb%252Fobj%252Fproject.assets.json:nuget-target%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0",
+      "kind": "targets",
+      "to": "nuget-target:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0",
+      "id": "resolved:nuget-target%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%3Adomain",
+      "kind": "resolved",
+      "to": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0:domain"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0",
+      "id": "resolved:nuget-target%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%3Aexample.client",
+      "kind": "resolved",
+      "to": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0:example.client"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0",
+      "id": "resolved:nuget-target%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%3Aexample.core",
+      "kind": "resolved",
+      "to": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0:example.core"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0",
+      "id": "resolved:nuget-target%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%3Ashared",
+      "kind": "resolved",
+      "to": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0:shared"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0:domain",
+      "id": "depends-on:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%3Adomain:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%3Aexample.core",
+      "kind": "depends-on",
+      "to": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0:example.core"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0:domain",
+      "id": "depends-on:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%3Adomain:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%3Ashared",
+      "kind": "depends-on",
+      "to": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0:shared"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0:example.client",
+      "id": "depends-on:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%3Aexample.client:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%3Aexample.core",
+      "kind": "depends-on",
+      "to": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0:example.core"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0",
+      "id": "direct-dependency:nuget-target%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%3Aexample.client",
+      "kind": "direct-dependency",
+      "to": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0:example.client"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0",
+      "id": "direct-dependency:nuget-target%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%3Adomain",
+      "kind": "direct-dependency",
+      "to": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0:domain"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-project:src%2FWeb%2Fobj%2Fproject.assets.json",
+      "id": "targets:nuget-project%3Asrc%252FWeb%252Fobj%252Fproject.assets.json:nuget-target%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%252Flinux-x64",
+      "kind": "targets",
+      "to": "nuget-target:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0%2Flinux-x64"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0%2Flinux-x64",
+      "id": "resolved:nuget-target%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%252Flinux-x64:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%252Flinux-x64%3Adomain",
+      "kind": "resolved",
+      "to": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0%2Flinux-x64:domain"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0%2Flinux-x64",
+      "id": "resolved:nuget-target%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%252Flinux-x64:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%252Flinux-x64%3Aexample.client",
+      "kind": "resolved",
+      "to": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0%2Flinux-x64:example.client"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0%2Flinux-x64",
+      "id": "resolved:nuget-target%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%252Flinux-x64:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%252Flinux-x64%3Aexample.core",
+      "kind": "resolved",
+      "to": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0%2Flinux-x64:example.core"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0%2Flinux-x64",
+      "id": "resolved:nuget-target%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%252Flinux-x64:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%252Flinux-x64%3Ashared",
+      "kind": "resolved",
+      "to": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0%2Flinux-x64:shared"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0%2Flinux-x64:domain",
+      "id": "depends-on:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%252Flinux-x64%3Adomain:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%252Flinux-x64%3Aexample.core",
+      "kind": "depends-on",
+      "to": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0%2Flinux-x64:example.core"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0%2Flinux-x64:domain",
+      "id": "depends-on:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%252Flinux-x64%3Adomain:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%252Flinux-x64%3Ashared",
+      "kind": "depends-on",
+      "to": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0%2Flinux-x64:shared"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0%2Flinux-x64:example.client",
+      "id": "depends-on:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%252Flinux-x64%3Aexample.client:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%252Flinux-x64%3Aexample.core",
+      "kind": "depends-on",
+      "to": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0%2Flinux-x64:example.core"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0%2Flinux-x64",
+      "id": "direct-dependency:nuget-target%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%252Flinux-x64:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%252Flinux-x64%3Aexample.client",
+      "kind": "direct-dependency",
+      "to": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0%2Flinux-x64:example.client"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0%2Flinux-x64",
+      "id": "direct-dependency:nuget-target%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%252Flinux-x64:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet8.0%252Flinux-x64%3Adomain",
+      "kind": "direct-dependency",
+      "to": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net8.0%2Flinux-x64:domain"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-project:src%2FWeb%2Fobj%2Fproject.assets.json",
+      "id": "targets:nuget-project%3Asrc%252FWeb%252Fobj%252Fproject.assets.json:nuget-target%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet9.0",
+      "kind": "targets",
+      "to": "nuget-target:src%2FWeb%2Fobj%2Fproject.assets.json:net9.0"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:src%2FWeb%2Fobj%2Fproject.assets.json:net9.0",
+      "id": "resolved:nuget-target%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet9.0:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet9.0%3Aexample.client",
+      "kind": "resolved",
+      "to": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net9.0:example.client"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:src%2FWeb%2Fobj%2Fproject.assets.json:net9.0",
+      "id": "resolved:nuget-target%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet9.0:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet9.0%3Aexample.core",
+      "kind": "resolved",
+      "to": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net9.0:example.core"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net9.0:example.client",
+      "id": "depends-on:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet9.0%3Aexample.client:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet9.0%3Aexample.core",
+      "kind": "depends-on",
+      "to": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net9.0:example.core"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "nuget-target:src%2FWeb%2Fobj%2Fproject.assets.json:net9.0",
+      "id": "direct-dependency:nuget-target%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet9.0:nuget-library%3Asrc%252FWeb%252Fobj%252Fproject.assets.json%3Anet9.0%3Aexample.client",
+      "kind": "direct-dependency",
+      "to": "nuget-library:src%2FWeb%2Fobj%2Fproject.assets.json:net9.0:example.client"
+    }
+  ],
+  "schema": "graph/v0"
+}

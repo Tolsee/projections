@@ -130,7 +130,7 @@ projections check [OPTIONS]
 |---|---|
 | `-p, --projection <ID>` | The projections to check. Default: every one the working tree defines. Repeatable. |
 | `--png <FILE>` | Also write a PNG of the (one) projection's working tree, drawn by its renderer. |
-| `--from <FILE>` | Check this extractor output (what the extractor writes to stdout) for the one projection instead of extracting the working tree; nothing runs, so hand-made extractions can be drawn and checked. |
+| `--from <FILE>` | Check this saved extraction (a projections.extraction document, as show --output writes it) or extractor output (what the extractor writes to stdout) for the one projection instead of extracting the working tree; nothing runs, so hand-made extractions can be drawn and checked. A file that is neither, or another projection's, is an input error (exit status 2). |
 | `--no-render` | Skip the renderer checks, which need Chrome, Chromium or Edge. |
 | `--scenario <ID>` | Run the renderer checks on this scenario only, for the one projection: `working-tree`, `head` (HEAD → working tree) or a scenario of its renderer package's scenarios.json. Naming only scenarios.json ones skips extracting and comparing, for a fast loop on renderer changes. Repeat it for several. Default: every scenario. Repeatable. |
 | `--only <CHECK>` | Run only this renderer check, by ID (`opens-fitted`, `neutral-endpoints`, …). Repeat it for several. Default: every check. Repeatable. |
@@ -165,7 +165,7 @@ projections enforce [OPTIONS] [REVISION]
 |---|---|
 | `<REVISION>` | Revision to extract and judge: a commit, branch, tag or working-tree. Default: working-tree. |
 | `-p, --projection <ID>` | The projections whose rules to enforce. Default: every one the revision defines with a rules file. Repeatable. |
-| `--from <FILE>` | Judge this extractor output (what the extractor writes to stdout) for the one projection instead of extracting; with it, no exception is found stale or loose. |
+| `--from <FILE>` | Judge this saved extraction (as show --output writes it, unedited), as the revision it records with its rules, or extractor output (what the extractor writes to stdout), with which no exception is found stale or loose, for the one projection instead of extracting. Any other file is an input error (exit status 2). |
 | `--strict` | Fail on an inconclusive rule, rather than warn. |
 | `--record` | Rewrite the working tree's rules files from this evaluation: remove stale exceptions, move renamed ones with their reasons, lower loose budgets and record the extractor's identity version. |
 | `--add` | With --record, also add an exact exception, with an empty reason to write, for each violation no entry matches. |
@@ -307,7 +307,7 @@ projections show [OPTIONS] [REVISION]
 | `--all` | Show every projection the revision defines, keeping each one's failure. |
 | `--definition-revision <REVISION>` | Apply the definition and component code from this revision, so extractions of several revisions compare. |
 | `--sarif <FILE>` | With --all, also write the structural verification of every projection with rules to a new FILE as SARIF 2.1.0, as projections enforce --sarif does. |
-| `--from <FILE>` | Present a saved extraction or comparison document instead of running extractors; with -p, an extractor's raw output, which the working tree's definition of that projection normalizes, digests and validates. |
+| `--from <FILE>` | Present a saved extraction or comparison document instead of running extractors; with -p, which it must be of, also an extractor's raw output (or a saved extraction edited by hand), which the working tree's definition of that projection normalizes, digests and validates. A file that is none of these is an input error (exit status 2). |
 | `--projections <DIR>` | With --from and --png, --apng, --frames or --html, a folder laid out as .github/projections that holds the saved document's custom renderer as a built bundle (index.html and renderer.json). Default: the repository's renderer at the document's revision, else in the working tree, else a projections folder beside the document's documents/ folder. |
 | `--json` | Print the JSON document instead of text. |
 | `--output <FILE>` | Write the JSON document to a new FILE instead of printing it. |
@@ -567,7 +567,7 @@ projections compare [OPTIONS] <BASE>[..<HEAD>]
 | `--all` | Compare every projection either revision defines, keeping each one's failure. |
 | `--definition <DEFINITION>` | Which revision's projection definition and component code to apply to both revisions. Default: base, or the working tree's when neither revision defines the projection. One of: `base` — The first (base) revision's definition; `head` — The second (head) revision's definition. |
 | `--definition-revision <REVISION>` | Apply this revision's definition and component code to both instead, for example working-tree to try uncommitted projection code on real history. |
-| `--before-extraction <FILE>` | Compare two saved extractions instead of running extractors. With -p ID, either may also be extractor output (or a saved extraction edited by hand), made a document with the working tree's definition of ID. |
+| `--before-extraction <FILE>` | Compare two saved extractions instead of running extractors. With -p ID, which they must be of, either may also be extractor output (or a saved extraction edited by hand), made a document with the working tree's definition of ID. A file that is none of these is an input error (exit status 2). |
 | `--after-extraction <FILE>` | The saved extraction to compare with --before-extraction. |
 | `--comparator <FILE>` | The custom comparator file the saved extractions' definition names [default with -p: the working tree's]; for a definition with the default comparator, a comparator file to apply in its place. |
 | `--json` | Print the JSON document instead of text. |

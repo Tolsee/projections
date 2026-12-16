@@ -13,9 +13,17 @@ loose exception; `warn` for an advisory rule's violation or an inconclusive
 rule; `pass` otherwise.
 
 Exit status: 0 when every projection passes or only warns, 1 when any fails
-(with --strict, an inconclusive rule fails too). --json prints the
-projections.enforce document, one projections.verification document per
-projection.
+(with --strict, an inconclusive rule fails too), 2 for an invalid command line,
+such as a --from file that is neither a saved extraction nor extractor output.
+--json prints the projections.enforce document, one projections.verification
+document per projection, or for an input error a projections.error document
+(INVALID_INPUT, or INVALID_EXTRACTION for extractor output the Engine rejects).
+
+--from FILE judges a saved extraction instead of extracting: a
+projections.extraction document, as projections show --output writes it, whose
+digest and projection it checks and which it judges as the revision it records,
+by that revision's rules; or extractor output, which the working tree's
+definition makes a document.
 
 Each violation is located in the code: the first file of the revision its items'
 evidence cites, with the line when the extraction records one, else its rule in

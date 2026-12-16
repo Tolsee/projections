@@ -114,7 +114,7 @@ fn recording_removes_moves_lowers_and_adds_keeping_comments_and_order() {
         recording.undecided,
         [Undecided {
             rule: "layers".into(),
-            message: "`s` depends `t`: the rule's `from` never reaches anything (layers).".into(),
+            message: "`s` depends on `t` directly (layers). Layers.".into(),
             exception: "/rules/0/exceptions/4".into(),
             why: "a relationship of the violation is outside the entry's `via`".into(),
         }]

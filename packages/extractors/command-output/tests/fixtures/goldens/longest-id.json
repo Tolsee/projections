@@ -1,0 +1,24 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "formatted",
+        "text": "long"
+      },
+      "id": "output:Ab.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_",
+      "kind": "output",
+      "label": "Ab.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_9b.-_"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "Command output may depend on external state or tool versions; run in a pinned, trusted environment."
+    ],
+    "source": "CLI stdout"
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "graph/v0"
+}

@@ -1,0 +1,106 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "app",
+        "path": ".",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "package.json"
+        }
+      ],
+      "id": "workspace-root",
+      "kind": "package",
+      "label": "app"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "a",
+        "path": "packages/a",
+        "version": "1.0.0",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/a/package.json"
+        }
+      ],
+      "id": "workspace:./packages/a",
+      "kind": "package",
+      "label": "a"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "left-pad"
+      },
+      "id": "package:left-pad",
+      "kind": "external-package",
+      "label": "left-pad"
+    }
+  ],
+  "metadata": {
+    "lockfile": null,
+    "packageManager": "npm",
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": "^1.3.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "package.json"
+        }
+      ],
+      "from": "workspace-root",
+      "id": "dependency:[\".\",\"dependencies\",\"left-pad\"]",
+      "kind": "dependencies",
+      "label": "^1.3.0",
+      "to": "package:left-pad"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": "*"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/a/package.json"
+        }
+      ],
+      "from": "workspace:./packages/a",
+      "id": "dependency:[\"./packages/a\",\"dependencies\",\"app\"]",
+      "kind": "dependencies",
+      "label": "*",
+      "to": "workspace-root"
+    }
+  ],
+  "schema": "graph/v0"
+}

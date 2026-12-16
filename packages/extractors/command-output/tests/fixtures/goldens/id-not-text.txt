@@ -1,0 +1,1 @@
+command.id must be a nonempty string

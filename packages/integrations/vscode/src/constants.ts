@@ -264,3 +264,6 @@ export const probeTimerMs = 30_000
 export const reportMs = 500
 /** How long, ms, the page waits for the extension to restore its tab state. */
 export const restoreWaitMs = 5000
+
+/** A structural rules problem's range end: past any line's end, which VS Code clamps to the line, so it underlines the rest of it. */
+export const problemLineEnd = 10_000

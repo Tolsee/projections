@@ -1,7 +1,7 @@
 import type * as vscode from 'vscode'
 import {outcomes} from '../comparator-tests/outcomes.js'
 import {parseResults, refusalMessage} from '../comparator-tests/parse.js'
-import {runPath} from '../comparator-tests/wire.js'
+import {runPaths} from '../comparator-tests/wire.js'
 import {type Cases, type TestState, testMessage} from './state.js'
 import {statusOk} from '../constants.ts'
 
@@ -19,9 +19,28 @@ function reportErrors(state: TestState, run: vscode.TestRun, entry: Cases, outco
   }
 }
 
+/** A rule tests file's coverage check: it fails with each rule that never fires or has no conforming witness. */
+function reportCoverage(state: TestState, run: vscode.TestRun, entry: Cases, item: vscode.TestItem, outcome: FileOutcome) {
+  if (outcome.errors.length) return
+  if (outcome.coverage.length) {
+    run.failed(
+      item,
+      outcome.coverage.map(message => testMessage(entry.folder, message)),
+    )
+    state.record(item, 'failed', outcome.coverage)
+    return
+  }
+  run.passed(item)
+  state.record(item, 'passed')
+}
+
 /** Each case's outcome; a case without a result is skipped, unless the file errored. */
 function reportCases(state: TestState, run: vscode.TestRun, entry: Cases, outcome: FileOutcome) {
   for (const item of entry.items) {
+    if (state.data.get(item)?.node.kind === 'coverage') {
+      reportCoverage(state, run, entry, item, outcome)
+      continue
+    }
     const result = outcome.cases.get(state.data.get(item)?.node.case ?? '')
     if (!result) {
       if (!outcome.errors.length) {
@@ -45,13 +64,28 @@ function reportCases(state: TestState, run: vscode.TestRun, entry: Cases, outcom
   }
 }
 
-/** One `POST /api/comparator-tests/run` for a file's chosen cases (for one projection, or none): each case's outcome. */
+/**
+ * One `POST /api/comparator-tests/run` (or `POST /api/rule-tests/run`) for a file's chosen cases (for one projection,
+ * or none): each case's outcome. Rule tests have no snapshots, so updating snapshots skips them.
+ */
 export async function runCases(state: TestState, run: vscode.TestRun, entry: Cases, update: boolean, signal: AbortSignal) {
   const watched = state.watched.get(entry.folder.uri.toString())
   if (!watched) return
   const listed = watched.files.find(file => file.path === entry.path)
-  const chosen = entry.items.map(item => state.data.get(item)?.node.case ?? '')
-  const whole = chosen.length === listed?.cases.length
+  const kind = listed?.kind ?? 'comparator'
+  if (update && kind === 'rules') {
+    for (const item of entry.items) {
+      run.skipped(item)
+      state.record(item, 'skipped')
+    }
+    return
+  }
+  const chosen = entry.items.flatMap(item => {
+    const node = state.data.get(item)?.node
+    return node?.kind === 'case' ? [node.case ?? ''] : []
+  })
+  // A coverage check judges every case, so it runs the whole file.
+  const whole = chosen.length === listed?.cases.length || chosen.length < entry.items.length
   const body = {
     path: entry.path,
     ...(whole ? {} : {cases: chosen}),
@@ -61,7 +95,7 @@ export async function runCases(state: TestState, run: vscode.TestRun, entry: Cas
   const fail = (message: string) => state.errored(run, entry.items, message)
   try {
     const runner = await watched.lease.current()
-    const response = await runner.request({method: 'POST', path: runPath, body}, signal)
+    const response = await runner.request({method: 'POST', path: runPaths[kind], body}, signal)
     if (response.status !== statusOk) {
       fail(refusalMessage(response.status, response.body))
       return

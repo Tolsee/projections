@@ -1,0 +1,50 @@
+{
+  "entities": [
+    {
+      "confidence": "derived",
+      "data": {
+        "blank": 0,
+        "bytes": 13,
+        "code": 1,
+        "comment": 0,
+        "files": 1,
+        "language": "Rust",
+        "lines": 1,
+        "testBlank": 0,
+        "testCode": 0,
+        "testComment": 0,
+        "testFiles": 0,
+        "testLines": 0,
+        "unit": "lines of code",
+        "value": 1
+      },
+      "evidence": [
+        {
+          "kind": "counted-file",
+          "source": "real.rs"
+        }
+      ],
+      "id": "language:Rust",
+      "kind": "language",
+      "label": "Rust"
+    }
+  ],
+  "metadata": {
+    "counter": "tokei 15.0.0",
+    "counting": "Physical lines per file, classified by tokei. A line holding both code and a comment counts as code; documentation strings count as comments; code embedded in another language counts as its host file's language.",
+    "limitations": [
+      "Only files tokei recognizes by filename or extension are counted; every other file, including an extensionless script recognizable only by its shebang, is ignored rather than guessed at.",
+      "Test files are classified by path globs, not by their contents."
+    ],
+    "skipped": {
+      "binary": 0,
+      "oversize": 0,
+      "unreadable": 2,
+      "unrecognized": 1
+    }
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "metrics/v0"
+}

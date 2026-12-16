@@ -35,7 +35,7 @@ function nodeItem(state: TestState, watched: Watched, node: TestNode, existing: 
 /** The folder's tree (`testTree`) as test items, reusing the items it had so their results stay. */
 export function applyTree(state: TestState, watched: Watched, projections: {id: string; title: string}[]): void {
   const {folder} = watched
-  const nodes = testTree({projections, files: watched.files, reported: watched.reported})
+  const nodes = testTree({projections, files: watched.files, reported: watched.reported, rules: watched.rules})
   const errors = watched.files.map(file => file.diagnostics.map(item => item.message).join('\n'))
   const signature = JSON.stringify([nodes, errors])
   if (watched.applied === signature) return

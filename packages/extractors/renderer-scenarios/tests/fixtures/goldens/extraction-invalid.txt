@@ -1,0 +1,1 @@
+a/scenarios.json: scenario a: extraction is not a valid extraction: Invalid extraction: invalid-type at /schema: Expected a nonempty string

@@ -132,7 +132,10 @@ export const laneRoutePoints = 4
 
 // fading.ts
 
-/** A link drawn another way in the next stage fades out over this first share of the move and in over the same last share. */
+/**
+ * A link drawn another way in the next stage, that no morph carries, fades out over this first share of the move and in
+ * over the same last share.
+ */
 export const redrawFade = 0.35
 
 // link-geometry.ts
@@ -153,6 +156,27 @@ export const linkWeight = 1.5
 
 /** Columns past its loop a self link's arrowhead takes to the right of its card. */
 export const selfLoopClearance = 4
+
+// link-morph.ts
+
+/**
+ * Room along the axis, CSS px, a growing S needs before it bends: below it the S runs straight out of its end (the
+ * kit's `sTurn` draws no S in under 2), and its bend grows with its room beyond it.
+ */
+export const growingBendRoom = 4
+
+// morph-clearance.ts
+
+/** The fewest frames a morph is checked at, evenly through its move: each must keep the link clear of every card. */
+export const morphSamples = 32
+/**
+ * How far, CSS px, any point of a morphing route may move relative to a card between two checked frames, and how far
+ * apart along the route each frame is sampled: every card but the link's own is checked grown by this, so nothing the
+ * route passes through between two samples can reach a card.
+ */
+export const morphStep = 4
+/** How far inside its own two cards' edges, CSS px, a morphing route may not pass: its ports sit on the edges themselves. */
+export const morphClearance = 1
 
 // measure.tsx
 

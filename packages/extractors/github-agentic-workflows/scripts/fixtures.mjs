@@ -21,7 +21,7 @@ import {dirname, join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
 const fixtures = fileURLToPath(new URL('../tests/fixtures/', import.meta.url))
-const vendor = JSON.parse(readFileSync(new URL('../vendor/gh-aw/vendor.json', import.meta.url), 'utf8'))
+const vendor = JSON.parse(readFileSync(new URL('../../agentic-workflows/vendor/gh-aw/vendor.json', import.meta.url), 'utf8'))
 
 const sources = {
   'gh-aw': {repository: 'github/gh-aw', commit: vendor.commit, option: '--gh-aw-source'},

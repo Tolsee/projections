@@ -5,6 +5,7 @@ import {schemaMetrics, type SchemaBox, type SchemaLayout, type SchemaModel, type
 import {lerp, lerpBox, longestIncreasing, smooth, VISIBLE} from './fading.js'
 import type {FrameColumn, FrameTable, FrameTag, SchemaFrame} from './frame.js'
 import type {LinkShape} from './links.js'
+import type {LinkMorph} from './link-morph.js'
 import {columnKey, type fades} from './stages.js'
 import {roleSource} from './role-lines.js'
 import {showsAfter} from '@githubnext/projections-renderer-sdk/crossover'
@@ -21,6 +22,8 @@ export interface Staged extends ReturnType<typeof fades> {
   last: number
   mode: SchemaLayout['mode']
   shapes: Map<string, (LinkShape | undefined)[]>
+  /** Each link's morph between two stages (see `link-morph.ts`), by key and stages, once worked out: null for none. */
+  morphs: Map<string, LinkMorph | null>
   tagIds: string[]
   tagFade: Map<string, (t: number) => number>
 }

@@ -1,10 +1,11 @@
 import type {ReactNode} from 'react'
 import type {ProjectionController, ProjectionSelection} from '@githubnext/projections-host'
 import {VscodeDetails} from './views/details.js'
+import {RuleViolations} from './verification.js'
 
 /**
- * The selected item's raw details (`VscodeDetails`) for a docked panel, with the consumer slot `renderDetails` below
- * the properties (`.ph-details-slot`). Renders nothing while nothing is selected. The views show the `DetailCard`
+ * The selected item's raw details (`VscodeDetails`) for a docked panel, with the structural rules it breaks and the
+ * consumer slot `renderDetails` below the properties (`.ph-details-slot`). Renders nothing while nothing is selected. The views show the `DetailCard`
  * instead.
  */
 export function RawDetails({
@@ -41,6 +42,7 @@ export function RawDetails({
       }}
       {...(annotations ? {mark, annotations: p.annotationsFor(row.id), onAnnotationActivate: p.activateAnnotation} : {})}
     >
+      <RuleViolations projection={p} row={row} />
       {p.selection && renderDetails?.(p.selection, p)}
     </VscodeDetails>
   )

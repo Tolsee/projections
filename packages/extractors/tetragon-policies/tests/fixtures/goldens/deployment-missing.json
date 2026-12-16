@@ -1,0 +1,23 @@
+{
+  "entities": [],
+  "metadata": {
+    "engine": "tetragon",
+    "limitations": [],
+    "policies": 0,
+    "sources": []
+  },
+  "missingInputs": [
+    "deploy/apps/*.yaml",
+    "deploy/crds.yaml",
+    "deploy/kernels/profiles.yaml",
+    "deploy/missing/*.yaml",
+    "deploy/tetragon-values.yaml"
+  ],
+  "presence": "absent",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "architecture/v0",
+  "vocabularies": [
+    "runtime-policy/v0"
+  ]
+}

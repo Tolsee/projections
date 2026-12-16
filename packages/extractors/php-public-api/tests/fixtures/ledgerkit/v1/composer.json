@@ -1,0 +1,22 @@
+{
+    "name": "acme/ledgerkit",
+    "description": "A small double-entry ledger, written for the php-public-api tests.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "Acme\\Ledger\\": "src/"
+        },
+        "files": [
+            "src/helpers.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Acme\\Ledger\\Tests\\": "tests/"
+        }
+    }
+}

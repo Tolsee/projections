@@ -1,0 +1,6 @@
+manifest/pyproject.toml is not valid TOML: TOML parse error at line 1, column 9
+  |
+1 | [project
+  |         ^
+unclosed table, expected `]`
+

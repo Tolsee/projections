@@ -1,0 +1,555 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "module",
+          "term": "namespace",
+          "visibility": "public"
+        },
+        "signature": "namespace Acme\\Kit"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 3
+          },
+          "source": "extra/Duplicate.php"
+        }
+      ],
+      "id": "php:Acme\\Kit\\",
+      "kind": "module",
+      "label": "Acme\\Kit"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "module",
+          "term": "namespace",
+          "visibility": "public"
+        },
+        "signature": "namespace Acme\\Kit\\Classes"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 3
+          },
+          "source": "classes/Mapper.php"
+        }
+      ],
+      "id": "php:Acme\\Kit\\Classes\\",
+      "kind": "module",
+      "label": "Acme\\Kit\\Classes"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "class",
+          "sealed": true,
+          "term": "class",
+          "visibility": "public"
+        },
+        "signature": "final class Mapper"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 3
+          },
+          "source": "classes/Mapper.php"
+        }
+      ],
+      "id": "php:Acme\\Kit\\Classes\\Mapper",
+      "kind": "class",
+      "label": "Acme\\Kit\\Classes\\Mapper"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "constant",
+          "readonly": true,
+          "term": "class constant",
+          "value": "'1'",
+          "visibility": "public"
+        },
+        "signature": "public const VERSION = '1'"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 3
+          },
+          "source": "classes/Mapper.php"
+        }
+      ],
+      "id": "php:Acme\\Kit\\Classes\\Mapper::VERSION",
+      "kind": "constant",
+      "label": "Acme\\Kit\\Classes\\Mapper::VERSION"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "abstract": true,
+          "declaration": "class",
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "\\Countable"
+            }
+          ],
+          "term": "class",
+          "visibility": "public"
+        },
+        "signature": "abstract class Client implements \\Countable"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 5
+          },
+          "source": "src/Client.php"
+        }
+      ],
+      "id": "php:Acme\\Kit\\Client",
+      "kind": "class",
+      "label": "Acme\\Kit\\Client"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "access": {
+            "read": "protected",
+            "write": "protected"
+          },
+          "declaration": "property",
+          "term": "property",
+          "type": {
+            "text": "int"
+          },
+          "visibility": "protected"
+        },
+        "signature": "protected int $retries = 3"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 6
+          },
+          "source": "src/Client.php"
+        }
+      ],
+      "id": "php:Acme\\Kit\\Client::$retries",
+      "kind": "property",
+      "label": "Acme\\Kit\\Client::$retries"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [],
+              "returns": {
+                "text": "int"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function count(): int"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 10
+          },
+          "source": "src/Client.php"
+        }
+      ],
+      "id": "php:Acme\\Kit\\Client::count()",
+      "kind": "method",
+      "label": "Acme\\Kit\\Client::count()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "passing": "value",
+                  "type": {
+                    "text": "int|string"
+                  },
+                  "variadic": true
+                }
+              ],
+              "returns": {
+                "text": "static"
+              }
+            }
+          ],
+          "static": true,
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public static function make(int|string ...$options): static"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 9
+          },
+          "source": "src/Client.php"
+        }
+      ],
+      "id": "php:Acme\\Kit\\Client::make()",
+      "kind": "method",
+      "label": "Acme\\Kit\\Client::make()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "abstract": true,
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "payload",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "array"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "?Response"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "protected"
+        },
+        "signature": "abstract protected function send(array $payload): ?Response"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 8
+          },
+          "source": "src/Client.php"
+        }
+      ],
+      "id": "php:Acme\\Kit\\Client::send()",
+      "kind": "method",
+      "label": "Acme\\Kit\\Client::send()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "enum",
+          "sealed": true,
+          "term": "enum",
+          "underlying": "string",
+          "visibility": "public"
+        },
+        "signature": "enum Response: string"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 3
+          },
+          "source": "extra/Duplicate.php"
+        }
+      ],
+      "id": "php:Acme\\Kit\\Response",
+      "kind": "enum",
+      "label": "Acme\\Kit\\Response"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "variant",
+          "readonly": true,
+          "term": "case",
+          "value": "'ok'",
+          "visibility": "public"
+        },
+        "signature": "case Ok = 'ok'"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 3
+          },
+          "source": "extra/Duplicate.php"
+        }
+      ],
+      "id": "php:Acme\\Kit\\Response::Ok",
+      "kind": "member",
+      "label": "Acme\\Kit\\Response::Ok"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "function",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "text",
+                  "optional": false,
+                  "passing": "value",
+                  "type": {
+                    "text": "string"
+                  },
+                  "variadic": false
+                },
+                {
+                  "default": "'-'",
+                  "name": "separator",
+                  "optional": true,
+                  "passing": "value",
+                  "type": {
+                    "text": "string"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "string"
+              }
+            }
+          ],
+          "term": "function",
+          "visibility": "public"
+        },
+        "signature": "function slug(string $text, string $separator = '-'): string"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 3
+          },
+          "source": "src/functions.php"
+        }
+      ],
+      "id": "php:Acme\\Kit\\slug()",
+      "kind": "function",
+      "label": "Acme\\Kit\\slug()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "class",
+          "term": "class",
+          "visibility": "public"
+        },
+        "signature": "class Acme_Legacy_Widget"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 2
+          },
+          "source": "lib/Acme/Legacy/Widget.php"
+        }
+      ],
+      "id": "php:Acme_Legacy_Widget",
+      "kind": "class",
+      "label": "Acme_Legacy_Widget"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [],
+              "returns": {
+                "text": "string"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function render(): string"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 2
+          },
+          "source": "lib/Acme/Legacy/Widget.php"
+        }
+      ],
+      "id": "php:Acme_Legacy_Widget::render()",
+      "kind": "method",
+      "label": "Acme_Legacy_Widget::render()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "constant",
+          "readonly": true,
+          "term": "constant",
+          "value": "'en'",
+          "visibility": "public"
+        },
+        "signature": "const DEFAULT_LOCALE = 'en'"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 4
+          },
+          "source": "src/functions.php"
+        }
+      ],
+      "id": "php:const Acme\\Kit\\DEFAULT_LOCALE",
+      "kind": "constant",
+      "label": "Acme\\Kit\\DEFAULT_LOCALE"
+    }
+  ],
+  "metadata": {
+    "analysis": "PHP source read statically, never run: the files composer.json autoloads, their public declarations and the protected members of classes that can be extended, leaving out @internal ones",
+    "ecosystem": "php",
+    "files": 6,
+    "package": "acme/kit",
+    "sources": [
+      "classes",
+      "extra",
+      "lib",
+      "src"
+    ]
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Kit\\",
+      "id": "contains:php:Acme\\Kit\\->php:Acme\\Kit\\Client",
+      "kind": "contains",
+      "to": "php:Acme\\Kit\\Client"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Kit\\",
+      "id": "contains:php:Acme\\Kit\\->php:Acme\\Kit\\Response",
+      "kind": "contains",
+      "to": "php:Acme\\Kit\\Response"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Kit\\",
+      "id": "contains:php:Acme\\Kit\\->php:Acme\\Kit\\slug()",
+      "kind": "contains",
+      "to": "php:Acme\\Kit\\slug()"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Kit\\",
+      "id": "contains:php:Acme\\Kit\\->php:const Acme\\Kit\\DEFAULT_LOCALE",
+      "kind": "contains",
+      "to": "php:const Acme\\Kit\\DEFAULT_LOCALE"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Kit\\Classes\\",
+      "id": "contains:php:Acme\\Kit\\Classes\\->php:Acme\\Kit\\Classes\\Mapper",
+      "kind": "contains",
+      "to": "php:Acme\\Kit\\Classes\\Mapper"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Kit\\Classes\\Mapper",
+      "id": "contains:php:Acme\\Kit\\Classes\\Mapper->php:Acme\\Kit\\Classes\\Mapper::VERSION",
+      "kind": "contains",
+      "to": "php:Acme\\Kit\\Classes\\Mapper::VERSION"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Kit\\Client",
+      "id": "contains:php:Acme\\Kit\\Client->php:Acme\\Kit\\Client::$retries",
+      "kind": "contains",
+      "to": "php:Acme\\Kit\\Client::$retries"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Kit\\Client",
+      "id": "contains:php:Acme\\Kit\\Client->php:Acme\\Kit\\Client::count()",
+      "kind": "contains",
+      "to": "php:Acme\\Kit\\Client::count()"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Kit\\Client",
+      "id": "contains:php:Acme\\Kit\\Client->php:Acme\\Kit\\Client::make()",
+      "kind": "contains",
+      "to": "php:Acme\\Kit\\Client::make()"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Kit\\Client",
+      "id": "contains:php:Acme\\Kit\\Client->php:Acme\\Kit\\Client::send()",
+      "kind": "contains",
+      "to": "php:Acme\\Kit\\Client::send()"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Kit\\Response",
+      "id": "contains:php:Acme\\Kit\\Response->php:Acme\\Kit\\Response::Ok",
+      "kind": "contains",
+      "to": "php:Acme\\Kit\\Response::Ok"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme_Legacy_Widget",
+      "id": "contains:php:Acme_Legacy_Widget->php:Acme_Legacy_Widget::render()",
+      "kind": "contains",
+      "to": "php:Acme_Legacy_Widget::render()"
+    }
+  ],
+  "schema": "api/v0"
+}

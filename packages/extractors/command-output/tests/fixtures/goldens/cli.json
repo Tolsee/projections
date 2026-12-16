@@ -1,0 +1,34 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "prose",
+        "text": "hello\n"
+      },
+      "id": "output:plain",
+      "kind": "output",
+      "label": "Plain"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "presentation": "formatted",
+        "text": "1:dumb"
+      },
+      "id": "output:ansi",
+      "kind": "output",
+      "label": "Environment"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "Command output may depend on external state or tool versions; run in a pinned, trusted environment."
+    ],
+    "source": "CLI stdout"
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "graph/v0"
+}

@@ -36,7 +36,7 @@ Built-in Projections API renderer: exported declarations with before and after s
 - Handles: `api`
 - Comparison modes: `diff`, `side-by-side`
 - Package: `@githubnext/projections-renderer-api`
-- Example scenarios ([`scenarios.json`](../../packages/renderers/api/scenarios.json)): Payments library 2.0 (.NET); Rate limiter 2.0 (Rust); Ledger 2.0 (Go); Job queue 2.0 (TypeScript); Ledger kit 2.0 (Python); Payments gateway (TypeScript); HTTP client 2.0; Parser options; Pet store API 1.1 (OpenAPI); Inventory API 2.1 (Swagger); Storefront routes (Rails); Storefront routes (Phoenix); A long type changes one property; An enum gains members; Aliases change under unchanged signatures; Long names with no parameters; Signatures gaining a short run; Operations whose filters wrap; Redis hosting overloads (.NET); Long import paths (Go); Routes under a locale scope (Rails); HTTP client surface; A large surface
+- Example scenarios ([`scenarios.json`](../../packages/renderers/api/scenarios.json)): Payments library 2.0 (.NET); Rate limiter 2.0 (Rust); Ledger 2.0 (Go); Job queue 2.0 (TypeScript); Ledger kit 2.0 (Python); Ledger kit 2.0 (PHP); Payments gateway (TypeScript); HTTP client 2.0; Parser options; Pet store API 1.1 (OpenAPI); Inventory API 2.1 (Swagger); Storefront routes (Rails); Storefront routes (Phoenix); Helpdesk routes (Laravel); A long type changes one property; An enum gains members; Aliases change under unchanged signatures; Long names with no parameters; Signatures gaining a short run; Operations whose filters wrap; Redis hosting overloads (.NET); Long import paths (Go); Routes under a locale scope (Rails); HTTP client surface; A large surface
 
 ## `code-statistics`
 
@@ -54,7 +54,7 @@ Built-in Projections database renderer: relationship-aware ERD cards with staged
 - Handles: `database`, `schema`
 - Comparison modes: `diff`, `side-by-side`, `animated`, `swipe`
 - Package: `@githubnext/projections-renderer-database`
-- Example scenarios ([`scenarios.json`](../../packages/renderers/database/scenarios.json)): Prisma: addresses and order states; An enum value and a key row arrive in a restructure; Prisma: list columns; Prisma: an existing column becomes a foreign key; Prisma: two columns' defaults change; Django: publishers and loans; Django migrations: ratings and ingredients; Ecto: order statuses and customer segments; Go ORM: runner groups join a forge's xorm models; Prisma: tables that reference each other; Prisma: a partner program retired; Postgres extensions beside the tables; Organizations arrive; Users table removed, types tightened; An index turns descending; Invoicing schema; A column name longer than its line; Tables without columns; A schema too large to stack
+- Example scenarios ([`scenarios.json`](../../packages/renderers/database/scenarios.json)): Prisma: addresses and order states; An enum value and a key row arrive in a restructure; Prisma: list columns; Prisma: an existing column becomes a foreign key; Prisma: two columns' defaults change; Django: publishers and loans; Django migrations: ratings and ingredients; Ecto: order statuses and customer segments; Laravel migrations: categories and ticket events; Go ORM: runner groups join a forge's xorm models; Prisma: tables that reference each other; Prisma: a partner program retired; Postgres extensions beside the tables; Organizations arrive; Users table removed, types tightened; An index turns descending; Invoicing schema; A column name longer than its line; Tables without columns; A schema too large to stack
 
 ## `dependency-injection`
 

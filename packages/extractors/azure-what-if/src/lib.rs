@@ -1,28 +1,20 @@
 //! Azure infrastructure graph, from an Azure Resource Manager what-if result.
 //!
-//! One extraction is the resources a deployment leaves in its scope: every
-//! resource ARM predicts, with the change that gets it there, contained by its
-//! resource group and parent resource and joined by the resource IDs in its
+//! One extraction is the resources a deployment leaves in its scope: every resource ARM predicts, with the change that
+//! gets it there, contained by its resource group and parent resource and joined by the resource IDs in its
 //! properties. See `docs/models/infrastructure-model.md`.
-
-mod expressions;
-mod infrastructure;
-mod native;
-mod payload;
-mod resource_id;
+//!
+//! The built-in is composable (see docs/design/decomposable-built-ins.md): everything it extracts is the public
+//! `projections-extractor-arm` library, and its extraction is that library's default composition,
+//! `extract(cx, defaults())`, as a custom extractor that composes its own conventions on top runs it. This crate only
+//! describes it.
 
 use anyhow::Result;
-use infrastructure::infrastructure;
-use native::native;
-use projections_extractor_sdk::{Context, Descriptor, Trust, input, read_json};
+use projections_extractor_arm::{defaults, extract};
+use projections_extractor_sdk::{Context, Descriptor, Trust};
 use serde_json::{Value, json};
 
-#[cfg(test)]
-use expressions::{Evaluated, Expressions};
-#[cfg(test)]
-use payload::safe;
-#[cfg(test)]
-use resource_id::parse_id;
+pub use projections_extractor_arm::VOCABULARY;
 
 pub const ID: &str = "azure-what-if";
 
@@ -88,44 +80,7 @@ pub fn programs(inputs: &Value) -> Vec<projections_extractor_sdk::Program> {
     )]
 }
 
-/// The vocabulary every extraction declares, defined in `docs/models/infrastructure-model.md`.
-pub const VOCABULARY: &str = "infrastructure/v0";
-
+/// The default composition of the `arm` library's passes.
 pub fn collect(cx: &Context) -> Result<Value> {
-    let mut extraction = extract(cx)?;
-    extraction["vocabularies"] = json!([VOCABULARY]);
-    Ok(extraction)
+    extract(cx, defaults())
 }
-
-fn extract(cx: &Context) -> Result<Value> {
-    let (root, definition) = (cx.root(), cx.definition());
-    let inputs = &definition["inputs"];
-    let absent = json!({"status": "Succeeded", "changes": []});
-    let (result, template) = if inputs.get("whatIfJsonPath").is_some() {
-        let file = input(definition, "whatIfJsonPath", None)?;
-        if !cx.subject_exists(file)? {
-            return infrastructure(&absent, None);
-        }
-        let template = match inputs.get("templateJsonPath") {
-            Some(_) => {
-                let template = input(definition, "templateJsonPath", None)?;
-                if cx.input_exists(template)? {
-                    Some(read_json(root, template)?)
-                } else {
-                    None
-                }
-            }
-            None => None,
-        };
-        (read_json(root, file)?, template)
-    } else {
-        match native(root, definition, cx)? {
-            Some(native) => native,
-            None => return infrastructure(&absent, None),
-        }
-    };
-    infrastructure(&result, template.as_ref())
-}
-
-#[cfg(test)]
-mod tests;

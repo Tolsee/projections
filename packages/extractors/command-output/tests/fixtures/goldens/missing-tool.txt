@@ -1,0 +1,1 @@
+Extractor tool projections-golden-no-such-tool failed; install the selected ecosystem's required tool explicitly: Could not start projections-golden-no-such-tool: No such file or directory (os error 2)

@@ -1,0 +1,1 @@
+computed/Package.swift line 9: code changes `targets`. Reading the manifest without running it can't follow that: set `inputs.manifest` to "dump-package" to have SwiftPM evaluate it (requires --trust), or import `swift package dump-package` output with `inputs.manifestJsonPath`

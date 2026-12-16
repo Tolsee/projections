@@ -8,6 +8,7 @@ import {
   preparedLoader,
   renderDetails,
   sampleAnnotations,
+  sampleVerification,
   scenarioArgTypes,
   scenarioFixture,
   type Loaded,
@@ -34,6 +35,8 @@ interface ViewArgs extends VscodeArgs {
   utilityArea?: boolean
   /** A VS Code tab's job: `idle` keeps the summary bar's slot for it empty; extracting or comparing spins in it. */
   running?: 'idle' | 'extracting' | 'comparing'
+  /** What enforcing structural rules found in the extraction shown (`verification`). */
+  verification?: boolean
 }
 
 /**
@@ -60,6 +63,7 @@ const meta = {
       options: ['idle', 'extracting', 'comparing'],
       description: "A VS Code tab's job, in the summary bar's slot at its end",
     },
+    verification: {control: 'boolean'},
   },
   render: function Render(args, {loaded}) {
     const {runtime, prepared} = loaded as Required<Loaded>
@@ -98,6 +102,7 @@ const meta = {
         {...(args.initialMode ? {initialMode: args.initialMode} : {})}
         {...(args.initialView ? {initialView: args.initialView} : {})}
         {...(args.annotations ? {annotations: sampleAnnotations(item)} : {})}
+        {...(args.verification ? {verification: sampleVerification(item)} : {})}
         {...(args.details ? {renderDetails} : {})}
         {...(args.tabStart ? {toolbarStart: () => <div className="tp-pair" data-form="full" />, centreModes: false} : {})}
         {...(args.utilityArea ? {utilityArea: true} : {})}
@@ -144,6 +149,14 @@ export const SummaryBarRunning: Story = {
 /** The summary bar for one revision: the totals per kind, with no changes. */
 export const SummaryBarExtraction: Story = {name: 'Summary bar, one revision', args: {scenario: 'graph/npm-workspace'}}
 export const Extraction: Story = {name: 'One extraction', args: {scenario: 'graph/architecture-snapshot'}}
+/**
+ * Structural rules, as the Inspector shows them: markers on the items that break a rule, "N rule violations" at the
+ * summary bar's end with the verification's panel beside it, and the rules an item breaks in its details.
+ */
+export const StructuralRules: Story = {
+  name: 'Structural rules',
+  args: {scenario: 'graph/architecture-snapshot', verification: true, initialView: 'table'},
+}
 /**
  * Test results whose durations are volatile: two tests varied within tolerance (unchanged, counted in the toolbar's
  * "2 varied within tolerance" toggle, never highlighted), one slowed beyond it (modified, with the volatile marker).

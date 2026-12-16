@@ -34,3 +34,22 @@ test('the full-screen fallback returns the page to where it was scrolled', async
   await page.waitForTimeout(100)
   expect(await page.evaluate(() => window.scrollY)).toBe(425)
 })
+
+test('a view framed by a page that denies full screen offers none', async ({page}) => {
+  // As in a pull request artifact's preview: the embedder's Permissions Policy turns the Fullscreen API off (and iPhone
+  // has none), and the fallback could only fill the frame the view already fills.
+  // The embedding page is on the harness's origin, as Storybook's own frame is.
+  await page.goto(explorer())
+  await page.setContent(`<iframe allow="fullscreen 'none'" style="width: 1100px; height: 700px; border: 0" src="${explorer()}"></iframe>`)
+  const framed = page.frameLocator('iframe').locator('body')
+  await expect(framed.locator('.ph')).toHaveAttribute('data-renderer-status', /ready|none/u)
+  expect(await framed.evaluate(() => (document as {fullscreenEnabled?: boolean}).fullscreenEnabled)).not.toBe(true)
+  await expect(await inToolbar(framed, scope => scope.getByRole('button', {name: 'About this projection'}))).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(framed.getByRole('button', {name: 'Enter full screen'})).toHaveCount(0)
+  const more = framed.getByRole('button', {name: 'More playback controls', exact: true})
+  if (await more.count()) {
+    await more.first().click()
+    await expect(framed.getByRole('dialog', {name: 'Playback'}).getByRole('button', {name: 'Enter full screen'})).toHaveCount(0)
+  }
+})

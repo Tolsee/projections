@@ -1,0 +1,1 @@
+YAML keys in policy.yaml must be JSON-compatible: key must be a string. policy.yaml looks like a template; render it with helm template or kustomize build in CI and set inputs.renderedManifestsPath

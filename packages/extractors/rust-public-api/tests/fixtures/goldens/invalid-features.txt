@@ -1,0 +1,1 @@
+inputs.features must be an array

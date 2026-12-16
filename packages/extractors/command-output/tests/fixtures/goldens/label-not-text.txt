@@ -1,0 +1,1 @@
+command.label must be a nonempty string

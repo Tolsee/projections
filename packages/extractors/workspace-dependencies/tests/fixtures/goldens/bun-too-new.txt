@@ -1,0 +1,1 @@
+Cannot read bun.lock: lockfileVersion 99 is newer than this extractor reads (bun.lock versions 0 to 3). Upgrade Projections; if the newest release still can't read it, report it at https://github.com/githubnext/projections/issues with the Bun version that wrote it

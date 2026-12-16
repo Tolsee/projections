@@ -1,0 +1,13 @@
+{
+  "entities": [],
+  "metadata": {
+    "ecosystem": "rust"
+  },
+  "missingInputs": [
+    "rustdoc/missing.json"
+  ],
+  "presence": "absent",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "api/v0"
+}

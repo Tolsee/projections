@@ -90,6 +90,18 @@ You can preset the [`text-diff`](../renderers/text-diff.md) renderer's
 (`split` for two columns, which is the default, or `unified` for a single
 column).
 
+## Extending it with your conventions
+
+The built-in is composable: it is composed from the public
+[`command-results`](../../../packages/extractors/command-results/README.md)
+library. When your organisation has conventions of its own, such as taking out a
+build stamp its CLI prints with every version or adding what each output shows,
+add them as a pass over the commands the built-in reads or the outputs it
+captures. You write this in a small typed program, run as a custom extractor,
+without forking the built-in; it keeps every output the built-in draws, under
+the same IDs. See
+[Extending](../../../packages/extractors/command-output/README.md#extending).
+
 ## What a comparison shows
 
 - **Added or removed outputs** appear whenever a command is added to or removed

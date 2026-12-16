@@ -1,0 +1,1 @@
+column/TypeUses.csv is OpenRewrite's org.openrewrite.java.table.TypeUses data table but has no `concreteType` (or `Concrete type`) column. Its columns are: sourceFile, type. Export the table from OpenRewrite unchanged: Projections reads its `Row` field names or their display names

@@ -1,6 +1,6 @@
 {
   "name": "@githubnext/projections-renderer-gallery",
-  "version": "0.7.0-rc.4",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -19,14 +19,14 @@
     "renderer": "dist"
   },
   "dependencies": {
-    "@githubnext/projections-renderer-kit": "0.7.0-rc.4",
-    "@githubnext/projections-renderer-sdk": "0.7.0-rc.4",
-    "@githubnext/projections-schemas": "0.7.0-rc.4",
+    "@githubnext/projections-renderer-kit": "0.7.0",
+    "@githubnext/projections-renderer-sdk": "0.7.0",
+    "@githubnext/projections-schemas": "0.7.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
-    "@githubnext/projections-engine": "0.7.0-rc.4",
+    "@githubnext/projections-engine": "0.7.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "vite": "^7.1.0"

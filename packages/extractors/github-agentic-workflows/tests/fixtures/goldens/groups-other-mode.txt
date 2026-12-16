@@ -1,0 +1,1 @@
+inputs.groups: inputs.groups must be "prefix" or an object of group name to globs

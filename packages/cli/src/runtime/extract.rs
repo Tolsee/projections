@@ -6,7 +6,7 @@ use anyhow::{Context, Result, ensure};
 use serde_json::{Value, json};
 
 use super::{Captured, Prepared, Runner, container::ContainerRun, document::Origin, placement::Placement, revision::Revision};
-use crate::{artifact, engine, extractors};
+use crate::{artifact, extractors};
 
 impl Runner {
     /// A projection's definition at `program_reference` (its components, digest
@@ -408,50 +408,6 @@ impl Runner {
         crate::node::directory_in(&self.cache_base().ok()?).ok()
     }
 
-    /// The extraction document for extractor output saved in `path` (what an
-    /// extractor writes to stdout), as the working tree's definition of `id`
-    /// would make it, without running the extractor.
-    pub fn supplied(&self, id: &str, path: &Path) -> Result<Value> {
-        // The most any extractor may write to stdout.
-        let bytes = artifact::read_artifact(path, super::limits::MAX_OUTPUT_BYTES as usize)?;
-        let written = bytes.len() as u64;
-        let text = String::from_utf8(bytes).with_context(|| format!("{} is not UTF-8", path.display()))?;
-        // As an extractor's output is read when it runs: the warnings beside it go among the limitations.
-        let (extraction, warnings) = super::extractor_output::read(&text)?;
-        let mut document = self
-            .supplied_within(id, vec![(extraction, path.to_path_buf(), Some(written))])?
-            .remove(0)?;
-        super::limits::record_warnings(&mut document, &warnings);
-        Ok(document)
-    }
-
-    /// The extraction document for a file to compare or show: a saved
-    /// `projections.extraction` document as it is, or, as the working tree's
-    /// definition of `id` makes it, extractor output or a saved document whose
-    /// extraction was edited by hand (so its digest no longer matches).
-    pub fn saved_or_supplied(&self, id: Option<&str>, path: &Path) -> Result<Value> {
-        let saved = artifact::read_document(path);
-        let Some(id) = id else {
-            return saved;
-        };
-        let Err(error) = saved else {
-            return saved;
-        };
-        let bytes = artifact::read_artifact(path, artifact::MAX_DOCUMENT_BYTES)?;
-        let value = artifact::parse(std::str::from_utf8(&bytes).with_context(|| format!("{} is not UTF-8", path.display()))?)?;
-        let edited = value["format"] == "projections.extraction" && format!("{error:#}").contains("Extraction digest mismatch");
-        if !edited {
-            return match value.get("protocolVersion") {
-                Some(_) => self.supplied(id, path),
-                None => Err(error),
-            };
-        }
-        let mut extraction = value["extraction"].clone();
-        extraction["protocolVersion"] = json!(0);
-        let extraction = engine("decode", json!({"json": serde_json::to_string(&extraction)?}))?;
-        self.supplied_documents(id, vec![(extraction, path.to_path_buf())])?.remove(0)
-    }
-
     /// Extraction documents for several supplied extractions, each with the
     /// file it came from, made with the working tree's definition of `id`
     /// (captured once). Each fails on its own.
@@ -465,7 +421,7 @@ impl Runner {
     /// [`Runner::supplied_documents`], each extraction held to the definition's
     /// limits as an extractor's output is: its entities, and the bytes it was
     /// written in, when it came as extractor output.
-    fn supplied_within(&self, id: &str, extractions: Vec<(Value, PathBuf, Option<u64>)>) -> Result<Vec<Result<Value>>> {
+    pub(super) fn supplied_within(&self, id: &str, extractions: Vec<(Value, PathBuf, Option<u64>)>) -> Result<Vec<Result<Value>>> {
         let working = self.capture("working-tree")?;
         let definition = self.definition(&working, id)?;
         let digest = self.definition_digest(&definition, &working)?;

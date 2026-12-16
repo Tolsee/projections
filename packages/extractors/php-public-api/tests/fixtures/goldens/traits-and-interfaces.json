@@ -1,0 +1,461 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "module",
+          "term": "namespace",
+          "visibility": "public"
+        },
+        "signature": "namespace Acme\\Shapes"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 3
+          },
+          "source": "src/Circle.php"
+        }
+      ],
+      "id": "php:Acme\\Shapes\\",
+      "kind": "module",
+      "label": "Acme\\Shapes"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "class",
+          "native": {
+            "readonly": true,
+            "traits": [
+              "Named"
+            ]
+          },
+          "sealed": true,
+          "supertypes": [
+            {
+              "relation": "implements",
+              "type": "Shape"
+            }
+          ],
+          "term": "class",
+          "visibility": "public"
+        },
+        "signature": "final readonly class Circle implements Shape\n    use Named;"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 3
+          },
+          "source": "src/Circle.php"
+        }
+      ],
+      "id": "php:Acme\\Shapes\\Circle",
+      "kind": "class",
+      "label": "Acme\\Shapes\\Circle"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "access": {
+            "read": "public"
+          },
+          "declaration": "property",
+          "native": {
+            "promoted": true
+          },
+          "readonly": true,
+          "term": "property",
+          "type": {
+            "text": "float"
+          },
+          "visibility": "public"
+        },
+        "signature": "public float $radius"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 3
+          },
+          "source": "src/Circle.php"
+        }
+      ],
+      "id": "php:Acme\\Shapes\\Circle::$radius",
+      "kind": "property",
+      "label": "Acme\\Shapes\\Circle::$radius"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "constructor",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "default": "1.0",
+                  "name": "radius",
+                  "optional": true,
+                  "passing": "value",
+                  "type": {
+                    "text": "float"
+                  },
+                  "variadic": false
+                }
+              ],
+              "returns": {
+                "text": "void"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function __construct(public float $radius = 1.0)"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 3
+          },
+          "source": "src/Circle.php"
+        }
+      ],
+      "id": "php:Acme\\Shapes\\Circle::__construct()",
+      "kind": "method",
+      "label": "Acme\\Shapes\\Circle::__construct()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [],
+              "returns": {
+                "text": "float"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function area(): float"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 3
+          },
+          "source": "src/Circle.php"
+        }
+      ],
+      "id": "php:Acme\\Shapes\\Circle::area()",
+      "kind": "method",
+      "label": "Acme\\Shapes\\Circle::area()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [],
+              "returns": {
+                "text": "mixed"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function jsonSerialize(): mixed"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 3
+          },
+          "source": "src/Circle.php"
+        }
+      ],
+      "id": "php:Acme\\Shapes\\Circle::jsonSerialize()",
+      "kind": "method",
+      "label": "Acme\\Shapes\\Circle::jsonSerialize()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "class",
+          "term": "trait",
+          "visibility": "public"
+        },
+        "signature": "trait Named"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 3
+          },
+          "source": "src/Named.php"
+        }
+      ],
+      "id": "php:Acme\\Shapes\\Named",
+      "kind": "class",
+      "label": "Acme\\Shapes\\Named"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "access": {
+            "read": "public",
+            "write": "public"
+          },
+          "declaration": "property",
+          "term": "property",
+          "type": {
+            "text": "string"
+          },
+          "visibility": "public"
+        },
+        "signature": "public string $name = ''"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 3
+          },
+          "source": "src/Named.php"
+        }
+      ],
+      "id": "php:Acme\\Shapes\\Named::$name",
+      "kind": "property",
+      "label": "Acme\\Shapes\\Named::$name"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [],
+              "returns": {
+                "text": "string"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function label(): string"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 3
+          },
+          "source": "src/Named.php"
+        }
+      ],
+      "id": "php:Acme\\Shapes\\Named::label()",
+      "kind": "method",
+      "label": "Acme\\Shapes\\Named::label()"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "interface",
+          "supertypes": [
+            {
+              "relation": "extends",
+              "type": "\\JsonSerializable"
+            }
+          ],
+          "term": "interface",
+          "visibility": "public"
+        },
+        "signature": "interface Shape extends \\JsonSerializable"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 3
+          },
+          "source": "src/Shape.php"
+        }
+      ],
+      "id": "php:Acme\\Shapes\\Shape",
+      "kind": "interface",
+      "label": "Acme\\Shapes\\Shape"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "constant",
+          "readonly": true,
+          "term": "class constant",
+          "value": "0",
+          "visibility": "public"
+        },
+        "signature": "public const SIDES = 0"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 3
+          },
+          "source": "src/Shape.php"
+        }
+      ],
+      "id": "php:Acme\\Shapes\\Shape::SIDES",
+      "kind": "constant",
+      "label": "Acme\\Shapes\\Shape::SIDES"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "abstract": true,
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [],
+              "returns": {
+                "text": "float"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function area(): float"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 3
+          },
+          "source": "src/Shape.php"
+        }
+      ],
+      "id": "php:Acme\\Shapes\\Shape::area()",
+      "kind": "method",
+      "label": "Acme\\Shapes\\Shape::area()"
+    }
+  ],
+  "metadata": {
+    "analysis": "PHP source read statically, never run: the files composer.json autoloads, their public declarations and the protected members of classes that can be extended, leaving out @internal ones",
+    "ecosystem": "php",
+    "files": 3,
+    "package": "acme/shapes",
+    "sources": [
+      "src"
+    ]
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Shapes\\",
+      "id": "contains:php:Acme\\Shapes\\->php:Acme\\Shapes\\Circle",
+      "kind": "contains",
+      "to": "php:Acme\\Shapes\\Circle"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Shapes\\",
+      "id": "contains:php:Acme\\Shapes\\->php:Acme\\Shapes\\Named",
+      "kind": "contains",
+      "to": "php:Acme\\Shapes\\Named"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Shapes\\",
+      "id": "contains:php:Acme\\Shapes\\->php:Acme\\Shapes\\Shape",
+      "kind": "contains",
+      "to": "php:Acme\\Shapes\\Shape"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Shapes\\Circle",
+      "id": "contains:php:Acme\\Shapes\\Circle->php:Acme\\Shapes\\Circle::$radius",
+      "kind": "contains",
+      "to": "php:Acme\\Shapes\\Circle::$radius"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Shapes\\Circle",
+      "id": "contains:php:Acme\\Shapes\\Circle->php:Acme\\Shapes\\Circle::__construct()",
+      "kind": "contains",
+      "to": "php:Acme\\Shapes\\Circle::__construct()"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Shapes\\Circle",
+      "id": "contains:php:Acme\\Shapes\\Circle->php:Acme\\Shapes\\Circle::area()",
+      "kind": "contains",
+      "to": "php:Acme\\Shapes\\Circle::area()"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Shapes\\Circle",
+      "id": "contains:php:Acme\\Shapes\\Circle->php:Acme\\Shapes\\Circle::jsonSerialize()",
+      "kind": "contains",
+      "to": "php:Acme\\Shapes\\Circle::jsonSerialize()"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Shapes\\Named",
+      "id": "contains:php:Acme\\Shapes\\Named->php:Acme\\Shapes\\Named::$name",
+      "kind": "contains",
+      "to": "php:Acme\\Shapes\\Named::$name"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Shapes\\Named",
+      "id": "contains:php:Acme\\Shapes\\Named->php:Acme\\Shapes\\Named::label()",
+      "kind": "contains",
+      "to": "php:Acme\\Shapes\\Named::label()"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Shapes\\Shape",
+      "id": "contains:php:Acme\\Shapes\\Shape->php:Acme\\Shapes\\Shape::SIDES",
+      "kind": "contains",
+      "to": "php:Acme\\Shapes\\Shape::SIDES"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Acme\\Shapes\\Shape",
+      "id": "contains:php:Acme\\Shapes\\Shape->php:Acme\\Shapes\\Shape::area()",
+      "kind": "contains",
+      "to": "php:Acme\\Shapes\\Shape::area()"
+    }
+  ],
+  "schema": "api/v0"
+}

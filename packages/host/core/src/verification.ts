@@ -10,7 +10,7 @@ import {
   type VerificationViolation,
 } from '@githubnext/projections-schemas'
 import {rowTitles, type Row, type ViewSubject} from './model.js'
-import type {SummaryFilter} from './summary.js'
+import {sameSummaryFilter, type SummaryFilter} from './summary.js'
 import {rowTargets, targetResolver, type ProjectionTarget, type TargetAnnotation} from './targets/target.js'
 
 /** One violation of one rule, as the host shows it. */
@@ -312,4 +312,30 @@ export function resolveSummaryFilter(
 ): SummaryFilter | null {
   if (!filter?.violations) return filter
   return view ? {kinds: [], ids: [...violating], violations: true} : null
+}
+
+/** A violation's standing in words, so it never rests on its muted colour alone: excepted, advisory or required. */
+export function violationStanding(violation: RuleViolation): string {
+  if (violation.excepted) return 'Excepted'
+  return violation.level === 'advisory' ? 'Advisory' : 'Required'
+}
+
+/** An exception that no longer fits the extraction, in a word. */
+export const exceptionProblemWords: Record<ExceptionProblem['problem'], string> = {stale: 'Stale', moved: 'Moved', loose: 'Loose'}
+
+/** Whether a verification's figure shows its violations toggle (with violating items, or while its filter is on), and whether it is pressed. */
+export function verificationToggle(filter: SummaryFilter | null | undefined, violating: number): {pressed: boolean; filterable: boolean} {
+  const pressed = sameSummaryFilter(filter, violationsFilter)
+  return {pressed, filterable: violating > 0 || pressed}
+}
+
+/**
+ * What a verification's figure shows, for a summary bar's sizing key (`useSummaryFit`): the bar measures again
+ * whenever it changes, whether the toggle appears, presses or the status reads differently. `toggle` is read only
+ * with a verification, as a bar without one needn't know its items.
+ */
+export function verificationFigureKey(view: VerificationView | undefined, toggle: () => {pressed: boolean; filterable: boolean}): string {
+  if (!view) return ''
+  const {pressed, filterable} = toggle()
+  return [filterable ? violationsText(view.violations) : verificationStatus(view), filterable, pressed, verificationPasses(view)].join('/')
 }

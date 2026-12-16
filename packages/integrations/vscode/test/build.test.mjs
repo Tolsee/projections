@@ -138,7 +138,13 @@ test('the manifest contributes the bundled schemas for definitions and comparato
 
 test("the mark and the part icons are glyphs of the packaged icon font, and the Definition tree's rows use the parts'", async () => {
   const icons = manifest.contributes.icons
-  assert.deepEqual(Object.keys(icons), ['projections-mark', 'projections-extractor', 'projections-comparator', 'projections-renderer'])
+  assert.deepEqual(Object.keys(icons), [
+    'projections-mark',
+    'projections-extractor',
+    'projections-comparator',
+    'projections-renderer',
+    'projections-rules',
+  ])
   assert.equal(icons['projections-mark'].default.fontCharacter, '\\E000')
   // VS Code rejects every icon an extension contributes if one ID isn't two segments or more (`component-iconname`).
   for (const id of Object.keys(icons)) assert.match(id, /^[a-z0-9]+(-[a-z0-9]+)+$/u)
@@ -347,6 +353,7 @@ test("the repository's bundle: every built-in extractor and renderer handle has 
   for (const [page, text] of pages) assert.doesNotMatch(text, /!\[[^\]]*\]\((?!https:)/u, `${page} loads an image`)
   for (const [page, text] of pages) assert.doesNotMatch(text, /^---\n/u, `${page} keeps its front matter`)
   const size = [...pages.values()].reduce((total, text) => total + text.length, 0)
-  // Guards against accidentally bundling generated or binary-like content, not against ordinary doc growth.
-  assert.ok(size < 2_000_000, `${size} characters`)
+  // Guards against accidentally bundling generated or binary-like content, not against ordinary doc growth: the
+  // built-ins' pages passed 2,000,000 characters at 0.7.0, with every composable built-in's Extending section.
+  assert.ok(size < 2_500_000, `${size} characters`)
 })

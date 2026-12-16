@@ -1,17 +1,39 @@
 import {expect, test, type Page} from '@playwright/test'
+import {revealPresentFrames} from '../src/constants.js'
 
 const noop = () => undefined
 
 /**
  * Watches every renderer frame on every animation frame: a frame that is
  * visible before the host revealed it (its first themed paint) is a
- * violation. Also counts the frames the host creates.
+ * violation. So is one shown without its pane's status covering it (an
+ * opaque status slot) before it has been shown for `revealPresentFrames`
+ * frames: the browser draws a frame it didn't render while it was
+ * transparent only in the frames after it's shown, so uncovered sooner it
+ * shows blank, or under a status that doesn't cover it. Also counts the
+ * frames the host creates.
  */
 export async function watchFrames(page: Page): Promise<void> {
-  await page.evaluate(() => {
+  await page.evaluate(presentFrames => {
     const state = {violations: [] as string[], created: 0, samples: 0}
     const seen = new WeakSet<Element>()
+    const shownAt = new WeakMap<Element, number>()
+    const established = new WeakSet<Element>()
+    const unrevealed = new WeakSet<Element>()
     ;(globalThis as unknown as {__frames: typeof state}).__frames = state
+    const opaque = (colour: string) => {
+      const channels = colour.match(/[\d.]+%?/gu) ?? []
+      if (colour === 'transparent' || channels.length < 3) return false
+      if (channels.length === 3) return true
+      const alpha = channels.at(-1) ?? ''
+      return alpha.endsWith('%') ? Number.parseFloat(alpha) === 100 : Number.parseFloat(alpha) === 1
+    }
+    const covered = (frame: HTMLIFrameElement) => {
+      const slot = frame.parentElement?.querySelector(':scope > .ph-pane-status-slot')
+      if (!slot) return false
+      const style = getComputedStyle(slot)
+      return style.position === 'absolute' && opaque(style.backgroundColor)
+    }
     const tick = () => {
       state.samples++
       for (const frame of document.querySelectorAll<HTMLIFrameElement>('iframe.ph-frame')) {
@@ -24,11 +46,29 @@ export async function watchFrames(page: Page): Promise<void> {
         if (visible && frame.dataset.revealed !== 'true') {
           state.violations.push(`${frame.getAttribute('aria-label')} visible before it painted`)
         }
+        // A reveal the watch sees, in view: a frame it saw unrevealed, visible as it's revealed. One revealed while its
+        // pane is hidden, or shown again later, is past it.
+        if (frame.dataset.revealed !== 'true') {
+          unrevealed.add(frame)
+        } else if (unrevealed.has(frame) && !shownAt.has(frame) && visible) {
+          shownAt.set(frame, state.samples)
+        } else {
+          unrevealed.delete(frame)
+        }
+        const shown = shownAt.get(frame)
+        if (visible && shown !== undefined && !established.has(frame)) {
+          const shownFor = state.samples - shown
+          if (shownFor >= presentFrames) {
+            established.add(frame)
+          } else if (!covered(frame)) {
+            state.violations.push(`${frame.getAttribute('aria-label')} uncovered ${shownFor} frames after it was shown`)
+          }
+        }
       }
       requestAnimationFrame(tick)
     }
     requestAnimationFrame(tick)
-  })
+  }, revealPresentFrames)
 }
 
 export async function frameReport(page: Page): Promise<{violations: string[]; created: number; samples: number}> {

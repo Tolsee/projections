@@ -1,0 +1,154 @@
+{
+  "entities": [
+    {
+      "id": "directory:.",
+      "kind": "directory",
+      "label": "."
+    },
+    {
+      "data": {
+        "path": "dangling.txt",
+        "size": 11
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "dangling.txt"
+        }
+      ],
+      "id": "file:dangling.txt",
+      "kind": "symlink",
+      "label": "dangling.txt"
+    },
+    {
+      "data": {
+        "path": "dir-link",
+        "size": 3
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "dir-link"
+        }
+      ],
+      "id": "file:dir-link",
+      "kind": "symlink",
+      "label": "dir-link"
+    },
+    {
+      "data": {
+        "path": "dir"
+      },
+      "id": "directory:dir",
+      "kind": "directory",
+      "label": "dir"
+    },
+    {
+      "data": {
+        "path": "dir/inner.txt",
+        "size": 6
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "dir/inner.txt"
+        }
+      ],
+      "id": "file:dir/inner.txt",
+      "kind": "file",
+      "label": "inner.txt"
+    },
+    {
+      "data": {
+        "path": "dir/up.txt",
+        "size": 11
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "dir/up.txt"
+        }
+      ],
+      "id": "file:dir/up.txt",
+      "kind": "symlink",
+      "label": "up.txt"
+    },
+    {
+      "data": {
+        "path": "link.txt",
+        "size": 8
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "link.txt"
+        }
+      ],
+      "id": "file:link.txt",
+      "kind": "symlink",
+      "label": "link.txt"
+    },
+    {
+      "data": {
+        "path": "real.txt",
+        "size": 8
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "real.txt"
+        }
+      ],
+      "id": "file:real.txt",
+      "kind": "file",
+      "label": "real.txt"
+    }
+  ],
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "from": "directory:.",
+      "id": "contains:file:dangling.txt",
+      "kind": "contains",
+      "to": "file:dangling.txt"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:file:dir-link",
+      "kind": "contains",
+      "to": "file:dir-link"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:directory:dir",
+      "kind": "contains",
+      "to": "directory:dir"
+    },
+    {
+      "from": "directory:dir",
+      "id": "contains:file:dir/inner.txt",
+      "kind": "contains",
+      "to": "file:dir/inner.txt"
+    },
+    {
+      "from": "directory:dir",
+      "id": "contains:file:dir/up.txt",
+      "kind": "contains",
+      "to": "file:dir/up.txt"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:file:link.txt",
+      "kind": "contains",
+      "to": "file:link.txt"
+    },
+    {
+      "from": "directory:.",
+      "id": "contains:file:real.txt",
+      "kind": "contains",
+      "to": "file:real.txt"
+    }
+  ],
+  "schema": "graph/v0"
+}

@@ -217,7 +217,7 @@
       "name": "Any file of a crate is a Rust change, and Markdown test data is not documentation",
       "each": true,
       "files": [
-        "packages/extractors/github-agentic-workflows/vendor/gh-aw/fields.json",
+        "packages/extractors/agentic-workflows/vendor/gh-aw/fields.json",
         "packages/extractors/github-agentic-workflows/tests/fixtures/public/.github/workflows/firewall.md"
       ],
       "expect": {
@@ -332,7 +332,7 @@
       "files": [
         "packages/sdk/src/extractor.ts",
         "packages/cli/src/headless.js",
-        "packages/extractors/github-agentic-workflows/vendor/gh-aw/fields.json"
+        "packages/extractors/agentic-workflows/vendor/gh-aw/fields.json"
       ],
       "expect": {
         "jobs": {

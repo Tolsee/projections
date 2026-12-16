@@ -1,0 +1,1 @@
+a/scenarios.json: scenario a: names no renderer, and its document names none

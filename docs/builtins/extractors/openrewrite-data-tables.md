@@ -216,6 +216,20 @@ Unresolved types with no package are skipped and listed in
 
 <!-- end generated: inputs -->
 
+## Extending it with your conventions
+
+The built-in is composable: it is composed from the public
+[`openrewrite`](../../../packages/extractors/openrewrite/README.md) library.
+Teams run recipes of their own beside OpenRewrite's, such as one that finds the
+feature flags each source file checks, and export their data tables to the same
+directory. The built-in ignores those tables. Read them after it draws the
+source files, and draw what they say about each one, so a review shows what a
+change does to your own conventions as well as to its dependencies. You write
+this in a small typed program, run as a custom extractor, without forking the
+built-in; it keeps every module, source, package and artifact the built-in
+draws, under the same IDs. See
+[Extending](../../../packages/extractors/openrewrite-data-tables/README.md#extending).
+
 - **`tables`:** reads CSV files directly inside each directory without recursing
   into subdirectories. If you omit `tables`, the extractor looks for the
   directories containing files named after the tables. When there are several,

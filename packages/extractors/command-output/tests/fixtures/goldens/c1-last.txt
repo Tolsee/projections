@@ -1,0 +1,1 @@
+Output for "c1" contains non-text control characters

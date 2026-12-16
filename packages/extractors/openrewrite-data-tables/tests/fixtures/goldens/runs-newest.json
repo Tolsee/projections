@@ -1,0 +1,65 @@
+{
+  "entities": [
+    {
+      "id": "module:core",
+      "kind": "module",
+      "label": "core"
+    },
+    {
+      "id": "package:org.x",
+      "kind": "package",
+      "label": "org.x"
+    },
+    {
+      "data": {
+        "sourceSet": "main"
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "source": "core/src/main/java/A.java"
+        }
+      ],
+      "id": "source:core%2Fsrc%2Fmain%2Fjava%2FA.java",
+      "kind": "source",
+      "label": "A"
+    }
+  ],
+  "metadata": {
+    "ignoredFiles": [],
+    "missingTables": [
+      "org.openrewrite.java.table.MethodCalls",
+      "org.openrewrite.maven.table.DependenciesInUse"
+    ],
+    "tables": [
+      {
+        "path": "target/rewrite/datatables/2026-01-02_10-00-00-000/TypeUses.csv",
+        "table": "org.openrewrite.java.table.TypeUses"
+      }
+    ]
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "module:core",
+      "id": "contains:module%3Acore:source%3Acore%252Fsrc%252Fmain%252Fjava%252FA.java",
+      "kind": "contains",
+      "to": "source:core%2Fsrc%2Fmain%2Fjava%2FA.java"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "types": [
+          "Z"
+        ]
+      },
+      "from": "source:core%2Fsrc%2Fmain%2Fjava%2FA.java",
+      "id": "uses:source%3Acore%252Fsrc%252Fmain%252Fjava%252FA.java:package%3Aorg.x",
+      "kind": "uses",
+      "to": "package:org.x"
+    }
+  ],
+  "schema": "graph/v0"
+}

@@ -6,6 +6,7 @@ import assert from 'node:assert/strict'
 import {FrameLifecycle} from '../dist/frame/lifecycle.js'
 import {OpenedDocument} from '../dist/frame/opened.js'
 import {loadChecked} from '../dist/frame/checked.js'
+import {pageRendererDocuments, setRendererDocuments} from '../dist/frame/documents.js'
 
 const noop = () => undefined
 
@@ -22,6 +23,9 @@ class Frame extends EventTarget {
   dataset = {}
   getAttribute(name) {
     return name === 'src' ? this.src : null
+  }
+  hasAttribute(name) {
+    return name === 'srcdoc' ? this.srcdoc !== undefined : this.getAttribute(name) !== null
   }
   load() {
     this.dispatchEvent(new Event('load'))
@@ -131,5 +135,30 @@ test('a check that settles after the fallback opened the document leaves the fal
     pending.settle().resolve('blob:http://127.0.0.1:1/opened')
     await tick()
     assert.equal(pending.iframe.src, 'blob:http://127.0.0.1:1/opened#channel=c')
+  }
+})
+
+test('a frame given a srcdoc document counts its loads, and later frames on the page start with that opener', async () => {
+  const pageOpener = () => Promise.resolve({srcdoc: '<!doctype html><title>graph</title>'})
+  setRendererDocuments(pageOpener)
+  try {
+    const iframe = new Frame()
+    iframe.src = ''
+    const lifecycle = new FrameLifecycle(view, iframe, 10_000, noop, noop)
+    const opened = new OpenedDocument(undefined)
+    assert.equal(opened.retries, true)
+    // The frame's initial empty document doesn't count.
+    iframe.load()
+    opened.open(iframe, new URL(`${rendererUrl}#channel=c`), lifecycle)
+    await tick()
+    assert.match(iframe.srcdoc, /graph/u)
+    iframe.load()
+    assert.equal(lifecycle.ready(), true)
+    opened.ready()
+    assert.equal(pageRendererDocuments().first, true)
+    iframe.load()
+    assert.equal(lifecycle.status, 'failed')
+  } finally {
+    setRendererDocuments(undefined)
   }
 })

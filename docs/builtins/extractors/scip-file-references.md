@@ -106,6 +106,19 @@ dependency bump alone doesn't churn the graph.
 
 <!-- end generated: inputs -->
 
+## Extending it with your conventions
+
+The built-in is composable: it is composed from the public
+[`scip`](../../../packages/extractors/scip/README.md) library. Every team has
+conventions its index doesn't record: the directories its codegen writes, which
+nobody reviews; the components its files belong to; the layers that mustn't
+refer to each other. Leave your generated files out before the references are
+found, and draw your components around the files after, so a review shows how a
+change connects the parts of your system. You write this in a small typed
+program, run as a custom extractor, without forking the built-in; it keeps every
+file and reference the built-in draws, under the same IDs. See
+[Extending](../../../packages/extractors/scip-file-references/README.md#extending).
+
 ## What a comparison shows
 
 - **Added or removed files** that begin or stop participating in cross-file
@@ -184,10 +197,10 @@ extraction model.
 Consider writing a custom extractor if file-to-file references aren't the right
 level of abstraction:
 
-- **Higher-level grouping**, rolling the same SCIP data up into modules,
-  packages, services, or architectural layers.
-- **Extra context**, annotating files with team ownership, architectural layer,
-  or flagging references that violate layer boundaries.
+- **Non-file views**, such as symbol-to-symbol references or call graphs.
+  Grouping files into your components, annotating them with ownership, or
+  flagging references that break your layering is a pass on top of the built-in
+  instead (see [Extending](#extending-it-with-your-conventions)).
 - **Non-SCIP sources**, for languages without a SCIP indexer or for import/call
   graphs your own tools already produce.
 

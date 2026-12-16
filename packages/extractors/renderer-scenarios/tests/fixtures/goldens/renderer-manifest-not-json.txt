@@ -1,0 +1,1 @@
+a/scenarios.json: scenario a: Cannot read JSON input a/dist/renderer.json: Engine rejected input: [{"code":"invalid-json","message":"EOF while parsing an object at line 1 column 1","path":"","severity":"error"}]

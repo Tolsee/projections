@@ -1,0 +1,1 @@
+inputs.classes must be an object of class name to globs

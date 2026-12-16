@@ -120,6 +120,20 @@ by a complete-mode deployment are omitted from the graph and listed in
 
 <!-- end generated: inputs -->
 
+## Extending it with your conventions
+
+The built-in is composable: it is composed from the public
+[`arm`](../../../packages/extractors/arm/README.md) library. Teams record
+relationships Azure doesn't: a tag that names the Key Vault a resource reads its
+secrets from, an app setting that names a queue. Teams also give secrets names
+of their own that the built-in can't recognize. Add the references your
+conventions imply after the built-in finds its own, and teach it the names your
+secrets have before it reads the resources, so a review shows what a deployment
+really connects and never shows a secret. You write this in a small typed
+program, run as a custom extractor, without forking the built-in; it keeps every
+resource, containment and reference the built-in draws, under the same IDs. See
+[Extending](../../../packages/extractors/azure-what-if/README.md#extending).
+
 ## What a comparison shows
 
 When the base revision matches what is already deployed, its what-if predicts no
@@ -222,14 +236,15 @@ what you need to review:
   instead of individual resources, or network reachability instead of property
   references.
 
-Before building from scratch, check whether the built-in options are enough.
-`scope`, `resourceGroup`, `mode`, and `parameters` let you target the right
-deployment, `templateJsonPath` enriches a saved result with template
-dependencies, and `whatIfJsonPath` reads CI-generated output without running
-anything locally. If you only want a different visual layout, keep this
-extractor and write a custom renderer (or toggle **Dependents** off). If you
-want to flag risky changes—like deleting a storage account or enabling public
-network access—add a comparator file instead.
+Before building from scratch, check whether the built-in options are enough, or
+whether a pass on top of the built-in can add what you need (see
+[Extending](#extending-it-with-your-conventions)). `scope`, `resourceGroup`,
+`mode`, and `parameters` let you target the right deployment, `templateJsonPath`
+enriches a saved result with template dependencies, and `whatIfJsonPath` reads
+CI-generated output without running anything locally. If you only want a
+different visual layout, keep this extractor and write a custom renderer (or
+toggle **Dependents** off). If you want to flag risky changes—like deleting a
+storage account or enabling public network access—add a comparator file instead.
 
 **In VS Code**, open the Projections view, choose **+ New Projection…**, and
 select **Write a custom extractor, renderer or comparator** › **Custom

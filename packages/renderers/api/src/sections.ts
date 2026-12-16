@@ -6,7 +6,7 @@ import type {SubjectIconName} from '@githubnext/projections-renderer-sdk/protoco
 /**
  * The sections a list of declarations is drawn in, in order, each a titled group led by the subject it holds: the
  * routes an HTTP API serves (`openapi-spec`'s operations and webhooks, `rails-routes`' routes, mounts, scopes and the
- * declarations it couldn't expand, `phoenix-routes`' routes, forwards, pipelines and live sessions), then every other declaration (an OpenAPI document's schemas, parameters and
+ * declarations it couldn't expand, `phoenix-routes`' routes, forwards, pipelines and live sessions, `laravel-routes`' routes and middleware), then every other declaration (an OpenAPI document's schemas, parameters and
  * responses are its components), then the security schemes those routes use.
  */
 export type SectionId = 'routes' | 'declarations' | 'security'
@@ -26,6 +26,7 @@ const routeKinds: ReadonlySet<string> = new Set([
   'forward',
   'pipeline',
   'live_session',
+  'middleware',
   'unresolved',
 ])
 const securityKinds: ReadonlySet<string> = new Set(['security-scheme'])

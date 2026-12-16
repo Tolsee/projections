@@ -1065,6 +1065,13 @@
             "additionalProperties": true,
             "description": "Why the projection's structural rules couldn't be enforced: an invalid rules file, say."
           }
+        },
+        "enforcement": {
+          "type": "object",
+          "required": ["enforcement", "projections"],
+          "properties": {"enforcement": {"type": "string"}, "projections": {"type": "array", "items": {}}},
+          "additionalProperties": true,
+          "description": "What an enforcement job (`POST /api/enforce`) found: how the rules stand overall, and each projection's verification with its problems at their places, or why its rules couldn't be enforced."
         }
       }
     }

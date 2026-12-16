@@ -75,3 +75,42 @@ selected SDK without pinning SDK 8, so CI can exercise either supported format.
 
 Shared input, path and trust rules for native ecosystem extractors are in
 [the extractors overview](../README.md#ecosystem-extractors).
+
+## Extending
+
+The built-in is the default composition of the [`nuget`](../nuget/README.md)
+library's passes (`assets`, `graph`, `limitations`), so a team composes its own
+conventions on top rather than fork it. A pass before `graph` can leave projects
+out (test or sample projects) or add some, from their typed assets
+(`Project::name`, `Project::targets`); a pass after it can draw what the team's
+conventions mean, such as which team owns a package, under ID prefixes of its
+own. The extension is a custom extractor: a small Rust program that runs the
+library's `main` with the default composition and its passes:
+
+```rust
+use projections_extractor_nuget::{PASS_GRAPH, Pass, defaults};
+
+fn main() -> std::process::ExitCode {
+    let shipped = Pass::new("shipped", |dependencies| {
+        dependencies
+            .projects
+            .retain(|project| !project.name().is_ok_and(|name| name.ends_with(".Tests")));
+        Ok(())
+    });
+    projections_extractor_nuget::main(defaults().before(PASS_GRAPH, [shipped]))
+}
+```
+
+The [`nuget` README](../nuget/README.md) describes the core (importing and
+restoring assets, and their typed facts), the passes, the built-in's IDs, and
+the example its extension conformance test runs.
+
+## Tests
+
+`tests/output.rs` pins the extraction (or failure) the built-in writes for each
+fixture and input in `tests/fixtures/goldens`, byte for byte: imported assets
+(versions 3 and 4, projects that share a name, project references, a nested
+project, and assets that fail), and restores with a stand-in `dotnet`, with
+projects skipped. Regenerate them with
+`PROJECTIONS_UPDATE_GOLDEN=1 cargo test -p projections-extractor-nuget-dependencies --test output`.
+`tests/restore.rs` checks what importing and restoring run and read.

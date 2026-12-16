@@ -86,6 +86,18 @@ for how the schema pin advances.
 
 <!-- end generated: inputs -->
 
+## Extending it with your conventions
+
+The built-in is composable: it is composed from the public
+[`agentic-workflows`](../../../packages/extractors/agentic-workflows/README.md)
+library. When your organization has conventions of its own, such as naming the
+team that owns each workflow, flagging a workflow whose network reaches beyond
+your allowlist or a safe output that writes outside your repositories, add them
+as a pass over the workflows the built-in reads. You write this in a small typed
+program, run as a custom extractor, without forking the built-in; it keeps every
+workflow and group the built-in draws, under the same IDs. See
+[Extending](../../../packages/extractors/github-agentic-workflows/README.md#extending).
+
 ## What a comparison shows
 
 The [`agentic-workflows`](../renderers/agentic-workflows.md) renderer displays

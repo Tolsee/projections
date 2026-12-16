@@ -1,0 +1,1 @@
+renderers/graph/scenarios.json: scenario platform: Comparing extractions needs a runner that provides comparisons, such as the projections CLI

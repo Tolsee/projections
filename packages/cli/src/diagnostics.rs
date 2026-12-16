@@ -4,14 +4,17 @@
 //! with `--json`, as a `projections.error` document; the Inspector shows the
 //! same diagnostics.
 
-use crate::runtime::{InvalidDefinition, ProcessFailure, TrustRequired};
+use crate::runtime::{InvalidDefinition, InvalidInput, ProcessFailure, TrustRequired};
 use serde_json::{Value, json};
+
+/// How an error carrying the Engine's diagnostics starts, the diagnostics as JSON after it.
+const ENGINE_REJECTED: &str = "Engine rejected input: ";
 
 /// Engine diagnostics carried by an error (`Engine rejected input: [...]`),
 /// normalized to `{severity, code, path, message, entityId?}`.
 pub fn engine_diagnostics(error: &anyhow::Error) -> Option<Vec<Value>> {
     for cause in error.chain() {
-        let Some(raw) = cause.to_string().strip_prefix("Engine rejected input: ").map(str::to_owned) else {
+        let Some(raw) = cause.to_string().strip_prefix(ENGINE_REJECTED).map(str::to_owned) else {
             continue;
         };
         let Ok(values) = serde_json::from_str::<Vec<Value>>(&raw) else {
@@ -70,6 +73,18 @@ pub fn report(error: &anyhow::Error) -> Value {
             "diagnostics": invalid.diagnostics(),
         });
     }
+    if let Some(invalid) = error.chain().find_map(|cause| cause.downcast_ref::<InvalidInput>()) {
+        let Some(diagnostics) = engine_diagnostics(error) else {
+            return invalid_input(invalid, message, Vec::new());
+        };
+        // The Engine's diagnostics are listed on their own, not again as the JSON they came in.
+        let said: Vec<String> = error
+            .chain()
+            .map(ToString::to_string)
+            .filter(|cause| !cause.starts_with(ENGINE_REJECTED))
+            .collect();
+        return invalid_input(invalid, said.join(": "), diagnostics);
+    }
     if let Some(failure) = error
         .chain()
         .find_map(|cause| cause.downcast_ref::<ProcessFailure>())
@@ -114,6 +129,22 @@ pub fn report(error: &anyhow::Error) -> Value {
         });
     }
     json!({"code": "ERROR", "message": message, "diagnostics": []})
+}
+
+/// The report of a file a command can't use as its input: `INVALID_EXTRACTION` when it is extractor output the Engine
+/// rejected (its diagnostics point into the extraction), else `INVALID_INPUT`.
+fn invalid_input(invalid: &InvalidInput, message: String, diagnostics: Vec<Value>) -> Value {
+    let code = if invalid.is_extractor_output() {
+        "INVALID_EXTRACTION"
+    } else {
+        "INVALID_INPUT"
+    };
+    let hint = if diagnostics.is_empty() {
+        "Pass the file projections show --output wrote, unchanged, or what the projection's extractor wrote to stdout, with -p naming the projection."
+    } else {
+        "Fix what each diagnostic names (path is a JSON pointer into the file), then run again."
+    };
+    json!({"code": code, "message": message, "hint": hint, "diagnostics": diagnostics})
 }
 
 /// A failure report as text for a terminal: the message, then diagnostics,

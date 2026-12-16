@@ -1,0 +1,1 @@
+NuGet target net9.0 has no project framework

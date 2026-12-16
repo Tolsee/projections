@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import {createElement} from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
 import {generatedForm, rowDetails, subjectRows, subjectVariation, useProjection} from '../dist/index.js'
-import {GeneratedList, RegeneratedToggle} from '../dist/ui/index.js'
+import {rowProperties} from '../dist/details.js'
+import {DetailPanel, GeneratedList, RegeneratedToggle} from '../dist/ui/index.js'
 
 const volatile = [
   {collection: 'entities', kinds: ['class'], path: '/data/summary', generated: true, basis: '/data/summaryBasis'},
@@ -102,4 +103,25 @@ test('generated values render with the Generated mark, and the regenerated toggl
     controller.visibleRows.map(item => item.id),
     ['parse'],
   )
+})
+
+test("an unchanged item's properties in a comparison leave out its generated and varied values, which list apart", () => {
+  const names = id => rowProperties(subject, row(id)).fields.map(field => field.key)
+  assert.equal(
+    names('cart').some(key => /summary/u.test(key)),
+    false,
+  )
+  assert.equal(
+    names('parse').some(key => /durationMs/u.test(key)),
+    false,
+  )
+  const Panel = ({id}) => {
+    const controller = useProjection({subject, projection: {id: 'classes', title: 'Classes'}, initialSelectedId: id})
+    return createElement(DetailPanel, {projection: controller})
+  }
+  const cart = renderToStaticMarkup(createElement(Panel, {id: 'cart'}))
+  const [changes = ''] = cart.match(/<section class="ph-detail-changes[\s\S]*?<\/section>/u) ?? []
+  assert.match(changes, /Keeps a cart\./u)
+  assert.equal(cart.match(/Keeps a cart\./gu).length, 1)
+  assert.match(cart, /No changes in this comparison/u)
 })

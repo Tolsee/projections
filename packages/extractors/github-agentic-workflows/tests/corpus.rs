@@ -1,6 +1,6 @@
 //! The lock check against a real gh-aw checkout: every workflow gh-aw's own
 //! repository compiled must read as current. It needs a checkout, so it runs
-//! only when `GH_AW_CHECKOUT` names one (at the release `vendor/gh-aw/vendor.json` pins):
+//! only when `GH_AW_CHECKOUT` names one (at the release `../agentic-workflows/vendor/gh-aw/vendor.json` pins):
 //!
 //! ```sh
 //! git clone --depth 1 --branch v1.3.0 https://github.com/github/gh-aw /tmp/gh-aw

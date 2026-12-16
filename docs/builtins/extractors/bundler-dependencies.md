@@ -83,6 +83,19 @@ the gemspec's dependencies are the `PATH` gem's there.
 
 <!-- end generated: inputs -->
 
+## Extending it with your conventions
+
+The built-in is composable: it is composed from the public
+[`bundler`](../../../packages/extractors/bundler/README.md) library. When your
+gems follow conventions Bundler knows nothing about, such as the private gem
+server you publish your own gems on or which team owns each one, add them as a
+pass after the graph is drawn: it can read the locked spec and source each gem
+comes from. To change what the lockfile says before it is drawn, add a pass
+before. You write this in a small typed program, run as a custom extractor,
+without forking the built-in; it keeps every gem and relationship the built-in
+draws, under the same IDs. See
+[Extending](../../../packages/extractors/bundler-dependencies/README.md#extending).
+
 ## What a comparison shows
 
 - **Added or removed gems**: a new gem with everything it pulls in, or a gem no
@@ -166,10 +179,11 @@ for the reading rules and the extraction model.
 
 ## Build your own
 
-Consider a custom extractor when you need what the lockfile doesn't say: Gemfile
-groups, evaluating the Gemfile for one platform, or the gems a Rails engine
-loads at boot. To draw the same graph differently, keep this extractor and write
-a custom renderer.
+To add your conventions to this graph, extend the built-in (see
+[above](#extending-it-with-your-conventions)). Consider a custom extractor of
+your own when you need what the lockfile doesn't say: Gemfile groups, evaluating
+the Gemfile for one platform, or the gems a Rails engine loads at boot. To draw
+the same graph differently, keep this extractor and write a custom renderer.
 
 [Write your first extractor](../../guides/first-extractor.md) walks through a
 complete example, and

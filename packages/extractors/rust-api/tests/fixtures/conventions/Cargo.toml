@@ -1,0 +1,12 @@
+# A queue client whose team marks API that may still change with an "**Unstable:**" doc comment; rust-api's
+# conformance test hides it. Its rustdoc JSON, from nightly-2026-09-17, is ../conventions.json.
+[package]
+name = "queue-client"
+version = "0.3.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[workspace]

@@ -1,0 +1,163 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "location": "https://github.com/apple/swift-collections.git",
+        "requirement": "1.1.0..<2.0.0",
+        "revision": "88754449ab766a739610b660e117762115fabc9c",
+        "source": "repository",
+        "version": "1.7.6"
+      },
+      "id": "swiftpm:package:swift-collections",
+      "kind": "external-package",
+      "label": "swift-collections"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "location": "https://github.com/apple/swift-log.git",
+        "revision": "c7413d967b97aae67c46452bf7645bdb7b200e8e",
+        "source": "repository",
+        "transitive": true,
+        "version": "1.17.2"
+      },
+      "id": "swiftpm:package:swift-log",
+      "kind": "external-package",
+      "label": "swift-log"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "location": "Packages/Telemetry",
+        "source": "local"
+      },
+      "id": "swiftpm:package:telemetry",
+      "kind": "external-package",
+      "label": "telemetry"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "configuration": "Release",
+        "module": "Harbor",
+        "project": "Harbor.xcodeproj",
+        "sdk": "macosx",
+        "type": "application"
+      },
+      "id": "xcode:Harbor.xcodeproj:target:Harbor",
+      "kind": "target",
+      "label": "Harbor"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "configuration": "Release",
+        "module": "Harbor_Widgets",
+        "project": "Harbor.xcodeproj",
+        "sdk": "macosx",
+        "type": "framework"
+      },
+      "id": "xcode:Harbor.xcodeproj:target:Harbor%20Widgets",
+      "kind": "target",
+      "label": "Harbor Widgets"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "configuration": "Release",
+        "module": "HarborKit",
+        "project": "Harbor.xcodeproj",
+        "sdk": "macosx",
+        "type": "framework"
+      },
+      "id": "xcode:Harbor.xcodeproj:target:HarborKit",
+      "kind": "target",
+      "label": "HarborKit"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "configuration": "Release",
+        "module": "HarborTests",
+        "project": "Harbor.xcodeproj",
+        "sdk": "macosx",
+        "type": "bundle.unit-test"
+      },
+      "id": "xcode:Harbor.xcodeproj:target:HarborTests",
+      "kind": "target",
+      "label": "HarborTests"
+    }
+  ],
+  "metadata": {
+    "missingSources": [],
+    "projects": [
+      {
+        "objectVersion": "77",
+        "path": "Harbor.xcodeproj",
+        "resolved": "Harbor.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+      }
+    ],
+    "unreadSources": [],
+    "unresolved": [],
+    "unresolvedModules": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "product": "Telemetry"
+      },
+      "from": "xcode:Harbor.xcodeproj:target:Harbor",
+      "id": "depends-on:xcode%3AHarbor.xcodeproj%3Atarget%3AHarbor:swiftpm%3Apackage%3Atelemetry:Telemetry",
+      "kind": "depends-on",
+      "to": "swiftpm:package:telemetry"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "explicit": false,
+        "linked": true
+      },
+      "from": "xcode:Harbor.xcodeproj:target:Harbor",
+      "id": "depends-on:xcode%3AHarbor.xcodeproj%3Atarget%3AHarbor:xcode%3AHarbor.xcodeproj%3Atarget%3AHarbor%2520Widgets",
+      "kind": "depends-on",
+      "to": "xcode:Harbor.xcodeproj:target:Harbor%20Widgets"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "explicit": true,
+        "linked": true
+      },
+      "from": "xcode:Harbor.xcodeproj:target:Harbor",
+      "id": "depends-on:xcode%3AHarbor.xcodeproj%3Atarget%3AHarbor:xcode%3AHarbor.xcodeproj%3Atarget%3AHarborKit",
+      "kind": "depends-on",
+      "to": "xcode:Harbor.xcodeproj:target:HarborKit"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "product": "OrderedCollections"
+      },
+      "from": "xcode:Harbor.xcodeproj:target:HarborKit",
+      "id": "depends-on:xcode%3AHarbor.xcodeproj%3Atarget%3AHarborKit:swiftpm%3Apackage%3Aswift-collections:OrderedCollections",
+      "kind": "depends-on",
+      "to": "swiftpm:package:swift-collections"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "explicit": true,
+        "linked": false
+      },
+      "from": "xcode:Harbor.xcodeproj:target:HarborTests",
+      "id": "depends-on:xcode%3AHarbor.xcodeproj%3Atarget%3AHarborTests:xcode%3AHarbor.xcodeproj%3Atarget%3AHarbor",
+      "kind": "depends-on",
+      "to": "xcode:Harbor.xcodeproj:target:Harbor"
+    }
+  ],
+  "schema": "graph/v0"
+}

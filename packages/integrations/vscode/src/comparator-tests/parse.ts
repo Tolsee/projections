@@ -13,10 +13,13 @@ import {
 } from './wire.ts'
 import {refusedRunQuoted} from '../constants.ts'
 
-/** `GET /api/comparator-tests`' body: its files, dropping malformed entries. */
-export function parseListing(body: unknown): ListedFile[] {
+/** What each kind of test file holds, in words. */
+const testsNames: Record<ListedFile['kind'], string> = {comparator: 'comparator tests', rules: 'rule tests'}
+
+/** `GET /api/comparator-tests`' (or, as `rules`, `GET /api/rule-tests`') body: its files, dropping malformed entries. */
+export function parseListing(body: unknown, kind: ListedFile['kind'] = 'comparator'): ListedFile[] {
   const files = record(body)?.files
-  if (!Array.isArray(files)) throw new TypeError('The backend listed comparator tests in an unexpected shape')
+  if (!Array.isArray(files)) throw new TypeError(`The backend listed ${testsNames[kind]} in an unexpected shape`)
   return files.flatMap(entry => {
     const file = record(entry)
     if (!file || !repositoryPath(file.path)) return []
@@ -30,7 +33,8 @@ export function parseListing(body: unknown): ListedFile[] {
     return [
       {
         path: file.path,
-        comparator: text(file.comparator) ?? '',
+        kind,
+        comparator: text(kind === 'rules' ? file.rules : file.comparator) ?? '',
         projections: strings(file.projections),
         cases,
         diagnostics: diagnostics(file.diagnostics),
@@ -59,7 +63,31 @@ function failures(value: unknown): CaseFailure[] {
   })
 }
 
-/** `POST /api/comparator-tests/run`'s body: one result per file and projection. */
+/** `GET /api/rule-tests`' every projection's rules file, tested or not, by projection. */
+export function parseRulesFiles(body: unknown): Map<string, string> {
+  const listed = record(body)?.rules
+  const found = new Map<string, string>()
+  for (const entry of Array.isArray(listed) ? listed : []) {
+    const item = record(entry)
+    const projection = text(item?.projection)
+    if (item && projection && repositoryPath(item.path)) found.set(projection, item.path)
+  }
+  return found
+}
+
+/** A rule tests run's rule coverage problems (`{rule, problems, location}`), one diagnostic per problem. */
+function coverage(value: unknown) {
+  if (!Array.isArray(value)) return []
+  return value.flatMap(entry => {
+    const item = record(entry)
+    const rule = text(item?.rule)
+    if (!item || !rule) return []
+    const where = location(item.location)
+    return strings(item.problems).map(problem => ({message: `${rule}: ${problem}`, ...(where ? {location: where} : {})}))
+  })
+}
+
+/** `POST /api/comparator-tests/run`'s (or `POST /api/rule-tests/run`'s) body: one result per file and projection. */
 export function parseResults(body: unknown): FileResult[] {
   const results = record(body)?.results
   if (!Array.isArray(results)) throw new TypeError('The backend reported comparator test results in an unexpected shape')
@@ -92,6 +120,7 @@ export function parseResults(body: unknown): FileResult[] {
         cases,
         written: strings(result.written),
         diagnostics: diagnostics(result.diagnostics),
+        coverage: coverage(result.coverage),
       },
     ]
   })

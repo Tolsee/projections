@@ -1,0 +1,772 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "4.16.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "id": "package:anyio",
+      "kind": "package",
+      "label": "anyio"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "2026.11.20"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "id": "package:certifi",
+      "kind": "package",
+      "label": "certifi"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "8.5.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "id": "package:click",
+      "kind": "package",
+      "label": "click"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "0.4.6"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "id": "package:colorama",
+      "kind": "package",
+      "label": "colorama"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "1.3.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "id": "package:exceptiongroup",
+      "kind": "package",
+      "label": "exceptiongroup"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "0.16.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "id": "package:h11",
+      "kind": "package",
+      "label": "h11"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "1.0.9"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "id": "package:httpcore",
+      "kind": "package",
+      "label": "httpcore"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "0.29.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "id": "package:httpx",
+      "kind": "package",
+      "label": "httpx"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "3.20"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "id": "package:idna",
+      "kind": "package",
+      "label": "idna"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "2.3.1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "id": "package:iniconfig",
+      "kind": "package",
+      "label": "iniconfig"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "26.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "id": "package:packaging",
+      "kind": "package",
+      "label": "packaging"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "1.7.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "id": "package:pluggy",
+      "kind": "package",
+      "label": "pluggy"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "3.3.9"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "id": "package:psycopg",
+      "kind": "package",
+      "label": "psycopg"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "2.21.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "id": "package:pygments",
+      "kind": "package",
+      "label": "pygments"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "8.4.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "id": "package:pytest",
+      "kind": "package",
+      "label": "pytest"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "1.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "id": "package:socksio",
+      "kind": "package",
+      "label": "socksio"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "2.5.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "id": "package:tomli",
+      "kind": "package",
+      "label": "tomli"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "4.16.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "id": "package:typing-extensions",
+      "kind": "package",
+      "label": "typing-extensions"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "2026.6"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "id": "package:tzdata",
+      "kind": "package",
+      "label": "tzdata"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "path": ".",
+        "requiresPython": "^3.10",
+        "version": "2.1.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "poetry/pyproject.toml"
+        }
+      ],
+      "id": "project:ledger",
+      "kind": "project",
+      "label": "ledger"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "Every extra and dependency group a project declares is included; a package's extras are followed only where a dependency in the graph requests them.",
+      "Environment markers are recorded on relationships as `marker` but not evaluated: the graph covers every platform and Python version at once."
+    ],
+    "lockfile": "poetry/poetry.lock",
+    "lockfileVersion": "2.1",
+    "manager": "poetry",
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "8.5.1",
+        "type": "dependencies",
+        "version": "^8.1"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "poetry/pyproject.toml"
+        }
+      ],
+      "from": "project:ledger",
+      "id": "dependency:[\"ledger\",\"dependencies\",\"click\"]",
+      "kind": "dependencies",
+      "label": "^8.1",
+      "to": "package:click"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "extras": [
+          "socks"
+        ],
+        "resolved": "0.29.0",
+        "type": "dependencies",
+        "version": ">=0.27"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "poetry/pyproject.toml"
+        }
+      ],
+      "from": "project:ledger",
+      "id": "dependency:[\"ledger\",\"dependencies\",\"httpx\"]",
+      "kind": "dependencies",
+      "label": ">=0.27",
+      "to": "package:httpx"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "group": "test",
+        "resolved": "8.4.2",
+        "type": "devDependencies",
+        "version": "^8"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "poetry/pyproject.toml"
+        }
+      ],
+      "from": "project:ledger",
+      "id": "dependency:[\"ledger\",\"devDependencies\",\"test\",\"pytest\"]",
+      "kind": "devDependencies",
+      "label": "^8",
+      "to": "package:pytest"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "extra": "postgres",
+        "resolved": "3.3.9",
+        "type": "optionalDependencies",
+        "version": "^3.2"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "poetry/pyproject.toml"
+        }
+      ],
+      "from": "project:ledger",
+      "id": "dependency:[\"ledger\",\"optionalDependencies\",\"postgres\",\"psycopg\"]",
+      "kind": "optionalDependencies",
+      "label": "^3.2",
+      "to": "package:psycopg"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "marker": "python_version < \"3.11\"",
+        "type": "dependencies",
+        "version": ">=1.0.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "from": "package:anyio",
+      "id": "dependency:[\"package:anyio\",\"dependencies\",\"exceptiongroup\"]",
+      "kind": "dependencies",
+      "label": ">=1.0.2",
+      "to": "package:exceptiongroup"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": ">=2.8"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "from": "package:anyio",
+      "id": "dependency:[\"package:anyio\",\"dependencies\",\"idna\"]",
+      "kind": "dependencies",
+      "label": ">=2.8",
+      "to": "package:idna"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "marker": "python_version < \"3.15\"",
+        "type": "dependencies",
+        "version": ">=4.16.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "from": "package:anyio",
+      "id": "dependency:[\"package:anyio\",\"dependencies\",\"typing-extensions\"]",
+      "kind": "dependencies",
+      "label": ">=4.16.0",
+      "to": "package:typing-extensions"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "marker": "python_version < \"3.13\"",
+        "type": "dependencies",
+        "version": ">=4.6.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "from": "package:exceptiongroup",
+      "id": "dependency:[\"package:exceptiongroup\",\"dependencies\",\"typing-extensions\"]",
+      "kind": "dependencies",
+      "label": ">=4.6.0",
+      "to": "package:typing-extensions"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": "*"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "from": "package:httpcore",
+      "id": "dependency:[\"package:httpcore\",\"dependencies\",\"certifi\"]",
+      "kind": "dependencies",
+      "label": "*",
+      "to": "package:certifi"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": ">=0.16"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "from": "package:httpcore",
+      "id": "dependency:[\"package:httpcore\",\"dependencies\",\"h11\"]",
+      "kind": "dependencies",
+      "label": ">=0.16",
+      "to": "package:h11"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": "*"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "from": "package:httpx",
+      "id": "dependency:[\"package:httpx\",\"dependencies\",\"anyio\"]",
+      "kind": "dependencies",
+      "label": "*",
+      "to": "package:anyio"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": "*"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "from": "package:httpx",
+      "id": "dependency:[\"package:httpx\",\"dependencies\",\"certifi\"]",
+      "kind": "dependencies",
+      "label": "*",
+      "to": "package:certifi"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": "==1.*"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "from": "package:httpx",
+      "id": "dependency:[\"package:httpx\",\"dependencies\",\"httpcore\"]",
+      "kind": "dependencies",
+      "label": "==1.*",
+      "to": "package:httpcore"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": "*"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "from": "package:httpx",
+      "id": "dependency:[\"package:httpx\",\"dependencies\",\"idna\"]",
+      "kind": "dependencies",
+      "label": "*",
+      "to": "package:idna"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "extra": "socks",
+        "marker": "extra == \"socks\"",
+        "type": "optionalDependencies",
+        "version": "==1.*"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "from": "package:httpx",
+      "id": "dependency:[\"package:httpx\",\"optionalDependencies\",\"socks\",\"socksio\"]",
+      "kind": "optionalDependencies",
+      "label": "==1.*",
+      "to": "package:socksio"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "marker": "python_version < \"3.13\"",
+        "type": "dependencies",
+        "version": ">=4.6"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "from": "package:psycopg",
+      "id": "dependency:[\"package:psycopg\",\"dependencies\",\"typing-extensions\"]",
+      "kind": "dependencies",
+      "label": ">=4.6",
+      "to": "package:typing-extensions"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "marker": "sys_platform == \"win32\"",
+        "type": "dependencies",
+        "version": "*"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "from": "package:psycopg",
+      "id": "dependency:[\"package:psycopg\",\"dependencies\",\"tzdata\"]",
+      "kind": "dependencies",
+      "label": "*",
+      "to": "package:tzdata"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "marker": "sys_platform == \"win32\"",
+        "type": "dependencies",
+        "version": ">=0.4"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "from": "package:pytest",
+      "id": "dependency:[\"package:pytest\",\"dependencies\",\"colorama\"]",
+      "kind": "dependencies",
+      "label": ">=0.4",
+      "to": "package:colorama"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "marker": "python_version < \"3.11\"",
+        "type": "dependencies",
+        "version": ">=1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "from": "package:pytest",
+      "id": "dependency:[\"package:pytest\",\"dependencies\",\"exceptiongroup\"]",
+      "kind": "dependencies",
+      "label": ">=1",
+      "to": "package:exceptiongroup"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": ">=1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "from": "package:pytest",
+      "id": "dependency:[\"package:pytest\",\"dependencies\",\"iniconfig\"]",
+      "kind": "dependencies",
+      "label": ">=1",
+      "to": "package:iniconfig"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": ">=20"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "from": "package:pytest",
+      "id": "dependency:[\"package:pytest\",\"dependencies\",\"packaging\"]",
+      "kind": "dependencies",
+      "label": ">=20",
+      "to": "package:packaging"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": ">=1.5,<2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "from": "package:pytest",
+      "id": "dependency:[\"package:pytest\",\"dependencies\",\"pluggy\"]",
+      "kind": "dependencies",
+      "label": ">=1.5,<2",
+      "to": "package:pluggy"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": ">=2.7.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "from": "package:pytest",
+      "id": "dependency:[\"package:pytest\",\"dependencies\",\"pygments\"]",
+      "kind": "dependencies",
+      "label": ">=2.7.2",
+      "to": "package:pygments"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "marker": "python_version < \"3.11\"",
+        "type": "dependencies",
+        "version": ">=1"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "poetry/poetry.lock"
+        }
+      ],
+      "from": "package:pytest",
+      "id": "dependency:[\"package:pytest\",\"dependencies\",\"tomli\"]",
+      "kind": "dependencies",
+      "label": ">=1",
+      "to": "package:tomli"
+    }
+  ],
+  "schema": "graph/v0"
+}

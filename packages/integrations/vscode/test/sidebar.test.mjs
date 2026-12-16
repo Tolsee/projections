@@ -253,6 +253,7 @@ test('the Testing view: a projection with its checks and its comparator cases at
   const files = [
     {
       path: 'tools/first.comparator.test.yaml',
+      kind: 'comparator',
       comparator: 'tools/first.comparator.yaml',
       projections: ['packages'],
       cases: [
@@ -271,6 +272,7 @@ test('the Testing view: a projection with its checks and its comparator cases at
     },
     {
       path: 'other.comparator.test.yaml',
+      kind: 'comparator',
       comparator: 'other.comparator.yaml',
       projections: [],
       cases: [{id: 'x', name: 'x'}],
@@ -331,6 +333,66 @@ test('the Testing view: a projection with its checks and its comparator cases at
     after[1].children.map(node => node.check),
     [...defaultChecks, 'comparator-tests'],
   )
+})
+
+test("the Testing view: a projection's Rules check at its rules file, and its rule tests' cases with their coverage check", () => {
+  const tests = '.github/projections/deps/rules.test.yaml'
+  const rules = '.github/projections/deps/rules.yaml'
+  const files = [
+    {
+      path: tests,
+      kind: 'rules',
+      comparator: rules,
+      projections: ['deps'],
+      cases: [
+        {id: 'the UI on the database', name: 'the UI on the database', location: {path: tests, line: 4, column: 11}},
+        {id: 'through the API', name: 'through the API', location: {path: tests, line: 16, column: 11}},
+      ],
+      diagnostics: [],
+    },
+  ]
+  const projections = [
+    {id: 'deps', title: 'Dependencies'},
+    {id: 'untested', title: 'Untested'},
+    {id: 'plain', title: 'Plain'},
+  ]
+  const ruleFiles = new Map([
+    ['deps', rules],
+    ['untested', '.github/projections/untested/rules.yaml'],
+  ])
+  // The rule tests' step stands for its cases; the rules' step is the Rules check.
+  const reported = new Map([
+    ['deps', ['definition', 'rule-tests', 'rules']],
+    // Its rules file since removed: the steps its last run reported go with it.
+    ['plain', ['definition', 'rule-tests', 'rules']],
+  ])
+  const tree = testTree({projections, files, rules: ruleFiles, reported})
+  const brief = node => [node.id, node.label, node.path ?? null, node.line ?? null]
+  assert.deepEqual(tree[0].children.map(brief), [
+    ...defaultChecks.map(id => [`check:${id}`, tree[0].children.find(node => node.check === id).label, null, null]),
+    ['check:rules', 'Rules', rules, 1],
+    [`case:${tests}#the UI on the database`, 'the UI on the database', tests, 4],
+    [`case:${tests}#through the API`, 'through the API', tests, 16],
+    [`coverage:${tests}`, 'Every rule fires and has a conforming witness', tests, null],
+  ])
+  // A rules file without tests still lists its Rules check; a projection without rules has none, whatever it reported.
+  assert.deepEqual(
+    tree[1].children.map(node => node.check),
+    [...defaultChecks, 'rules'],
+  )
+  assert.deepEqual(
+    tree[2].children.map(node => node.check),
+    defaultChecks,
+  )
+  // A rule tests file belongs to its projection, never an item of its own.
+  assert.equal(tree.length, 3)
+  // One that doesn't parse lists no cases, but keeps its coverage check, which shows why on a run, in place of the step.
+  const broken = testTree({projections, files: [{...files[0], cases: []}], rules: ruleFiles, reported})
+  assert.deepEqual(broken[0].children.slice(-2).map(brief), [
+    ['check:rules', 'Rules', rules, 1],
+    [`coverage:${tests}`, 'Every rule fires and has a conforming witness', tests, null],
+  ])
+  assert.ok(!broken[0].children.some(node => node.check === 'rule-tests'))
 })
 
 test("a check run's steps as each item's outcome: renderer steps merge, warnings pass, unreported ones skip", () => {

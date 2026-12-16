@@ -1,0 +1,3 @@
+#!/usr/bin/env php
+<?php
+// Synthetic fixture: the console entry point Laravel applications have.

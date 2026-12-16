@@ -247,6 +247,15 @@ fn a_failing_case_says_what_the_rule_found_instead() {
     );
     assert_eq!(failures(4), json!(["tags: expected 3 selected, got 1"]));
     assert_eq!(failures(5), json!([]));
+    // What each expected rule found, beside the failures, for a host to show as a diff with the expectation.
+    assert_eq!(
+        report["cases"][0]["found"],
+        json!({"tags": {"outcome": "violation", "selected": 1, "violations": [{"entity": "s1", "field": "data.tags", "value": "legacy"}]}})
+    );
+    assert_eq!(
+        report["cases"][4]["found"],
+        json!({"tags": {"outcome": "pass", "selected": 1, "violations": []}})
+    );
     assert_eq!(report["cases"][5]["ok"], true);
     assert_eq!(rule(&report, "tags")["fires"], true);
     assert_eq!(rule(&report, "tags")["witnessed"], true);

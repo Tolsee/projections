@@ -18,8 +18,9 @@ function leaves(state: TestState, request: vscode.TestRunRequest): vscode.TestIt
 }
 
 /**
- * The request's checks (by projection) and comparator cases (by file and projection). The projections it includes run
- * whole: each of their checks reports, those a run adds too. Updating snapshots runs no checks.
+ * The request's checks (by projection) and test cases (by file and projection: comparator or rule tests, a rule
+ * tests file's coverage check with its cases). The projections it includes run whole: each of their checks reports,
+ * those a run adds too. Updating snapshots runs no checks.
  */
 export function plan(state: TestState, request: vscode.TestRunRequest, update: boolean): {checks: Checks[]; cases: Cases[]} {
   const checks = new Map<string, Checks>()
@@ -39,7 +40,7 @@ export function plan(state: TestState, request: vscode.TestRunRequest, update: b
       const entry = checks.get(key) ?? {folder, projection: node.projection, whole: whole.has(key), items: []}
       entry.items.push(item)
       checks.set(key, entry)
-    } else if (node.kind === 'case' && node.path) {
+    } else if ((node.kind === 'case' || node.kind === 'coverage') && node.path) {
       const key = `${folder.uri.toString()}|${node.projection ?? ''}|${node.path}`
       const entry = cases.get(key) ?? {folder, ...(node.projection ? {projection: node.projection} : {}), path: node.path, items: []}
       entry.items.push(item)

@@ -1,5 +1,12 @@
 import * as vscode from 'vscode'
-import {comparatorTestsPath, definitionFile as findDefinition, environmentPath, type LayoutReader} from './definition-layout.js'
+import {
+  comparatorTestsPath,
+  definitionFile as findDefinition,
+  environmentPath,
+  ruleTestsPaths,
+  rulesPathCandidates,
+  type LayoutReader,
+} from './definition-layout.js'
 import {definitionModel, flattenSources, type DefinitionNode, type ScenariosFile, type SourceItem} from './configuration-model.js'
 import {sourceParts} from './definition.js'
 import {parseScenarios, scenariosFor} from './develop-model.js'
@@ -111,7 +118,7 @@ export class ProjectionSources {
   /**
    * What is behind a projection, as one model (`definitionModel`): the Definition view shows it and Go to Source…
    * flattens it (`sourceItems`). Its definition file, parts, the comparator's tests, a custom renderer's source entry,
-   * the renderer's scenarios and the environment, those that exist.
+   * the renderer's scenarios, its structural rules and their tests, and the environment, those that exist.
    */
   async nodes(folder: vscode.WorkspaceFolder, id: string): Promise<DefinitionNode[]> {
     const model = this.sidebar.model(folder)
@@ -149,11 +156,27 @@ export class ProjectionSources {
     }
     const environmentFile = file ? environmentPath(relative(file)) : undefined
     const environment = environmentFile === undefined ? undefined : at(environmentFile)
+    let rules: string | undefined
+    for (const candidate of file ? rulesPathCandidates(relative(file)) : []) {
+      if (await exists(at(candidate))) {
+        rules = candidate
+        break
+      }
+    }
+    let ruleTests: string | undefined
+    for (const candidate of rules === undefined ? [] : ruleTestsPaths(rules)) {
+      if (await exists(at(candidate))) {
+        ruleTests = candidate
+        break
+      }
+    }
     return definitionModel({
       ...(file ? {definition: relative(file)} : {}),
       parts,
       ...(tests && tests !== comparator && (await exists(at(tests))) ? {comparatorTests: tests} : {}),
       ...(rendererSource ? {rendererSource} : {}),
+      ...(rules ? {rules} : {}),
+      ...(ruleTests ? {ruleTests} : {}),
       ...(definition ? {scenarios: await rendererScenarios(folder, definition)} : {}),
       ...(environment && (await exists(environment)) ? {environment: relative(environment)} : {}),
     })

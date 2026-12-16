@@ -1,0 +1,631 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "repro",
+        "path": ".",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 2
+          },
+          "source": "package.json"
+        }
+      ],
+      "id": "workspace-root",
+      "kind": "package",
+      "label": "repro"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "@repro/a",
+        "path": "packages/a",
+        "version": "1.0.0",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/a/package.json"
+        }
+      ],
+      "id": "workspace:./packages/a",
+      "kind": "package",
+      "label": "@repro/a"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "@repro/b",
+        "path": "packages/b",
+        "version": "1.0.0",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 2
+          },
+          "source": "packages/b/package.json"
+        }
+      ],
+      "id": "workspace:./packages/b",
+      "kind": "package",
+      "label": "@repro/b"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "@repro/c",
+        "path": "packages/c",
+        "version": "1.0.0",
+        "workspaceMember": true
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 2
+          },
+          "source": "packages/c/package.json"
+        }
+      ],
+      "id": "workspace:./packages/c",
+      "kind": "package",
+      "label": "@repro/c"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "integrity": {
+          "algorithm": "sha512",
+          "fingerprint": "cf4b961ffff2ba27"
+        },
+        "name": "is-buffer",
+        "source": {
+          "host": "https://registry.npmjs.org",
+          "kind": "registry"
+        },
+        "version": "1.1.5"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "bun.lock"
+        }
+      ],
+      "id": "package:is-buffer",
+      "kind": "external-package",
+      "label": "is-buffer"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "integrity": {
+          "algorithm": "sha512",
+          "fingerprint": "d863ad1614e9c63d"
+        },
+        "name": "is-even",
+        "source": {
+          "host": "https://registry.npmjs.org",
+          "kind": "registry"
+        },
+        "version": "1.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "bun.lock"
+        }
+      ],
+      "id": "package:is-even",
+      "kind": "external-package",
+      "label": "is-even"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "integrity": {
+          "algorithm": "sha512",
+          "fingerprint": "f2872f295505bdd6"
+        },
+        "name": "is-number",
+        "source": {
+          "host": "https://registry.npmjs.org",
+          "kind": "registry"
+        },
+        "version": "3.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "bun.lock"
+        }
+      ],
+      "id": "package:is-number",
+      "kind": "external-package",
+      "label": "is-number"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "integrity": {
+          "algorithm": "sha512",
+          "fingerprint": "135a77817ddd36f3"
+        },
+        "name": "is-number",
+        "source": {
+          "host": "https://registry.npmjs.org",
+          "kind": "registry"
+        },
+        "version": "6.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "bun.lock"
+        }
+      ],
+      "id": "package:is-number@6",
+      "kind": "external-package",
+      "label": "is-number"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "integrity": {
+          "algorithm": "sha512",
+          "fingerprint": "bac3073daad13e58"
+        },
+        "name": "is-number",
+        "source": {
+          "host": "https://registry.npmjs.org",
+          "kind": "registry"
+        },
+        "version": "7.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "bun.lock"
+        }
+      ],
+      "id": "package:is-number@7",
+      "kind": "external-package",
+      "label": "is-number"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "integrity": {
+          "algorithm": "sha512",
+          "fingerprint": "0cc5837e7e2e6227"
+        },
+        "name": "is-odd",
+        "source": {
+          "host": "https://registry.npmjs.org",
+          "kind": "registry"
+        },
+        "version": "0.1.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "bun.lock"
+        }
+      ],
+      "id": "package:is-odd",
+      "kind": "external-package",
+      "label": "is-odd"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "integrity": {
+          "algorithm": "sha512",
+          "fingerprint": "a64c4db42a8fd2d1"
+        },
+        "name": "isobject",
+        "source": {
+          "host": "https://github.com",
+          "kind": "git"
+        },
+        "version": "github:jonschlinkert/isobject#4b84330"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "bun.lock"
+        }
+      ],
+      "id": "package:isobject",
+      "kind": "external-package",
+      "label": "isobject"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "integrity": {
+          "algorithm": "sha512",
+          "fingerprint": "0339a73ae95b0b31"
+        },
+        "name": "kind-of",
+        "source": {
+          "host": "https://registry.npmjs.org",
+          "kind": "registry"
+        },
+        "version": "3.2.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "bun.lock"
+        }
+      ],
+      "id": "package:kind-of",
+      "kind": "external-package",
+      "label": "kind-of"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "integrity": {
+          "algorithm": "sha512",
+          "fingerprint": "684c85c1f05979a7"
+        },
+        "name": "use-sync-external-store",
+        "source": {
+          "host": "https://registry.npmjs.org",
+          "kind": "registry"
+        },
+        "version": "1.2.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "bun.lock"
+        }
+      ],
+      "id": "package:use-sync-external-store",
+      "kind": "external-package",
+      "label": "use-sync-external-store"
+    }
+  ],
+  "metadata": {
+    "lockfile": "bun.lock",
+    "lockfileVersion": "1",
+    "packageManager": "bun",
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "alias": "my-a",
+        "resolved": "1.0.0",
+        "type": "dependencies",
+        "version": "workspace:@repro/a@*"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 8
+          },
+          "source": "package.json"
+        }
+      ],
+      "from": "workspace-root",
+      "id": "dependency:[\".\",\"dependencies\",\"my-a\"]",
+      "kind": "dependencies",
+      "label": "workspace:@repro/a@*",
+      "to": "workspace:./packages/a"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "1.0.0",
+        "type": "dependencies",
+        "version": "1.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/a/package.json"
+        }
+      ],
+      "from": "workspace:./packages/a",
+      "id": "dependency:[\"./packages/a\",\"dependencies\",\"is-even\"]",
+      "kind": "dependencies",
+      "label": "1.0.0",
+      "to": "package:is-even"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "7.0.0",
+        "type": "dependencies",
+        "version": "7.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 1
+          },
+          "source": "packages/a/package.json"
+        }
+      ],
+      "from": "workspace:./packages/a",
+      "id": "dependency:[\"./packages/a\",\"dependencies\",\"is-number\"]",
+      "kind": "dependencies",
+      "label": "7.0.0",
+      "to": "package:is-number@7"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "1.0.0",
+        "type": "dependencies",
+        "version": "workspace:*"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 5
+          },
+          "source": "packages/b/package.json"
+        }
+      ],
+      "from": "workspace:./packages/b",
+      "id": "dependency:[\"./packages/b\",\"dependencies\",\"@repro/a\"]",
+      "kind": "dependencies",
+      "label": "workspace:*",
+      "to": "workspace:./packages/a"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "alias": "a-alias",
+        "resolved": "1.0.0",
+        "type": "dependencies",
+        "version": "workspace:@repro/a@^1.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 7
+          },
+          "source": "packages/b/package.json"
+        }
+      ],
+      "from": "workspace:./packages/b",
+      "id": "dependency:[\"./packages/b\",\"dependencies\",\"a-alias\"]",
+      "kind": "dependencies",
+      "label": "workspace:@repro/a@^1.0.0",
+      "to": "workspace:./packages/a"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "github:jonschlinkert/isobject#4b84330",
+        "type": "dependencies",
+        "version": "github:jonschlinkert/isobject#3.0.1"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 8
+          },
+          "source": "packages/b/package.json"
+        }
+      ],
+      "from": "workspace:./packages/b",
+      "id": "dependency:[\"./packages/b\",\"dependencies\",\"git-isobject\"]",
+      "kind": "dependencies",
+      "label": "github:jonschlinkert/isobject#3.0.1",
+      "to": "package:isobject"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "alias": "old-number",
+        "resolved": "6.0.0",
+        "type": "dependencies",
+        "version": "npm:is-number@^6.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 6
+          },
+          "source": "packages/b/package.json"
+        }
+      ],
+      "from": "workspace:./packages/b",
+      "id": "dependency:[\"./packages/b\",\"dependencies\",\"old-number\"]",
+      "kind": "dependencies",
+      "label": "npm:is-number@^6.0.0",
+      "to": "package:is-number@6"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "7.0.0",
+        "type": "peerDependencies",
+        "version": "*"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 11
+          },
+          "source": "packages/b/package.json"
+        }
+      ],
+      "from": "workspace:./packages/b",
+      "id": "dependency:[\"./packages/b\",\"peerDependencies\",\"is-number\"]",
+      "kind": "peerDependencies",
+      "label": "*",
+      "to": "package:is-number@7"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "1.0.0",
+        "type": "dependencies",
+        "version": "workspace:^"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 5
+          },
+          "source": "packages/c/package.json"
+        }
+      ],
+      "from": "workspace:./packages/c",
+      "id": "dependency:[\"./packages/c\",\"dependencies\",\"@repro/b\"]",
+      "kind": "dependencies",
+      "label": "workspace:^",
+      "to": "workspace:./packages/b"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "3.2.2",
+        "type": "dependencies",
+        "version": "^3.2.2"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 6
+          },
+          "source": "packages/c/package.json"
+        }
+      ],
+      "from": "workspace:./packages/c",
+      "id": "dependency:[\"./packages/c\",\"dependencies\",\"kind-of\"]",
+      "kind": "dependencies",
+      "label": "^3.2.2",
+      "to": "package:kind-of"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "resolved": "1.2.0",
+        "type": "dependencies",
+        "version": "1.2.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 7
+          },
+          "source": "packages/c/package.json"
+        }
+      ],
+      "from": "workspace:./packages/c",
+      "id": "dependency:[\"./packages/c\",\"dependencies\",\"use-sync-external-store\"]",
+      "kind": "dependencies",
+      "label": "1.2.0",
+      "to": "package:use-sync-external-store"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": "^0.1.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "bun.lock"
+        }
+      ],
+      "from": "package:is-even",
+      "id": "dependency:[\"package:is-even\",\"dependencies\",\"is-odd\"]",
+      "kind": "dependencies",
+      "label": "^0.1.2",
+      "to": "package:is-odd"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": "^3.0.2"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "bun.lock"
+        }
+      ],
+      "from": "package:is-number",
+      "id": "dependency:[\"package:is-number\",\"dependencies\",\"kind-of\"]",
+      "kind": "dependencies",
+      "label": "^3.0.2",
+      "to": "package:kind-of"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": "^3.0.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "bun.lock"
+        }
+      ],
+      "from": "package:is-odd",
+      "id": "dependency:[\"package:is-odd\",\"dependencies\",\"is-number\"]",
+      "kind": "dependencies",
+      "label": "^3.0.0",
+      "to": "package:is-number"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "type": "dependencies",
+        "version": "^1.1.5"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "source": "bun.lock"
+        }
+      ],
+      "from": "package:kind-of",
+      "id": "dependency:[\"package:kind-of\",\"dependencies\",\"is-buffer\"]",
+      "kind": "dependencies",
+      "label": "^1.1.5",
+      "to": "package:is-buffer"
+    }
+  ],
+  "schema": "graph/v0"
+}

@@ -1,0 +1,116 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "module",
+          "term": "namespace",
+          "visibility": "public"
+        },
+        "signature": "namespace Broken"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 5
+          },
+          "source": "src/Good.php"
+        }
+      ],
+      "id": "php:Broken\\",
+      "kind": "module",
+      "label": "Broken"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "class",
+          "term": "class",
+          "visibility": "public"
+        },
+        "signature": "class Good"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 5
+          },
+          "source": "src/Good.php"
+        }
+      ],
+      "id": "php:Broken\\Good",
+      "kind": "class",
+      "label": "Broken\\Good"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "contract": {
+          "declaration": "method",
+          "signatures": [
+            {
+              "parameters": [],
+              "returns": {
+                "text": "bool"
+              }
+            }
+          ],
+          "term": "method",
+          "visibility": "public"
+        },
+        "signature": "public function ok(): bool"
+      },
+      "evidence": [
+        {
+          "kind": "source",
+          "location": {
+            "line": 7
+          },
+          "source": "src/Good.php"
+        }
+      ],
+      "id": "php:Broken\\Good::ok()",
+      "kind": "method",
+      "label": "Broken\\Good::ok()"
+    }
+  ],
+  "metadata": {
+    "analysis": "PHP source read statically, never run: the files composer.json autoloads, their public declarations and the protected members of classes that can be extended, leaving out @internal ones",
+    "ecosystem": "php",
+    "files": 2,
+    "package": "acme/broken",
+    "sources": [
+      "src"
+    ],
+    "unresolved": [
+      {
+        "line": 9,
+        "reason": "a string is never closed",
+        "source": "src/Bad.php"
+      }
+    ]
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "php:Broken\\",
+      "id": "contains:php:Broken\\->php:Broken\\Good",
+      "kind": "contains",
+      "to": "php:Broken\\Good"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "php:Broken\\Good",
+      "id": "contains:php:Broken\\Good->php:Broken\\Good::ok()",
+      "kind": "contains",
+      "to": "php:Broken\\Good::ok()"
+    }
+  ],
+  "schema": "api/v0"
+}

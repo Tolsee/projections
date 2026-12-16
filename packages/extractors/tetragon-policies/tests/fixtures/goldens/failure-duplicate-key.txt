@@ -1,0 +1,1 @@
+Invalid YAML in policy.yaml (document 1): Duplicate YAML key "kprobes" at line 7 column 3

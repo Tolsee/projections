@@ -1,0 +1,1887 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "entries": [
+          "Laravel\\Sanctum\\Http\\Middleware\\CheckForAnyAbility"
+        ],
+        "role": "alias",
+        "signature": "Laravel\\Sanctum\\Http\\Middleware\\CheckForAnyAbility"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 30
+          },
+          "source": "bootstrap/app.php"
+        }
+      ],
+      "id": "middleware:alias:ability",
+      "kind": "middleware",
+      "label": "ability"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "entries": [
+          "App\\Http\\Middleware\\EnsureTeamMember"
+        ],
+        "role": "alias",
+        "signature": "App\\Http\\Middleware\\EnsureTeamMember"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 30
+          },
+          "source": "bootstrap/app.php"
+        }
+      ],
+      "id": "middleware:alias:team",
+      "kind": "middleware",
+      "label": "team"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "entries": [
+          "append App\\Http\\Middleware\\HandleInertiaRequests",
+          "append Illuminate\\Http\\Middleware\\AddLinkHeadersForPreloadedAssets"
+        ],
+        "role": "group",
+        "signature": "append App\\Http\\Middleware\\HandleInertiaRequests, append Illuminate\\Http\\Middleware\\AddLinkHeadersForPreloadedAssets"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 25
+          },
+          "source": "bootstrap/app.php"
+        }
+      ],
+      "id": "middleware:group:web",
+      "kind": "middleware",
+      "label": "web"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "entries": [
+          "App\\Http\\Middleware\\VerifyWebhookSignature",
+          "throttle:120,1"
+        ],
+        "role": "group",
+        "signature": "App\\Http\\Middleware\\VerifyWebhookSignature, throttle:120,1"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 35
+          },
+          "source": "bootstrap/app.php"
+        }
+      ],
+      "id": "middleware:group:webhooks",
+      "kind": "middleware",
+      "label": "webhooks"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "entries": [
+          "except: ['webhooks/*']"
+        ],
+        "role": "setting",
+        "signature": "except: ['webhooks/*']"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 40
+          },
+          "source": "bootstrap/app.php"
+        }
+      ],
+      "id": "middleware:setting:validateCsrfTokens",
+      "kind": "middleware",
+      "label": "validateCsrfTokens"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "Closure",
+        "conditions": [],
+        "controller": null,
+        "domain": null,
+        "method": null,
+        "middleware": [
+          "web"
+        ],
+        "name": "home",
+        "options": [],
+        "path": "/",
+        "signature": "Closure as home middleware [web]",
+        "uri": "/",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 10
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "route:/ GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\StatusPageController@show",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\StatusPageController",
+        "domain": "{team}.status.example.test",
+        "method": "show",
+        "middleware": [
+          "web"
+        ],
+        "name": "status.show",
+        "options": [],
+        "path": "/",
+        "signature": "App\\Http\\Controllers\\StatusPageController@show as status.show middleware [web] domain {team}.status.example.test",
+        "uri": "/",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 48
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "route:/ GET|HEAD {team}.status.example.test",
+      "kind": "route",
+      "label": "GET|HEAD /"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "view about",
+        "conditions": [],
+        "controller": null,
+        "domain": null,
+        "method": null,
+        "middleware": [
+          "web"
+        ],
+        "name": "about",
+        "options": [],
+        "path": "/about",
+        "signature": "view about as about middleware [web]",
+        "uri": "about",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 14
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "route:/about GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /about"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Admin\\ReportController@show",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Admin\\ReportController",
+        "domain": null,
+        "method": "show",
+        "middleware": [
+          "web",
+          "auth",
+          "can:administer",
+          "password.confirm"
+        ],
+        "name": "admin.reports.show",
+        "options": [],
+        "path": "/admin/reports/{period}",
+        "signature": "App\\Http\\Controllers\\Admin\\ReportController@show as admin.reports.show middleware [web, auth, can:administer, password.confirm] where {period: week|month|quarter}",
+        "uri": "admin/reports/{period}",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {
+          "period": "week|month|quarter"
+        },
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 42
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "route:/admin/reports/{period} GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /admin/reports/{period}"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Admin\\TeamController@index",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Admin\\TeamController",
+        "domain": null,
+        "method": "index",
+        "middleware": [
+          "web",
+          "auth",
+          "can:administer",
+          "password.confirm"
+        ],
+        "name": "admin.teams.index",
+        "options": [],
+        "path": "/admin/teams",
+        "signature": "App\\Http\\Controllers\\Admin\\TeamController@index as admin.teams.index middleware [web, auth, can:administer, password.confirm]",
+        "uri": "admin/teams",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 37
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "route:/admin/teams GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /admin/teams"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Admin\\TeamController@destroy",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Admin\\TeamController",
+        "domain": null,
+        "method": "destroy",
+        "middleware": [
+          "web",
+          "auth",
+          "can:administer",
+          "password.confirm"
+        ],
+        "name": "admin.teams.destroy",
+        "options": [],
+        "path": "/admin/teams/{team:slug}",
+        "signature": "App\\Http\\Controllers\\Admin\\TeamController@destroy as admin.teams.destroy middleware [web, auth, can:administer, password.confirm]",
+        "uri": "admin/teams/{team:slug}",
+        "verbs": [
+          "DELETE"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 39
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "route:/admin/teams/{team:slug} DELETE",
+      "kind": "route",
+      "label": "DELETE /admin/teams/{team:slug}"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Admin\\TeamController@show",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Admin\\TeamController",
+        "domain": null,
+        "method": "show",
+        "middleware": [
+          "web",
+          "auth",
+          "can:administer",
+          "password.confirm"
+        ],
+        "name": "admin.teams.show",
+        "options": [],
+        "path": "/admin/teams/{team:slug}",
+        "signature": "App\\Http\\Controllers\\Admin\\TeamController@show as admin.teams.show middleware [web, auth, can:administer, password.confirm]",
+        "uri": "admin/teams/{team:slug}",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 38
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "route:/admin/teams/{team:slug} GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /admin/teams/{team:slug}"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "Closure",
+        "conditions": [],
+        "controller": null,
+        "domain": null,
+        "method": null,
+        "middleware": [
+          "api"
+        ],
+        "name": null,
+        "options": [],
+        "path": "/api/status",
+        "signature": "Closure middleware [api] withoutMiddleware [throttle:api]",
+        "uri": "api/status",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": [
+          "throttle:api"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 16
+          },
+          "source": "routes/api.php"
+        }
+      ],
+      "id": "route:/api/status GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /api/status"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Api\\V1\\CurrentUserController",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Api\\V1\\CurrentUserController",
+        "domain": null,
+        "method": null,
+        "middleware": [
+          "api",
+          "auth:sanctum"
+        ],
+        "name": "api.v1.me",
+        "options": [],
+        "path": "/api/v1/me",
+        "signature": "App\\Http\\Controllers\\Api\\V1\\CurrentUserController as api.v1.me middleware [api, auth:sanctum]",
+        "uri": "api/v1/me",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 9
+          },
+          "source": "routes/api.php"
+        }
+      ],
+      "id": "route:/api/v1/me GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /api/v1/me"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Api\\V1\\TicketController@index",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Api\\V1\\TicketController",
+        "domain": null,
+        "method": "index",
+        "middleware": [
+          "api",
+          "auth:sanctum"
+        ],
+        "name": "api.v1.tickets.index",
+        "options": [],
+        "path": "/api/v1/tickets",
+        "signature": "App\\Http\\Controllers\\Api\\V1\\TicketController@index as api.v1.tickets.index middleware [api, auth:sanctum]",
+        "uri": "api/v1/tickets",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 7
+          },
+          "source": "routes/api.php"
+        }
+      ],
+      "id": "route:/api/v1/tickets GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /api/v1/tickets"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Api\\V1\\TicketController@store",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Api\\V1\\TicketController",
+        "domain": null,
+        "method": "store",
+        "middleware": [
+          "api",
+          "auth:sanctum"
+        ],
+        "name": "api.v1.tickets.store",
+        "options": [],
+        "path": "/api/v1/tickets",
+        "signature": "App\\Http\\Controllers\\Api\\V1\\TicketController@store as api.v1.tickets.store middleware [api, auth:sanctum]",
+        "uri": "api/v1/tickets",
+        "verbs": [
+          "POST"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 7
+          },
+          "source": "routes/api.php"
+        }
+      ],
+      "id": "route:/api/v1/tickets POST",
+      "kind": "route",
+      "label": "POST /api/v1/tickets"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Api\\V1\\TicketController@destroy",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Api\\V1\\TicketController",
+        "domain": null,
+        "method": "destroy",
+        "middleware": [
+          "api",
+          "auth:sanctum"
+        ],
+        "name": "api.v1.tickets.destroy",
+        "options": [],
+        "path": "/api/v1/tickets/{ticket}",
+        "signature": "App\\Http\\Controllers\\Api\\V1\\TicketController@destroy as api.v1.tickets.destroy middleware [api, auth:sanctum]",
+        "uri": "api/v1/tickets/{ticket}",
+        "verbs": [
+          "DELETE"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 7
+          },
+          "source": "routes/api.php"
+        }
+      ],
+      "id": "route:/api/v1/tickets/{ticket} DELETE",
+      "kind": "route",
+      "label": "DELETE /api/v1/tickets/{ticket}"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Api\\V1\\TicketController@show",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Api\\V1\\TicketController",
+        "domain": null,
+        "method": "show",
+        "middleware": [
+          "api",
+          "auth:sanctum"
+        ],
+        "name": "api.v1.tickets.show",
+        "options": [],
+        "path": "/api/v1/tickets/{ticket}",
+        "signature": "App\\Http\\Controllers\\Api\\V1\\TicketController@show as api.v1.tickets.show middleware [api, auth:sanctum]",
+        "uri": "api/v1/tickets/{ticket}",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 7
+          },
+          "source": "routes/api.php"
+        }
+      ],
+      "id": "route:/api/v1/tickets/{ticket} GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /api/v1/tickets/{ticket}"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Api\\V1\\TicketController@update",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Api\\V1\\TicketController",
+        "domain": null,
+        "method": "update",
+        "middleware": [
+          "api",
+          "auth:sanctum"
+        ],
+        "name": "api.v1.tickets.update",
+        "options": [],
+        "path": "/api/v1/tickets/{ticket}",
+        "signature": "App\\Http\\Controllers\\Api\\V1\\TicketController@update as api.v1.tickets.update middleware [api, auth:sanctum]",
+        "uri": "api/v1/tickets/{ticket}",
+        "verbs": [
+          "PUT",
+          "PATCH"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 7
+          },
+          "source": "routes/api.php"
+        }
+      ],
+      "id": "route:/api/v1/tickets/{ticket} PUT|PATCH",
+      "kind": "route",
+      "label": "PUT|PATCH /api/v1/tickets/{ticket}"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Api\\V1\\TicketCommentController@index",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Api\\V1\\TicketCommentController",
+        "domain": null,
+        "method": "index",
+        "middleware": [
+          "api",
+          "auth:sanctum"
+        ],
+        "name": "api.v1.tickets.comments.index",
+        "options": [],
+        "path": "/api/v1/tickets/{ticket}/comments",
+        "signature": "App\\Http\\Controllers\\Api\\V1\\TicketCommentController@index as api.v1.tickets.comments.index middleware [api, auth:sanctum]",
+        "uri": "api/v1/tickets/{ticket}/comments",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 8
+          },
+          "source": "routes/api.php"
+        }
+      ],
+      "id": "route:/api/v1/tickets/{ticket}/comments GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /api/v1/tickets/{ticket}/comments"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Api\\V1\\TicketCommentController@store",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Api\\V1\\TicketCommentController",
+        "domain": null,
+        "method": "store",
+        "middleware": [
+          "api",
+          "auth:sanctum"
+        ],
+        "name": "api.v1.tickets.comments.store",
+        "options": [],
+        "path": "/api/v1/tickets/{ticket}/comments",
+        "signature": "App\\Http\\Controllers\\Api\\V1\\TicketCommentController@store as api.v1.tickets.comments.store middleware [api, auth:sanctum]",
+        "uri": "api/v1/tickets/{ticket}/comments",
+        "verbs": [
+          "POST"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 8
+          },
+          "source": "routes/api.php"
+        }
+      ],
+      "id": "route:/api/v1/tickets/{ticket}/comments POST",
+      "kind": "route",
+      "label": "POST /api/v1/tickets/{ticket}/comments"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Api\\V2\\TicketController@index",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Api\\V2\\TicketController",
+        "domain": null,
+        "method": "index",
+        "middleware": [
+          "api",
+          "auth:sanctum",
+          "ability:tickets:read"
+        ],
+        "name": "api.v2.tickets.index",
+        "options": [],
+        "path": "/api/v2/tickets",
+        "signature": "App\\Http\\Controllers\\Api\\V2\\TicketController@index as api.v2.tickets.index middleware [api, auth:sanctum, ability:tickets:read]",
+        "uri": "api/v2/tickets",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 13
+          },
+          "source": "routes/api.php"
+        }
+      ],
+      "id": "route:/api/v2/tickets GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /api/v2/tickets"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Api\\V2\\TicketController@show",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Api\\V2\\TicketController",
+        "domain": null,
+        "method": "show",
+        "middleware": [
+          "api",
+          "auth:sanctum",
+          "ability:tickets:read"
+        ],
+        "name": "api.v2.tickets.show",
+        "options": [],
+        "path": "/api/v2/tickets/{ticket}",
+        "signature": "App\\Http\\Controllers\\Api\\V2\\TicketController@show as api.v2.tickets.show middleware [api, auth:sanctum, ability:tickets:read]",
+        "uri": "api/v2/tickets/{ticket}",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 13
+          },
+          "source": "routes/api.php"
+        }
+      ],
+      "id": "route:/api/v2/tickets/{ticket} GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /api/v2/tickets/{ticket}"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\CommentController@destroy",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\CommentController",
+        "domain": null,
+        "method": "destroy",
+        "middleware": [
+          "web",
+          "auth",
+          "verified"
+        ],
+        "name": "comments.destroy",
+        "options": [],
+        "path": "/comments/{comment}",
+        "signature": "App\\Http\\Controllers\\CommentController@destroy as comments.destroy middleware [web, auth, verified]",
+        "uri": "comments/{comment}",
+        "verbs": [
+          "DELETE"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 22
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "route:/comments/{comment} DELETE",
+      "kind": "route",
+      "label": "DELETE /comments/{comment}"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\CommentController@update",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\CommentController",
+        "domain": null,
+        "method": "update",
+        "middleware": [
+          "web",
+          "auth",
+          "verified"
+        ],
+        "name": "comments.update",
+        "options": [],
+        "path": "/comments/{comment}",
+        "signature": "App\\Http\\Controllers\\CommentController@update as comments.update middleware [web, auth, verified]",
+        "uri": "comments/{comment}",
+        "verbs": [
+          "PUT",
+          "PATCH"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 22
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "route:/comments/{comment} PUT|PATCH",
+      "kind": "route",
+      "label": "PUT|PATCH /comments/{comment}"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\DashboardController",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\DashboardController",
+        "domain": null,
+        "method": null,
+        "middleware": [
+          "web",
+          "auth",
+          "verified"
+        ],
+        "name": "dashboard",
+        "options": [],
+        "path": "/dashboard",
+        "signature": "App\\Http\\Controllers\\DashboardController as dashboard middleware [web, auth, verified]",
+        "uri": "dashboard",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 18
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "route:/dashboard GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /dashboard"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Dev\\MailPreviewController",
+        "conditions": [
+          "if (app()->environment('local'))"
+        ],
+        "controller": "App\\Http\\Controllers\\Dev\\MailPreviewController",
+        "domain": null,
+        "method": null,
+        "middleware": [
+          "web"
+        ],
+        "name": null,
+        "options": [],
+        "path": "/dev/mail-preview",
+        "signature": "App\\Http\\Controllers\\Dev\\MailPreviewController middleware [web] if (app()->environment('local'))",
+        "uri": "dev/mail-preview",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 52
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "route:/dev/mail-preview GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /dev/mail-preview"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Auth\\PasswordResetController@request",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Auth\\PasswordResetController",
+        "domain": null,
+        "method": "request",
+        "middleware": [
+          "web",
+          "guest"
+        ],
+        "name": "password.request",
+        "options": [],
+        "path": "/forgot-password",
+        "signature": "App\\Http\\Controllers\\Auth\\PasswordResetController@request as password.request middleware [web, guest]",
+        "uri": "forgot-password",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 10
+          },
+          "source": "routes/auth.php"
+        }
+      ],
+      "id": "route:/forgot-password GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /forgot-password"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Auth\\PasswordResetController@email",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Auth\\PasswordResetController",
+        "domain": null,
+        "method": "email",
+        "middleware": [
+          "web",
+          "guest",
+          "throttle:6,1"
+        ],
+        "name": "password.email",
+        "options": [],
+        "path": "/forgot-password",
+        "signature": "App\\Http\\Controllers\\Auth\\PasswordResetController@email as password.email middleware [web, guest, throttle:6,1]",
+        "uri": "forgot-password",
+        "verbs": [
+          "POST"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 11
+          },
+          "source": "routes/auth.php"
+        }
+      ],
+      "id": "route:/forgot-password POST",
+      "kind": "route",
+      "label": "POST /forgot-password"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "redirect /docs/getting-started 302",
+        "conditions": [],
+        "controller": null,
+        "domain": null,
+        "method": null,
+        "middleware": [
+          "web"
+        ],
+        "name": null,
+        "options": [],
+        "path": "/help",
+        "signature": "redirect /docs/getting-started 302 middleware [web]",
+        "uri": "help",
+        "verbs": [
+          "ANY"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 15
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "route:/help ANY",
+      "kind": "route",
+      "label": "ANY /help"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Auth\\SessionController@create",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Auth\\SessionController",
+        "domain": null,
+        "method": "create",
+        "middleware": [
+          "web",
+          "guest"
+        ],
+        "name": "login",
+        "options": [],
+        "path": "/login",
+        "signature": "App\\Http\\Controllers\\Auth\\SessionController@create as login middleware [web, guest]",
+        "uri": "login",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 8
+          },
+          "source": "routes/auth.php"
+        }
+      ],
+      "id": "route:/login GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /login"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Auth\\SessionController@store",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Auth\\SessionController",
+        "domain": null,
+        "method": "store",
+        "middleware": [
+          "web",
+          "guest",
+          "throttle:login"
+        ],
+        "name": null,
+        "options": [],
+        "path": "/login",
+        "signature": "App\\Http\\Controllers\\Auth\\SessionController@store middleware [web, guest, throttle:login]",
+        "uri": "login",
+        "verbs": [
+          "POST"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 9
+          },
+          "source": "routes/auth.php"
+        }
+      ],
+      "id": "route:/login POST",
+      "kind": "route",
+      "label": "POST /login"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Auth\\SessionController@destroy",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Auth\\SessionController",
+        "domain": null,
+        "method": "destroy",
+        "middleware": [
+          "web",
+          "auth"
+        ],
+        "name": "logout",
+        "options": [],
+        "path": "/logout",
+        "signature": "App\\Http\\Controllers\\Auth\\SessionController@destroy as logout middleware [web, auth]",
+        "uri": "logout",
+        "verbs": [
+          "POST"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 16
+          },
+          "source": "routes/auth.php"
+        }
+      ],
+      "id": "route:/logout POST",
+      "kind": "route",
+      "label": "POST /logout"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Settings\\ProfileController@show",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Settings\\ProfileController",
+        "domain": null,
+        "method": "show",
+        "middleware": [
+          "web",
+          "auth",
+          "verified"
+        ],
+        "name": "profile.show",
+        "options": [],
+        "path": "/settings/profile",
+        "signature": "App\\Http\\Controllers\\Settings\\ProfileController@show as profile.show middleware [web, auth, verified]",
+        "uri": "settings/profile",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 32
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "route:/settings/profile GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /settings/profile"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Settings\\ProfileController@update",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Settings\\ProfileController",
+        "domain": null,
+        "method": "update",
+        "middleware": [
+          "web",
+          "auth",
+          "verified"
+        ],
+        "name": "profile.update",
+        "options": [],
+        "path": "/settings/profile",
+        "signature": "App\\Http\\Controllers\\Settings\\ProfileController@update as profile.update middleware [web, auth, verified]",
+        "uri": "settings/profile",
+        "verbs": [
+          "PUT",
+          "PATCH"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 32
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "route:/settings/profile PUT|PATCH",
+      "kind": "route",
+      "label": "PUT|PATCH /settings/profile"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Settings\\ProfileController@edit",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Settings\\ProfileController",
+        "domain": null,
+        "method": "edit",
+        "middleware": [
+          "web",
+          "auth",
+          "verified"
+        ],
+        "name": "profile.edit",
+        "options": [],
+        "path": "/settings/profile/edit",
+        "signature": "App\\Http\\Controllers\\Settings\\ProfileController@edit as profile.edit middleware [web, auth, verified]",
+        "uri": "settings/profile/edit",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 32
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "route:/settings/profile/edit GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /settings/profile/edit"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\TicketController@index",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\TicketController",
+        "domain": null,
+        "method": "index",
+        "middleware": [
+          "web",
+          "auth",
+          "verified"
+        ],
+        "name": "tickets.index",
+        "options": [],
+        "path": "/tickets",
+        "signature": "App\\Http\\Controllers\\TicketController@index as tickets.index middleware [web, auth, verified]",
+        "uri": "tickets",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 20
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "route:/tickets GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /tickets"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\TicketController@store",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\TicketController",
+        "domain": null,
+        "method": "store",
+        "middleware": [
+          "web",
+          "auth",
+          "verified"
+        ],
+        "name": "tickets.store",
+        "options": [],
+        "path": "/tickets",
+        "signature": "App\\Http\\Controllers\\TicketController@store as tickets.store middleware [web, auth, verified]",
+        "uri": "tickets",
+        "verbs": [
+          "POST"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 20
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "route:/tickets POST",
+      "kind": "route",
+      "label": "POST /tickets"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\TicketController@create",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\TicketController",
+        "domain": null,
+        "method": "create",
+        "middleware": [
+          "web",
+          "auth",
+          "verified"
+        ],
+        "name": "tickets.create",
+        "options": [],
+        "path": "/tickets/create",
+        "signature": "App\\Http\\Controllers\\TicketController@create as tickets.create middleware [web, auth, verified]",
+        "uri": "tickets/create",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 20
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "route:/tickets/create GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /tickets/create"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\TicketController@destroy",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\TicketController",
+        "domain": null,
+        "method": "destroy",
+        "middleware": [
+          "web",
+          "auth",
+          "verified",
+          "can:delete,ticket"
+        ],
+        "name": "tickets.destroy",
+        "options": [],
+        "path": "/tickets/{ticket}",
+        "signature": "App\\Http\\Controllers\\TicketController@destroy as tickets.destroy middleware [web, auth, verified, can:delete,ticket]",
+        "uri": "tickets/{ticket}",
+        "verbs": [
+          "DELETE"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 20
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "route:/tickets/{ticket} DELETE",
+      "kind": "route",
+      "label": "DELETE /tickets/{ticket}"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\TicketController@show",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\TicketController",
+        "domain": null,
+        "method": "show",
+        "middleware": [
+          "web",
+          "auth",
+          "verified"
+        ],
+        "name": "tickets.show",
+        "options": [],
+        "path": "/tickets/{ticket}",
+        "signature": "App\\Http\\Controllers\\TicketController@show as tickets.show middleware [web, auth, verified]",
+        "uri": "tickets/{ticket}",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 20
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "route:/tickets/{ticket} GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /tickets/{ticket}"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\TicketController@update",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\TicketController",
+        "domain": null,
+        "method": "update",
+        "middleware": [
+          "web",
+          "auth",
+          "verified"
+        ],
+        "name": "tickets.update",
+        "options": [],
+        "path": "/tickets/{ticket}",
+        "signature": "App\\Http\\Controllers\\TicketController@update as tickets.update middleware [web, auth, verified]",
+        "uri": "tickets/{ticket}",
+        "verbs": [
+          "PUT",
+          "PATCH"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 20
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "route:/tickets/{ticket} PUT|PATCH",
+      "kind": "route",
+      "label": "PUT|PATCH /tickets/{ticket}"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\TicketController@assign",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\TicketController",
+        "domain": null,
+        "method": "assign",
+        "middleware": [
+          "web",
+          "auth",
+          "verified"
+        ],
+        "name": "tickets.assign",
+        "options": [],
+        "path": "/tickets/{ticket}/assign",
+        "signature": "App\\Http\\Controllers\\TicketController@assign as tickets.assign middleware [web, auth, verified] where {ticket: [0-9]+}",
+        "uri": "tickets/{ticket}/assign",
+        "verbs": [
+          "POST"
+        ],
+        "where": {
+          "ticket": "[0-9]+"
+        },
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 25
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "route:/tickets/{ticket}/assign POST",
+      "kind": "route",
+      "label": "POST /tickets/{ticket}/assign"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\TicketController@close",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\TicketController",
+        "domain": null,
+        "method": "close",
+        "middleware": [
+          "web",
+          "auth",
+          "verified"
+        ],
+        "name": "tickets.close",
+        "options": [],
+        "path": "/tickets/{ticket}/close",
+        "signature": "App\\Http\\Controllers\\TicketController@close as tickets.close middleware [web, auth, verified] where {ticket: [0-9]+}",
+        "uri": "tickets/{ticket}/close",
+        "verbs": [
+          "PATCH"
+        ],
+        "where": {
+          "ticket": "[0-9]+"
+        },
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 28
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "route:/tickets/{ticket}/close PATCH",
+      "kind": "route",
+      "label": "PATCH /tickets/{ticket}/close"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\CommentController@store",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\CommentController",
+        "domain": null,
+        "method": "store",
+        "middleware": [
+          "web",
+          "auth",
+          "verified"
+        ],
+        "name": "tickets.comments.store",
+        "options": [],
+        "path": "/tickets/{ticket}/comments",
+        "signature": "App\\Http\\Controllers\\CommentController@store as tickets.comments.store middleware [web, auth, verified]",
+        "uri": "tickets/{ticket}/comments",
+        "verbs": [
+          "POST"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 22
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "route:/tickets/{ticket}/comments POST",
+      "kind": "route",
+      "label": "POST /tickets/{ticket}/comments"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\TicketController@edit",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\TicketController",
+        "domain": null,
+        "method": "edit",
+        "middleware": [
+          "web",
+          "auth",
+          "verified"
+        ],
+        "name": "tickets.edit",
+        "options": [],
+        "path": "/tickets/{ticket}/edit",
+        "signature": "App\\Http\\Controllers\\TicketController@edit as tickets.edit middleware [web, auth, verified]",
+        "uri": "tickets/{ticket}/edit",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 20
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "route:/tickets/{ticket}/edit GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /tickets/{ticket}/edit"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "health check",
+        "conditions": [],
+        "controller": null,
+        "domain": null,
+        "method": null,
+        "middleware": [],
+        "name": null,
+        "options": [],
+        "path": "/up",
+        "signature": "health check",
+        "uri": "up",
+        "verbs": [
+          "GET",
+          "HEAD"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 16
+          },
+          "source": "bootstrap/app.php"
+        }
+      ],
+      "id": "route:/up GET|HEAD",
+      "kind": "route",
+      "label": "GET|HEAD /up"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Webhooks\\MailWebhookController@handle",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Webhooks\\MailWebhookController",
+        "domain": null,
+        "method": "handle",
+        "middleware": [
+          "webhooks"
+        ],
+        "name": "webhooks.mail.mailgun",
+        "options": [],
+        "path": "/webhooks/mail/mailgun",
+        "signature": "App\\Http\\Controllers\\Webhooks\\MailWebhookController@handle as webhooks.mail.mailgun middleware [webhooks]",
+        "uri": "webhooks/mail/mailgun",
+        "verbs": [
+          "POST"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 10
+          },
+          "source": "routes/webhooks.php"
+        }
+      ],
+      "id": "route:/webhooks/mail/mailgun POST",
+      "kind": "route",
+      "label": "POST /webhooks/mail/mailgun"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Webhooks\\MailWebhookController@handle",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Webhooks\\MailWebhookController",
+        "domain": null,
+        "method": "handle",
+        "middleware": [
+          "webhooks"
+        ],
+        "name": "webhooks.mail.postmark",
+        "options": [],
+        "path": "/webhooks/mail/postmark",
+        "signature": "App\\Http\\Controllers\\Webhooks\\MailWebhookController@handle as webhooks.mail.postmark middleware [webhooks]",
+        "uri": "webhooks/mail/postmark",
+        "verbs": [
+          "POST"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 10
+          },
+          "source": "routes/webhooks.php"
+        }
+      ],
+      "id": "route:/webhooks/mail/postmark POST",
+      "kind": "route",
+      "label": "POST /webhooks/mail/postmark"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Webhooks\\MailWebhookController@handle",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Webhooks\\MailWebhookController",
+        "domain": null,
+        "method": "handle",
+        "middleware": [
+          "webhooks"
+        ],
+        "name": "webhooks.mail.ses",
+        "options": [],
+        "path": "/webhooks/mail/ses",
+        "signature": "App\\Http\\Controllers\\Webhooks\\MailWebhookController@handle as webhooks.mail.ses middleware [webhooks]",
+        "uri": "webhooks/mail/ses",
+        "verbs": [
+          "POST"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 10
+          },
+          "source": "routes/webhooks.php"
+        }
+      ],
+      "id": "route:/webhooks/mail/ses POST",
+      "kind": "route",
+      "label": "POST /webhooks/mail/ses"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "action": "App\\Http\\Controllers\\Webhooks\\StripeWebhookController",
+        "conditions": [],
+        "controller": "App\\Http\\Controllers\\Webhooks\\StripeWebhookController",
+        "domain": null,
+        "method": null,
+        "middleware": [
+          "webhooks"
+        ],
+        "name": "webhooks.stripe",
+        "options": [],
+        "path": "/webhooks/stripe",
+        "signature": "App\\Http\\Controllers\\Webhooks\\StripeWebhookController as webhooks.stripe middleware [webhooks]",
+        "uri": "webhooks/stripe",
+        "verbs": [
+          "POST"
+        ],
+        "where": {},
+        "withoutMiddleware": []
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 7
+          },
+          "source": "routes/webhooks.php"
+        }
+      ],
+      "id": "route:/webhooks/stripe POST",
+      "kind": "route",
+      "label": "POST /webhooks/stripe"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "conditions": [],
+        "reason": "a Route method Projections doesn't expand",
+        "signature": "a Route method Projections doesn't expand",
+        "text": "Route::feeds()"
+      },
+      "evidence": [
+        {
+          "kind": "laravel-routes",
+          "location": {
+            "line": 55
+          },
+          "source": "routes/web.php"
+        }
+      ],
+      "id": "unresolved:routes/web.php:Route::feeds()",
+      "kind": "unresolved",
+      "label": "Route::feeds()"
+    }
+  ],
+  "metadata": {
+    "applications": [
+      {
+        "files": [
+          {
+            "file": "routes/web.php",
+            "registered": true
+          },
+          {
+            "file": "routes/auth.php",
+            "registered": true
+          },
+          {
+            "file": "routes/api.php",
+            "registered": true
+          },
+          {
+            "file": "routes/webhooks.php",
+            "registered": true
+          }
+        ],
+        "path": "",
+        "registration": "bootstrap/app.php"
+      }
+    ],
+    "authority": "Laravel route files, evaluated statically by Projections",
+    "framework": "laravel",
+    "limitations": [
+      "The routes the application's route files declare, read statically: routes a package registers (Auth::routes(), Fortify, Folio pages, broadcasting) and routes built from computed values are listed as unresolved, not expanded; a foreach over a literal list is expanded.",
+      "The route files read are those bootstrap/app.php's withRouting or a RouteServiceProvider registers, under their middleware group and prefix (Laravel's web and api defaults when neither is found); other files in routes/ (but console.php and channels.php) are read without a group's attributes and listed in metadata.applications as unregistered.",
+      "Conditions such as `if (app()->environment('local'))` are recorded as written, not evaluated: a route under one is listed with it.",
+      "Middleware is listed as declared (group names, aliases and classes), not expanded into the members of Laravel's default web and api groups; the changes bootstrap/app.php's withMiddleware or app/Http/Kernel.php makes to them are their own entities.",
+      "Routes are listed by path, not in the order Laravel matches them; Route::resourceVerbs, model bindings and implicit enum bindings aren't read."
+    ],
+    "unresolved": 1
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "api/v0"
+}

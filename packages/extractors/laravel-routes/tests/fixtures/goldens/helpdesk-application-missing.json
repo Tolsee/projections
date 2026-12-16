@@ -1,0 +1,25 @@
+{
+  "entities": [],
+  "metadata": {
+    "applications": [],
+    "authority": "Laravel route files, evaluated statically by Projections",
+    "framework": "laravel",
+    "limitations": [
+      "The routes the application's route files declare, read statically: routes a package registers (Auth::routes(), Fortify, Folio pages, broadcasting) and routes built from computed values are listed as unresolved, not expanded; a foreach over a literal list is expanded.",
+      "The route files read are those bootstrap/app.php's withRouting or a RouteServiceProvider registers, under their middleware group and prefix (Laravel's web and api defaults when neither is found); other files in routes/ (but console.php and channels.php) are read without a group's attributes and listed in metadata.applications as unregistered.",
+      "Conditions such as `if (app()->environment('local'))` are recorded as written, not evaluated: a route under one is listed with it.",
+      "Middleware is listed as declared (group names, aliases and classes), not expanded into the members of Laravel's default web and api groups; the changes bootstrap/app.php's withMiddleware or app/Http/Kernel.php makes to them are their own entities.",
+      "Routes are listed by path, not in the order Laravel matches them; Route::resourceVerbs, model bindings and implicit enum bindings aren't read."
+    ],
+    "unresolved": 0
+  },
+  "missingInputs": [
+    "missing/app/Providers/RouteServiceProvider.php",
+    "missing/bootstrap/app.php",
+    "missing/routes/*.php"
+  ],
+  "presence": "absent",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "api/v0"
+}

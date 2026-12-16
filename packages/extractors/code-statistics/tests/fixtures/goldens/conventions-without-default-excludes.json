@@ -1,0 +1,378 @@
+{
+  "entities": [
+    {
+      "confidence": "derived",
+      "data": {
+        "blank": 0,
+        "bytes": 2,
+        "code": 1,
+        "comment": 0,
+        "files": 1,
+        "language": "C#",
+        "lines": 1,
+        "testBlank": 0,
+        "testCode": 1,
+        "testComment": 0,
+        "testFiles": 1,
+        "testLines": 1,
+        "unit": "lines of code",
+        "value": 1
+      },
+      "evidence": [
+        {
+          "kind": "counted-file",
+          "source": "JTests.cs"
+        }
+      ],
+      "id": "language:C#",
+      "kind": "language",
+      "label": "C#"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "blank": 0,
+        "bytes": 3,
+        "code": 1,
+        "comment": 0,
+        "files": 1,
+        "language": "CSS",
+        "lines": 1,
+        "testBlank": 0,
+        "testCode": 0,
+        "testComment": 0,
+        "testFiles": 0,
+        "testLines": 0,
+        "unit": "lines of code",
+        "value": 1
+      },
+      "evidence": [
+        {
+          "kind": "counted-file",
+          "source": "app.min.css"
+        }
+      ],
+      "id": "language:CSS",
+      "kind": "language",
+      "label": "CSS"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "blank": 0,
+        "bytes": 4,
+        "code": 2,
+        "comment": 0,
+        "files": 2,
+        "language": "Go",
+        "lines": 2,
+        "testBlank": 0,
+        "testCode": 1,
+        "testComment": 0,
+        "testFiles": 1,
+        "testLines": 1,
+        "unit": "lines of code",
+        "value": 2
+      },
+      "evidence": [
+        {
+          "kind": "counted-file",
+          "source": "g_test.go"
+        },
+        {
+          "kind": "counted-file",
+          "source": "n_tests.go"
+        }
+      ],
+      "id": "language:Go",
+      "kind": "language",
+      "label": "Go"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "blank": 0,
+        "bytes": 3,
+        "code": 1,
+        "comment": 0,
+        "files": 1,
+        "language": "JSON",
+        "lines": 1,
+        "testBlank": 0,
+        "testCode": 0,
+        "testComment": 0,
+        "testFiles": 0,
+        "testLines": 0,
+        "unit": "lines of code",
+        "value": 1
+      },
+      "evidence": [
+        {
+          "kind": "counted-file",
+          "source": "package-lock.json"
+        }
+      ],
+      "id": "language:JSON",
+      "kind": "language",
+      "label": "JSON"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "blank": 0,
+        "bytes": 184,
+        "code": 19,
+        "comment": 0,
+        "files": 19,
+        "language": "JavaScript",
+        "lines": 19,
+        "testBlank": 0,
+        "testCode": 1,
+        "testComment": 0,
+        "testFiles": 1,
+        "testLines": 1,
+        "unit": "lines of code",
+        "value": 19
+      },
+      "evidence": [
+        {
+          "kind": "counted-file",
+          "source": ".git/x.js"
+        },
+        {
+          "kind": "counted-file",
+          "source": ".next/x.js"
+        },
+        {
+          "kind": "counted-file",
+          "source": ".nuxt/x.js"
+        },
+        {
+          "kind": "counted-file",
+          "source": ".venv/x.js"
+        },
+        {
+          "kind": "counted-file",
+          "source": "__pycache__/x.js"
+        },
+        {
+          "kind": "counted-file",
+          "source": "app.min.js"
+        },
+        {
+          "kind": "counted-file",
+          "source": "bin/x.js"
+        },
+        {
+          "kind": "counted-file",
+          "source": "build/x.js"
+        },
+        {
+          "kind": "counted-file",
+          "source": "coverage/x.js"
+        },
+        {
+          "kind": "counted-file",
+          "source": "dist/x.js"
+        },
+        {
+          "kind": "counted-file",
+          "source": "distribution/kept.js"
+        },
+        {
+          "kind": "counted-file",
+          "source": "nested/node_modules/x.js"
+        },
+        {
+          "kind": "counted-file",
+          "source": "node_modules/x.js"
+        },
+        {
+          "kind": "counted-file",
+          "source": "obj/x.js"
+        },
+        {
+          "kind": "counted-file",
+          "source": "out/x.js"
+        },
+        {
+          "kind": "counted-file",
+          "source": "target/x.js"
+        },
+        {
+          "kind": "counted-file",
+          "source": "vendor/x.js"
+        },
+        {
+          "kind": "counted-file",
+          "source": "venv/x.js"
+        },
+        {
+          "kind": "counted-file",
+          "source": "web/__tests__/c.js"
+        }
+      ],
+      "id": "language:JavaScript",
+      "kind": "language",
+      "label": "JavaScript"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "blank": 0,
+        "bytes": 2,
+        "code": 1,
+        "comment": 0,
+        "files": 1,
+        "language": "Python",
+        "lines": 1,
+        "testBlank": 0,
+        "testCode": 1,
+        "testComment": 0,
+        "testFiles": 1,
+        "testLines": 1,
+        "unit": "lines of code",
+        "value": 1
+      },
+      "evidence": [
+        {
+          "kind": "counted-file",
+          "source": "test_i.py"
+        }
+      ],
+      "id": "language:Python",
+      "kind": "language",
+      "label": "Python"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "blank": 0,
+        "bytes": 4,
+        "code": 2,
+        "comment": 0,
+        "files": 2,
+        "language": "Ruby",
+        "lines": 2,
+        "testBlank": 0,
+        "testCode": 2,
+        "testComment": 0,
+        "testFiles": 2,
+        "testLines": 2,
+        "unit": "lines of code",
+        "value": 2
+      },
+      "evidence": [
+        {
+          "kind": "counted-file",
+          "source": "h_spec.rb"
+        },
+        {
+          "kind": "counted-file",
+          "source": "spec/d.rb"
+        }
+      ],
+      "id": "language:Ruby",
+      "kind": "language",
+      "label": "Ruby"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "blank": 0,
+        "bytes": 12,
+        "code": 6,
+        "comment": 0,
+        "files": 6,
+        "language": "Rust",
+        "lines": 6,
+        "testBlank": 0,
+        "testCode": 2,
+        "testComment": 0,
+        "testFiles": 2,
+        "testLines": 2,
+        "unit": "lines of code",
+        "value": 6
+      },
+      "evidence": [
+        {
+          "kind": "counted-file",
+          "source": "contest/o.rs"
+        },
+        {
+          "kind": "counted-file",
+          "source": "src/k.rs"
+        },
+        {
+          "kind": "counted-file",
+          "source": "test/a.rs"
+        },
+        {
+          "kind": "counted-file",
+          "source": "test_m.rs"
+        },
+        {
+          "kind": "counted-file",
+          "source": "testing/l.rs"
+        },
+        {
+          "kind": "counted-file",
+          "source": "tests/b.rs"
+        }
+      ],
+      "id": "language:Rust",
+      "kind": "language",
+      "label": "Rust"
+    },
+    {
+      "confidence": "derived",
+      "data": {
+        "blank": 0,
+        "bytes": 4,
+        "code": 2,
+        "comment": 0,
+        "files": 2,
+        "language": "TypeScript",
+        "lines": 2,
+        "testBlank": 0,
+        "testCode": 2,
+        "testComment": 0,
+        "testFiles": 2,
+        "testLines": 2,
+        "unit": "lines of code",
+        "value": 2
+      },
+      "evidence": [
+        {
+          "kind": "counted-file",
+          "source": "e.test.ts"
+        },
+        {
+          "kind": "counted-file",
+          "source": "f.spec.ts"
+        }
+      ],
+      "id": "language:TypeScript",
+      "kind": "language",
+      "label": "TypeScript"
+    }
+  ],
+  "metadata": {
+    "counter": "tokei 15.0.0",
+    "counting": "Physical lines per file, classified by tokei. A line holding both code and a comment counts as code; documentation strings count as comments; code embedded in another language counts as its host file's language.",
+    "limitations": [
+      "Only files tokei recognizes by filename or extension are counted; every other file, including an extensionless script recognizable only by its shebang, is ignored rather than guessed at.",
+      "Test files are classified by path globs, not by their contents."
+    ],
+    "skipped": {
+      "binary": 0,
+      "oversize": 0,
+      "unreadable": 0,
+      "unrecognized": 1
+    }
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "metrics/v0"
+}

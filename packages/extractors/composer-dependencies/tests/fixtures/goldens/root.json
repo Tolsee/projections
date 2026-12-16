@@ -1,0 +1,383 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 6
+          },
+          "source": "packages/catalog/composer.json"
+        }
+      ],
+      "id": "package:acme%2Fsearch",
+      "kind": "package",
+      "label": "acme/search"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 6
+          },
+          "source": "packages/billing/composer.json"
+        }
+      ],
+      "id": "package:acme%2Fsupport",
+      "kind": "package",
+      "label": "acme/support"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 7
+          },
+          "source": "packages/search/composer.json"
+        }
+      ],
+      "id": "package:meilisearch%2Fmeilisearch-php",
+      "kind": "package",
+      "label": "meilisearch/meilisearch-php"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 7
+          },
+          "source": "packages/billing/composer.json"
+        }
+      ],
+      "id": "package:moneyphp%2Fmoney",
+      "kind": "package",
+      "label": "moneyphp/money"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 10
+          },
+          "source": "packages/billing/composer.json"
+        }
+      ],
+      "id": "package:phpunit%2Fphpunit",
+      "kind": "package",
+      "label": "phpunit/phpunit"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 6
+          },
+          "source": "packages/support/composer.json"
+        }
+      ],
+      "id": "package:psr%2Flog",
+      "kind": "package",
+      "label": "psr/log"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 8
+          },
+          "source": "packages/catalog/composer.json"
+        }
+      ],
+      "id": "package:psr%2Flog-implementation",
+      "kind": "package",
+      "label": "psr/log-implementation"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "acme/billing",
+        "path": "billing",
+        "php": "^8.2",
+        "type": "library"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "packages/billing/composer.json"
+        }
+      ],
+      "id": "project:billing",
+      "kind": "project",
+      "label": "acme/billing"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "acme/catalog",
+        "path": "catalog",
+        "php": "^8.2",
+        "type": "library"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "packages/catalog/composer.json"
+        }
+      ],
+      "id": "project:catalog",
+      "kind": "project",
+      "label": "acme/catalog"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "acme/search",
+        "path": "search",
+        "php": "^8.2",
+        "type": "library"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "packages/search/composer.json"
+        }
+      ],
+      "id": "project:search",
+      "kind": "project",
+      "label": "acme/search"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "name": "acme/support",
+        "path": "support",
+        "php": "^8.2",
+        "type": "library"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "packages/support/composer.json"
+        }
+      ],
+      "id": "project:support",
+      "kind": "project",
+      "label": "acme/support"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "Every composer.json is a project, outside vendor, node_modules and test fixture directories. Each is resolved with the composer.lock beside it, else with the lockfile of a project that installs it from a path repository; without either, its requirements are constraints with no versions and no packages of their own.",
+      "A required name is the repository's own project when a lockfile installs it from a path repository, when some project's path repository installs from a project of that name, or when some project replaces it. Composer reads repositories from the root package only; any project's path repositories count here.",
+      "Platform requirements (php, ext-*, lib-*, composer-plugin-api) aren't packages: a project's are its php, platform and platformDev data, and a locked package's aren't drawn.",
+      "Only the files are read: neither repositories other than path ones (VCS, Satis, private Packagist) nor Composer's resolution is consulted, so a project without a lockfile shows what it requires, not what Composer would install."
+    ],
+    "lockfiles": [],
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "@dev"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 6
+          },
+          "source": "packages/billing/composer.json"
+        }
+      ],
+      "from": "project:billing",
+      "id": "depends-on:project%3Abilling:package%3Aacme%252Fsupport",
+      "kind": "depends-on",
+      "label": "@dev",
+      "to": "package:acme%2Fsupport"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "^4.3"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 7
+          },
+          "source": "packages/billing/composer.json"
+        }
+      ],
+      "from": "project:billing",
+      "id": "depends-on:project%3Abilling:package%3Amoneyphp%252Fmoney",
+      "kind": "depends-on",
+      "label": "^4.3",
+      "to": "package:moneyphp%2Fmoney"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "@dev"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 6
+          },
+          "source": "packages/catalog/composer.json"
+        }
+      ],
+      "from": "project:catalog",
+      "id": "depends-on:project%3Acatalog:package%3Aacme%252Fsearch",
+      "kind": "depends-on",
+      "label": "@dev",
+      "to": "package:acme%2Fsearch"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "@dev"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 7
+          },
+          "source": "packages/catalog/composer.json"
+        }
+      ],
+      "from": "project:catalog",
+      "id": "depends-on:project%3Acatalog:package%3Aacme%252Fsupport",
+      "kind": "depends-on",
+      "label": "@dev",
+      "to": "package:acme%2Fsupport"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "^1.0 || ^2.0 || ^3.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 8
+          },
+          "source": "packages/catalog/composer.json"
+        }
+      ],
+      "from": "project:catalog",
+      "id": "depends-on:project%3Acatalog:package%3Apsr%252Flog-implementation",
+      "kind": "depends-on",
+      "label": "^1.0 || ^2.0 || ^3.0",
+      "to": "package:psr%2Flog-implementation"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "@dev"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 6
+          },
+          "source": "packages/search/composer.json"
+        }
+      ],
+      "from": "project:search",
+      "id": "depends-on:project%3Asearch:package%3Aacme%252Fsupport",
+      "kind": "depends-on",
+      "label": "@dev",
+      "to": "package:acme%2Fsupport"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "^1.10"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 7
+          },
+          "source": "packages/search/composer.json"
+        }
+      ],
+      "from": "project:search",
+      "id": "depends-on:project%3Asearch:package%3Ameilisearch%252Fmeilisearch-php",
+      "kind": "depends-on",
+      "label": "^1.10",
+      "to": "package:meilisearch%2Fmeilisearch-php"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "^3.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 6
+          },
+          "source": "packages/support/composer.json"
+        }
+      ],
+      "from": "project:support",
+      "id": "depends-on:project%3Asupport:package%3Apsr%252Flog",
+      "kind": "depends-on",
+      "label": "^3.0",
+      "to": "package:psr%2Flog"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "^10.5"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "location": {
+            "line": 10
+          },
+          "source": "packages/billing/composer.json"
+        }
+      ],
+      "from": "project:billing",
+      "id": "devDependencies:project%3Abilling:package%3Aphpunit%252Fphpunit",
+      "kind": "devDependencies",
+      "label": "^10.5",
+      "to": "package:phpunit%2Fphpunit"
+    }
+  ],
+  "schema": "graph/v0"
+}

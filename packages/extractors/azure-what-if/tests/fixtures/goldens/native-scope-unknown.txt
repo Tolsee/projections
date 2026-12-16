@@ -1,0 +1,1 @@
+inputs.scope must be group, sub, mg or tenant, not galaxy

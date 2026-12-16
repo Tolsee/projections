@@ -127,3 +127,25 @@ export const comparatorGlobs = [
 
 /** One glob a file watcher can take for every comparator tests file (and the odd `xcomparator.test.yaml`, harmlessly). */
 export const comparatorTestsWatchGlob = '**/*comparator.test.{yaml,yml}'
+
+/** Globs file watchers take for every rules file and rule tests file (`rules.yaml`, `X.rules.test.yaml`). */
+export const rulesWatchGlobs = ['**/*rules.{yaml,yml}', '**/*rules.test.{yaml,yml}']
+
+/**
+ * Where a definition's structural rules may be: `rules.yaml` (or `.yml`) beside a folder's `projection.json`, or, in
+ * the deprecated flat layout, `<id>.rules.yaml` beside `<id>.json`.
+ */
+export function rulesPathCandidates(definition: string): string[] {
+  const folder = /^(.*\/)projection\.json$/u.exec(definition)
+  const stem = folder ? `${folder[1]}rules` : definition.replace(/\.json$/u, '.rules')
+  return [`${stem}.yaml`, `${stem}.yml`]
+}
+
+/**
+ * Where a rules file's tests may be, as the CLI discovers them: beside it, `rules.test.yaml` or `rules.test.yml` for
+ * `rules.yaml` (either extension, whatever the rules file's), `X.rules.test.yaml` for `X.rules.yaml`.
+ */
+export function ruleTestsPaths(rules: string): string[] {
+  const stem = rules.replace(/rules\.ya?ml$/u, 'rules.test')
+  return [`${stem}.yaml`, `${stem}.yml`]
+}

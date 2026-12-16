@@ -49,6 +49,50 @@ workspace root, so its span paths are relative to that, even when `manifestPath`
 is a member's manifest: the extractor reads the root with
 `cargo metadata --no-deps` after documenting the crate.
 
+## Extending
+
+Teams mark API that isn't covered by their compatibility promise in ways rustdoc
+doesn't model: a doc comment that starts with `**Unstable:**`, a `__private`
+module macros need, an experimental type. The built-in shows all of it as API.
+Add the convention as a pass of your own after `declarations`, over the
+[`rust-api`](../rust-api/README.md) library's default composition: `Api::item`
+is the rustdoc item an entity is drawn from (its `docs`, `attrs` and
+`deprecation`), and `Api::retain` drops declarations with everything they
+contain. The extension is a custom extractor: a small Rust program that runs the
+library's `main` with the default composition and your pass. Every other
+declaration is the built-in's, under the same ID:
+
+```rust
+use projections_extractor_rust_api::{PASS_DECLARATIONS, Pass, defaults};
+
+fn main() -> std::process::ExitCode {
+    let stable_only = Pass::new("stable-only", |api| {
+        api.retain(|api, entity| {
+            let docs = entity["id"].as_str().and_then(|id| api.item(id)).and_then(|item| item["docs"].as_str());
+            !docs.is_some_and(|docs| docs.starts_with("**Unstable:**"))
+        });
+        Ok(())
+    });
+    projections_extractor_rust_api::main(defaults().after(PASS_DECLARATIONS, [stable_only]))
+}
+```
+
+```json
+{
+  "id": "api",
+  "extractor": {
+    "command": ["cargo", "run", "--quiet", "--manifest-path", "tools/api/Cargo.toml"],
+    "sources": ["tools/api"]
+  },
+  "renderer": "api",
+  "inputs": {"toolchain": "nightly-2026-09-17"}
+}
+```
+
+The [`rust-api` README](../rust-api/README.md) describes the core (the `Api`,
+its rustdoc JSON and declarations, `item` and `retain`), the passes, and the
+example its extension conformance test runs.
+
 ## Requirements
 
 - The project's own Cargo, with a **nightly** toolchain: rustdoc's JSON output
@@ -135,6 +179,14 @@ imported `rustdocJson`. `tests/fixtures/glob-reexport` is a facade over a
 builder crate, and `tests/fixtures/named-reexport` a facade before and after its
 `serve` module's items move into a sibling crate it re-exports them from by
 name; the native tests below extract both.
+
+`src/lib.rs` is the descriptor and the [`rust-api`](../rust-api/README.md)
+library's default composition (`rustdoc`, then `declarations`), whose modules
+(`cargo`, `model`) are the parts above. `tests/output.rs` pins the extraction,
+or the failure, for every fixture and input, byte for byte, in
+`tests/fixtures/goldens`, without a nightly toolchain: a simulated Cargo writes
+the rustdoc JSON nightly-2026-09-17 wrote for the fixtures' crates
+(`tests/fixtures/rustdoc`).
 
 `tests/fixtures/compatibility` holds a before and after crate whose every change
 the native test classifies:

@@ -1,0 +1,738 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "activation": {
+          "roles": [
+            "admin",
+            "maintainer",
+            "write"
+          ],
+          "rolesDeclared": false,
+          "settings": {}
+        },
+        "bash": null,
+        "concurrency": null,
+        "custom": {
+          "jobs": [],
+          "steps": {}
+        },
+        "deprecated": [],
+        "description": "Writes the documentation's weekly digest as a discussion.",
+        "engine": {
+          "declared": false,
+          "id": "copilot"
+        },
+        "findings": [],
+        "github": {
+          "repos": null,
+          "settings": {},
+          "toolsets": [
+            "discussions"
+          ]
+        },
+        "imports": [],
+        "limits": {
+          "maxAiCredits": {
+            "declared": false,
+            "value": 1000
+          },
+          "maxDailyAiCredits": {
+            "declared": false,
+            "value": "unlimited"
+          },
+          "timeoutMinutes": {
+            "declared": true,
+            "value": 15
+          }
+        },
+        "lock": {
+          "compiler": "v1.3.0",
+          "path": ".github/workflows/docs-bot-digest.lock.yml",
+          "status": "current"
+        },
+        "mcpServers": [],
+        "name": null,
+        "network": {
+          "allowed": [
+            "defaults"
+          ],
+          "blocked": [],
+          "declared": true
+        },
+        "path": ".github/workflows/docs-bot-digest.md",
+        "permissions": {
+          "contents": "read",
+          "discussions": "read"
+        },
+        "safeOutputs": {
+          "allowedDomains": null,
+          "handlers": [
+            {
+              "kind": "create-discussion",
+              "max": 1
+            }
+          ],
+          "jobs": [],
+          "sources": {},
+          "staged": false
+        },
+        "secrets": [],
+        "skills": [
+          {
+            "classes": [],
+            "name": "skills/check-style",
+            "ref": "skills/check-style"
+          },
+          {
+            "classes": [],
+            "name": "skills/digest-format",
+            "ref": "skills/digest-format"
+          }
+        ],
+        "sources": {},
+        "strict": true,
+        "tools": [
+          "github"
+        ],
+        "triggers": [
+          {
+            "event": "workflow_dispatch"
+          }
+        ],
+        "unrecognized": [],
+        "unrecognizedValues": []
+      },
+      "evidence": [
+        {
+          "kind": "gh-aw-workflow",
+          "source": ".github/workflows/docs-bot-digest.md"
+        },
+        {
+          "kind": "gh-aw-lock",
+          "source": ".github/workflows/docs-bot-digest.lock.yml"
+        }
+      ],
+      "id": "workflow:.github/workflows/docs-bot-digest.md",
+      "kind": "workflow",
+      "label": "docs-bot-digest"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "activation": {
+          "roles": [
+            "admin",
+            "maintainer",
+            "write"
+          ],
+          "rolesDeclared": false,
+          "settings": {}
+        },
+        "bash": [
+          "make examples",
+          "python3"
+        ],
+        "concurrency": null,
+        "custom": {
+          "jobs": [],
+          "steps": {}
+        },
+        "deprecated": [],
+        "description": "Runs the documentation's code examples and proposes fixes as a draft pull request.",
+        "engine": {
+          "declared": false,
+          "id": "copilot"
+        },
+        "findings": [],
+        "github": {
+          "repos": null,
+          "settings": {},
+          "toolsets": []
+        },
+        "imports": [
+          {
+            "classes": [],
+            "found": true,
+            "path": "shared/docs-common.md",
+            "resolved": ".github/workflows/shared/docs-common.md"
+          }
+        ],
+        "limits": {
+          "maxAiCredits": {
+            "declared": false,
+            "value": 1000
+          },
+          "maxDailyAiCredits": {
+            "declared": false,
+            "value": "unlimited"
+          },
+          "timeoutMinutes": {
+            "declared": true,
+            "value": 30
+          }
+        },
+        "lock": {
+          "compiler": "v1.3.0",
+          "path": ".github/workflows/docs-bot-examples.lock.yml",
+          "status": "current"
+        },
+        "mcpServers": [],
+        "name": null,
+        "network": {
+          "allowed": [
+            "*.previews.example.net",
+            "defaults"
+          ],
+          "blocked": [],
+          "declared": true
+        },
+        "path": ".github/workflows/docs-bot-examples.md",
+        "permissions": {
+          "contents": "read"
+        },
+        "safeOutputs": {
+          "allowedDomains": null,
+          "handlers": [
+            {
+              "draft": true,
+              "kind": "create-pull-request",
+              "max": 1,
+              "maxDeclared": false
+            }
+          ],
+          "jobs": [],
+          "sources": {},
+          "staged": false
+        },
+        "secrets": [],
+        "skills": [
+          {
+            "classes": [],
+            "name": "skills/check-style",
+            "ref": "skills/check-style"
+          }
+        ],
+        "sources": {
+          "network:*.previews.example.net": [
+            "shared/docs-common.md"
+          ],
+          "tools:cache-memory": [
+            "shared/docs-common.md"
+          ]
+        },
+        "strict": true,
+        "tools": [
+          "bash",
+          "cache-memory",
+          "edit"
+        ],
+        "triggers": [
+          {
+            "event": "workflow_dispatch"
+          }
+        ],
+        "unrecognized": [],
+        "unrecognizedValues": []
+      },
+      "evidence": [
+        {
+          "kind": "gh-aw-workflow",
+          "source": ".github/workflows/docs-bot-examples.md"
+        },
+        {
+          "kind": "gh-aw-import",
+          "source": ".github/workflows/shared/docs-common.md"
+        },
+        {
+          "kind": "gh-aw-lock",
+          "source": ".github/workflows/docs-bot-examples.lock.yml"
+        }
+      ],
+      "id": "workflow:.github/workflows/docs-bot-examples.md",
+      "kind": "workflow",
+      "label": "docs-bot-examples"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "activation": {
+          "roles": [
+            "admin",
+            "maintainer",
+            "write"
+          ],
+          "rolesDeclared": false,
+          "settings": {}
+        },
+        "bash": [
+          "*"
+        ],
+        "concurrency": null,
+        "custom": {
+          "jobs": [
+            "build"
+          ],
+          "steps": {}
+        },
+        "deprecated": [],
+        "description": "Checks the documentation's links and comments with the broken ones.",
+        "engine": {
+          "declared": false,
+          "id": "copilot"
+        },
+        "findings": [],
+        "github": {
+          "repos": null,
+          "settings": {},
+          "toolsets": [
+            "actions",
+            "repos"
+          ]
+        },
+        "imports": [
+          {
+            "classes": [],
+            "found": true,
+            "path": "shared/docs-common.md",
+            "resolved": ".github/workflows/shared/docs-common.md"
+          }
+        ],
+        "limits": {
+          "maxAiCredits": {
+            "declared": true,
+            "value": 1000
+          },
+          "maxDailyAiCredits": {
+            "declared": false,
+            "value": "unlimited"
+          },
+          "timeoutMinutes": {
+            "declared": true,
+            "value": 45
+          }
+        },
+        "lock": {
+          "compiler": "v1.3.0",
+          "path": ".github/workflows/docs-bot-links.lock.yml",
+          "status": "current"
+        },
+        "mcpServers": [],
+        "name": null,
+        "network": {
+          "allowed": [
+            "*.previews.example.net",
+            "defaults",
+            "files.pythonhosted.org",
+            "linkcheck.example.net",
+            "python"
+          ],
+          "blocked": [],
+          "declared": true
+        },
+        "path": ".github/workflows/docs-bot-links.md",
+        "permissions": {
+          "actions": "read",
+          "contents": "read"
+        },
+        "safeOutputs": {
+          "allowedDomains": null,
+          "handlers": [
+            {
+              "kind": "add-comment",
+              "max": 1
+            }
+          ],
+          "jobs": [],
+          "sources": {},
+          "staged": false
+        },
+        "secrets": [],
+        "skills": [
+          {
+            "classes": [],
+            "name": "skills/check-links",
+            "ref": "skills/check-links"
+          }
+        ],
+        "sources": {
+          "network:*.previews.example.net": [
+            "shared/docs-common.md"
+          ],
+          "tools:cache-memory": [
+            "shared/docs-common.md"
+          ]
+        },
+        "strict": true,
+        "tools": [
+          "bash",
+          "cache-memory",
+          "github"
+        ],
+        "triggers": [
+          {
+            "event": "workflow_dispatch"
+          }
+        ],
+        "unrecognized": [],
+        "unrecognizedValues": []
+      },
+      "evidence": [
+        {
+          "kind": "gh-aw-workflow",
+          "source": ".github/workflows/docs-bot-links.md"
+        },
+        {
+          "kind": "gh-aw-import",
+          "source": ".github/workflows/shared/docs-common.md"
+        },
+        {
+          "kind": "gh-aw-lock",
+          "source": ".github/workflows/docs-bot-links.lock.yml"
+        }
+      ],
+      "id": "workflow:.github/workflows/docs-bot-links.md",
+      "kind": "workflow",
+      "label": "docs-bot-links"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "activation": {
+          "roles": [
+            "admin",
+            "maintainer",
+            "write"
+          ],
+          "rolesDeclared": false,
+          "settings": {}
+        },
+        "bash": null,
+        "concurrency": "docs-bot",
+        "custom": {
+          "jobs": [],
+          "steps": {}
+        },
+        "deprecated": [],
+        "description": "Weekly documentation run that checks links, runs the code examples and files a summary issue.",
+        "engine": {
+          "declared": true,
+          "id": "copilot",
+          "model": "gpt-5"
+        },
+        "findings": [],
+        "github": {
+          "repos": [
+            "${{ github.repository }}",
+            "octo-org/docs-site"
+          ],
+          "settings": {
+            "minIntegrity": "unapproved"
+          },
+          "toolsets": [
+            "actions",
+            "pull_requests",
+            "repos"
+          ]
+        },
+        "imports": [
+          {
+            "classes": [],
+            "found": true,
+            "path": "shared/docs-common.md",
+            "resolved": ".github/workflows/shared/docs-common.md"
+          }
+        ],
+        "limits": {
+          "maxAiCredits": {
+            "declared": true,
+            "value": 5000
+          },
+          "maxDailyAiCredits": {
+            "declared": true,
+            "value": 10000
+          },
+          "timeoutMinutes": {
+            "declared": true,
+            "value": 30
+          }
+        },
+        "lock": {
+          "compiler": "v1.3.0",
+          "path": ".github/workflows/docs-bot.lock.yml",
+          "status": "current"
+        },
+        "mcpServers": [],
+        "name": "Docs bot",
+        "network": {
+          "allowed": [
+            "*.previews.example.net",
+            "defaults",
+            "python"
+          ],
+          "blocked": [],
+          "declared": true
+        },
+        "path": ".github/workflows/docs-bot.md",
+        "permissions": {
+          "actions": "read",
+          "contents": "read",
+          "issues": "read",
+          "pull-requests": "read"
+        },
+        "safeOutputs": {
+          "allowedDomains": null,
+          "handlers": [
+            {
+              "kind": "create-issue",
+              "max": 3
+            },
+            {
+              "kind": "create-pull-request",
+              "max": 1,
+              "maxDeclared": false,
+              "targetRepo": "octo-org/docs-site"
+            },
+            {
+              "kind": "dispatch-workflow",
+              "max": 3,
+              "workflows": [
+                "docs-bot-links",
+                "docs-bot-examples",
+                "docs-bot-digest"
+              ]
+            }
+          ],
+          "jobs": [],
+          "sources": {},
+          "staged": false
+        },
+        "secrets": [],
+        "skills": [
+          {
+            "classes": [],
+            "name": "skills/check-style",
+            "ref": "skills/check-style"
+          }
+        ],
+        "sources": {
+          "network:*.previews.example.net": [
+            "shared/docs-common.md"
+          ],
+          "tools:cache-memory": [
+            "shared/docs-common.md"
+          ]
+        },
+        "strict": true,
+        "tools": [
+          "cache-memory",
+          "github"
+        ],
+        "triggers": [
+          {
+            "detail": "weekly on monday",
+            "event": "schedule"
+          },
+          {
+            "event": "workflow_dispatch"
+          }
+        ],
+        "unrecognized": [],
+        "unrecognizedValues": []
+      },
+      "evidence": [
+        {
+          "kind": "gh-aw-workflow",
+          "source": ".github/workflows/docs-bot.md"
+        },
+        {
+          "kind": "gh-aw-import",
+          "source": ".github/workflows/shared/docs-common.md"
+        },
+        {
+          "kind": "gh-aw-lock",
+          "source": ".github/workflows/docs-bot.lock.yml"
+        }
+      ],
+      "id": "workflow:.github/workflows/docs-bot.md",
+      "kind": "workflow",
+      "label": "docs-bot"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "activation": {
+          "roles": [
+            "admin",
+            "maintainer",
+            "write"
+          ],
+          "rolesDeclared": false,
+          "settings": {}
+        },
+        "bash": null,
+        "concurrency": null,
+        "custom": {
+          "jobs": [],
+          "steps": {}
+        },
+        "deprecated": [],
+        "description": "Labels new issues and asks for missing details.",
+        "engine": {
+          "declared": false,
+          "id": "copilot"
+        },
+        "findings": [
+          {
+            "kind": "lock-stale",
+            "message": "`issue-triage.lock.yml` is stale: its front matter or imports changed since it was compiled; run `gh aw compile`."
+          }
+        ],
+        "github": {
+          "repos": null,
+          "settings": {},
+          "toolsets": [
+            "issues",
+            "labels"
+          ]
+        },
+        "imports": [],
+        "limits": {
+          "maxAiCredits": {
+            "declared": false,
+            "value": 1000
+          },
+          "maxDailyAiCredits": {
+            "declared": false,
+            "value": "unlimited"
+          },
+          "timeoutMinutes": {
+            "declared": true,
+            "value": 10
+          }
+        },
+        "lock": {
+          "compiler": "v1.3.0",
+          "path": ".github/workflows/issue-triage.lock.yml",
+          "status": "stale"
+        },
+        "mcpServers": [],
+        "name": null,
+        "network": {
+          "allowed": [
+            "defaults"
+          ],
+          "blocked": [],
+          "declared": true
+        },
+        "path": ".github/workflows/issue-triage.md",
+        "permissions": {
+          "all": "read"
+        },
+        "safeOutputs": {
+          "allowedDomains": null,
+          "handlers": [
+            {
+              "kind": "add-comment",
+              "max": 1
+            },
+            {
+              "allowed": [
+                "bug",
+                "enhancement",
+                "question",
+                "documentation",
+                "priority"
+              ],
+              "kind": "add-labels",
+              "max": 3
+            }
+          ],
+          "jobs": [],
+          "sources": {},
+          "staged": false
+        },
+        "secrets": [],
+        "skills": [],
+        "sources": {},
+        "strict": true,
+        "tools": [
+          "github"
+        ],
+        "triggers": [
+          {
+            "detail": "types: opened, reopened",
+            "event": "issues",
+            "filters": {
+              "types": [
+                "opened",
+                "reopened"
+              ]
+            }
+          }
+        ],
+        "unrecognized": [],
+        "unrecognizedValues": []
+      },
+      "evidence": [
+        {
+          "kind": "gh-aw-workflow",
+          "source": ".github/workflows/issue-triage.md"
+        },
+        {
+          "kind": "gh-aw-lock",
+          "source": ".github/workflows/issue-triage.lock.yml"
+        }
+      ],
+      "id": "workflow:.github/workflows/issue-triage.md",
+      "kind": "workflow",
+      "label": "issue-triage"
+    }
+  ],
+  "metadata": {
+    "compilers": [
+      "v1.3.0"
+    ],
+    "engine": "gh-aw",
+    "ghAw": {
+      "commit": "789cc9c2da60fca3b4e0396591c7179be3b5d9eb",
+      "release": "v1.3.0",
+      "schema": "https://github.com/github/gh-aw/blob/v1.3.0/pkg/parser/schemas/main_workflow_schema.json"
+    },
+    "limitations": [
+      "The front matter as declared, merged with local imports: gh-aw's compiler isn't run, so natural-language triggers stay as written and defaults gh-aw fills in are shown only where noted.",
+      "Imports from other repositories are listed but not read; gh-aw fetches them when it compiles."
+    ],
+    "workflows": 5
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "from": "workflow:.github/workflows/docs-bot.md",
+      "id": "dispatches:workflow%3A.github%2Fworkflows%2Fdocs-bot.md:workflow%3A.github%2Fworkflows%2Fdocs-bot-digest.md",
+      "kind": "dispatches",
+      "to": "workflow:.github/workflows/docs-bot-digest.md"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "workflow:.github/workflows/docs-bot.md",
+      "id": "dispatches:workflow%3A.github%2Fworkflows%2Fdocs-bot.md:workflow%3A.github%2Fworkflows%2Fdocs-bot-examples.md",
+      "kind": "dispatches",
+      "to": "workflow:.github/workflows/docs-bot-examples.md"
+    },
+    {
+      "confidence": "authoritative",
+      "from": "workflow:.github/workflows/docs-bot.md",
+      "id": "dispatches:workflow%3A.github%2Fworkflows%2Fdocs-bot.md:workflow%3A.github%2Fworkflows%2Fdocs-bot-links.md",
+      "kind": "dispatches",
+      "to": "workflow:.github/workflows/docs-bot-links.md"
+    }
+  ],
+  "schema": "architecture/v0",
+  "vocabularies": [
+    "agentic-workflows/v0"
+  ]
+}

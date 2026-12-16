@@ -1,0 +1,14 @@
+{
+  "entities": [],
+  "metadata": {
+    "packages": [],
+    "unresolved": []
+  },
+  "missingInputs": [
+    "missing.dump.json"
+  ],
+  "presence": "absent",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "graph/v0"
+}

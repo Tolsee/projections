@@ -72,6 +72,20 @@ No other properties are allowed.
 
 No other properties are allowed.
 
+### `rulesProblem`
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `rule` | string | Yes | `<projection>/<rule>`, or a rules file's own problem: `stale-exception`, `loose-exception` or `unenforceable-rules`. |
+| `level` | `"error"` or `"warning"` or `"note"` | Yes | SARIF's level: `error` for a required rule's violation and anything else that fails, `warning` for an advisory rule's, `note` for an inconclusive rule. |
+| `message` | string | Yes |  |
+| `location` | object | Yes |  |
+| `location.path` | string | Yes |  |
+| `location.line` | integer |  | At least 0. At most 9007199254740991. |
+| `location.column` | integer |  | At least 0. At most 9007199254740991. |
+
+No other properties are allowed.
+
 ### `step`
 
 | Property | Type | Required | Description |
@@ -90,6 +104,7 @@ No other properties are allowed.
 | `written` | array of string |  | The snapshots `--update` wrote. |
 | `coverage` | [`comparatorCoverage`](#comparatorcoverage) |  |  |
 | `verification` | [Projections verification](verification.md) |  | On a structural rules step: what enforcing the rules found in the working tree's extraction. |
+| `problems` | array of [`rulesProblem`](#rulesproblem) |  | On a structural rules or rule tests step: what it found, each at its place, for an editor's problems; excepted violations aren't problems. |
 
 No other properties are allowed.
 

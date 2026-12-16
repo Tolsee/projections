@@ -100,6 +100,18 @@ IDs with [`swift-package-dependencies`](swift-package-dependencies.md)
 
 <!-- end generated: inputs -->
 
+## Extending it with your conventions
+
+The built-in is composable: it is composed from the public
+[`xcode-project`](../../../packages/extractors/xcode-project/README.md) library.
+When your organization has conventions of its own, such as leaving out test
+bundles, naming the feature each `<Feature>Kit` framework implements or marking
+the Swift packages it publishes, add them as a pass over the targets or the
+graph the built-in reads. You write this in a small typed program, run as a
+custom extractor, without forking the built-in; it keeps every target and
+package the built-in draws, under the same IDs. See
+[Extending](../../../packages/extractors/xcode-modules/README.md#extending).
+
 ## What a comparison shows
 
 - **Targets** added or removed, plus changes to a target's `module`, `type`, or

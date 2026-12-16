@@ -1,0 +1,1 @@
+what-if result must be an object

@@ -1,0 +1,19 @@
+{
+  "entities": [],
+  "metadata": {
+    "effective": true,
+    "limitations": [
+      "Each revision is restored with the repository's NuGet configuration and feeds, so floating versions resolve to what the feeds offer when it is extracted."
+    ],
+    "source": "NuGet project.assets.json"
+  },
+  "missingInputs": [
+    "**/*.csproj",
+    "**/*.fsproj",
+    "**/*.vbproj"
+  ],
+  "presence": "absent",
+  "protocolVersion": 0,
+  "relationships": [],
+  "schema": "graph/v0"
+}

@@ -1,0 +1,245 @@
+{
+  "entities": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix",
+          "rebar3"
+        ],
+        "package": "auth",
+        "source": "hexpm:acme",
+        "unreferenced": true,
+        "version": "2.1.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 5
+          },
+          "source": "mix.lock"
+        }
+      ],
+      "id": "package:acme_auth",
+      "kind": "package",
+      "label": "acme_auth"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "3.3.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 2
+          },
+          "source": "mix.lock"
+        }
+      ],
+      "id": "package:bcrypt_elixir",
+      "kind": "package",
+      "label": "bcrypt_elixir"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "5.5.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 3
+          },
+          "source": "mix.lock"
+        }
+      ],
+      "id": "package:comeonin",
+      "kind": "package",
+      "label": "comeonin"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "managers": [
+          "mix"
+        ],
+        "source": "hexpm",
+        "version": "0.9.0"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 4
+          },
+          "source": "mix.lock"
+        }
+      ],
+      "id": "package:elixir_make",
+      "kind": "package",
+      "label": "elixir_make"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "revision": "0435d4ca",
+        "source": "git+https://github.com/acme/icons.git",
+        "tag": "v2.1.0",
+        "unreferenced": true
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 6
+          },
+          "source": "mix.lock"
+        }
+      ],
+      "id": "package:icons",
+      "kind": "package",
+      "label": "icons"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "source": "vendor/stale"
+      },
+      "id": "package:stale",
+      "kind": "package",
+      "label": "stale"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "scm": "hg",
+        "unreferenced": true
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 7
+          },
+          "source": "mix.lock"
+        }
+      ],
+      "id": "package:vendored",
+      "kind": "package",
+      "label": "vendored"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "path": ".",
+        "version": "0.1.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "mix.exs"
+        }
+      ],
+      "id": "project-root",
+      "kind": "project",
+      "label": "app"
+    }
+  ],
+  "metadata": {
+    "limitations": [
+      "mix.lock doesn't record what a Git dependency depends on, so the packages only it needs are reached from nothing.",
+      "Every dependency is included whatever its environment (`only: :test`, recorded as `only`) or target; mix.exs is read, never run.",
+      "Locked packages nothing declared reaches are drawn unconnected, marked unreferenced: a Git or path dependency, or a deps list reading can't follow, may need them, or they are stale."
+    ],
+    "lockfile": "mix.lock",
+    "unresolved": []
+  },
+  "presence": "present",
+  "protocolVersion": 0,
+  "relationships": [
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 5.3"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 2
+          },
+          "source": "mix.lock"
+        }
+      ],
+      "from": "package:bcrypt_elixir",
+      "id": "depends-on:package%3Abcrypt_elixir:package%3Acomeonin",
+      "kind": "depends-on",
+      "label": "~> 5.3",
+      "to": "package:comeonin"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 0.6"
+      },
+      "evidence": [
+        {
+          "kind": "lockfile",
+          "location": {
+            "line": 2
+          },
+          "source": "mix.lock"
+        }
+      ],
+      "from": "package:bcrypt_elixir",
+      "id": "depends-on:package%3Abcrypt_elixir:package%3Aelixir_make",
+      "kind": "depends-on",
+      "label": "~> 0.6",
+      "to": "package:elixir_make"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {
+        "version": "~> 3.0"
+      },
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "mix.exs"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Abcrypt_elixir",
+      "kind": "depends-on",
+      "label": "~> 3.0",
+      "to": "package:bcrypt_elixir"
+    },
+    {
+      "confidence": "authoritative",
+      "data": {},
+      "evidence": [
+        {
+          "kind": "manifest",
+          "source": "mix.exs"
+        }
+      ],
+      "from": "project-root",
+      "id": "depends-on:project-root:package%3Astale",
+      "kind": "depends-on",
+      "to": "package:stale"
+    }
+  ],
+  "schema": "graph/v0"
+}

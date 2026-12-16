@@ -1,2 +1,7 @@
-decomposed: {}
-pending: [extractors/renderer-scenarios]
+decomposed:
+  extractors/renderer-scenarios:
+    library: [packages/extractors/scenario-catalog]
+    entry: [packages/extractors/renderer-scenarios/src/lib.rs]
+    composition: defaults
+    conformance: packages/extractors/scenario-catalog/tests/extend.rs
+pending: []

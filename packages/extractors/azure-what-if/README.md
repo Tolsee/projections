@@ -13,6 +13,11 @@ presented by the `infrastructure` presentation of the
 [`terraform-infrastructure`](../terraform-infrastructure/README.md), is in
 [the infrastructure model](../../../docs/models/infrastructure-model.md).
 
+The built-in is composable: it is the default composition of the public
+[`arm`](../arm/README.md) library's passes, and this crate only describes it.
+The references a team's tags or naming imply, and the names it gives secrets,
+are passes it adds in a small custom extractor; see [Extending](#extending).
+
 ## Inputs
 
 <!-- prettier-ignore -->
@@ -100,6 +105,59 @@ request. ARM never predicts replacement.
 
 Subscription IDs are part of resource IDs, and so of entity IDs.
 
+## Extending
+
+Azure links resources by resource ID, and the built-in follows every one in a
+resource's properties. Teams link them in ways of their own too: a tag naming
+the Key Vault a virtual machine reads its secrets from, an app setting naming a
+queue. Teams also name secrets in ways the built-in can't recognize. A pass
+after `references` adds the references a convention implies; a pass before
+`resources` teaches the built-in the words in its secrets' names. The extension
+is a custom extractor: a small Rust program that runs the library's `main` with
+the default composition and your passes. It draws every resource, containment
+and reference the built-in draws, under the same IDs, plus what your passes add:
+
+```rust
+use projections_extractor_arm::{PASS_REFERENCES, PASS_RESOURCES, Pass, defaults, lookup};
+
+fn main() -> std::process::ExitCode {
+    // A property whose name has `pepper` in it holds a secret.
+    let peppers = Pass::new("peppers", |database| {
+        database.secrets.words.push("pepper".into());
+        Ok(())
+    });
+    // A resource's `keyVault` tag names the vault it reads its secrets from.
+    let vaults = Pass::new("vaults", |database| {
+        for (key, resource) in &database.resources {
+            let Some(name) = resource.payload["tags"]["keyVault"].as_str() else { continue };
+            if let Some(vault) = lookup(&database.resources, "Microsoft.KeyVault/vaults", name) {
+                let reference = database.references.entry((key.clone(), vault)).or_default();
+                reference.attributes.insert("tags.keyVault".into());
+            }
+        }
+        Ok(())
+    });
+    let passes = defaults().before(PASS_RESOURCES, [peppers]).after(PASS_REFERENCES, [vaults]);
+    projections_extractor_arm::main(passes)
+}
+```
+
+```json
+{
+  "id": "azure",
+  "extractor": {
+    "command": ["cargo", "run", "--quiet", "--manifest-path", "tools/azure/Cargo.toml"],
+    "sources": ["tools/azure"]
+  },
+  "inputs": { "whatIfJsonPath": ".projections/inputs/what-if.json" },
+  "renderer": "infrastructure"
+}
+```
+
+The [`arm` README](../arm/README.md) describes the core (resource IDs, payloads,
+secrets and template expressions), the passes and what each leaves in the
+`Database`, and the example its extension conformance test runs.
+
 ## Tests
 
 `cargo test -p projections-extractor-azure-what-if` needs no network and no
@@ -109,3 +167,8 @@ private-endpoints subnet with its network security group and a Key Vault private
 endpoint, resizes a VM and disables the vault's public access. Their extractions
 are goldens and the graph renderer's Azure scenario. Native mode is tested by
 recording the `az` argv it runs.
+
+`tests/output.rs` pins the extraction (or failure) the built-in writes for each
+fixture and input in `tests/fixtures/goldens`, byte for byte: both revisions,
+with and without the template, missing inputs, failed and malformed what-if
+results, and native mode with a stand-in `az`.
