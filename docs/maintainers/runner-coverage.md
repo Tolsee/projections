@@ -213,7 +213,9 @@ but missing tools or broken native tests fail explicitly when enabled.
   revisions, covering Ingress, Service, workload, autoscaler and RBAC
   references, namespaces, redaction of Secrets and literal secrets, lists,
   repeated objects, retired API groups, chart templates, rendered manifests and
-  absence; explore's detection of manifests.
+  absence; a Helm chart rendered by a stand-in `helm`, covering trust, the
+  command, template evidence, values made up on each render and failures that
+  quote nothing; explore's detection of manifests.
 - `terraform-infrastructure`: Real Terraform 1.14 and OpenTofu 1.12 plan and
   state JSON plus a production-like AWS change covering sensitive and unknown
   redaction (including unmarked copies of sensitive values), count and for_each

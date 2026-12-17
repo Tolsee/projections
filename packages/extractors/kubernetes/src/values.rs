@@ -10,6 +10,9 @@ use std::sync::LazyLock;
 /// What a value Projections never copies reads.
 pub const SENSITIVE: &str = "(sensitive value)";
 
+/// What a value reads that differs each time its chart is rendered.
+pub const UNSTABLE: &str = "(differs on every render)";
+
 /// The longest text written out; a longer one reads as its size and digest.
 const LONGEST_TEXT: usize = 240;
 

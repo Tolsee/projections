@@ -1,12 +1,13 @@
 //! The objects in a set of manifests' YAML documents, and what was skipped reading them.
 
 use crate::object::Object;
+use crate::values::values;
 use anyhow::{Error, Result, anyhow};
 use projections_extractor_sdk::{parse_yaml_documents, without_bom};
 use regex::Regex;
 use serde_json::{Value, json};
 use std::borrow::Cow;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// One file of manifests.
 pub struct Manifest {
@@ -14,6 +15,20 @@ pub struct Manifest {
     pub text: String,
     /// Selected by a glob, so it may not be a manifest at all: one that can't be read is skipped rather than a failure.
     selected: bool,
+    /// The chart Helm rendered it from.
+    chart: Option<Chart>,
+}
+
+/// What a chart's rendered manifests are read with.
+pub(crate) struct Chart {
+    /// What rendering the same chart again wrote.
+    pub again: String,
+    /// The chart's directory, and the file that stands for a template the revision doesn't have (a packaged
+    /// dependency's).
+    pub directory: String,
+    pub file: String,
+    /// The revision's files in the chart.
+    pub files: BTreeSet<String>,
 }
 
 impl Manifest {
@@ -23,6 +38,7 @@ impl Manifest {
             path: path.to_owned(),
             text,
             selected: true,
+            chart: None,
         }
     }
 
@@ -32,7 +48,36 @@ impl Manifest {
             path: path.to_owned(),
             text,
             selected: false,
+            chart: None,
         }
+    }
+
+    /// What Helm rendered from a chart, read as `label`.
+    pub(crate) fn helm(label: String, text: String, chart: Chart) -> Self {
+        Manifest {
+            path: label,
+            text,
+            selected: false,
+            chart: Some(chart),
+        }
+    }
+
+    /// The file an object is declared in and the line its document starts at. Helm names the template that each
+    /// document of a chart comes from (`# Source: shop/templates/api.yaml`), where no line of the rendered text is.
+    fn declared(&self, text: &[&str], line: Option<usize>) -> (String, Option<usize>) {
+        let Some(chart) = &self.chart else {
+            return (self.path.clone(), line);
+        };
+        let before = line.map_or(&[][..], |line| &text[..line - 1]);
+        let template = before
+            .iter()
+            .rev()
+            .take_while(|line| line.starts_with('#') || line.trim().is_empty())
+            .find_map(|line| line.strip_prefix("# Source: "))
+            .and_then(|source| source.split_once('/'))
+            .map(|(_, file)| format!("{}{file}", chart.directory))
+            .filter(|file| chart.files.contains(file));
+        (template.unwrap_or_else(|| chart.file.clone()), None)
     }
 }
 
@@ -125,12 +170,14 @@ pub(crate) fn read(manifests: &[Manifest], namespace: Option<&str>) -> Result<(V
                 }
                 continue;
             }
-            Err(error) => return Err(invalid(&manifest.path, text, &error)),
+            Err(error) => return Err(invalid(manifest, text, &error)),
         };
         let lines = lines(text, documents.len());
+        let written: Vec<&str> = text.lines().collect();
         for (document, line) in documents.iter().zip(lines) {
+            let (source, line) = manifest.declared(&written, line);
             for value in items(document) {
-                let Some(mut object) = Object::read(&value, namespace, &manifest.path, line) else {
+                let Some(mut object) = Object::read(&value, namespace, &source, line) else {
                     continue;
                 };
                 if object.generated() {
@@ -152,13 +199,52 @@ pub(crate) fn read(manifests: &[Manifest], namespace: Option<&str>) -> Result<(V
     Ok((objects, skipped))
 }
 
+/// What differs between two renders of one chart, whose templates make some values up (a random password's checksum, a
+/// certificate): the fields that do, by object, and how many objects' names do.
+#[derive(Default)]
+pub(crate) struct Unstable {
+    pub values: BTreeMap<String, BTreeSet<String>>,
+    pub names: usize,
+}
+
+/// What of `manifests` differs when they are rendered again.
+pub(crate) fn unstable(manifests: &[Manifest], namespace: Option<&str>) -> Result<Unstable> {
+    let mut unstable = Unstable::default();
+    for manifest in manifests {
+        let Some(chart) = manifest.chart.as_ref().filter(|chart| chart.again != manifest.text) else {
+            continue;
+        };
+        let objects = |text: &str| read(&[Manifest::rendered(&manifest.path, text.to_owned())], namespace);
+        let again: BTreeMap<String, Object> = objects(&chart.again)?.0.into_iter().map(|object| (object.id(), object)).collect();
+        for object in objects(&manifest.text)?.0 {
+            let Some(other) = again.get(&object.id()) else {
+                unstable.names += 1;
+                continue;
+            };
+            let (once, twice) = (values(&object), values(other));
+            let differ: BTreeSet<String> = once
+                .keys()
+                .chain(twice.keys())
+                .filter(|path| once.get(*path) != twice.get(*path))
+                .cloned()
+                .collect();
+            if !differ.is_empty() {
+                unstable.values.insert(object.id(), differ);
+            }
+        }
+    }
+    Ok(unstable)
+}
+
 /// The failure of rendered manifests that aren't valid YAML: where, and not the parser's own message, which may quote
 /// a Secret's value.
-fn invalid(path: &str, text: &str, error: &Error) -> Error {
+fn invalid(manifest: &Manifest, text: &str, error: &Error) -> Error {
+    let path = &manifest.path;
     let position = Regex::new(r" at line \d+ column \d+$").expect("valid pattern");
     let message = format!("{error:#}");
     let position = position.find(&message).map_or("", |found| found.as_str());
-    let template = if text.contains("{{") {
+    // What Helm rendered may hold another tool's templates, such as an alert's.
+    let template = if manifest.chart.is_none() && text.contains("{{") {
         ". It looks like a template; render it first"
     } else {
         ""

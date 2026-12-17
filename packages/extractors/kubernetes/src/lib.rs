@@ -2,8 +2,8 @@
 //! rather than fork it: the Kubernetes objects a repository's manifests declare, as `architecture/v0` resources in the
 //! infrastructure vocabulary, and the references between them.
 //!
-//! Each object is a resource in its namespace, with its fields as values. Nothing runs and no cluster is read: only
-//! the YAML at the examined revision, or one committed file of rendered manifests, is.
+//! Each object is a resource in its namespace, with its fields as values. No cluster is read, and nothing runs but the
+//! user's own `helm`, with trust, when the definition names a chart to render.
 //!
 //! The built-in is [`defaults`], a composition of named stages over a [`Cluster`], whose objects are read first:
 //! [`STAGE_NAMESPACES`], [`STAGE_NETWORKING`], [`STAGE_WORKLOADS`], [`STAGE_SCALING`] and [`STAGE_ACCESS`]. A team's
@@ -40,9 +40,11 @@ pub use cluster::{Cluster, Reference, Resource};
 pub use documents::{Manifest, declares_object, in_chart_templates};
 pub use object::{Object, object_id};
 pub use pipeline::{Pipeline, STAGE_ACCESS, STAGE_NAMESPACES, STAGE_NETWORKING, STAGE_SCALING, STAGE_WORKLOADS, Stage, defaults};
-pub use values::{SENSITIVE, values};
+pub use values::{SENSITIVE, UNSTABLE, values};
 
 use anyhow::{Result, ensure};
+use documents::Chart;
+use projections_extractor_kubernetes_rendering::helm_template;
 use projections_extractor_sdk::{Context, extraction, globs, strings, text};
 use serde_json::{Value, json};
 use std::process::ExitCode;
@@ -59,7 +61,7 @@ pub const DEFAULT_PATHS: [&str; 2] = ["**/*.yaml", "**/*.yml"];
 /// What the reader always leaves out, listed in `metadata.limitations`.
 pub const LIMITATIONS: [&str; 4] = [
     "This is what the manifests declare, not what a cluster runs: defaults the API server fills in, admission changes, controllers' own objects and drift aren't shown.",
-    "Helm templates and Kustomize overlays aren't rendered: commit the rendered manifests and set inputs.renderedManifestsPath to read them.",
+    "A Helm chart is rendered only when inputs.helm names it, and Kustomize overlays aren't: render those to a file and set inputs.renderedManifestsPath to read them.",
     "A Secret's values are never shown, so a change to one alone doesn't show; literals under secret-sounding names are replaced too.",
     "A text of several lines, or a very long one, reads as its size and digest.",
 ];
@@ -70,8 +72,32 @@ pub fn extract(manifests: &[Manifest], namespace: Option<&str>, pipeline: Pipeli
     pipeline.check()?;
     let (objects, skipped) = documents::read(manifests, namespace)?;
     let mut cluster = Cluster::new(objects);
+    cluster.settle(&documents::unstable(manifests, namespace)?);
     pipeline.run(&mut cluster)?;
     Ok((cluster.into_extraction(&skipped), skipped))
+}
+
+/// What Helm renders from the chart the inputs name, if they name one the revision has.
+fn chart(cx: &Context, inputs: &Value, files: &[String]) -> Result<Option<Manifest>> {
+    let Some(rendered) = helm_template(cx, inputs)? else {
+        return Ok(None);
+    };
+    let path = inputs["helm"]["chart"].as_str().unwrap_or_default();
+    let path = path.trim_start_matches("./").trim_end_matches('/');
+    let directory = if matches!(path, "" | ".") {
+        String::new()
+    } else {
+        format!("{path}/")
+    };
+    let file = format!("{directory}Chart.yaml");
+    let chart = Chart {
+        again: rendered.again(cx)?,
+        // A packaged chart is one file.
+        file: if files.contains(&file) { file } else { path.to_owned() },
+        files: files.iter().filter(|file| file.starts_with(&directory)).cloned().collect(),
+        directory,
+    };
+    Ok(Some(Manifest::helm(rendered.label, rendered.text, chart)))
 }
 
 /// The manifests the definition's inputs select at the revision `cx` examines, and what selecting them skipped.
@@ -80,8 +106,8 @@ fn manifests(cx: &Context) -> Result<(Vec<Manifest>, Vec<String>)> {
     let given = |name: &str| inputs.get(name).filter(|value| !value.is_null());
     if let Some(path) = given("renderedManifestsPath") {
         ensure!(
-            given("paths").is_none() && given("exclude").is_none(),
-            "inputs.renderedManifestsPath names the one file to read, so inputs.paths and inputs.exclude don't apply"
+            given("paths").is_none() && given("exclude").is_none() && given("helm").is_none(),
+            "inputs.renderedManifestsPath names the one file to read, so inputs.paths, inputs.exclude and inputs.helm don't apply"
         );
         let path = text(path, "inputs.renderedManifestsPath")?;
         if !cx.subject_exists(path)? {
@@ -90,6 +116,11 @@ fn manifests(cx: &Context) -> Result<(Vec<Manifest>, Vec<String>)> {
         return Ok((vec![Manifest::rendered(path, cx.read_source(path)?)], vec![]));
     }
     let files = cx.files()?;
+    let mut read: Vec<Manifest> = chart(cx, inputs, files)?.into_iter().collect();
+    // With a chart, files are read only when `paths` selects them.
+    if given("helm").is_some() && given("paths").is_none() {
+        return Ok((read, vec![]));
+    }
     let include = match given("paths") {
         Some(paths) => {
             let patterns = strings(paths, "inputs.paths")?;
@@ -105,7 +136,7 @@ fn manifests(cx: &Context) -> Result<(Vec<Manifest>, Vec<String>)> {
         }
     };
     let exclude = globs(given("exclude"), "inputs.exclude")?;
-    let (mut read, mut templates) = (vec![], 0);
+    let mut templates = 0;
     for file in files {
         if !include.iter().any(|glob| glob.is_match(file)) || exclude.iter().any(|glob| glob.is_match(file)) {
             continue;
@@ -135,8 +166,14 @@ pub fn collect(cx: &Context, compose: impl FnOnce() -> Pipeline) -> Result<Value
     // The composition is checked before anything is read, so a manifest that can't be read doesn't hide its failure.
     let pipeline = compose();
     pipeline.check()?;
-    let namespace = cx.definition()["inputs"].get("namespace").filter(|value| !value.is_null());
-    let namespace = namespace.map(|value| text(value, "inputs.namespace")).transpose()?;
+    let inputs = &cx.definition()["inputs"];
+    // Helm installs what names no namespace into the release's.
+    let namespace = [
+        (&inputs["namespace"], "inputs.namespace"),
+        (&inputs["helm"]["namespace"], "inputs.helm.namespace"),
+    ];
+    let namespace = namespace.into_iter().find(|(value, _)| !value.is_null());
+    let namespace = namespace.map(|(value, label)| text(value, label)).transpose()?;
     let (manifests, unread) = manifests(cx)?;
     let (mut extraction, skipped) = extract(&manifests, namespace, pipeline)?;
     for note in &unread {
