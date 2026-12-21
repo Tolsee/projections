@@ -1,7 +1,8 @@
 //! What stages share ([`Cluster`]): the resources the manifests declare and the relationships between them.
 
+use crate::documents::Unstable;
 use crate::object::Object;
-use crate::values::values;
+use crate::values::{UNSTABLE, values};
 use crate::{LIMITATIONS, infrastructure};
 use projections_extractor_sdk::relationship;
 use serde_json::{Map, Value, json};
@@ -77,6 +78,7 @@ pub struct Cluster {
     pub metadata: Map<String, Value>,
     references: BTreeMap<(String, String), BTreeSet<String>>,
     unresolved: BTreeSet<(String, String)>,
+    limitations: Vec<String>,
 }
 
 impl Cluster {
@@ -87,6 +89,39 @@ impl Cluster {
             metadata: Map::new(),
             references: BTreeMap::new(),
             unresolved: BTreeSet::new(),
+            limitations: vec![],
+        }
+    }
+
+    /// Replaces the values that are made up on each render, so two renders of one chart are the same resources.
+    pub(crate) fn settle(&mut self, unstable: &Unstable) {
+        let mut replaced = 0;
+        for resource in &mut self.resources {
+            let Some(paths) = unstable.values.get(resource.id()) else {
+                continue;
+            };
+            let values = &mut resource.entity["data"]["values"];
+            for path in paths {
+                values[path] = json!(UNSTABLE);
+            }
+            replaced += paths.len();
+        }
+        if replaced > 0 {
+            self.limitations.push(format!(
+                "The chart makes up {replaced} {} each time it is rendered, such as a random password's checksum. Each reads `{UNSTABLE}`, so a change to one doesn't show.",
+                if replaced == 1 { "value" } else { "values" }
+            ));
+        }
+        if unstable.names > 0 {
+            self.limitations.push(format!(
+                "The chart makes up the {} each time it is rendered, so a comparison shows {} removed and added.",
+                if unstable.names == 1 {
+                    "name of 1 object".to_owned()
+                } else {
+                    format!("names of {} objects", unstable.names)
+                },
+                if unstable.names == 1 { "it" } else { "them" }
+            ));
         }
     }
 
@@ -134,6 +169,7 @@ impl Cluster {
     /// The extraction, naming some of what was `skipped` in its limitations.
     pub(crate) fn into_extraction(self, skipped: &[String]) -> Value {
         let mut limitations: Vec<String> = LIMITATIONS.map(str::to_owned).into();
+        limitations.extend(self.limitations.iter().cloned());
         limitations.extend(skipped.iter().take(LISTED).map(|note| format!("Skipped {note}.")));
         if skipped.len() > LISTED {
             limitations.push(format!("Skipped {} more.", skipped.len() - LISTED));

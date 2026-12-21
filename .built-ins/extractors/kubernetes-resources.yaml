@@ -1,6 +1,6 @@
 parts:
   extractors/kubernetes-resources:
-    library: [packages/extractors/kubernetes]
+    library: [packages/extractors/kubernetes, packages/extractors/kubernetes-rendering]
     entry: [packages/extractors/kubernetes-resources/src/lib.rs]
     composition: defaults
     conformance: packages/extractors/kubernetes/tests/extend.rs

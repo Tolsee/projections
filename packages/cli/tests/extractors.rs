@@ -799,6 +799,12 @@ fn every_built_in_extracts_a_missing_declared_input_as_empty_and_names_it() {
             false,
             vec!["rendered/prod.yaml"],
         ),
+        (
+            "kubernetes-resources",
+            json!({"helm":{"chart":"charts/shop","values":["prod.yaml"]}}),
+            true,
+            vec!["charts/shop", "prod.yaml"],
+        ),
         ("django-schema", snapshot.clone(), false, vec!["exports/state.json"]),
         ("dotnet-public-api", snapshot.clone(), false, vec!["exports/state.json"]),
         ("dotnet-di", snapshot.clone(), false, vec!["exports/state.json"]),

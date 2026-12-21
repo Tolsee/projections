@@ -1,6 +1,6 @@
 parts:
   extractors/tetragon-policies:
-    library: [packages/extractors/tetragon]
+    library: [packages/extractors/tetragon, packages/extractors/kubernetes-rendering]
     entry: [packages/extractors/tetragon-policies/src/lib.rs]
     composition: defaults
     conformance: packages/extractors/tetragon/tests/extend.rs

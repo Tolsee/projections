@@ -7,6 +7,7 @@
 //! describes it.
 
 use anyhow::Result;
+use projections_extractor_kubernetes_rendering::{helm_program, kustomize_program};
 use projections_extractor_sdk::{Context, Descriptor, Trust};
 use projections_extractor_tetragon::{defaults, extract};
 use serde_json::{Value, json};
@@ -60,16 +61,11 @@ pub fn relevance(inputs: &Value) -> Vec<String> {
         inputs,
         &["renderedManifestsPath", "crdPath", "agentValuesPath", "kernelProfilesPath"],
     ));
-    let rendered = ["helm", "kustomize"]
-        .iter()
-        .filter_map(|tool| path(&inputs[*tool], if *tool == "helm" { "chart" } else { "path" }))
-        .collect::<Vec<_>>();
+    let rendered = projections_extractor_kubernetes_rendering::relevance(inputs);
     if inputs.get("paths").is_none() && inputs.get("renderedManifestsPath").is_none() && rendered.is_empty() {
         hints.extend(under(".", &["**/*.yaml", "**/*.yml"]));
     }
     hints.extend(rendered);
-    // The values files a Helm chart is rendered with.
-    hints.extend(named(&inputs["helm"], &["values"]));
     hints
 }
 
@@ -79,31 +75,7 @@ pub fn programs(inputs: &Value) -> Vec<projections_extractor_sdk::Program> {
     if inputs.get("renderedManifestsPath").is_some_and(|value| !value.is_null()) {
         return Vec::new();
     }
-    let tool = |name: &str, path: &str, input: &'static str, install: &'static str| {
-        let settings = inputs.get(name).filter(|value| !value.is_null())?;
-        let program = settings.get(path).and_then(Value::as_str).unwrap_or(name);
-        Some(projections_extractor_sdk::Program {
-            input: Some(input),
-            ..projections_extractor_sdk::Program::fixed(program, install)
-        })
-    };
-    [
-        tool(
-            "helm",
-            "helmPath",
-            "helm.helmPath",
-            "install Helm (https://helm.sh/docs/intro/install/)",
-        ),
-        tool(
-            "kustomize",
-            "kustomizePath",
-            "kustomize.kustomizePath",
-            "install kustomize (https://kubectl.docs.kubernetes.io/installation/kustomize/)",
-        ),
-    ]
-    .into_iter()
-    .flatten()
-    .collect()
+    [helm_program(inputs), kustomize_program(inputs)].into_iter().flatten().collect()
 }
 
 /// The default pipeline of the `tetragon` library's stages.

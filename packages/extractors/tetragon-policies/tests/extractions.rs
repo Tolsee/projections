@@ -641,12 +641,12 @@ fn helm_and_kustomize_render_with_the_users_tools_only_with_trust() {
             "helm",
             "template",
             "guard",
-            "deploy/tetragon",
+            "./deploy/tetragon",
             "--skip-tests",
             "--namespace",
             "security",
             "--values",
-            "deploy/tetragon/egress-audit.yaml"
+            "./deploy/tetragon/egress-audit.yaml"
         ]
     );
     assert_eq!(extraction["metadata"]["sources"], json!(["helm template deploy/tetragon"]));
@@ -661,7 +661,7 @@ fn helm_and_kustomize_render_with_the_users_tools_only_with_trust() {
     let (mut host, calls) = rendering("kustomize", RENDERED);
     host.trusted = true;
     let extraction = collect(&host.context(&root, Value::clone(&kustomize)).with_files(files.to_vec())).unwrap();
-    assert_eq!(calls.lock().unwrap()[0], ["kustomize", "build", "deploy/tetragon"]);
+    assert_eq!(calls.lock().unwrap()[0], ["kustomize", "build", "./deploy/tetragon"]);
     assert_eq!(
         extraction["metadata"]["sources"],
         json!(["kustomize build deploy/tetragon", "deploy/tetragon/egress-audit.yaml"])

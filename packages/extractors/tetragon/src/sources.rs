@@ -3,7 +3,8 @@
 
 use crate::options::{Helm, Kustomize, Sources, check_sources, entries};
 use anyhow::{Context as _, Result};
-use projections_extractor_sdk::{Context, globs, path, read_source};
+use projections_extractor_kubernetes_rendering::{Chart, Rendered, render_chart, render_kustomization};
+use projections_extractor_sdk::{Context, globs, read_source};
 use serde_json::{Value, json};
 use std::path::Path;
 
@@ -21,73 +22,29 @@ pub struct Source {
 }
 
 /// Renders a chart and a kustomization with the user's own tools, without a shell.
-fn rendered(root: &Path, helm: Option<&Helm>, kustomize: Option<&Kustomize>, cx: &Context) -> Result<Vec<Source>> {
+fn rendered(helm: Option<&Helm>, kustomize: Option<&Kustomize>, cx: &Context) -> Result<Vec<Source>> {
     let mut sources = vec![];
-    let inside = |relative: &str| -> Result<String> {
-        path(root, relative, false, false)?;
-        Ok(relative.to_owned())
-    };
     if let Some(helm) = helm {
-        cx.require_trust()?;
-        let chart = helm.chart.as_deref().context("inputs.helm.chart is required")?;
+        let chart = Chart {
+            chart: helm.chart.as_deref().context("inputs.helm.chart is required")?,
+            helm_path: helm.helm_path.as_deref(),
+            release_name: helm.release_name.as_deref(),
+            namespace: helm.namespace.as_deref(),
+            values: &helm.values,
+        };
         // A revision without the chart (before it was added) renders nothing from it.
-        if cx.subject_exists(chart)? {
-            sources.push(helm_template(cx, root, helm, chart, &inside)?);
-        }
+        sources.extend(render_chart(cx, &chart)?);
     }
     if let Some(kustomize) = kustomize {
-        cx.require_trust()?;
         let directory = kustomize.path.as_deref().context("inputs.kustomize.path is required")?;
-        if cx.subject_exists(directory)? {
-            let directory = inside(directory)?;
-            let text = cx
-                .tool(kustomize.kustomize_path.as_deref().unwrap_or("kustomize"))
-                .args(["build", directory.as_str()])
-                .dir(root)
-                .purpose("Rendering the kustomization's manifests")
-                .run()?
-                .stdout;
-            sources.push(Source {
-                label: format!("kustomize build {directory}"),
-                text,
-                globbed: false,
-            });
-        }
+        sources.extend(render_kustomization(cx, directory, kustomize.kustomize_path.as_deref())?);
     }
-    Ok(sources)
-}
-
-type Inside<'a> = dyn Fn(&str) -> Result<String> + 'a;
-
-/// `helm template` of the chart, with the values files the revision has.
-fn helm_template(cx: &Context, root: &Path, helm: &Helm, chart: &str, inside: &Inside<'_>) -> Result<Source> {
-    let chart = inside(chart)?;
-    let mut argv = vec![
-        "template".to_owned(),
-        helm.release_name.clone().unwrap_or_else(|| "release".into()),
-        chart.clone(),
-        "--skip-tests".into(),
-    ];
-    if let Some(namespace) = &helm.namespace {
-        argv.extend(["--namespace".into(), namespace.clone()]);
-    }
-    for file in &helm.values {
-        if cx.input_exists(file)? {
-            argv.extend(["--values".into(), inside(file)?]);
-        }
-    }
-    let text = cx
-        .tool(helm.helm_path.as_deref().unwrap_or("helm"))
-        .args(argv)
-        .dir(root)
-        .purpose("Rendering the chart's manifests")
-        .run()?
-        .stdout;
-    Ok(Source {
-        label: format!("helm template {chart}"),
-        text,
+    let source = |rendered: Rendered| Source {
+        label: rendered.label,
+        text: rendered.text,
         globbed: false,
-    })
+    };
+    Ok(sources.into_iter().map(source).collect())
 }
 
 /// The declared globs `patterns` (each checked as an entry of the input `label` is) that match some file of the
@@ -140,7 +97,7 @@ pub fn sources(root: &Path, files: &[String], selection: &Sources, cx: &Context)
         } => (helm, kustomize, paths, exclude),
     };
     let renders = helm.is_some() || kustomize.is_some();
-    let mut sources = rendered(root, helm.as_ref(), kustomize.as_ref(), cx)?;
+    let mut sources = rendered(helm.as_ref(), kustomize.as_ref(), cx)?;
     let rendered = !sources.is_empty();
     let explicit = paths
         .as_deref()
