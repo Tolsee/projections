@@ -16,14 +16,24 @@ pub struct Rendered {
     pub text: String,
     argv: Vec<String>,
     purpose: &'static str,
-    homes: &'static [&'static str],
+    homes: &'static [(&'static str, bool)],
 }
 
-/// Where Helm keeps its cache, its settings and its plugins: the user's own, which are no part of a revision.
-const HELM_HOMES: &[&str] = &["HELM_CACHE_HOME", "HELM_CONFIG_HOME", "HELM_DATA_HOME"];
+/// Where Helm keeps its cache, its settings, its repositories, its registry logins and its plugins: the user's own,
+/// which are no part of a revision. Each names a directory (`true`) or a file, and Helm's more particular variables
+/// are set as well as its homes, so one the definition grants doesn't lead back to the user's own.
+const HELM_HOMES: &[(&str, bool)] = &[
+    ("HELM_CACHE_HOME", true),
+    ("HELM_CONFIG_HOME", true),
+    ("HELM_DATA_HOME", true),
+    ("HELM_PLUGINS", true),
+    ("HELM_REPOSITORY_CACHE", true),
+    ("HELM_REPOSITORY_CONFIG", false),
+    ("HELM_REGISTRY_CONFIG", false),
+];
 
 impl Rendered {
-    fn run(cx: &Context, label: String, argv: Vec<String>, purpose: &'static str, homes: &'static [&'static str]) -> Result<Self> {
+    fn run(cx: &Context, label: String, argv: Vec<String>, purpose: &'static str, homes: &'static [(&'static str, bool)]) -> Result<Self> {
         let rendered = Rendered {
             label,
             text: String::new(),
@@ -38,15 +48,17 @@ impl Rendered {
     }
 
     /// What the same command writes when it runs again: where it differs, the output isn't the revision's alone.
-    /// Each run has new, empty directories for the tool's own homes, removed after it.
+    /// Each run has new, empty directories for the tool's own homes, and files there that don't exist, removed after it.
     pub fn again(&self, cx: &Context) -> Result<String> {
         let mut environment = BTreeMap::new();
         let mut scratch = None;
         if !self.homes.is_empty() {
             let directory = &scratch.insert(Scratch::temporary("helm")?).0;
-            for home in self.homes {
+            for (home, is_directory) in self.homes {
                 let path = directory.join(home.to_ascii_lowercase());
-                std::fs::create_dir(&path).with_context(|| format!("Cannot create {}", path.display()))?;
+                if *is_directory {
+                    std::fs::create_dir(&path).with_context(|| format!("Cannot create {}", path.display()))?;
+                }
                 environment.insert((*home).to_owned(), path.to_string_lossy().into_owned());
             }
         }
@@ -76,15 +88,18 @@ fn field(settings: &Value, name: &str, label: &str) -> Result<Option<String>> {
 /// `relative` as the tool is given it, once it is known to stay inside the repository: the checked path from the
 /// repository's root, behind `./` so that no name reads as an option or as a URL to fetch.
 fn inside(cx: &Context, relative: &str) -> Result<String> {
-    // Helm trims the chart it is given, so a name with space around it would be checked as one path and read as another.
-    anyhow::ensure!(
-        relative.trim() == relative,
-        "A path to render may not begin or end with white space: {relative:?}"
-    );
     let checked = path(cx.root(), relative, false, false)?;
     let within = checked.strip_prefix(cx.root()).ok().and_then(|within| within.to_str());
     let within = within.with_context(|| format!("Cannot name {relative} for the tool"))?;
-    Ok(format!("./{}", within.replace(std::path::MAIN_SEPARATOR, "/")))
+    let within = within.replace(std::path::MAIN_SEPARATOR, "/");
+    // Helm trims the chart it is given, so a name with space around it would be checked as one path and read as
+    // another: neither the name as written nor any folder of the checked path may have it (`charts/app /` is checked
+    // as `charts/app `).
+    anyhow::ensure!(
+        relative.trim() == relative && within.split('/').all(|part| part.trim() == part),
+        "A path to render may not have a name that begins or ends with white space: {relative:?}"
+    );
+    Ok(format!("./{within}"))
 }
 
 /// That the name `value`, `inputs.helm.{name}`, is one Kubernetes accepts (lowercase letters, digits and `-`, and `.`
@@ -255,17 +270,24 @@ mod tests {
         let seen = Arc::new(Mutex::new(Vec::<Vec<PathBuf>>::new()));
         let recorded = seen.clone();
         let inputs = json!({"helm": {"chart": "chart"}});
-        let definition = json!({"id": "p", "extractor": "kubernetes-resources", "inputs": inputs});
+        let execution = json!({"environment": ["HELM_REPOSITORY_CONFIG"]});
+        let definition = json!({"id": "p", "extractor": "kubernetes-resources", "inputs": inputs, "execution": execution});
         let cx = testing::trusted(&root.0, definition)
             .with_files(vec!["chart/Chart.yaml".into()])
+            // A variable the definition grants is still the run's own, not the user's.
+            .with_environment(BTreeMap::from([(
+                "HELM_REPOSITORY_CONFIG".into(),
+                "the-users-own/repositories.yaml".into(),
+            )]))
             .with_tools(move |call| {
-                let homes: Vec<PathBuf> = HELM_HOMES.iter().map(|home| PathBuf::from(&call.environment[*home])).collect();
-                for home in &homes {
-                    assert!(
-                        home.is_dir() && std::fs::read_dir(home).unwrap().next().is_none(),
-                        "{}",
-                        home.display()
-                    );
+                let homes: Vec<PathBuf> = HELM_HOMES.iter().map(|(home, _)| PathBuf::from(&call.environment[*home])).collect();
+                for (home, (_, is_directory)) in homes.iter().zip(HELM_HOMES) {
+                    let empty = if *is_directory {
+                        home.is_dir() && std::fs::read_dir(home).unwrap().next().is_none()
+                    } else {
+                        !home.exists() && home.parent().is_some_and(|parent| parent.is_dir())
+                    };
+                    assert!(empty, "{}", home.display());
                     assert!(!home.starts_with(call.cwd), "outside the examined revision");
                 }
                 recorded.lock().unwrap().push(homes);

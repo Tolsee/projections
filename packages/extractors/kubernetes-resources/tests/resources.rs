@@ -328,22 +328,28 @@ fn nothing_a_definition_names_is_an_option_or_a_url_to_helm() {
     }
     // Helm splits a values file's name at a comma and trims a chart's, so neither is given a name it would read as
     // another path than the one checked.
-    for (file, named) in [
-        (
-            "x,/outside/values.yaml",
-            json!({"chart": "charts/shop", "values": ["x,/outside/values.yaml"]}),
-        ),
-        (
-            "p,../values.yaml",
-            json!({"chart": "charts/shop", "values": ["p,../values.yaml", "absent,-"]}),
-        ),
-        ("sp /Chart.yaml", json!({"chart": "sp "})),
+    for named in [
+        json!({"chart": "charts/shop", "values": ["x,/outside/values.yaml"]}),
+        json!({"chart": "charts/shop", "values": ["p,../values.yaml", "absent,-"]}),
     ] {
-        let path = root.path().join(file);
-        fs::create_dir_all(path.parent().unwrap()).unwrap();
-        fs::write(path, "name: shop\n").unwrap();
         let (failed, calls) = helm(root.path(), json!({"helm": named}), true, &[RENDERED]);
-        assert!(failed.is_err() && calls.is_empty(), "{named}");
+        let error = format!("{:#}", failed.unwrap_err());
+        assert!(error.contains("may not name a file with a comma"), "{error}");
+        assert!(calls.is_empty(), "{named}");
+    }
+    // Windows has no folder whose name ends with a space.
+    let spaced = [
+        ("sp ", "sp "),
+        ("charts/app ", "charts/app /"),
+        ("charts/ in/app", "charts/ in/app"),
+    ];
+    for (folder, chart) in spaced.into_iter().filter(|_| !cfg!(windows)) {
+        fs::create_dir_all(root.path().join(folder)).unwrap();
+        fs::write(root.path().join(folder).join("Chart.yaml"), "name: shop\n").unwrap();
+        let (failed, calls) = helm(root.path(), json!({"helm": {"chart": chart}}), true, &[RENDERED]);
+        let error = format!("{:#}", failed.unwrap_err());
+        assert!(error.contains("begins or ends with white space"), "{error}");
+        assert!(calls.is_empty(), "{chart}");
     }
     for (name, length, accepted) in [("releaseName", 53, true), ("namespace", 63, true), ("namespace", 64, false)] {
         let mut named = chart.clone();
