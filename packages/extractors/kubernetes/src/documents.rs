@@ -214,7 +214,14 @@ pub(crate) fn unstable(manifests: &[Manifest], namespace: Option<&str>) -> Resul
         let Some(chart) = manifest.chart.as_ref().filter(|chart| chart.again != manifest.text) else {
             continue;
         };
-        let objects = |text: &str| read(&[Manifest::rendered(&manifest.path, text.to_owned())], namespace);
+        // Read as the chart's own rendering is, so a failure says the same of it.
+        let rendering = || Chart {
+            again: String::new(),
+            directory: chart.directory.clone(),
+            file: chart.file.clone(),
+            files: chart.files.clone(),
+        };
+        let objects = |text: &str| read(&[Manifest::helm(manifest.path.clone(), text.to_owned(), rendering())], namespace);
         let again: BTreeMap<String, Object> = objects(&chart.again)?.0.into_iter().map(|object| (object.id(), object)).collect();
         for object in objects(&manifest.text)?.0 {
             let Some(other) = again.get(&object.id()) else {

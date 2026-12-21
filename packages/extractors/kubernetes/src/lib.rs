@@ -52,7 +52,7 @@ pub use values::{SENSITIVE, UNSTABLE, values};
 use anyhow::Result;
 use documents::Chart;
 use projections_extractor_kubernetes_rendering::helm_template;
-use projections_extractor_sdk::{Context, extraction, glob};
+use projections_extractor_sdk::{Context, extraction, glob, repository_path};
 use regex::Regex;
 use serde_json::{Value, json};
 use std::process::ExitCode;
@@ -98,13 +98,11 @@ fn chart(cx: &Context, options: &Options, files: &[String]) -> Result<Option<Man
     let Some(rendered) = helm_template(cx, &json!({"helm": helm}))? else {
         return Ok(None);
     };
-    let path = helm["chart"].as_str().unwrap_or_default();
-    let path = path.trim_start_matches("./").trim_end_matches('/');
-    let directory = if matches!(path, "" | ".") {
-        String::new()
-    } else {
-        format!("{path}/")
-    };
+    // The chart as the revision's files name it, however the definition wrote it (`./charts//shop/`).
+    let written = helm["chart"].as_str().unwrap_or_default();
+    let path = repository_path(written).unwrap_or_else(|_| written.to_owned());
+    let path = path.as_str();
+    let directory = if path.is_empty() { String::new() } else { format!("{path}/") };
     let file = format!("{directory}Chart.yaml");
     let chart = Chart {
         again: rendered.again(cx)?,

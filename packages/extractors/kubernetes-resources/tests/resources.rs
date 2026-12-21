@@ -337,6 +337,11 @@ fn nothing_a_definition_names_is_an_option_or_a_url_to_helm() {
         assert!(error.contains("may not name a file with a comma"), "{error}");
         assert!(calls.is_empty(), "{named}");
     }
+    // Helm reads a values file's name up to a line break.
+    let broken = json!({"chart": "charts/shop", "values": ["prod.yaml\nx"]});
+    let (failed, calls) = helm(root.path(), json!({"helm": broken}), true, &[RENDERED]);
+    let error = format!("{:#}", failed.unwrap_err());
+    assert!(error.contains("control character") && calls.is_empty(), "{error}");
     // Windows has no folder whose name ends with a space.
     let spaced = [
         ("sp ", "sp "),

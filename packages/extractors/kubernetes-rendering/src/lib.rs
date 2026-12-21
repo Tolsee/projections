@@ -6,7 +6,6 @@
 use anyhow::{Context as _, Result};
 use projections_extractor_sdk::{Context, Program, Scratch, path, relevance, strings, text};
 use serde_json::Value;
-use std::collections::BTreeMap;
 
 /// What a tool wrote.
 pub struct Rendered {
@@ -50,9 +49,16 @@ impl Rendered {
     /// What the same command writes when it runs again: where it differs, the output isn't the revision's alone.
     /// Each run has new, empty directories for the tool's own homes, and files there that don't exist, removed after it.
     pub fn again(&self, cx: &Context) -> Result<String> {
-        let mut environment = BTreeMap::new();
+        let command = cx.tool(&self.argv[0]).args(&self.argv[1..]).dir(cx.root()).purpose(self.purpose);
+        if self.homes.is_empty() {
+            return Ok(command.run()?.stdout);
+        }
+        // The run's own homes replace what the definition grants under any spelling: Windows reads `helm_plugins` and
+        // `HELM_PLUGINS` as one variable, and would keep whichever came last.
+        let mut environment = cx.environment(&cx.granted()?);
+        environment.retain(|name, _| !self.homes.iter().any(|(home, _)| home.eq_ignore_ascii_case(name)));
         let mut scratch = None;
-        if !self.homes.is_empty() {
+        {
             let directory = &scratch.insert(Scratch::temporary("helm")?).0;
             for (home, is_directory) in self.homes {
                 let path = directory.join(home.to_ascii_lowercase());
@@ -62,14 +68,7 @@ impl Rendered {
                 environment.insert((*home).to_owned(), path.to_string_lossy().into_owned());
             }
         }
-        let output = cx
-            .tool(&self.argv[0])
-            .args(&self.argv[1..])
-            .dir(cx.root())
-            .envs(environment)
-            .purpose(self.purpose)
-            .run()?;
-        Ok(output.stdout)
+        Ok(command.env_clear().envs(environment).run()?.stdout)
     }
 }
 
@@ -88,6 +87,11 @@ fn field(settings: &Value, name: &str, label: &str) -> Result<Option<String>> {
 /// `relative` as the tool is given it, once it is known to stay inside the repository: the checked path from the
 /// repository's root, behind `./` so that no name reads as an option or as a URL to fetch.
 fn inside(cx: &Context, relative: &str) -> Result<String> {
+    // No tool is given a name with a line break or another control character, which it may read only part of.
+    anyhow::ensure!(
+        !relative.chars().any(char::is_control),
+        "A path to render may not have a control character: {relative:?}"
+    );
     let checked = path(cx.root(), relative, false, false)?;
     let within = checked.strip_prefix(cx.root()).ok().and_then(|within| within.to_str());
     let within = within.with_context(|| format!("Cannot name {relative} for the tool"))?;
@@ -167,6 +171,11 @@ pub fn render_chart(cx: &Context, chart: &Chart<'_>) -> Result<Option<Rendered>>
     for file in chart.values {
         // Helm reads `--values a,b` as two files, and only the first would be the checked one.
         anyhow::ensure!(!file.contains(','), "inputs.helm.values may not name a file with a comma: {file}");
+        // It reads the name only up to a line break too.
+        anyhow::ensure!(
+            !file.chars().any(char::is_control),
+            "inputs.helm.values may not name a file with a control character: {file:?}"
+        );
         if cx.input_exists(file)? {
             values.extend(["--values".into(), inside(cx, file)?]);
         }
@@ -259,6 +268,7 @@ mod tests {
     use super::*;
     use projections_extractor_sdk::{Output, testing};
     use serde_json::json;
+    use std::collections::BTreeMap;
     use std::path::PathBuf;
     use std::sync::{Arc, Mutex};
 
@@ -270,15 +280,15 @@ mod tests {
         let seen = Arc::new(Mutex::new(Vec::<Vec<PathBuf>>::new()));
         let recorded = seen.clone();
         let inputs = json!({"helm": {"chart": "chart"}});
-        let execution = json!({"environment": ["HELM_REPOSITORY_CONFIG"]});
+        let execution = json!({"environment": ["HELM_REPOSITORY_CONFIG", "helm_plugins"]});
         let definition = json!({"id": "p", "extractor": "kubernetes-resources", "inputs": inputs, "execution": execution});
         let cx = testing::trusted(&root.0, definition)
             .with_files(vec!["chart/Chart.yaml".into()])
             // A variable the definition grants is still the run's own, not the user's.
-            .with_environment(BTreeMap::from([(
-                "HELM_REPOSITORY_CONFIG".into(),
-                "the-users-own/repositories.yaml".into(),
-            )]))
+            .with_environment(BTreeMap::from([
+                ("HELM_REPOSITORY_CONFIG".into(), "the-users-own/repositories.yaml".into()),
+                ("helm_plugins".into(), "the-users-own/plugins".into()),
+            ]))
             .with_tools(move |call| {
                 let homes: Vec<PathBuf> = HELM_HOMES.iter().map(|(home, _)| PathBuf::from(&call.environment[*home])).collect();
                 for (home, (_, is_directory)) in homes.iter().zip(HELM_HOMES) {
@@ -290,6 +300,12 @@ mod tests {
                     assert!(empty, "{}", home.display());
                     assert!(!home.starts_with(call.cwd), "outside the examined revision");
                 }
+                let own = |name: &String| HELM_HOMES.iter().any(|(home, _)| home.eq_ignore_ascii_case(name));
+                assert_eq!(
+                    call.environment.keys().filter(|name| own(name)).count(),
+                    HELM_HOMES.len(),
+                    "one of each"
+                );
                 recorded.lock().unwrap().push(homes);
                 Ok(Output {
                     stdout: String::new(),
